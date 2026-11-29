@@ -1567,6 +1567,15 @@ class CvEventManager:
 		if self.LoadedData == False:
 			self.loadData(bLoad)
 
+	def refreshGameOptions(self):
+		' Re-read the game options for the game being started or loaded '
+		# loadData runs once per session, so without this every game after the
+		# first keeps the first game's options. Update the dict in place:
+		# CustomFunctions, CvGameUtils and CvTechChooser hold references to it.
+		self.Tools.initGameOptionDict()
+		self.GameOptions.clear()
+		self.GameOptions.update(self.Tools.getGameOptionDict())
+
 	def loadData(self, bLoad = False):
 		' Loading data and initializing variables '
 		self.Tools 			= FoxTools.FoxTools()
@@ -1631,6 +1640,7 @@ class CvEventManager:
 	def onLoadGame(self, argsList):
 		CvAdvisorUtils.resetNoLiberateCities()
 		self.verifyLoaded(True)
+		self.refreshGameOptions()
 		gc = CyGlobalContext()
 		# Reminders
 		self.reminders = []
@@ -1656,6 +1666,7 @@ class CvEventManager:
 		'Called at the start of the game'
 		# Loading Debug data and Initializing dictionaries
 		self.verifyLoaded()
+		self.refreshGameOptions()
 		gc	= CyGlobalContext()
 		cf	= self.cf
 
