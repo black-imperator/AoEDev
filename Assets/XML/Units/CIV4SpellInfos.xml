@@ -13186,7 +13186,7 @@
 			<Type>SPELL_SACRIFICE</Type>
 			<Description>TXT_KEY_SPELL_SACRIFICE</Description>
 			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
-			<Help>TXT_KEY_SPELL_SACRIFICE_HELP</Help>
+			<Help>TXT_KEY_SPELL_SACRIFICE_YIELDS_HELP</Help>
 			<bAllowAI>1</bAllowAI>
 			<bInCityOnly>1</bInCityOnly>
 			<bHasCasted>1</bHasCasted>
