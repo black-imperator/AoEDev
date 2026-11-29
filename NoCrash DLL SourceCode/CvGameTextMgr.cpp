@@ -33410,11 +33410,11 @@ void CvGameTextMgr::parseTraitReqs(CvWStringBuffer& szHelpString, TraitTypes eTr
 							//	if (kTraitTrigger.isApplyToOther(eTrait))
 							//		szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_PILLAGED").c_str(), GC.getImprovementInfo((ImprovementTypes)kTraitTrigger.getPrereqImprovement()));
 							//	else
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_PILLAGE").c_str(), GC.getImprovementInfo((ImprovementTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqImprovementType()).getDescription());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITHOOK_PILLAGE", GC.getImprovementInfo((ImprovementTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqImprovementType()).getDescription());
 						}
 						else if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqRouteType() != NO_ROUTE)
 						{
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_PILLAGE").c_str(), GC.getRouteInfo((RouteTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqRouteType()).getDescription());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITHOOK_PILLAGE", GC.getRouteInfo((RouteTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqRouteType()).getDescription());
 						}
 						else
 						{
@@ -33453,11 +33453,11 @@ void CvGameTextMgr::parseTraitReqs(CvWStringBuffer& szHelpString, TraitTypes eTr
 							//	if (kTraitTrigger.isApplyToOther(eTrait))
 							//		szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_PILLAGED").c_str(), GC.getImprovementInfo((ImprovementTypes)kTraitTrigger.getPrereqImprovement()));
 							//	else
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_PILLAGED").c_str(), GC.getImprovementInfo((ImprovementTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqImprovementType()).getDescription());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITHOOK_PILLAGED", GC.getImprovementInfo((ImprovementTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqImprovementType()).getDescription());
 						}
 						else if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqRouteType() != NO_ROUTE)
 						{
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_PILLAGED").c_str(), GC.getRouteInfo((RouteTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqRouteType()).getDescription());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITHOOK_PILLAGED", GC.getRouteInfo((RouteTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqRouteType()).getDescription());
 						}
 						else
 						{
@@ -33496,7 +33496,7 @@ void CvGameTextMgr::parseTraitReqs(CvWStringBuffer& szHelpString, TraitTypes eTr
 							//	if (kTraitTrigger.isApplyToOther(eTrait))
 							//		szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_PILLAGED").c_str(), GC.getImprovementInfo((ImprovementTypes)kTraitTrigger.getPrereqImprovement()));
 							//	else
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_GAIN_IMPROVEMENT").c_str(), GC.getImprovementInfo((ImprovementTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqImprovementType()).getDescription());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITHOOK_GAIN_IMPROVEMENT", GC.getImprovementInfo((ImprovementTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqImprovementType()).getDescription());
 						}
 						else
 						{
@@ -33535,7 +33535,7 @@ void CvGameTextMgr::parseTraitReqs(CvWStringBuffer& szHelpString, TraitTypes eTr
 							//	if (kTraitTrigger.isApplyToOther(eTrait))
 							//		szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_PILLAGED").c_str(), GC.getImprovementInfo((ImprovementTypes)kTraitTrigger.getPrereqImprovement()));
 							//	else
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_LOSE_IMPROVEMENT").c_str(), GC.getImprovementInfo((ImprovementTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqImprovementType()).getDescription());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITHOOK_LOSE_IMPROVEMENT", GC.getImprovementInfo((ImprovementTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqImprovementType()).getDescription());
 						}
 						else
 						{
@@ -33566,9 +33566,9 @@ void CvGameTextMgr::parseTraitReqs(CvWStringBuffer& szHelpString, TraitTypes eTr
 					case TRAITHOOK_GAIN_PLOT_OWNERSHIP:
 					{
 						if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqTerrainType() != NO_TERRAIN)
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_GAIN_PLOT_OWNERSHIP").c_str(), GC.getTerrainInfo((TerrainTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqTerrainType()).getDescription());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITHOOK_GAIN_PLOT_OWNERSHIP", GC.getTerrainInfo((TerrainTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqTerrainType()).getDescription());
 						else
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_GAIN_PLOT_OWNERSHIP").c_str(), gDLL->getText("TXT_KEY_TRAITCOUNTER_CHANGE_ANY").c_str());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITHOOK_GAIN_PLOT_OWNERSHIP", gDLL->getText("TXT_KEY_TRAITCOUNTER_CHANGE_ANY").c_str());
 						if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getTraitCounterChange(eTrait) > 0)
 						{
 							szTempBuffer.Format(L"%s", gDLL->getText("TXT_KEY_TRAITCOUNTER_CHANGE_ON").c_str());
@@ -33581,12 +33581,12 @@ void CvGameTextMgr::parseTraitReqs(CvWStringBuffer& szHelpString, TraitTypes eTr
 						}
 						if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqImprovementType() != NO_IMPROVEMENT)
 						{
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITCOUNTER_IMPROVEMENT_PREREQ").c_str(), GC.getImprovementInfo((ImprovementTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqImprovementType()).getDescription());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITCOUNTER_IMPROVEMENT_PREREQ", GC.getImprovementInfo((ImprovementTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqImprovementType()).getDescription());
 							szTempBuffer.append(szTempBuffer2);
 						}
 						if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqFeatureType() != NO_FEATURE)
 						{
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITCOUNTER_FEATURE_PREREQ").c_str(), GC.getFeatureInfo((FeatureTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqFeatureType()).getDescription());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITCOUNTER_FEATURE_PREREQ", GC.getFeatureInfo((FeatureTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqFeatureType()).getDescription());
 							szTempBuffer.append(szTempBuffer2);
 						}
 						if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).isPrereqHill())
@@ -33626,9 +33626,9 @@ void CvGameTextMgr::parseTraitReqs(CvWStringBuffer& szHelpString, TraitTypes eTr
 					{
 						szTempBuffer2;
 						if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqTerrainType() != NO_TERRAIN)
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_LOSE_PLOT_OWNERSHIP").c_str(), GC.getTerrainInfo((TerrainTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqTerrainType()).getDescription());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITHOOK_LOSE_PLOT_OWNERSHIP", GC.getTerrainInfo((TerrainTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqTerrainType()).getDescription());
 						else
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_LOSE_PLOT_OWNERSHIP").c_str(), gDLL->getText("TXT_KEY_TRAITCOUNTER_CHANGE_ANY").c_str());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITHOOK_LOSE_PLOT_OWNERSHIP", gDLL->getText("TXT_KEY_TRAITCOUNTER_CHANGE_ANY").c_str());
 						if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getTraitCounterChange(eTrait) > 0)
 						{
 							szTempBuffer.Format(L"%s", gDLL->getText("TXT_KEY_TRAITCOUNTER_CHANGE_ON").c_str());
@@ -33641,12 +33641,12 @@ void CvGameTextMgr::parseTraitReqs(CvWStringBuffer& szHelpString, TraitTypes eTr
 						}
 						if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqImprovementType() != NO_IMPROVEMENT)
 						{
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITCOUNTER_IMPROVEMENT_PREREQ").c_str(), GC.getImprovementInfo((ImprovementTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqImprovementType()).getDescription());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITCOUNTER_IMPROVEMENT_PREREQ", GC.getImprovementInfo((ImprovementTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqImprovementType()).getDescription());
 							szTempBuffer.append(szTempBuffer2);
 						}
 						if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqFeatureType() != NO_FEATURE)
 						{
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITCOUNTER_FEATURE_PREREQ").c_str(), GC.getFeatureInfo((FeatureTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqFeatureType()).getDescription());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITCOUNTER_FEATURE_PREREQ", GC.getFeatureInfo((FeatureTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqFeatureType()).getDescription());
 							szTempBuffer.append(szTempBuffer2);
 						}
 						if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).isPrereqHill())
@@ -33943,7 +33943,7 @@ void CvGameTextMgr::parseTraitReqs(CvWStringBuffer& szHelpString, TraitTypes eTr
 					{
 						CvWString szTempBuffer2;
 						if(GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqBonusType()!=NO_BONUS)
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_CONNECT_RESOURCE").c_str(), GC.getBonusInfo((BonusTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqBonusType()).getDescription());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITHOOK_CONNECT_RESOURCE", GC.getBonusInfo((BonusTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqBonusType()).getDescription());
 						else
 							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_CONNECT_ANY_RESOURCE").c_str());
 
@@ -33993,12 +33993,12 @@ void CvGameTextMgr::parseTraitReqs(CvWStringBuffer& szHelpString, TraitTypes eTr
 						CvWString szTempBuffer2;
 						if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqImprovementType() != NO_IMPROVEMENT)
 						{
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_BUILD_IMPROVEMENT").c_str(), GC.getImprovementInfo((ImprovementTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqImprovementType()).getDescription());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITHOOK_BUILD_IMPROVEMENT", GC.getImprovementInfo((ImprovementTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqImprovementType()).getDescription());
 						}
 						else
 						{
 							if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqUnitClassType() != NO_UNITCLASS) {
-								szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_UNITCLASS_BUILD_ANY_IMPROVEMENT").c_str(), GC.getUnitClassInfo((UnitClassTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqUnitClassType()).getDescription());
+								szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITHOOK_UNITCLASS_BUILD_ANY_IMPROVEMENT", GC.getUnitClassInfo((UnitClassTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqUnitClassType()).getDescription());
 							}
 							else
 							{
@@ -34055,7 +34055,7 @@ void CvGameTextMgr::parseTraitReqs(CvWStringBuffer& szHelpString, TraitTypes eTr
 						}
 						if ((GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger)).getPrereqRace() != NO_PROMOTION)
 						{
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITCOUNTER_CITY_POPULATION").c_str(), GC.getPromotionInfo((PromotionTypes)(GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger)).getPrereqRace()).getDescription());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITCOUNTER_CITY_POPULATION", GC.getPromotionInfo((PromotionTypes)(GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger)).getPrereqRace()).getDescription());
 							szTempBuffer.append(szTempBuffer2);
 						}
 						if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).isOncePerPlayer())
@@ -34852,7 +34852,7 @@ void CvGameTextMgr::parseTraitReqs(CvWStringBuffer& szHelpString, TraitTypes eTr
 					{
 						CvWString szTempBuffer2;
 						if(GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqSpellType()!=NO_SPELL)
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_CAST_SPELL").c_str(), GC.getSpellInfo((SpellTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqSpellType()).getDescription());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITHOOK_CAST_SPELL", GC.getSpellInfo((SpellTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqSpellType()).getDescription());
 						else
 							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_CAST_SPELL_ANYTHING").c_str());
 
@@ -34881,7 +34881,7 @@ void CvGameTextMgr::parseTraitReqs(CvWStringBuffer& szHelpString, TraitTypes eTr
 							szTempBuffer.append(gDLL->getText("TXT_KEY_TRAITHOOK_UNIT_PREREQ").c_str());
 
 						CvWString szTempBuffer2;
-						szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_UNIT_GAIN_PROMOTION").c_str(), GC.getPromotionInfo((PromotionTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqPromotionType()).getDescription());
+						szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITHOOK_UNIT_GAIN_PROMOTION", GC.getPromotionInfo((PromotionTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqPromotionType()).getDescription());
 						szTempBuffer.append(szTempBuffer2);
 						if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).isOncePerPlayer())
 						{
@@ -34903,7 +34903,7 @@ void CvGameTextMgr::parseTraitReqs(CvWStringBuffer& szHelpString, TraitTypes eTr
 							szTempBuffer.append(gDLL->getText("TXT_KEY_TRAITHOOK_UNIT_PREREQ").c_str());
 
 						CvWString szTempBuffer2;
-						szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_UNIT_LOSE_PROMOTION").c_str(), GC.getPromotionInfo((PromotionTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqPromotionType()).getDescription());
+						szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITHOOK_UNIT_LOSE_PROMOTION", GC.getPromotionInfo((PromotionTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqPromotionType()).getDescription());
 						szTempBuffer.append(szTempBuffer2);
 						if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).isOncePerPlayer())
 						{
@@ -34944,7 +34944,7 @@ void CvGameTextMgr::parseTraitReqs(CvWStringBuffer& szHelpString, TraitTypes eTr
 						if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqReligionType() != NO_RELIGION)
 						{
 							CvWString szTempBuffer2;
-							szTempBuffer2.Format(gDLL->getText("TXT_KEY_TRAITHOOK_RELIGION_PREREQ").c_str(), GC.getReligionInfo((ReligionTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqReligionType()).getDescription());
+							szTempBuffer2 = gDLL->getText("TXT_KEY_TRAITHOOK_RELIGION_PREREQ", GC.getReligionInfo((ReligionTypes)GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).getPrereqReligionType()).getDescription());
 							szTempBuffer.append(szTempBuffer2);
 						}
 						if (GC.getTraitTriggerInfo((TraitTriggerTypes)eTrigger).isOncePerPlayer())
