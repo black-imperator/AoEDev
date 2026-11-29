@@ -14,7 +14,7 @@
 			<Civilopedia>TXT_KEY_CIV_ANSCARCA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIV_ANSCARCA_STRATEGY</Strategy>
 			<DefaultPlayerColor>PLAYERCOLOR_DURAL</DefaultPlayerColor>
-			<ArtDefineTag>ART_DEF_CIVILIZATION_DURAL</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_ANSCARCA</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_CIVILIZED</ArtStyleType>
 			<Image>Modules/1/Anscarca/Art/Interface/Popups/AnscarcaBanner1.dds</Image>
 			<bPlayable>1</bPlayable>
@@ -981,7 +981,7 @@
 				<TerrainYieldChange>
 					<TerrainType>TERRAIN_TAIGA</TerrainType>
 					<TerrainYields>
-						<iYield>1</iYield>
+						<iYield>0</iYield>
 						<iYield>0</iYield>
 						<iYield>-9</iYield>
 					</TerrainYields>
@@ -989,7 +989,7 @@
 				<TerrainYieldChange>
 					<TerrainType>TERRAIN_TUNDRA</TerrainType>
 					<TerrainYields>
-						<iYield>1</iYield>
+						<iYield>0</iYield>
 						<iYield>0</iYield>
 						<iYield>-9</iYield>
 					</TerrainYields>
@@ -1005,7 +1005,7 @@
 				<TerrainYieldChange>
 					<TerrainType>TERRAIN_GRASS</TerrainType>
 					<TerrainYields>
-						<iYield>1</iYield>
+						<iYield>0</iYield>
 						<iYield>0</iYield>
 						<iYield>-9</iYield>
 					</TerrainYields>
@@ -1013,7 +1013,7 @@
 				<TerrainYieldChange>
 					<TerrainType>TERRAIN_PLAINS</TerrainType>
 					<TerrainYields>
-						<iYield>1</iYield>
+						<iYield>0</iYield>
 						<iYield>0</iYield>
 						<iYield>-9</iYield>
 					</TerrainYields>
@@ -1021,7 +1021,7 @@
 				<TerrainYieldChange>
 					<TerrainType>TERRAIN_DESERT</TerrainType>
 					<TerrainYields>
-						<iYield>-2</iYield>
+						<iYield>0</iYield>
 						<iYield>1</iYield>
 						<iYield>-9</iYield>
 					</TerrainYields>
@@ -1029,7 +1029,7 @@
 				<TerrainYieldChange>
 					<TerrainType>TERRAIN_MARSH</TerrainType>
 					<TerrainYields>
-						<iYield>1</iYield>
+						<iYield>0</iYield>
 						<iYield>0</iYield>
 						<iYield>-9</iYield>
 					</TerrainYields>
@@ -1045,7 +1045,7 @@
 				<TerrainYieldChange>
 					<TerrainType>TERRAIN_BURNING_SANDS</TerrainType>
 					<TerrainYields>
-						<iYield>-1</iYield>
+						<iYield>0</iYield>
 						<iYield>0</iYield>
 						<iYield>-9</iYield>
 					</TerrainYields>
@@ -1053,16 +1053,16 @@
 				<TerrainYieldChange>
 					<TerrainType>TERRAIN_FIELDS_OF_PERDITION</TerrainType>
 					<TerrainYields>
-						<iYield>-2</iYield>
-						<iYield>-1</iYield>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
 						<iYield>-9</iYield>
 					</TerrainYields>
 				</TerrainYieldChange>
 				<TerrainYieldChange>
 					<TerrainType>TERRAIN_SHALLOWS</TerrainType>
 					<TerrainYields>
-						<iYield>-1</iYield>
-						<iYield>-1</iYield>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
 						<iYield>-9</iYield>
 					</TerrainYields>
 				</TerrainYieldChange>
@@ -1070,7 +1070,7 @@
 					<TerrainType>TERRAIN_COAST</TerrainType>
 					<TerrainYields>
 						<iYield>0</iYield>
-						<iYield>-1</iYield>
+						<iYield>0</iYield>
 						<iYield>-9</iYield>
 					</TerrainYields>
 				</TerrainYieldChange>
@@ -1078,49 +1078,49 @@
 					<TerrainType>TERRAIN_OCEAN</TerrainType>
 					<TerrainYields>
 						<iYield>0</iYield>
-						<iYield>-1</iYield>
+						<iYield>0</iYield>
 						<iYield>-9</iYield>
 					</TerrainYields>
 				</TerrainYieldChange>
 				<TerrainYieldChange>
 					<TerrainType>TERRAIN_BLIGHTED_COAST</TerrainType>
 					<TerrainYields>
-						<iYield>-2</iYield>
-						<iYield>-1</iYield>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
 						<iYield>-9</iYield>
 					</TerrainYields>
 				</TerrainYieldChange>
 				<TerrainYieldChange>
 					<TerrainType>TERRAIN_BLACKWATER</TerrainType>
 					<TerrainYields>
-						<iYield>-2</iYield>
-						<iYield>-1</iYield>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
 						<iYield>-9</iYield>
 					</TerrainYields>
 				</TerrainYieldChange>
 				<TerrainYieldChange>
 					<TerrainType>TERRAIN_BROKEN_LANDS</TerrainType>
 					<TerrainYields>
-						<iYield>-3</iYield>
-						<iYield>-1</iYield>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
 						<iYield>-9</iYield>
 					</TerrainYields>
 				</TerrainYieldChange>
 				<TerrainYieldChange>
 					<TerrainType>TERRAIN_HILL</TerrainType>
 					<TerrainYields>
-						<iYield>-1</iYield>
-						<iYield>-1</iYield>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
 						<iYield>0</iYield>
 					</TerrainYields>
 				</TerrainYieldChange>
 			</TerrainYieldChanges>
-			<FeatureHealthPercentChanges>
+			<!--<FeatureHealthPercentChanges>
 				<FeatureHealthPercentChange>
 					<FeatureType>FEATURE_JUNGLE</FeatureType>
 					<iHealtPercentChange>50</iHealtPercentChange>
 				</FeatureHealthPercentChange>
-			</FeatureHealthPercentChanges>
+			</FeatureHealthPercentChanges>-->
 			<FormClimateZoneType>CLIMATEZONE_WASTELAND</FormClimateZoneType>
 		</CivilizationInfo>
 	</CivilizationInfos>

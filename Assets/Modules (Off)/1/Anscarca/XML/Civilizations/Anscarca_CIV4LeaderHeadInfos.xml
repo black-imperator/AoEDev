@@ -12,7 +12,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ANSCARCA_PEDIA</Civilopedia>
 			<DefeatQuote>TXT_KEY_POPUP_DEFEATED_ANSCARCA</DefeatQuote>
 			<Image>art/interface/popups/Mahon.dds</Image>
-			<ArtDefineTag>ART_DEF_LEADER_MAHON</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_ANSCARCA1</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
 			<iBaseAttitude>3</iBaseAttitude>
 			<iBasePeaceWeight>10</iBasePeaceWeight>
@@ -565,23 +565,23 @@
 			<iAttitudeToFemales>0</iAttitudeToFemales>
 			<iAttitudeToMales>0</iAttitudeToMales>
 			<iSomniumAggressiveness>30</iSomniumAggressiveness>
-			<Alignment>ALIGNMENT_EVIL</Alignment>
+			<Alignment>ALIGNMENT_GOOD</Alignment>
 			<LeaderClass>LEADERCLASS_HISTORICAL</LeaderClass>
 			<bTraitGain>0</bTraitGain>
 			<bTraitLoss>0</bTraitLoss>
-			<iAlignmentModifier>-310</iAlignmentModifier>
-			<EthicalAlignment>ETHICAL_ALIGNMENT_NEUTRAL</EthicalAlignment>
-			<iEthicalAlignmentModifier>-120</iEthicalAlignmentModifier>
-			<FavoriteWonder>BUILDING_CITY_OF_A_THOUSAND_SLUMS</FavoriteWonder>
+			<iAlignmentModifier>550</iAlignmentModifier>
+			<EthicalAlignment>ETHICAL_ALIGNMENT_LAWFUL</EthicalAlignment>
+			<iEthicalAlignmentModifier>600</iEthicalAlignmentModifier>
+			<FavoriteWonder>BUILDING_THE_BETRAYAL</FavoriteWonder>
 			<PermanentTrait>NONE</PermanentTrait>
 			<ReligionWeightModifiers>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_ASHEN_VEIL</ReligionType>
-					<iWeightModifier>20</iWeightModifier>
+					<iWeightModifier>-80</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_OCTOPUS_OVERLORDS</ReligionType>
-					<iWeightModifier>-10</iWeightModifier>
+					<iWeightModifier>-50</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_COUNCIL_OF_ESUS</ReligionType>
@@ -589,23 +589,23 @@
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_FELLOWSHIP_OF_LEAVES</ReligionType>
-					<iWeightModifier>40</iWeightModifier>
+					<iWeightModifier>0</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_RUNES_OF_KILMORPH</ReligionType>
-					<iWeightModifier>-50</iWeightModifier>
+					<iWeightModifier>50</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_EMPYREAN</ReligionType>
-					<iWeightModifier>-20</iWeightModifier>
+					<iWeightModifier>60</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_ORDER</ReligionType>
-					<iWeightModifier>-10</iWeightModifier>
+					<iWeightModifier>80</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_WHITE_HAND</ReligionType>
-					<iWeightModifier>-20</iWeightModifier>
+					<iWeightModifier>-50</iWeightModifier>
 				</ReligionWeightModifier>
 			</ReligionWeightModifiers>
 		</LeaderHeadInfo>
@@ -617,7 +617,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ANSCARCA_PEDIA</Civilopedia>
 			<DefeatQuote>TXT_KEY_POPUP_DEFEATED_ANSCARCA</DefeatQuote>
 			<Image>art/interface/popups/Mahon.dds</Image>
-			<ArtDefineTag>ART_DEF_LEADER_MAHON</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_ANSCARCA2</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
 			<iBaseAttitude>3</iBaseAttitude>
 			<iBasePeaceWeight>10</iBasePeaceWeight>
@@ -1160,47 +1160,47 @@
 			<iAttitudeToFemales>0</iAttitudeToFemales>
 			<iAttitudeToMales>0</iAttitudeToMales>
 			<iSomniumAggressiveness>30</iSomniumAggressiveness>
-			<Alignment>ALIGNMENT_EVIL</Alignment>
+			<Alignment>ALIGNMENT_NEUTRAL</Alignment>
 			<LeaderClass>LEADERCLASS_IMPORTANT</LeaderClass>
 			<bTraitGain>0</bTraitGain>
 			<bTraitLoss>0</bTraitLoss>
-			<iAlignmentModifier>-310</iAlignmentModifier>
+			<iAlignmentModifier>0</iAlignmentModifier>
 			<EthicalAlignment>ETHICAL_ALIGNMENT_NEUTRAL</EthicalAlignment>
-			<iEthicalAlignmentModifier>-120</iEthicalAlignmentModifier>
+			<iEthicalAlignmentModifier>0</iEthicalAlignmentModifier>
 			<FavoriteWonder>BUILDING_CITY_OF_A_THOUSAND_SLUMS</FavoriteWonder>
 			<PermanentTrait>NONE</PermanentTrait>
 			<ReligionWeightModifiers>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_ASHEN_VEIL</ReligionType>
-					<iWeightModifier>20</iWeightModifier>
+					<iWeightModifier>0</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_OCTOPUS_OVERLORDS</ReligionType>
-					<iWeightModifier>-10</iWeightModifier>
+					<iWeightModifier>0</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_COUNCIL_OF_ESUS</ReligionType>
-					<iWeightModifier>-50</iWeightModifier>
+					<iWeightModifier>0</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_FELLOWSHIP_OF_LEAVES</ReligionType>
-					<iWeightModifier>40</iWeightModifier>
+					<iWeightModifier>0</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_RUNES_OF_KILMORPH</ReligionType>
-					<iWeightModifier>-50</iWeightModifier>
+					<iWeightModifier>0</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_EMPYREAN</ReligionType>
-					<iWeightModifier>-20</iWeightModifier>
+					<iWeightModifier>0</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_ORDER</ReligionType>
-					<iWeightModifier>-10</iWeightModifier>
+					<iWeightModifier>0</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_WHITE_HAND</ReligionType>
-					<iWeightModifier>-20</iWeightModifier>
+					<iWeightModifier>0</iWeightModifier>
 				</ReligionWeightModifier>
 			</ReligionWeightModifiers>
 		</LeaderHeadInfo>
@@ -1212,7 +1212,7 @@
 			<Civilopedia>TXT_KEY_LEADER_ANSCARCA_PEDIA</Civilopedia>
 			<DefeatQuote>TXT_KEY_POPUP_DEFEATED_ANSCARCA</DefeatQuote>
 			<Image>art/interface/popups/Mahon.dds</Image>
-			<ArtDefineTag>ART_DEF_LEADER_MAHON</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_ANSCARCA3</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
 			<iBaseAttitude>3</iBaseAttitude>
 			<iBasePeaceWeight>10</iBasePeaceWeight>
@@ -1761,23 +1761,23 @@
 			<iAttitudeToFemales>0</iAttitudeToFemales>
 			<iAttitudeToMales>0</iAttitudeToMales>
 			<iSomniumAggressiveness>30</iSomniumAggressiveness>
-			<Alignment>ALIGNMENT_EVIL</Alignment>
+			<Alignment>ALIGNMENT_GOOD</Alignment>
 			<LeaderClass>LEADERCLASS_EMERGENT</LeaderClass>
 			<bTraitGain>0</bTraitGain>
 			<bTraitLoss>0</bTraitLoss>
-			<iAlignmentModifier>-310</iAlignmentModifier>
-			<EthicalAlignment>ETHICAL_ALIGNMENT_NEUTRAL</EthicalAlignment>
-			<iEthicalAlignmentModifier>-120</iEthicalAlignmentModifier>
-			<FavoriteWonder>BUILDING_CITY_OF_A_THOUSAND_SLUMS</FavoriteWonder>
+			<iAlignmentModifier>550</iAlignmentModifier>
+			<EthicalAlignment>ETHICAL_ALIGNMENT_LAWFUL</EthicalAlignment>
+			<iEthicalAlignmentModifier>600</iEthicalAlignmentModifier>
+			<FavoriteWonder>BUILDING_THE_BETRAYAL</FavoriteWonder>
 			<PermanentTrait>NONE</PermanentTrait>
 			<ReligionWeightModifiers>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_ASHEN_VEIL</ReligionType>
-					<iWeightModifier>20</iWeightModifier>
+					<iWeightModifier>-80</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_OCTOPUS_OVERLORDS</ReligionType>
-					<iWeightModifier>-10</iWeightModifier>
+					<iWeightModifier>-50</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_COUNCIL_OF_ESUS</ReligionType>
@@ -1785,23 +1785,23 @@
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_FELLOWSHIP_OF_LEAVES</ReligionType>
-					<iWeightModifier>40</iWeightModifier>
+					<iWeightModifier>0</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_RUNES_OF_KILMORPH</ReligionType>
-					<iWeightModifier>-50</iWeightModifier>
+					<iWeightModifier>50</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_EMPYREAN</ReligionType>
-					<iWeightModifier>-20</iWeightModifier>
+					<iWeightModifier>60</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_ORDER</ReligionType>
-					<iWeightModifier>-10</iWeightModifier>
+					<iWeightModifier>80</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_WHITE_HAND</ReligionType>
-					<iWeightModifier>-20</iWeightModifier>
+					<iWeightModifier>-50</iWeightModifier>
 				</ReligionWeightModifier>
 			</ReligionWeightModifiers>
 		</LeaderHeadInfo>
@@ -2361,23 +2361,23 @@
 			<iAttitudeToFemales>0</iAttitudeToFemales>
 			<iAttitudeToMales>0</iAttitudeToMales>
 			<iSomniumAggressiveness>30</iSomniumAggressiveness>
-			<Alignment>ALIGNMENT_EVIL</Alignment>
+			<Alignment>ALIGNMENT_GOOD</Alignment>
 			<LeaderClass>LEADERCLASS_EMERGENT</LeaderClass>
 			<bTraitGain>0</bTraitGain>
 			<bTraitLoss>0</bTraitLoss>
-			<iAlignmentModifier>-310</iAlignmentModifier>
-			<EthicalAlignment>ETHICAL_ALIGNMENT_NEUTRAL</EthicalAlignment>
-			<iEthicalAlignmentModifier>-120</iEthicalAlignmentModifier>
-			<FavoriteWonder>BUILDING_CITY_OF_A_THOUSAND_SLUMS</FavoriteWonder>
+			<iAlignmentModifier>550</iAlignmentModifier>
+			<EthicalAlignment>ETHICAL_ALIGNMENT_LAWFUL</EthicalAlignment>
+			<iEthicalAlignmentModifier>600</iEthicalAlignmentModifier>
+			<FavoriteWonder>BUILDING_THE_BETRAYAL</FavoriteWonder>
 			<PermanentTrait>NONE</PermanentTrait>
 			<ReligionWeightModifiers>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_ASHEN_VEIL</ReligionType>
-					<iWeightModifier>20</iWeightModifier>
+					<iWeightModifier>-80</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_OCTOPUS_OVERLORDS</ReligionType>
-					<iWeightModifier>-10</iWeightModifier>
+					<iWeightModifier>-50</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_COUNCIL_OF_ESUS</ReligionType>
@@ -2385,23 +2385,23 @@
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_FELLOWSHIP_OF_LEAVES</ReligionType>
-					<iWeightModifier>40</iWeightModifier>
+					<iWeightModifier>0</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_RUNES_OF_KILMORPH</ReligionType>
-					<iWeightModifier>-50</iWeightModifier>
+					<iWeightModifier>50</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_EMPYREAN</ReligionType>
-					<iWeightModifier>-20</iWeightModifier>
+					<iWeightModifier>60</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_ORDER</ReligionType>
-					<iWeightModifier>-10</iWeightModifier>
+					<iWeightModifier>80</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_WHITE_HAND</ReligionType>
-					<iWeightModifier>-20</iWeightModifier>
+					<iWeightModifier>-50</iWeightModifier>
 				</ReligionWeightModifier>
 			</ReligionWeightModifiers>
 		</LeaderHeadInfo>
@@ -2962,23 +2962,23 @@
 			<iAttitudeToFemales>0</iAttitudeToFemales>
 			<iAttitudeToMales>0</iAttitudeToMales>
 			<iSomniumAggressiveness>30</iSomniumAggressiveness>
-			<Alignment>ALIGNMENT_EVIL</Alignment>
+			<Alignment>ALIGNMENT_GOOD</Alignment>
 			<LeaderClass>LEADERCLASS_EMERGENT</LeaderClass>
 			<bTraitGain>0</bTraitGain>
 			<bTraitLoss>0</bTraitLoss>
-			<iAlignmentModifier>-310</iAlignmentModifier>
-			<EthicalAlignment>ETHICAL_ALIGNMENT_NEUTRAL</EthicalAlignment>
-			<iEthicalAlignmentModifier>-120</iEthicalAlignmentModifier>
-			<FavoriteWonder>BUILDING_CITY_OF_A_THOUSAND_SLUMS</FavoriteWonder>
+			<iAlignmentModifier>550</iAlignmentModifier>
+			<EthicalAlignment>ETHICAL_ALIGNMENT_LAWFUL</EthicalAlignment>
+			<iEthicalAlignmentModifier>600</iEthicalAlignmentModifier>
+			<FavoriteWonder>BUILDING_THE_BETRAYAL</FavoriteWonder>
 			<PermanentTrait>NONE</PermanentTrait>
 			<ReligionWeightModifiers>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_ASHEN_VEIL</ReligionType>
-					<iWeightModifier>20</iWeightModifier>
+					<iWeightModifier>-80</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_OCTOPUS_OVERLORDS</ReligionType>
-					<iWeightModifier>-10</iWeightModifier>
+					<iWeightModifier>-50</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_COUNCIL_OF_ESUS</ReligionType>
@@ -2986,23 +2986,23 @@
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_FELLOWSHIP_OF_LEAVES</ReligionType>
-					<iWeightModifier>40</iWeightModifier>
+					<iWeightModifier>0</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_RUNES_OF_KILMORPH</ReligionType>
-					<iWeightModifier>-50</iWeightModifier>
+					<iWeightModifier>50</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_EMPYREAN</ReligionType>
-					<iWeightModifier>-20</iWeightModifier>
+					<iWeightModifier>60</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_ORDER</ReligionType>
-					<iWeightModifier>-10</iWeightModifier>
+					<iWeightModifier>80</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_WHITE_HAND</ReligionType>
-					<iWeightModifier>-20</iWeightModifier>
+					<iWeightModifier>-50</iWeightModifier>
 				</ReligionWeightModifier>
 			</ReligionWeightModifiers>
 		</LeaderHeadInfo>

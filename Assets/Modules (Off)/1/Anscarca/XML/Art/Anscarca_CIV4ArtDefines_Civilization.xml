@@ -7,9 +7,9 @@
 <Civ4ArtDefines xmlns="x-schema:Anscarca_CIV4ArtDefinesSchema.xml">
 	<CivilizationArtInfos>
 		<CivilizationArtInfo>
-			<Type>ART_DEF_CIVILIZATION_DURAL</Type>
+			<Type>ART_DEF_CIVILIZATION_ANSCARCA</Type>
 			<Button>,Art/Interface/Teamcolor/Duralbutton.dds</Button>
-			<Path>Art/Interface/TeamColor/DuralFlag.dds</Path>
+			<Path>Modules/1/Anscarca/Art/Interface/TeamColor/Anscarca2.dds</Path>
 			<bWhiteFlag>0</bWhiteFlag>
 		</CivilizationArtInfo>
 	</CivilizationArtInfos>
