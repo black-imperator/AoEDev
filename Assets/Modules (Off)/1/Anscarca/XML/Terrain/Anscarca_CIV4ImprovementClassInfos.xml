@@ -15,19 +15,19 @@
 		<ImprovementClassInfo><!-- Farm-->
 			<Type>IMPROVEMENTCLASS_FARM_ANSCARCA</Type>
 			<Description></Description>
-			<bUnique>0</bUnique>
+			<bUnique>1</bUnique>
 			<DefaultImprovement>IMPROVEMENT_FARM_ANSCARCA</DefaultImprovement>
 		</ImprovementClassInfo>
 		<ImprovementClassInfo><!-- Harvester-->
 			<Type>IMPROVEMENTCLASS_HARVESTER_ANSCARCA</Type>
 			<Description></Description>
-			<bUnique>0</bUnique>
+			<bUnique>1</bUnique>
 			<DefaultImprovement>IMPROVEMENT_HARVESTER_ANSCARCA</DefaultImprovement>
 		</ImprovementClassInfo>
 		<ImprovementClassInfo><!-- Reaper-->
 			<Type>IMPROVEMENTCLASS_REAPER_ANSCARCA</Type>
 			<Description></Description>
-			<bUnique>0</bUnique>
+			<bUnique>1</bUnique>
 			<DefaultImprovement>IMPROVEMENT_REAPER_ANSCARCA</DefaultImprovement>
 		</ImprovementClassInfo><!--
 		<ImprovementClassInfo><!{1}** Bore**{1}>
@@ -51,43 +51,43 @@
 		<ImprovementClassInfo><!-- Node-->
 			<Type>IMPROVEMENTCLASS_NODE_ANSCARCA</Type>
 			<Description></Description>
-			<bUnique>0</bUnique>
+			<bUnique>1</bUnique>
 			<DefaultImprovement>IMPROVEMENT_NODE_ANSCARCA</DefaultImprovement>
 		</ImprovementClassInfo>
 		<ImprovementClassInfo><!-- Spike-->
 			<Type>IMPROVEMENTCLASS_SPIKE_ANSCARCA</Type>
 			<Description></Description>
-			<bUnique>0</bUnique>
+			<bUnique>1</bUnique>
 			<DefaultImprovement>IMPROVEMENT_SPIKE_ANSCARCA</DefaultImprovement>
 		</ImprovementClassInfo>
 		<ImprovementClassInfo><!-- Spire-->
 			<Type>IMPROVEMENTCLASS_SPIRE_ANSCARCA</Type>
 			<Description></Description>
-			<bUnique>0</bUnique>
+			<bUnique>1</bUnique>
 			<DefaultImprovement>IMPROVEMENT_SPIRE_ANSCARCA</DefaultImprovement>
 		</ImprovementClassInfo>
 		<ImprovementClassInfo><!-- Greater spire-->
 			<Type>IMPROVEMENTCLASS_GREATER_SPIRE_ANSCARCA</Type>
 			<Description></Description>
-			<bUnique>0</bUnique>
+			<bUnique>1</bUnique>
 			<DefaultImprovement>IMPROVEMENT_GREATER_SPIRE_ANSCARCA</DefaultImprovement>
 		</ImprovementClassInfo>
 		<ImprovementClassInfo><!-- Ocean Farm-->
 			<Type>IMPROVEMENTCLASS_FARM_ANSCARCA_OCEAN</Type>
 			<Description></Description>
-			<bUnique>0</bUnique>
+			<bUnique>1</bUnique>
 			<DefaultImprovement>IMPROVEMENT_FARM_ANSCARCA_OCEAN</DefaultImprovement>
 		</ImprovementClassInfo>
 		<ImprovementClassInfo><!-- Ocean Harvester-->
 			<Type>IMPROVEMENTCLASS_HARVESTER_ANSCARCA_OCEAN</Type>
 			<Description></Description>
-			<bUnique>0</bUnique>
+			<bUnique>1</bUnique>
 			<DefaultImprovement>IMPROVEMENT_HARVESTER_ANSCARCA_OCEAN</DefaultImprovement>
 		</ImprovementClassInfo>
 		<ImprovementClassInfo><!-- Ocean Reaper-->
 			<Type>IMPROVEMENTCLASS_REAPER_ANSCARCA_OCEAN</Type>
 			<Description></Description>
-			<bUnique>0</bUnique>
+			<bUnique>1</bUnique>
 			<DefaultImprovement>IMPROVEMENT_REAPER_ANSCARCA_OCEAN</DefaultImprovement>
 		</ImprovementClassInfo>
 	</ImprovementClassInfos>

@@ -184,7 +184,7 @@
 			<PyResult>spellRecyleUnit(pCaster)</PyResult>
 			<PyRequirement>reqRecyleUnit(pCaster)</PyRequirement>
 			<bSacrificeCaster>1</bSacrificeCaster>
-			<Button>Art/Civs/Dtesh/OpalusMortis.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Spells/RecycleFlesh.dds</Button>
 		</SpellInfo>
 		<!--<SpellInfo>			 <!{1}**Create Overseer **{1}>
 			<Type>SPELL_MORPH_OVERSEER_ANSCARCA</Type>

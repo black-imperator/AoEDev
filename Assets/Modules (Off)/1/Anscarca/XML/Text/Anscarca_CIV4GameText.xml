@@ -312,11 +312,11 @@
 	</TEXT>
     <TEXT>
 		<Tag>TXT_KEY_UNIT_DOOM_HERALD_ANSCARCA</Tag>
-		<English>Doom Herald</English>
-		<French>Doom Herald</French>
-		<German>Doom Herald</German>
-		<Italian>Doom Herald</Italian>
-		<Spanish>Doom Herald</Spanish>
+		<English>Fleshweaver</English>
+		<French>Fleshweaver</French>
+		<German>Fleshweaver</German>
+		<Italian>Fleshweaver</Italian>
+		<Spanish>Fleshweaver</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MONSTROSITY_ANSCARCA_PEDIA</Tag>
@@ -336,19 +336,35 @@
 	</TEXT>
     <TEXT>
 		<Tag>TXT_KEY_UNIT_DOOM_HERALD_ANSCARCA_PEDIA</Tag>
-		<English>Walking diasters, these heralds foretell the coming doom through disease and magic, leaving nothing but complete ruin behind.</English>
-		<French>Walking diasters, these heralds foretell the coming doom through disease and magic, leaving nothing but complete ruin behind.</French>
-		<German>Walking diasters, these heralds foretell the coming doom through disease and magic, leaving nothing but complete ruin behind.</German>
-		<Italian>Walking diasters, these heralds foretell the coming doom through disease and magic, leaving nothing but complete ruin behind.</Italian>
-		<Spanish>Walking diasters, these heralds foretell the coming doom through disease and magic, leaving nothing but complete ruin behind.</Spanish>
+		<English>The Fleshweavers are able to control magic by harnassing the affinitys of the cauntless victims of the unity.</English>
+		<French>The Fleshweavers are able to control magic by harnassing the affinitys of the cauntless victims of the unity.</French>
+		<German>The Fleshweavers are able to control magic by harnassing the affinitys of the cauntless victims of the unity.</German>
+		<Italian>The Fleshweavers are able to control magic by harnassing the affinitys of the cauntless victims of the unity.</Italian>
+		<Spanish>The Fleshweavers are able to control magic by harnassing the affinitys of the cauntless victims of the unity.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_DOOM_HERALD_ANSCARCA_STRATEGY</Tag>
-		<English>These mages require considerable resource which increases for each one on the field. However, these have access to the full range of magic (except lichdom), twincast, and diaster promos. They start off very weak but with some life nodes, they can become powerful killers in their own right.</English>
-		<French>These mages require considerable resource which increases for each one on the field. However, these have access to the full range of magic (except lichdom), twincast, and diaster promos. They start off very weak but with some life nodes, they can become powerful killers in their own right.</French>
-		<German>These mages require considerable resource which increases for each one on the field. However, these have access to the full range of magic (except lichdom), twincast, and diaster promos. They start off very weak but with some life nodes, they can become powerful killers in their own right.</German>
-		<Italian>These mages require considerable resource which increases for each one on the field. However, these have access to the full range of magic (except lichdom), twincast, and diaster promos. They start off very weak but with some life nodes, they can become powerful killers in their own right.</Italian>
-		<Spanish>These mages require considerable resource which increases for each one on the field. However, these have access to the full range of magic (except lichdom), twincast, and diaster promos. They start off very weak but with some life nodes, they can become powerful killers in their own right.</Spanish>
+		<English>These have access to the full range of magic (except lichdom), twincast, and diaster promos. They start off very weak but with some life nodes, they can become powerful killers in their own right.</English>
+		<French>These have access to the full range of magic (except lichdom), twincast, and diaster promos. They start off very weak but with some life nodes, they can become powerful killers in their own right.</French>
+		<German>These have access to the full range of magic (except lichdom), twincast, and diaster promos. They start off very weak but with some life nodes, they can become powerful killers in their own right.</German>
+		<Italian>These have access to the full range of magic (except lichdom), twincast, and diaster promos. They start off very weak but with some life nodes, they can become powerful killers in their own right.</Italian>
+		<Spanish>These have access to the full range of magic (except lichdom), twincast, and diaster promos. They start off very weak but with some life nodes, they can become powerful killers in their own right.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_OVERSEER_ANSCARCA_CORE</Tag>
+		<English>Imprimatur</English>
+		<French>Imprimatur</French>
+		<German>Imprimatur</German>
+		<Italian>Imprimatur</Italian>
+		<Spanish>Imprimatur</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_OVERSEER_ANSCARCA</Tag>
+		<English>Imprimatur Tendril</English>
+		<French>Imprimatur Tendril</French>
+		<German>Imprimatur Tendril</German>
+		<Italian>Imprimatur Tendril</Italian>
+		<Spanish>Imprimatur Tendril</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_OVERSEER_ANSCARCA_PEDIA</Tag>
@@ -487,11 +503,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_DOOMSDAY_HELP</Tag>
-		<English>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Gene optimization Ritual by 4/16/64 per trait level.</English>
-		<French>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Gene optimization Ritual by 4/16/64 per trait level.</French>
-		<German>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Gene optimization Ritual by 4/16/64 per trait level.</German>
-		<Italian>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Gene optimization Ritual by 4/16/64 per trait level.</Italian>
-		<Spanish>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Gene optimization Ritual by 4/16/64 per trait level.</Spanish>
+		<English>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Flesh optimization Ritual by 4/16/64 per trait level.</English>
+		<French>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Flesh optimization Ritual by 4/16/64 per trait level.</French>
+		<German>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Flesh optimization Ritual by 4/16/64 per trait level.</German>
+		<Italian>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Flesh optimization Ritual by 4/16/64 per trait level.</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Flesh optimization Ritual by 4/16/64 per trait level.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_CALAMITY_GRADE_ANSCARCA</Tag>
@@ -960,14 +976,14 @@
 [ICON_BULLET]Recyclable units, all can be converted to "workers" although Swarmlings only have a chance.
 [ICON_BULLET]Quick initial pop growth with grassland/plains but slow/decreases as things turn into wasteland. Needs upgraded improvements.
 [ICON_BULLET]Endless Promotions. Certain promotions can be stacked although generally are very specialized where they reduce stats that they don't boost. Careful about taking these
-[ICON_BULLET]Gene Optimization. As the Anscarca continues to gain experience from age, defeating enemies, recyling units, and conducting gene optimization rituals, free promotions will be given to new units once threasholds are met (100, 400, 900, etc). 
+[ICON_BULLET]Flesh Optimization. As the Anscarca continues to gain experience from age, defeating enemies, recyling units, and conducting Flesh optimization rituals, free promotions will be given to new units once threasholds are met (100, 400, 900, etc). 
 
 [H2]Leader/Trait Overview[\H2]
 
 [ICON_BULLET]Conquest: Traits for aggression and expansion, starts with extra lurkers
 [ICON_BULLET]Adaptive: Flexibility in traits. Gets an additional lurker, fever, swarm and workers at start.
 [ICON_BULLET]Infestation: Heavy early game focus but might struggle late game. Gives up research speed and military production for a large increase in free spawn rate, extra city at start, free swarms, and extra worker per new city.
-[ICON_BULLET]Doomsday: Late game focused. No starting bonuses. Gets a free game ender unit(s) mid/late game and bonus to gene optimization ritual to allow for better scaling.
+[ICON_BULLET]Doomsday: Late game focused. No starting bonuses. Gets a free game ender unit(s) mid/late game and bonus to Flesh optimization ritual to allow for better scaling.
 [ICON_BULLET]Pandemic: This trait focuses on the rogue/recon lines. Instead of free lurker spawns, you will get fevers. Also, each kill builds up a bonus against that race (or just a generic strength bonus if that unit doesn't have a race).
 
 [H2]Religion Changes[\H2]
@@ -1070,14 +1086,14 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 [ICON_BULLET]Recyclable units, all can be converted to "workers" although Swarmlings only have a chance.
 [ICON_BULLET]Quick initial pop growth with grassland/plains but slow/decreases as things turn into wasteland. Needs upgraded improvements.
 [ICON_BULLET]Endless Promotions. Certain promotions can be stacked although generally are very specialized where they reduce stats that they don't boost. Careful about taking these
-[ICON_BULLET]Gene Optimization. As the Anscarca continues to gain experience from age, defeating enemies, recyling units, and conducting gene optimization rituals, free promotions will be given to new units once threasholds are met (100, 400, 900, etc). 
+[ICON_BULLET]Flesh Optimization. As the Anscarca continues to gain experience from age, defeating enemies, recyling units, and conducting Flesh optimization rituals, free promotions will be given to new units once threasholds are met (100, 400, 900, etc). 
 
 [H2]Leader/Trait Overview[\H2]
 
 [ICON_BULLET]Conquest: Traits for aggression and expansion, starts with extra lurkers
 [ICON_BULLET]Adaptive: Flexibility in traits. Gets an additional lurker, fever, swarm and workers at start.
 [ICON_BULLET]Infestation: Heavy early game focus but might struggle late game. Gives up research speed and military production for a large increase in free spawn rate, extra city at start, free swarms, and extra worker per new city.
-[ICON_BULLET]Doomsday: Late game focused. No starting bonuses. Gets a free game ender unit(s) mid/late game and bonus to gene optimization ritual to allow for better scaling.
+[ICON_BULLET]Doomsday: Late game focused. No starting bonuses. Gets a free game ender unit(s) mid/late game and bonus to Flesh optimization ritual to allow for better scaling.
 [ICON_BULLET]Pandemic: This trait focuses on the rogue/recon lines. Instead of free lurker spawns, you will get fevers. Also, each kill builds up a bonus against that race (or just a generic strength bonus if that unit doesn't have a race).
 
 [H2]Religion Changes[\H2]
@@ -1180,14 +1196,14 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 [ICON_BULLET]Recyclable units, all can be converted to "workers" although Swarmlings only have a chance.
 [ICON_BULLET]Quick initial pop growth with grassland/plains but slow/decreases as things turn into wasteland. Needs upgraded improvements.
 [ICON_BULLET]Endless Promotions. Certain promotions can be stacked although generally are very specialized where they reduce stats that they don't boost. Careful about taking these
-[ICON_BULLET]Gene Optimization. As the Anscarca continues to gain experience from age, defeating enemies, recyling units, and conducting gene optimization rituals, free promotions will be given to new units once threasholds are met (100, 400, 900, etc). 
+[ICON_BULLET]Flesh Optimization. As the Anscarca continues to gain experience from age, defeating enemies, recyling units, and conducting Flesh optimization rituals, free promotions will be given to new units once threasholds are met (100, 400, 900, etc). 
 
 [H2]Leader/Trait Overview[\H2]
 
 [ICON_BULLET]Conquest: Traits for aggression and expansion, starts with extra lurkers
 [ICON_BULLET]Adaptive: Flexibility in traits. Gets an additional lurker, fever, swarm and workers at start.
 [ICON_BULLET]Infestation: Heavy early game focus but might struggle late game. Gives up research speed and military production for a large increase in free spawn rate, extra city at start, free swarms, and extra worker per new city.
-[ICON_BULLET]Doomsday: Late game focused. No starting bonuses. Gets a free game ender unit(s) mid/late game and bonus to gene optimization ritual to allow for better scaling.
+[ICON_BULLET]Doomsday: Late game focused. No starting bonuses. Gets a free game ender unit(s) mid/late game and bonus to Flesh optimization ritual to allow for better scaling.
 [ICON_BULLET]Pandemic: This trait focuses on the rogue/recon lines. Instead of free lurker spawns, you will get fevers. Also, each kill builds up a bonus against that race (or just a generic strength bonus if that unit doesn't have a race).
 
 [H2]Religion Changes[\H2]
@@ -1290,14 +1306,14 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 [ICON_BULLET]Recyclable units, all can be converted to "workers" although Swarmlings only have a chance.
 [ICON_BULLET]Quick initial pop growth with grassland/plains but slow/decreases as things turn into wasteland. Needs upgraded improvements.
 [ICON_BULLET]Endless Promotions. Certain promotions can be stacked although generally are very specialized where they reduce stats that they don't boost. Careful about taking these
-[ICON_BULLET]Gene Optimization. As the Anscarca continues to gain experience from age, defeating enemies, recyling units, and conducting gene optimization rituals, free promotions will be given to new units once threasholds are met (100, 400, 900, etc). 
+[ICON_BULLET]Flesh Optimization. As the Anscarca continues to gain experience from age, defeating enemies, recyling units, and conducting Flesh optimization rituals, free promotions will be given to new units once threasholds are met (100, 400, 900, etc). 
 
 [H2]Leader/Trait Overview[\H2]
 
 [ICON_BULLET]Conquest: Traits for aggression and expansion, starts with extra lurkers
 [ICON_BULLET]Adaptive: Flexibility in traits. Gets an additional lurker, fever, swarm and workers at start.
 [ICON_BULLET]Infestation: Heavy early game focus but might struggle late game. Gives up research speed and military production for a large increase in free spawn rate, extra city at start, free swarms, and extra worker per new city.
-[ICON_BULLET]Doomsday: Late game focused. No starting bonuses. Gets a free game ender unit(s) mid/late game and bonus to gene optimization ritual to allow for better scaling.
+[ICON_BULLET]Doomsday: Late game focused. No starting bonuses. Gets a free game ender unit(s) mid/late game and bonus to Flesh optimization ritual to allow for better scaling.
 [ICON_BULLET]Pandemic: This trait focuses on the rogue/recon lines. Instead of free lurker spawns, you will get fevers. Also, each kill builds up a bonus against that race (or just a generic strength bonus if that unit doesn't have a race).
 
 [H2]Religion Changes[\H2]
@@ -1400,14 +1416,14 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 [ICON_BULLET]Recyclable units, all can be converted to "workers" although Swarmlings only have a chance.
 [ICON_BULLET]Quick initial pop growth with grassland/plains but slow/decreases as things turn into wasteland. Needs upgraded improvements.
 [ICON_BULLET]Endless Promotions. Certain promotions can be stacked although generally are very specialized where they reduce stats that they don't boost. Careful about taking these
-[ICON_BULLET]Gene Optimization. As the Anscarca continues to gain experience from age, defeating enemies, recyling units, and conducting gene optimization rituals, free promotions will be given to new units once threasholds are met (100, 400, 900, etc). 
+[ICON_BULLET]Flesh Optimization. As the Anscarca continues to gain experience from age, defeating enemies, recyling units, and conducting Flesh optimization rituals, free promotions will be given to new units once threasholds are met (100, 400, 900, etc). 
 
 [H2]Leader/Trait Overview[\H2]
 
 [ICON_BULLET]Conquest: Traits for aggression and expansion, starts with extra lurkers
 [ICON_BULLET]Adaptive: Flexibility in traits. Gets an additional lurker, fever, swarm and workers at start.
 [ICON_BULLET]Infestation: Heavy early game focus but might struggle late game. Gives up research speed and military production for a large increase in free spawn rate, extra city at start, free swarms, and extra worker per new city.
-[ICON_BULLET]Doomsday: Late game focused. No starting bonuses. Gets a free game ender unit(s) mid/late game and bonus to gene optimization ritual to allow for better scaling.
+[ICON_BULLET]Doomsday: Late game focused. No starting bonuses. Gets a free game ender unit(s) mid/late game and bonus to Flesh optimization ritual to allow for better scaling.
 [ICON_BULLET]Pandemic: This trait focuses on the rogue/recon lines. Instead of free lurker spawns, you will get fevers. Also, each kill builds up a bonus against that race (or just a generic strength bonus if that unit doesn't have a race).
 
 [H2]Religion Changes[\H2]
@@ -1712,13 +1728,13 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 		<Italian>Planetary Extractor X</Italian>
 		<Spanish>Planetary Extractor X</Spanish>
 	</TEXT>
-	<TEXT>
+	<TEXT> <!-- Got here so far (delete) -->
 		<Tag>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_PEDIA</Tag>
-		<English>By directly extracting resources from the planet, Anscarca can gain increasing bonuses at a cost. Further depths have greater bonuses and better resources but increases the chance of other civilizations finding out and declaring war to prevent the Anscarca from destroying the planet.</English>
-		<French>By directly extracting resources from the planet, Anscarca can gain increasing bonuses at a cost. Further depths have greater bonuses and better resources but increases the chance of other civilizations finding out and declaring war to prevent the Anscarca from destroying the planet.</French>
-		<German>By directly extracting resources from the planet, Anscarca can gain increasing bonuses at a cost. Further depths have greater bonuses and better resources but increases the chance of other civilizations finding out and declaring war to prevent the Anscarca from destroying the planet.</German>
-		<Italian>By directly extracting resources from the planet, Anscarca can gain increasing bonuses at a cost. Further depths have greater bonuses and better resources but increases the chance of other civilizations finding out and declaring war to prevent the Anscarca from destroying the planet.</Italian>
-		<Spanish>By directly extracting resources from the planet, Anscarca can gain increasing bonuses at a cost. Further depths have greater bonuses and better resources but increases the chance of other civilizations finding out and declaring war to prevent the Anscarca from destroying the planet.</Spanish>
+		<English>By sending tendrils of the hive deep underground, resources from the depths of Erebus can be harvested. Anscarca can gain increasing bonuses at a cost. Further depths have greater bonuses and better resources but increases the chance of other civilizations finding out and declaring war to prevent the Anscarca from destroying the plane.</English>
+		<French>By sending tendrils of the hive deep underground, resources from the depths of Erebus can be harvested. Anscarca can gain increasing bonuses at a cost. Further depths have greater bonuses and better resources but increases the chance of other civilizations finding out and declaring war to prevent the Anscarca from destroying the plane.</French>
+		<German>By sending tendrils of the hive deep underground, resources from the depths of Erebus can be harvested. Anscarca can gain increasing bonuses at a cost. Further depths have greater bonuses and better resources but increases the chance of other civilizations finding out and declaring war to prevent the Anscarca from destroying the plane.</German>
+		<Italian>By sending tendrils of the hive deep underground, resources from the depths of Erebus can be harvested. Anscarca can gain increasing bonuses at a cost. Further depths have greater bonuses and better resources but increases the chance of other civilizations finding out and declaring war to prevent the Anscarca from destroying the plane.</Italian>
+		<Spanish>By sending tendrils of the hive deep underground, resources from the depths of Erebus can be harvested. Anscarca can gain increasing bonuses at a cost. Further depths have greater bonuses and better resources but increases the chance of other civilizations finding out and declaring war to prevent the Anscarca from destroying the plane.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_RESOURCE_CAVERN_ANSCARCA</Tag>
@@ -1755,11 +1771,11 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 	
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_OUTBREAK_ANSCARCA</Tag>
-		<English>Outbreak</English>
-		<French>Outbreak</French>
-		<German>Outbreak</German>
-		<Italian>Outbreak</Italian>
-		<Spanish>Outbreak</Spanish>
+		<English>Malaise</English>
+		<French>Malaise</French>
+		<German>Malaise</German>
+		<Italian>Malaise</Italian>
+		<Spanish>Malaise</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_OUTBREAK_ANSCARCA_PEDIA</Tag>
@@ -1787,27 +1803,27 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LURKER_LAIR_ANSCARCA</Tag>
-		<English>Lurker Lair</English>
-		<French>Lurker Lair</French>
-		<German>Lurker Lair</German>
-		<Italian>Lurker Lair</Italian>
-		<Spanish>Lurker Lair</Spanish>
+		<English>Lurker Brood</English>
+		<French>Lurker Brood</French>
+		<German>Lurker Brood</German>
+		<Italian>Lurker Brood</Italian>
+		<Spanish>Lurker Brood</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_REMOVE_LURKER_LAIR_ANSCARCA</Tag>
-		<English>Remove Lurker Lair</English>
-		<French>Remove Lurker Lair</French>
-		<German>Remove Lurker Lair</German>
-		<Italian>Remove Lurker Lair</Italian>
-		<Spanish>Remove Lurker Lair</Spanish>
+		<English>Remove Lurker Brood</English>
+		<French>Remove Lurker Brood</French>
+		<German>Remove Lurker Brood</German>
+		<Italian>Remove Lurker Brood</Italian>
+		<Spanish>Remove Lurker Brood</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_CREATE_LURKER_LAIR_ANSCARCA</Tag>
-		<English>Create Lurker Lair</English>
-		<French>Create Lurker Lair</French>
-		<German>Create Lurker Lair</German>
-		<Italian>Create Lurker Lair</Italian>
-		<Spanish>Create Lurker Lair</Spanish>
+		<English>Create Lurker Brood</English>
+		<French>Create Lurker Brood</French>
+		<German>Create Lurker Brood</German>
+		<Italian>Create Lurker Brood</Italian>
+		<Spanish>Create Lurker Brood</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_WEAKEN_LINK_ANSCARCA</Tag>
@@ -1819,35 +1835,35 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROJECT_GENE_OPTIMIZATION_ANSCARCA</Tag>
-		<English>Gene Optimization</English>
-		<French>Gene Optimization</French>
-		<German>Gene Optimization</German>
-		<Italian>Gene Optimization</Italian>
-		<Spanish>Gene Optimization</Spanish>
+		<English>Evolutionary Leap (Repeatable)</English>
+		<French>Evolutionary Leap (Repeatable)</French>
+		<German>Evolutionary Leap (Repeatable)</German>
+		<Italian>Evolutionary Leap (Repeatable)</Italian>
+		<Spanish>Evolutionary Leap (Repeatable)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROJECT_GENE_OPTIMIZATION_ANSCARCA_STRATEGY</Tag>
-		<English>Gene Optimization removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</English>
-		<French>Gene Optimization removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</French>
-		<German>Gene Optimization removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</German>
-		<Italian>Gene Optimization removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</Italian>
-		<Spanish>Gene Optimization removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</Spanish>
+		<English>Evolutionary Leap removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</English>
+		<French>Evolutionary Leap removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</French>
+		<German>Evolutionary Leap removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</German>
+		<Italian>Evolutionary Leap removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</Italian>
+		<Spanish>Evolutionary Leap removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_PLANETEXTRACTION_ANSCARCA</Tag>
-		<English>Planet Extraction</English>
-		<French>Planet Extraction</French>
-		<German>Planet Extraction</German>
-		<Italian>Planet Extraction</Italian>
-		<Spanish>Planet Extraction</Spanish>
+		<English>Erebus as One</English>
+		<French>Erebus as One</French>
+		<German>Erebus as One</German>
+		<Italian>Erebus as One</Italian>
+		<Spanish>Erebus as One</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_PLANETEXTRACTION_ANSCARCA_PEDIA</Tag>
-		<English>Planet Extraction creates a city improvement boosting production and has a chance of finding resources at the cost of population, increasing AC, causing unrest, and chance to spawn hell/remove improvements nearby. Costs an increasing number of population starting at 11, 21, 31, 51 pop...</English>
-		<French>Planet Extraction creates a city improvement boosting production and has a chance of finding resources at the cost of population, increasing AC, causing unrest, and chance to spawn hell/remove improvements nearby. Costs an increasing number of population starting at 11, 21, 31, 51 pop...</French>
-		<German>Planet Extraction creates a city improvement boosting production and has a chance of finding resources at the cost of population, increasing AC, causing unrest, and chance to spawn hell/remove improvements nearby. Costs an increasing number of population starting at 11, 21, 31, 51 pop...</German>
-		<Italian>Planet Extraction creates a city improvement boosting production and has a chance of finding resources at the cost of population, increasing AC, causing unrest, and chance to spawn hell/remove improvements nearby. Costs an increasing number of population starting at 11, 21, 31, 51 pop...</Italian>
-		<Spanish>Planet Extraction creates a city improvement boosting production and has a chance of finding resources at the cost of population, increasing AC, causing unrest, and chance to spawn hell/remove improvements nearby. Costs an increasing number of population starting at 11, 21, 31, 51 pop...</Spanish>
+		<English>Erebus as One creates a city improvement boosting production and has a chance of finding resources at the cost of population, increasing AC, causing unrest, and chance to spawn hell/remove improvements nearby. Costs an increasing number of population starting at 11, 21, 31, 51 pop...</English>
+		<French>Erebus as One creates a city improvement boosting production and has a chance of finding resources at the cost of population, increasing AC, causing unrest, and chance to spawn hell/remove improvements nearby. Costs an increasing number of population starting at 11, 21, 31, 51 pop...</French>
+		<German>Erebus as One creates a city improvement boosting production and has a chance of finding resources at the cost of population, increasing AC, causing unrest, and chance to spawn hell/remove improvements nearby. Costs an increasing number of population starting at 11, 21, 31, 51 pop...</German>
+		<Italian>Erebus as One creates a city improvement boosting production and has a chance of finding resources at the cost of population, increasing AC, causing unrest, and chance to spawn hell/remove improvements nearby. Costs an increasing number of population starting at 11, 21, 31, 51 pop...</Italian>
+		<Spanish>Erebus as One creates a city improvement boosting production and has a chance of finding resources at the cost of population, increasing AC, causing unrest, and chance to spawn hell/remove improvements nearby. Costs an increasing number of population starting at 11, 21, 31, 51 pop...</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UPGRADE_FEVER_ANSCARCA</Tag>
@@ -1859,11 +1875,11 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_OVERLOAD_ANSCARCA</Tag>
-		<English>Gene Overload</English>
-		<French>Gene Overload</French>
-		<German>Gene Overload</German>
-		<Italian>Gene Overload</Italian>
-		<Spanish>Gene Overload</Spanish>
+		<English>Will of the Hive</English>
+		<French>Will of the Hive</French>
+		<German>Will of the Hive</German>
+		<Italian>Will of the Hive</Italian>
+		<Spanish>Will of the Hive</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PANDEMIC_HELP</Tag>
@@ -1875,35 +1891,35 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LINK_EXTENSION_ANSCARCA</Tag>
-		<English>Link Extension</English>
-		<French>Link Extension</French>
-		<German>Link Extension</German>
-		<Italian>Link Extension</Italian>
-		<Spanish>Link Extension</Spanish>
+		<English>Hivemeind Link Extension</English>
+		<French>Hivemeind Link Extension</French>
+		<German>Hivemeind Link Extension</German>
+		<Italian>Hivemeind Link Extension</Italian>
+		<Spanish>Hivemeind Link Extension</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_GENE_OVERLOAD</Tag>
-		<English>Gene Overload</English>
-		<French>Gene Overload</French>
-		<German>Gene Overload</German>
-		<Italian>Gene Overload</Italian>
-		<Spanish>Gene Overload</Spanish>
+		<English>Will of the Hive</English>
+		<French>Will of the Hive</French>
+		<German>Will of the Hive</German>
+		<Italian>Will of the Hive</Italian>
+		<Spanish>Will of the Hive</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_DOOM_HERALD_ANSCARCA</Tag>
-		<English>Doom Herald</English>
-		<French>Doom Herald</French>
-		<German>Doom Herald</German>
-		<Italian>Doom Herald</Italian>
-		<Spanish>Doom Herald</Spanish>
+		<English>Fleshweaver</English>
+		<French>Fleshweaver</French>
+		<German>Fleshweaver</German>
+		<Italian>Fleshweaver</Italian>
+		<Spanish>Fleshweaver</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ELDER_ANSCARCA</Tag>
-		<English>Elder</English>
-		<French>Elder</French>
-		<German>Elder</German>
-		<Italian>Elder</Italian>
-		<Spanish>Elder</Spanish>
+		<English>Firstborn</English>
+		<French>Firstborn</French>
+		<German>Firstborn</German>
+		<Italian>Firstborn</Italian>
+		<Spanish>Firstborn</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ANCESTOR_ANSCARCA</Tag>
@@ -2011,53 +2027,53 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_SEER_ANSCARCA</Tag>
-		<English>Seer</English>
-		<French>Seer</French>
-		<German>Seer</German>
-		<Italian>Seer</Italian>
-		<Spanish>Seer</Spanish>
+		<English>Eye of the Hive</English>
+		<French>Eye of the Hive</French>
+		<German>Eye of the Hive</German>
+		<Italian>Eye of the Hive</Italian>
+		<Spanish>Eye of the Hive</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_REVELATION_ANSCARCA</Tag>
-		<English>Revelation</English>
-		<French>Revelation</French>
-		<German>Revelation</German>
-		<Italian>Revelation</Italian>
-		<Spanish>Revelation</Spanish>
+		<English>Hivemind Breakthrough</English>
+		<French>Hivemind Breakthrough</French>
+		<German>Hivemind Breakthrough</German>
+		<Italian>Hivemind Breakthrough</Italian>
+		<Spanish>Hivemind Breakthrough</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_APEX_ANSCARCA</Tag>
-		<English>Apex</English>
-		<French>Apex</French>
-		<German>Apex</German>
-		<Italian>Apex</Italian>
-		<Spanish>Apex</Spanish>
+		<English>Prime Hunter</English>
+		<French>Prime Hunter</French>
+		<German>Prime Hunter</German>
+		<Italian>Prime Hunter</Italian>
+		<Spanish>Prime Hunter</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_ETERNAL_ANSCARCA</Tag>
-		<English>Eternal</English>
-		<French>Eternal</French>
-		<German>Eternal</German>
-		<Italian>Eternal</Italian>
-		<Spanish>Eternal</Spanish>
+		<English>Prime Hiveguard</English>
+		<French>Prime Hiveguard</French>
+		<German>Prime Hiveguard</German>
+		<Italian>Prime Hiveguard</Italian>
+		<Spanish>Prime Hiveguard</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_COVERT_ANSCARCA</Tag>
-		<English>Covert</English>
-		<French>Covert</French>
-		<German>Covert</German>
-		<Italian>Covert</Italian>
-		<Spanish>Covert</Spanish>
+		<English>Creeping</English>
+		<French>Creeping</French>
+		<German>Creeping</German>
+		<Italian>Creeping</Italian>
+		<Spanish>Creeping</Spanish>
 	</TEXT>
 	
 	
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_PANDEMIC_ANSCARCA</Tag>
-		<English>Pandemic</English>
-		<French>Pandemic</French>
-		<German>Pandemic</German>
-		<Italian>Pandemic</Italian>
-		<Spanish>Pandemic</Spanish>
+		<English>Dissection</English>
+		<French>Dissection</French>
+		<German>Dissection</German>
+		<Italian>Dissection</Italian>
+		<Spanish>Dissection</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_GENERAL_ADAPTATION_ANSCARCA</Tag>
@@ -2237,19 +2253,19 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_OPTIMIZATION_ANSCARCA</Tag>
-		<English>Optimization</English>
-		<French>Optimization</French>
-		<German>Optimization</German>
-		<Italian>Optimization</Italian>
-		<Spanish>Optimization</Spanish>
+		<English>Unified</English>
+		<French>Unified</French>
+		<German>Unified</German>
+		<Italian>Unified</Italian>
+		<Spanish>Unified</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_GENE_OPTIMIZATION_ANSCARCA</Tag>
-		<English>Gene Optimization</English>
-		<French>Gene Optimization</French>
-		<German>Gene Optimization</German>
-		<Italian>Gene Optimization</Italian>
-		<Spanish>Gene Optimization</Spanish>
+		<English>Flesh Unification</English>
+		<French>Flesh Unification</French>
+		<German>Flesh Unification</German>
+		<Italian>Flesh Unification</Italian>
+		<Spanish>Flesh Unification</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_INFECTION_ANSCARCA</Tag>
@@ -2288,19 +2304,19 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 	<!-- Event Text -->
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_SICKNESS_ANSCARCA</Tag>
-		<English>Cut off the infection and turn it on our enemies!</English>
-		<French>Cut off the infection and turn it on our enemies!</French>
-		<German>Cut off the infection and turn it on our enemies!</German>
-		<Italian>Cut off the infection and turn it on our enemies!</Italian>
-		<Spanish>Cut off the infection and turn it on our enemies!</Spanish>
+		<English>Cut off the rotten flesh and turn it on our enemies!</English>
+		<French>Cut off the rotten flesh and turn it on our enemies!</French>
+		<German>Cut off the rotten flesh and turn it on our enemies!</German>
+		<Italian>Cut off the rotten flesh and turn it on our enemies!</Italian>
+		<Spanish>Cut off the rotten flesh and turn it on our enemies!</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_STRANGE_ADVISOR_ANSCARCA</Tag>
-		<English>Recyle the offending cells, the collective does not approve of such strange behavior.</English>
-		<French>Recyle the offending cells, the collective does not approve of such strange behavior.</French>
-		<German>Recyle the offending cells, the collective does not approve of such strange behavior.</German>
-		<Italian>Recyle the offending cells, the collective does not approve of such strange behavior.</Italian>
-		<Spanish>Recyle the offending cells, the collective does not approve of such strange behavior.</Spanish>
+		<English>Recyle the offending flesh, the collective does not approve of such strange behavior.</English>
+		<French>Recyle the offending flesh, the collective does not approve of such strange behavior.</French>
+		<German>Recyle the offending flesh, the collective does not approve of such strange behavior.</German>
+		<Italian>Recyle the offending flesh, the collective does not approve of such strange behavior.</Italian>
+		<Spanish>Recyle the offending flesh, the collective does not approve of such strange behavior.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_DUNGEON_ANSCARCA</Tag>
@@ -2312,11 +2328,11 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FOOD_SICKNESS_DETOX_ANSCARCA</Tag>
-		<English>Take this opportunity for a full detox and optimization.</English>
-		<French>Take this opportunity for a full detox and optimization.</French>
-		<German>Take this opportunity for a full detox and optimization.</German>
-		<Italian>Take this opportunity for a full detox and optimization.</Italian>
-		<Spanish>Take this opportunity for a full detox and optimization.</Spanish>
+		<English>Take this opportunity for a full cleanse and optimization.</English>
+		<French>Take this opportunity for a full cleanse and optimization.</French>
+		<German>Take this opportunity for a full cleanse and optimization.</German>
+		<Italian>Take this opportunity for a full cleanse and optimization.</Italian>
+		<Spanish>Take this opportunity for a full cleanse and optimization.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FOOD_SICKNESS_RESEARCH_ANSCARCA</Tag>

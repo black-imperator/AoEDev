@@ -752,6 +752,18 @@
 					<ImprovementType>IMPROVEMENT_CAMP_ANSCARCA</ImprovementType>
 				</Improvement>
 				<Improvement>
+					<ImprovementClassType>IMPROVEMENTCLASS_FARM_ANSCARCA</ImprovementClassType>
+					<ImprovementType>IMPROVEMENT_FARM_ANSCARCA</ImprovementType>
+				</Improvement>
+				<Improvement>
+					<ImprovementClassType>IMPROVEMENTCLASS_HARVESTER_ANSCARCA</ImprovementClassType>
+					<ImprovementType>IMPROVEMENT_HARVESTER_ANSCARCA</ImprovementType>
+				</Improvement>
+				<Improvement>
+					<ImprovementClassType>IMPROVEMENTCLASS_REAPER_ANSCARCA</ImprovementClassType>
+					<ImprovementType>IMPROVEMENT_REAPER_ANSCARCA</ImprovementType>
+				</Improvement>
+				<Improvement>
 					<ImprovementClassType>IMPROVEMENTCLASS_FORT</ImprovementClassType>
 					<ImprovementType>IMPROVEMENT_NODE_ANSCARCA</ImprovementType>
 				</Improvement>
@@ -770,6 +782,18 @@
 				<Improvement>
 					<ImprovementClassType>IMPROVEMENTCLASS_FISHING_BOATS</ImprovementClassType>
 					<ImprovementType>IMPROVEMENT_CAMP_ANSCARCA_OCEAN</ImprovementType>
+				</Improvement>
+				<Improvement>
+					<ImprovementClassType>IMPROVEMENTCLASS_FARM_ANSCARCA_OCEAN</ImprovementClassType>
+					<ImprovementType>IMPROVEMENT_FARM_ANSCARCA_OCEAN</ImprovementType>
+				</Improvement>
+				<Improvement>
+					<ImprovementClassType>IMPROVEMENTCLASS_HARVESTER_ANSCARCA_OCEAN</ImprovementClassType>
+					<ImprovementType>IMPROVEMENT_HARVESTER_ANSCARCA_OCEAN</ImprovementType>
+				</Improvement>
+				<Improvement>
+					<ImprovementClassType>IMPROVEMENTCLASS_REAPER_ANSCARCA_OCEAN</ImprovementClassType>
+					<ImprovementType>IMPROVEMENT_REAPER_ANSCARCA_OCEAN</ImprovementType>
 				</Improvement>
 				<Improvement>
 					<ImprovementClassType>IMPROVEMENTCLASS_CAMP</ImprovementClassType>

@@ -13,7 +13,7 @@
 			<bNoSupply>1</bNoSupply>
 			<bNoSupport>1</bNoSupport>
 			<bAlwaysHeal>1</bAlwaysHeal>
-			<Button>Art/Interface/Buttons/Promotions/FreeUnit.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/ViralLink.dds</Button>
 			<PrereqCivilizations>
 				<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>
 			</PrereqCivilizations>
@@ -161,7 +161,7 @@
 			<bStackEffect>1</bStackEffect>
 		</PromotionInfo>
 		
-		<PromotionInfo>		<!-- Lurker -->
+<!--		<PromotionInfo>		<!{1}** Lurker **{1}>
 			<Type>PROMOTION_LURKER_ANSCARCA</Type>
 			<Description>TXT_KEY_PROMOTION_LURKER_ANSCARCA</Description>
 			<PrereqCivilizations>
@@ -176,16 +176,17 @@
 			<PrereqUnits>
 				<PrereqUnit>UNIT_LURKER</PrereqUnit>
 			</PrereqUnits>
-			<iInvisibleLevel>3</iInvisibleLevel>
+			<iInvisibleLevel>1</iInvisibleLevel>
 			<bAutoAcquire>1</bAutoAcquire>
 			<bNoXP>1</bNoXP>
+			<bMustMaintain>1</bMustMaintain>
 			<PrereqInBorderSelf>1</PrereqInBorderSelf>
 			<bRemovedByCombat>1</bRemovedByCombat>
 			<PromotionDegradesTo>
 				<Promotion>PROMOTION_REVEALED_ANSCARCA</Promotion>
 			</PromotionDegradesTo>
 			<Button>Art/Interface/Buttons/Units/Shadow.dds</Button>
-		</PromotionInfo>
+		</PromotionInfo>-->
 		<PromotionInfo>		<!-- Lurker (from Stalker) -->
 			<Type>PROMOTION_LURKER_ANSCARCA_STALKER</Type>
 			<Description>TXT_KEY_PROMOTION_LURKER_ANSCARCA</Description>
@@ -198,7 +199,7 @@
 					<iPrereqApplications>1</iPrereqApplications>
 				</PrereqPromotionAND>
 			</PrereqPromotionANDs>
-			<iInvisibleLevel>3</iInvisibleLevel>
+			<iInvisibleLevel>1</iInvisibleLevel>
 			<bAutoAcquire>1</bAutoAcquire>
 			<bNoXP>1</bNoXP>
 			<PrereqInBorderSelf>1</PrereqInBorderSelf>
@@ -1717,7 +1718,7 @@
 			<PromotionExcludes>
 				<Promotion>PROMOTION_ELDER_LEVEL_ANSCARCA</Promotion>
 			</PromotionExcludes>
-			<Button>Art/Interface/Buttons/Promotions/skilled1.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AncestorAnscarca.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Elder (Level) -->
 			<Type>PROMOTION_ELDER_LEVEL_ANSCARCA</Type>
@@ -1759,7 +1760,7 @@
 			<PromotionExcludes>
 				<Promotion>PROMOTION_ELDER_AGE_ANSCARCA</Promotion>
 			</PromotionExcludes>
-			<Button>Art/Interface/Buttons/Promotions/skilled1.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/ApexAnscarca1.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Ancestor (Age) -->
 			<Type>PROMOTION_ANCESTOR_AGE_ANSCARCA</Type>
@@ -1801,7 +1802,7 @@
 			<PromotionExcludes>
 				<Promotion>PROMOTION_ANCESTOR_LEVEL_ANSCARCA</Promotion>
 			</PromotionExcludes>
-			<Button>Art/Interface/Buttons/Promotions/skilled2.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AncestorAnscarca2.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Ancestor (Level) -->
 			<Type>PROMOTION_ANCESTOR_LEVEL_ANSCARCA</Type>
@@ -1843,7 +1844,7 @@
 			<PromotionExcludes>
 				<Promotion>PROMOTION_ANCESTOR_AGE_ANSCARCA</Promotion>
 			</PromotionExcludes>
-			<Button>Art/Interface/Buttons/Promotions/skilled2.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/ApexAnscarca2.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Primogenitor (Age) -->
 			<Type>PROMOTION_PRIMOGENITOR_AGE_ANSCARCA</Type>
@@ -1885,7 +1886,7 @@
 			<PromotionExcludes>
 				<Promotion>PROMOTION_PRIMOGENITOR_LEVEL_ANSCARCA</Promotion>
 			</PromotionExcludes>
-			<Button>Art/Interface/Buttons/Promotions/skilled3.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AncestorAnscarca3.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Primogenitor (Level) -->
 			<Type>PROMOTION_PRIMOGENITOR_LEVEL_ANSCARCA</Type>
@@ -1927,7 +1928,7 @@
 			<PromotionExcludes>
 				<Promotion>PROMOTION_PRIMOGENITOR_AGE_ANSCARCA</Promotion>
 			</PromotionExcludes>
-			<Button>Art/Interface/Buttons/Promotions/skilled3.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/ApexAnscarca3.dds</Button>
 		</PromotionInfo>
 		
 		
@@ -1984,7 +1985,7 @@
 				<Promotion>PROMOTION_OBSERVER_ANSCARCA</Promotion>
 				<Promotion>PROMOTION_GUARDIAN_ANSCARCA</Promotion>
 			</PromotionExcludes>
-			<Button>Art\Interface\Buttons\Motivated.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/HunterAnscarca1.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Observer I -->
 			<Type>PROMOTION_OBSERVER_ANSCARCA</Type>
@@ -2027,7 +2028,7 @@
 				<Promotion>PROMOTION_HUNTER_ANSCARCA</Promotion>
 				<Promotion>PROMOTION_GUARDIAN_ANSCARCA</Promotion>
 			</PromotionExcludes>
-			<Button>Art/Interface/Buttons/Promotions/Channeling1.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/ObserverAnscarca1.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Guardian I -->
 			<Type>PROMOTION_GUARDIAN_ANSCARCA</Type>
@@ -2086,7 +2087,7 @@
 			<PromotionOverwrites>
 				<Promotion>PROMOTION_LURKER_ANSCARCA</Promotion>
 			</PromotionOverwrites>
-			<Button>Art/Civs/Other/FortCommander/Influence.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/DefenderAnscarca1.dds</Button>
 		</PromotionInfo>
 		
 		
@@ -2145,7 +2146,7 @@
 				<Promotion>PROMOTION_STALKER_ANSCARCA</Promotion>
 				<Promotion>PROMOTION_SEER_ANSCARCA</Promotion>
 			</PromotionExcludes>
-			<Button>Art\Interface\Buttons\Motivated.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/HunterAnscarca2.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Observer II -->
 			<Type>PROMOTION_OBSERVER_II_ANSCARCA</Type>
@@ -2200,7 +2201,7 @@
 				<Promotion>PROMOTION_STALKER_ANSCARCA</Promotion>
 				<Promotion>PROMOTION_SEER_ANSCARCA</Promotion>
 			</PromotionExcludes>
-			<Button>Art/Interface/Buttons/Promotions/Channeling1.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/ObserverAnscarca2.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Guardian II -->
 			<Type>PROMOTION_GUARDIAN_II_ANSCARCA</Type>
@@ -2266,7 +2267,7 @@
 				<Promotion>PROMOTION_STALKER_ANSCARCA</Promotion>
 				<Promotion>PROMOTION_SEER_ANSCARCA</Promotion>
 			</PromotionExcludes>
-			<Button>Art/Civs/Other/FortCommander/Influence.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/DefenderAnscarca2.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Stalker -->
 			<Type>PROMOTION_STALKER_ANSCARCA</Type>
@@ -2320,7 +2321,7 @@
 				<Promotion>PROMOTION_GUARDIAN_II_ANSCARCA</Promotion>
 				<Promotion>PROMOTION_SEER_ANSCARCA</Promotion>
 			</PromotionExcludes>
-			<Button>Art/Interface/Buttons/Spells/Civs/Dtesh/SilenceOfDeath.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/StalkerAnscarca.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Seer -->
 			<Type>PROMOTION_SEER_ANSCARCA</Type>
@@ -2450,7 +2451,7 @@
 				<Promotion>PROMOTION_GUARDIAN_III_ANSCARCA</Promotion>
 				<Promotion>PROMOTION_STALKER_II_ANSCARCA</Promotion>
 			</PromotionExcludes>
-			<Button>Art\Interface\Buttons\Motivated.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/HunterAnscarca3.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Observer III -->
 			<Type>PROMOTION_OBSERVER_III_ANSCARCA</Type>
@@ -2506,7 +2507,7 @@
 				<Promotion>PROMOTION_GUARDIAN_III_ANSCARCA</Promotion>
 				<Promotion>PROMOTION_STALKER_II_ANSCARCA</Promotion>
 			</PromotionExcludes>
-			<Button>Art/Interface/Buttons/Promotions/Channeling1.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/ObserverAnscarca3.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Guardian III -->
 			<Type>PROMOTION_GUARDIAN_III_ANSCARCA</Type>
@@ -2571,7 +2572,7 @@
 				<Promotion>PROMOTION_OBSERVER_III_ANSCARCA</Promotion>
 				<Promotion>PROMOTION_STALKER_II_ANSCARCA</Promotion>
 			</PromotionExcludes>
-			<Button>Art/Civs/Other/FortCommander/Influence.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/DefenderAnscarca3.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Stalker II -->
 			<Type>PROMOTION_STALKER_II_ANSCARCA</Type>
@@ -2634,7 +2635,7 @@
 			<PromotionOverwrites>
 				<Promotion>PROMOTION_REVEALED_ANSCARCA</Promotion>
 			</PromotionOverwrites>
-			<Button>Art/Interface/Buttons/Spells/Civs/Dtesh/SilenceOfDeath.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/StalkerAnscarca2.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Apex -->
 			<Type>PROMOTION_APEX_ANSCARCA</Type>
