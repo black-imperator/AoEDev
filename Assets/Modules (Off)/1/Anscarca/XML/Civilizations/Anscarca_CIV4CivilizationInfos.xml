@@ -440,6 +440,10 @@
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_MAN_O_WAR</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
 					<UnitClassType>UNITCLASS_ROYAL_GUARD</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>

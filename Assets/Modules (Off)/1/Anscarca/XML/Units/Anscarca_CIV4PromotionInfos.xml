@@ -86,7 +86,7 @@
 			<iMinLevel>21</iMinLevel>
 			<bAutoAcquire>1</bAutoAcquire>
 			<bNoXP>1</bNoXP>
-			<Button>Art/Interface/Buttons/Units/Immortal.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaImmortal.dds</Button>
 			<UnitCombats>
 				<UnitCombat>
 					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
@@ -133,7 +133,7 @@
 			<iCombatPercent>-100</iCombatPercent>
 			<iExtraCombatStr>-2</iExtraCombatStr>
 			<iExtraCombatDefense>-2</iExtraCombatDefense>
-			<Button>Art/Interface/Buttons/Spells/Bloom.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaImmortal4.dds</Button>
 			<bStackEffect>1</bStackEffect>
 			<PromotionDegradesTo>
 				<Promotion>PROMOTION_SPAWNING_ANSCARCA_2</Promotion>
@@ -141,11 +141,11 @@
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SPAWNING_ANSCARCA_2</Type>
-			<Description>TXT_KEY_PROMOTION_SPAWNING_ANSCARCA</Description>
+			<Description>TXT_KEY_PROMOTION_SPAWNING_ANSCARCA2</Description>
 			<iMinLevel>-1</iMinLevel>
 			<iPromotionDuration>3</iPromotionDuration> <!-- Less duration than the initial so they fall off easier if you have multiple stacks -->
 			<iCombatPercent>-50</iCombatPercent>
-			<Button>Art/Interface/Buttons/Spells/Bloom.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaImmortal3.dds</Button>
 			<bStackEffect>1</bStackEffect>
 			<PromotionDegradesTo>
 				<Promotion>PROMOTION_SPAWNING_ANSCARCA_3</Promotion>
@@ -153,15 +153,15 @@
 		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_SPAWNING_ANSCARCA_3</Type>
-			<Description>TXT_KEY_PROMOTION_SPAWNING_ANSCARCA</Description>
+			<Description>TXT_KEY_PROMOTION_SPAWNING_ANSCARCA3</Description>
 			<iMinLevel>-1</iMinLevel>
 			<iPromotionDuration>2</iPromotionDuration>
 			<iCombatPercent>-25</iCombatPercent>
-			<Button>Art/Interface/Buttons/Spells/Bloom.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaImmortal2.dds</Button>
 			<bStackEffect>1</bStackEffect>
 		</PromotionInfo>
 		
-<!--		<PromotionInfo>		<!{1}** Lurker **{1}>
+		<PromotionInfo>		<!-- Lurker -->
 			<Type>PROMOTION_LURKER_ANSCARCA</Type>
 			<Description>TXT_KEY_PROMOTION_LURKER_ANSCARCA</Description>
 			<PrereqCivilizations>
@@ -186,7 +186,7 @@
 				<Promotion>PROMOTION_REVEALED_ANSCARCA</Promotion>
 			</PromotionDegradesTo>
 			<Button>Art/Interface/Buttons/Units/Shadow.dds</Button>
-		</PromotionInfo>-->
+		</PromotionInfo>
 		<PromotionInfo>		<!-- Lurker (from Stalker) -->
 			<Type>PROMOTION_LURKER_ANSCARCA_STALKER</Type>
 			<Description>TXT_KEY_PROMOTION_LURKER_ANSCARCA</Description>
@@ -214,7 +214,7 @@
 			<Description>TXT_KEY_PROMOTION_HIDDEN</Description>
 			<bAutoAcquire>1</bAutoAcquire>
 			<bNoXP>1</bNoXP>
-			<iInvisibleLevel>3</iInvisibleLevel>
+			<iInvisibleLevel>2</iInvisibleLevel>
 			<iExtraCombatStr>4</iExtraCombatStr>
 			<UnitCombats>
 				<UnitCombat>
@@ -237,7 +237,7 @@
 			<Description>TXT_KEY_COVERT_ANSCARCA</Description>
 			<PrereqPromotionANDs>
 				<PrereqPromotionAND>
-					<PromotionType>PROMOTION_STALKER_ANSCARCA</PromotionType>
+					<PromotionType>PROMOTION_STALKER_II_ANSCARCA</PromotionType>
 					<iPrereqApplications>1</iPrereqApplications>
 				</PrereqPromotionAND>
 			</PrereqPromotionANDs>
@@ -253,7 +253,7 @@
 			</PrereqPromotionORs>
 			<bAutoAcquire>1</bAutoAcquire>
 			<bNoXP>1</bNoXP>
-			<iInvisibleLevel>3</iInvisibleLevel>
+			<iInvisibleLevel>4</iInvisibleLevel>
 			<UnitCombats>
 				<UnitCombat>
 					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
@@ -337,25 +337,25 @@
 			<iExtraCombatDefense>1</iExtraCombatDefense>
 			<iMinLevel>-1</iMinLevel>
 			<bStackEffect>1</bStackEffect>
-			<Button>Art/Interface/Buttons/Promotions/Strong.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaStrength.dds</Button>
 		</PromotionInfo>
-		<PromotionInfo>		<!-- Strengthed, stackable attack for units -->
+		<PromotionInfo>		<!-- Strengthed, stackable ranged attack modifiers for units -->
 			<Type>PROMOTION_STRENGTHEN_RANGE_RANGE_ANSCARCA</Type>
-			<Description>TXT_KEY_PROMOTION_STRENGTHENING_ANSCARCA</Description>
+			<Description>TXT_KEY_PROMOTION_STRENGTHENING_RANGED_ANSCARCA</Description>
 			<iAirRangeChange>1</iAirRangeChange>
 			<iMovesChange>1</iMovesChange>
 			<iAirCombatLimitBoost>40</iAirCombatLimitBoost>
 			<iMinLevel>-1</iMinLevel>
 			<bStackEffect>1</bStackEffect>
-			<Button>Art/Interface/Buttons/Promotions/Archery1.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/SpineThrow.dds</Button>
 		</PromotionInfo>
-		<PromotionInfo>		<!-- Strengthed, stackable attack for units -->
+		<PromotionInfo>		<!-- Strengthed, stackable ranged attack for units -->
 			<Type>PROMOTION_STRENGTHEN_RANGE_ANSCARCA</Type>
-			<Description>TXT_KEY_PROMOTION_STRENGTHENING_ANSCARCA</Description>
+			<Description>TXT_KEY_PROMOTION_STRENGTHENING_RANGED_DMMG_ANSCARCA</Description>
 			<iAirCombat>1</iAirCombat>
 			<iMinLevel>-1</iMinLevel>
 			<bStackEffect>1</bStackEffect>
-			<Button>Art/Interface/Buttons/Promotions/Archery1.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/SpineThrow.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Overseer, for city/forts -->
 			<Type>PROMOTION_OVERSEER_ANSCARCA</Type>
@@ -408,7 +408,7 @@
 				<PrereqUnit>UNIT_FEVER</PrereqUnit>
 				<PrereqUnit>UNIT_PLAGUE</PrereqUnit>
 			</PrereqUnits>
-			<Button>Art/Interface/Buttons/Promotions/CorpseFlies.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaDisease.dds</Button>
 			<PromotionNextLevel>PROMOTION_DISEASE_ANSCARCA_2</PromotionNextLevel>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Disease II -->
@@ -455,7 +455,7 @@
 				<PrereqUnit>UNIT_FEVER</PrereqUnit>
 				<PrereqUnit>UNIT_PLAGUE</PrereqUnit>
 			</PrereqUnits>
-			<Button>Art/Interface/Buttons/Promotions/CorpseFlies.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaDisease2.dds</Button>
 			<PromotionNextLevel>PROMOTION_DISEASE_ANSCARCA_3</PromotionNextLevel>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Disease III -->
@@ -497,7 +497,7 @@
 				<PrereqUnit>UNIT_PLAGUE</PrereqUnit>
 				<PrereqUnit>UNIT_DOOM_HERALD_ANSCARCA</PrereqUnit>
 			</PrereqUnits>
-			<Button>Art/Interface/Buttons/Promotions/CorpseFlies.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaDisease3.dds</Button>
 			<PromotionNextLevel>PROMOTION_DISEASE_ANSCARCA_4</PromotionNextLevel>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Disease IV -->
@@ -543,7 +543,7 @@
 				<PrereqUnit>UNIT_PLAGUE</PrereqUnit>
 				<PrereqUnit>UNIT_DOOM_HERALD_ANSCARCA</PrereqUnit>
 			</PrereqUnits>
-			<Button>Art/Interface/Buttons/Promotions/CorpseFlies.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaDisease4.dds</Button>
 			<PromotionNextLevel>PROMOTION_DISEASE_ANSCARCA_5</PromotionNextLevel>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Disease V -->
@@ -587,7 +587,7 @@
 				<PrereqUnit>UNIT_PLAGUE</PrereqUnit>
 				<PrereqUnit>UNIT_DOOM_HERALD_ANSCARCA</PrereqUnit>
 			</PrereqUnits>
-			<Button>Art/Interface/Buttons/Promotions/CorpseFlies.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaDisease5.dds</Button>
 		</PromotionInfo>
 		
 		
@@ -597,20 +597,20 @@
 			<iCombatPercent>-5</iCombatPercent>
 			<iPromotionDuration>1</iPromotionDuration>
 			<bStackEffect>1</bStackEffect>
-			<Button>,Art/Interface/Buttons/Civics/Slavery.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,8,2</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaInfect2.dds</Button>
 			<PromotionDegradesTo>
 				<Promotion>PROMOTION_INFECTION_ANSCARCA_2</Promotion>
 			</PromotionDegradesTo>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Infection -->
 			<Type>PROMOTION_INFECTION_ANSCARCA_2</Type>
-			<Description>TXT_KEY_PROMOTION_INFECTION_ANSCARCA</Description>
+			<Description>TXT_KEY_PROMOTION_INFECTION_ANSCARCA2</Description>
 			<iCombatPercent>-2</iCombatPercent>
 			<iPromotionDuration>4</iPromotionDuration>
 			<bStackEffect>1</bStackEffect>
-			<Button>,Art/Interface/Buttons/Civics/Slavery.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,8,2</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaInfect.dds</Button>
 		</PromotionInfo>
-		<PromotionInfo>		<!-- Soul Fever -->
+		<PromotionInfo>		<!-- Flesh Fever -->
 			<Type>PROMOTION_SOUL_FEVER_ANSCARCA</Type>
 			<Description>TXT_KEY_PROMOTION_SOUL_FEVER_ANSCARCA</Description>
 			<PromotionSummonPerk>PROMOTION_SOUL_FEVER_ANSCARCA</PromotionSummonPerk>
@@ -620,9 +620,9 @@
 			<iNeutralHealChange>-5</iNeutralHealChange>
 			<iFriendlyHealChange>-5</iFriendlyHealChange>
 			<iPromotionDuration>3</iPromotionDuration>
-			<Button>Art/Interface/Buttons/Promotions/Civs/Dtesh/Wretched.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaParasite.dds</Button>
 		</PromotionInfo>
-		<PromotionInfo>		<!-- Soul burn -->
+		<PromotionInfo>		<!-- Flesh burn -->
 			<Type>PROMOTION_SOUL_BURN_ANSCARCA</Type>
 			<Description>TXT_KEY_PROMOTION_SOUL_BURN_ANSCARCA</Description>
 			<PromotionSummonPerk>PROMOTION_SOUL_BURN_ANSCARCA</PromotionSummonPerk>
@@ -633,9 +633,9 @@
 			<iFriendlyHealChange>-10</iFriendlyHealChange>
 			<iMovesChange>-1</iMovesChange>
 			<iPromotionDuration>5</iPromotionDuration>
-			<Button>Art/Interface/Buttons/Promotions/Civs/Dtesh/Wretched2.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaParasite2.dds</Button>
 		</PromotionInfo>
-		<PromotionInfo>		<!-- Soul corruption -->
+		<PromotionInfo>		<!-- Flesh corruption -->
 			<Type>PROMOTION_SOUL_CORRUPTION_ANSCARCA</Type>
 			<Description>TXT_KEY_PROMOTION_SOUL_CORRUPTION_ANSCARCA</Description>
 			<PromotionSummonPerk>PROMOTION_SOUL_CORRUPTION_ANSCARCA</PromotionSummonPerk>
@@ -646,10 +646,10 @@
 			<iNeutralHealChange>-20</iNeutralHealChange>
 			<iFriendlyHealChange>-20</iFriendlyHealChange>
 			<iExperiencePercent>-50</iExperiencePercent>
-			<Button>Art/Civs/ArcaneMastery/Promotions/Cursed.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaParasite3.dds</Button>
 		</PromotionInfo>
 		
-		<PromotionInfo>		<!-- Diaster, level 16 recon promo -->
+		<PromotionInfo>		<!-- Death on the Wind, level 16 recon promo -->
 			<Type>PROMOTION_DIASTER_ANSCARCA</Type>
 			<Description>TXT_KEY_PROMOTION_DIASTER_ANSCARCA</Description>
 			<PrereqCivilizations>
@@ -672,7 +672,7 @@
 			<bNoXP>1</bNoXP>
 			<Button>Art/Interface/Buttons/Spells/soulbarbs.dds</Button>
 		</PromotionInfo>
-		<PromotionInfo>		<!-- Calamity, level 20 recon promo -->
+		<PromotionInfo>		<!-- Gorged on Life, level 20 recon promo -->
 			<Type>PROMOTION_CALAMITY_GRADE_ANSCARCA</Type>
 			<Description>TXT_KEY_PROMOTION_CALAMITY_GRADE_ANSCARCA</Description>
 			<PrereqCivilizations>
@@ -832,7 +832,7 @@
 				<PrereqUnit>UNIT_MONSTROSITY_ANSCARCA</PrereqUnit>
 				<PrereqUnit>UNIT_DOOM_HERALD_ANSCARCA</PrereqUnit>
 			</PrereqUnits>
-			<Button>Art/Interface/Buttons/Promotions/Civs/Mekara/OverseerRangedExpertise1.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/SpineThrow.dds</Button>
 			<PromotionNextLevel>PROMOTION_PROJECTILES_ANSCARCA_2</PromotionNextLevel>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- PROJECTILES II -->
@@ -847,7 +847,7 @@
 					<iPrereqApplications>1</iPrereqApplications>
 				</PrereqPromotionAND>
 			</PrereqPromotionANDs>
-			<TechPrereq>TECH_ARCHERY</TechPrereq>
+			<TechPrereq>TECH_WOOD_WORKING</TechPrereq>
 			<iAirCombat>2</iAirCombat>
 			<iAirCombatLimitBoost>10</iAirCombatLimitBoost>
 			<UnitCombats>
@@ -874,7 +874,7 @@
 				<PrereqUnit>UNIT_MONSTROSITY_ANSCARCA</PrereqUnit>
 				<PrereqUnit>UNIT_DOOM_HERALD_ANSCARCA</PrereqUnit>
 			</PrereqUnits>
-			<Button>Art/Interface/Buttons/Promotions/Civs/Mekara/OverseerRangedExpertise2.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/SpineThrow2.dds</Button>
 			<PromotionNextLevel>PROMOTION_PROJECTILES_ANSCARCA_3</PromotionNextLevel>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- PROJECTILES III -->
@@ -916,7 +916,7 @@
 				<PrereqUnit>UNIT_MONSTROSITY_ANSCARCA</PrereqUnit>
 				<PrereqUnit>UNIT_DOOM_HERALD_ANSCARCA</PrereqUnit>
 			</PrereqUnits>
-			<Button>Art/Interface/Buttons/Promotions/Civs/Mekara/OverseerRangedExpertise3.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/SpineThrow3.dds</Button>
 			<PromotionNextLevel>PROMOTION_PROJECTILES_ANSCARCA_4</PromotionNextLevel>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- PROJECTILES IV -->
@@ -958,7 +958,7 @@
 				<PrereqUnit>UNIT_MONSTROSITY_ANSCARCA</PrereqUnit>
 				<PrereqUnit>UNIT_DOOM_HERALD_ANSCARCA</PrereqUnit>
 			</PrereqUnits>
-			<Button>Art/Interface/Buttons/Promotions/Civs/Mekara/OverseerRangedExpertise3.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/SpineThrow4.dds</Button>
 		</PromotionInfo>
 		
 		<PromotionInfo>		<!-- Collateral I -->
@@ -995,7 +995,7 @@
 				<PrereqUnit>UNIT_MONSTROSITY_ANSCARCA</PrereqUnit>
 				<PrereqUnit>UNIT_DOOM_HERALD_ANSCARCA</PrereqUnit>
 			</PrereqUnits>
-			<Button>,Art/Interface/Buttons/Promotions/Barrage1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,4,1</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaCollat.dds</Button>
 			<PromotionNextLevel>PROMOTION_COLLATERAL_ANSCARCA_2</PromotionNextLevel>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Collateral II -->
@@ -1038,7 +1038,7 @@
 				<PrereqUnit>UNIT_MONSTROSITY_ANSCARCA</PrereqUnit>
 				<PrereqUnit>UNIT_DOOM_HERALD_ANSCARCA</PrereqUnit>
 			</PrereqUnits>
-			<Button>,Art/Interface/Buttons/Promotions/Barrage2.dds,Art/Interface/Buttons/Promotions_Atlas.dds,5,1</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaCollat2.dds</Button>
 		</PromotionInfo>
 		
 		
@@ -1078,7 +1078,7 @@
 				<PrereqUnit>UNIT_DOOM_HERALD_ANSCARCA</PrereqUnit>
 			</PrereqUnits>
 			<bStackEffect>1</bStackEffect>
-			<Button>Art/Interface/Buttons/Promotions/Sustain.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaCollatPlus.dds</Button>
 			<iMinLevel>12</iMinLevel>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Endless Speed -->
@@ -1133,7 +1133,7 @@
 				<PrereqUnit>UNIT_DOOM_HERALD_ANSCARCA</PrereqUnit>
 			</PrereqUnits>
 			<bStackEffect>1</bStackEffect>
-			<Button>Art/Interface/Buttons/Promotions/Accelerate.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaSpeedPlus.dds</Button>
 			<iMinLevel>12</iMinLevel>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Endless Offense -->
@@ -1182,7 +1182,7 @@
 			</PrereqUnits>
 			<bStackEffect>1</bStackEffect>
 			<iMinLevel>12</iMinLevel>
-			<Button>Art/Interface/Buttons/Promotions/Strong.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaAttackPlus.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Endless Defense -->
 			<Type>PROMOTION_ENDLESS_DEFENSE</Type>
@@ -1230,7 +1230,7 @@
 			</PrereqUnits>
 			<bStackEffect>1</bStackEffect>
 			<iMinLevel>12</iMinLevel>
-			<Button>Art/Interface/Buttons/Promotions/Commander/CommanderDefense1.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaDefencePlus.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Endless Projectiles -->
 			<Type>PROMOTION_ENDLESS_PROJECTILES</Type>
@@ -1276,7 +1276,7 @@
 				<PrereqUnit>UNIT_DOOM_HERALD_ANSCARCA</PrereqUnit>
 			</PrereqUnits>
 			<bStackEffect>1</bStackEffect>
-			<Button>Art/Interface/Buttons/Promotions/Archery3.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaRangedPlus.dds</Button>
 		</PromotionInfo>
 		
 		
@@ -2696,7 +2696,7 @@
 			<PromotionExcludes>
 				<Promotion>PROMOTION_ETERNAL_ANSCARCA</Promotion>
 			</PromotionExcludes>
-			<Button>Art/Civs/ArcaneMastery/Promotions/Destroyer.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaPrimeAtt.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Gene Overload -->
 			<Type>PROMOTION_GENE_OVERLOAD</Type>
@@ -2781,7 +2781,7 @@
 			<PromotionExcludes>
 				<Promotion>PROMOTION_APEX_ANSCARCA</Promotion>
 			</PromotionExcludes>
-			<Button>Art/Civs/ArcaneMastery/Promotions/Omnipotence.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaPrimeDef.dds</Button>
 		</PromotionInfo>
 
 
@@ -3131,7 +3131,7 @@
 			<Description>TXT_KEY_PROMOTION_GENE_OPTIMIZATION_ANSCARCA</Description>
 			<iMinLevel>-1</iMinLevel>
 			<iPromotionDuration>3</iPromotionDuration>
-			<Button>Art/Interface/Buttons/Spells/Bloom.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaUnity.dds</Button>
 			<PromotionExcludes>
 				<Promotion>PROMOTION_INFECTION_ANSCARCA_1</Promotion>
 				<Promotion>PROMOTION_INFECTION_ANSCARCA_2</Promotion>
@@ -3269,7 +3269,7 @@
 			<iExtraCombatStr>-1</iExtraCombatStr>
 			<iExtraCombatDefense>-1</iExtraCombatDefense>
 			<bStackEffect>1</bStackEffect>
-			<Button>Art/Interface/Buttons/Promotions/Accelerate.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaSpeedPlus.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Endless Offense -->
 			<Type>PROMOTION_ENDLESS_OFFENSE_OPTIMIZED</Type>
@@ -3280,7 +3280,7 @@
 			<iMinLevel>-1</iMinLevel>
 			<iExtraCombatStr>1</iExtraCombatStr>
 			<bStackEffect>1</bStackEffect>
-			<Button>Art/Interface/Buttons/Promotions/Strong.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaAttackPlus.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Endless Defense -->
 			<Type>PROMOTION_ENDLESS_DEFENSE_OPTIMIZED</Type>
@@ -3291,7 +3291,7 @@
 			<iMinLevel>-1</iMinLevel>
 			<iExtraCombatDefense>1</iExtraCombatDefense>
 			<bStackEffect>1</bStackEffect>
-			<Button>Art/Interface/Buttons/Promotions/Commander/CommanderDefense1.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaDefencePlus.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Endless Projectiles -->
 			<Type>PROMOTION_ENDLESS_PROJECTILES_OPTIMIZED</Type>
@@ -3302,7 +3302,7 @@
 			<iMinLevel>-1</iMinLevel>
 			<iAirCombat>1</iAirCombat>
 			<bStackEffect>1</bStackEffect>
-			<Button>Art/Interface/Buttons/Promotions/Archery3.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaRangedPlus.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Optimization -->
 			<Type>PROMOTION_OPTIMIZATION_ANSCARCA</Type>
@@ -3314,7 +3314,7 @@
 			<iCombatPercent>5</iCombatPercent>
 			<bStackEffect>1</bStackEffect>
 			<bEffectProm>1</bEffectProm>
-			<Button>Art/Interface/Buttons/Promotions/Strong.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaUnity.dds</Button>
 		</PromotionInfo>
 		
 		

@@ -992,7 +992,7 @@
 		
 		
 		
-		<UnitInfo>        <!-- Doom Herald -->
+		<UnitInfo>        <!-- Fleshweaver -->
 			<Class>UNITCLASS_DOOM_HERALD_ANSCARCA</Class>
 			<Type>UNIT_DOOM_HERALD_ANSCARCA</Type>
 			<Combat>UNITCOMBAT_ADEPT</Combat>

@@ -154,7 +154,7 @@
 		<ImprovementInfo><!-- Ocean Farm-->
 			<Type>IMPROVEMENT_FARM_ANSCARCA_OCEAN</Type>
 			<ImprovementClass>IMPROVEMENTCLASS_FARM_ANSCARCA_OCEAN</ImprovementClass>
-			<Description>TXT_KEY_IMPROVEMENT_ANSCARCA_OCEAN</Description>
+			<Description>TXT_KEY_IMPROVEMENT_ANSCARCA_FLESHSPIRE2_OCEAN</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_FARM_PEDIA</Civilopedia>
 			<Help/>
 			<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>
@@ -1199,7 +1199,7 @@
 		<ImprovementInfo><!-- Farm-->
 			<Type>IMPROVEMENT_FARM_ANSCARCA</Type>
 			<ImprovementClass>IMPROVEMENTCLASS_FARM_ANSCARCA</ImprovementClass>
-			<Description>TXT_KEY_IMPROVEMENT_FARM_ANSCARCA2</Description>
+			<Description>TXT_KEY_IMPROVEMENT_ANSCARCA_FLESHSPIRE2</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_FARM_PEDIA</Civilopedia>
 			<Help/>
 			<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>
