@@ -1722,7 +1722,7 @@
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Elder (Level) -->
 			<Type>PROMOTION_ELDER_LEVEL_ANSCARCA</Type>
-			<Description>TXT_KEY_ELDER_ANSCARCA</Description>
+			<Description>TXT_KEY_FERAL_ANSCARCA</Description>
 			<PrereqCivilizations>
 				<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>
 			</PrereqCivilizations>
@@ -1806,7 +1806,7 @@
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Ancestor (Level) -->
 			<Type>PROMOTION_ANCESTOR_LEVEL_ANSCARCA</Type>
-			<Description>TXT_KEY_ANCESTOR_ANSCARCA</Description>
+			<Description>TXT_KEY_ALPHA_ANSCARCA</Description>
 			<PrereqCivilizations>
 				<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>
 			</PrereqCivilizations>
@@ -1890,7 +1890,7 @@
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Primogenitor (Level) -->
 			<Type>PROMOTION_PRIMOGENITOR_LEVEL_ANSCARCA</Type>
-			<Description>TXT_KEY_PRIMOGENITOR_ANSCARCA</Description>
+			<Description>TXT_KEY_APEXEST_ANSCARCA</Description>
 			<PrereqCivilizations>
 				<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>
 			</PrereqCivilizations>

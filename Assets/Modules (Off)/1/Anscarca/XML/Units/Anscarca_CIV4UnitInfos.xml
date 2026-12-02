@@ -848,7 +848,7 @@
 			<Class>UNITCLASS_OVERSEER_ANSCARCA</Class>
 			<Type>UNIT_OVERSEER_ANSCARCA_CORE</Type>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
-			<Description>TXT_KEY_UNIT_OVERSEER_CORE</Description>
+			<Description>TXT_KEY_UNIT_OVERSEER_ANSCARCA_CORE</Description>
 			<Civilopedia>TXT_KEY_UNIT_OVERSEER_ANSCARCA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_OVERSEER_ANSCARCA_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
@@ -921,7 +921,7 @@
 			<Class>UNITCLASS_FORT_COMMANDER</Class>
 			<Type>UNIT_OVERSEER_ANSCARCA</Type>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
-			<Description>TXT_KEY_UNIT_OVERSEER</Description>
+			<Description>TXT_KEY_UNIT_OVERSEER_ANSCARCA</Description>
 			<Civilopedia>TXT_KEY_UNIT_OVERSEER_ANSCARCA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_OVERSEER_ANSCARCA_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>

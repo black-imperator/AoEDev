@@ -3617,7 +3617,7 @@
 			<ImprovementClass>IMPROVEMENTCLASS_FORT</ImprovementClass>
 			<Description>TXT_KEY_IMPROVEMENT_NODE_ANSCARCA_I</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_NODE_ANSCARCA_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_PYRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_FLESHTENDRIL</ArtDefineTag>
 			<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>
 			<iUpgradeTime>10</iUpgradeTime>
 			<ImprovementUpgrade>IMPROVEMENTCLASS_CASTLE</ImprovementUpgrade>
@@ -3693,7 +3693,7 @@
 			<ImprovementClass>IMPROVEMENTCLASS_CASTLE</ImprovementClass>
 			<Description>TXT_KEY_IMPROVEMENT_NODE_ANSCARCA_II</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_NODE_ANSCARCA_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_PYRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_FLESHTENDRIL</ArtDefineTag>
 			<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>
 			<iUpgradeTime>40</iUpgradeTime>
 			<ImprovementPillage>IMPROVEMENTCLASS_FORT</ImprovementPillage>
@@ -3774,7 +3774,7 @@
 			<ImprovementClass>IMPROVEMENTCLASS_CITADEL</ImprovementClass>
 			<Description>TXT_KEY_IMPROVEMENT_NODE_ANSCARCA_III</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_NODE_ANSCARCA_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_PYRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_FLESHTENDRIL</ArtDefineTag>
 			<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>
 			<iUpgradeTime>100</iUpgradeTime>
 			<ImprovementPillage>IMPROVEMENTCLASS_CASTLE</ImprovementPillage>
@@ -3855,7 +3855,7 @@
 			<ImprovementClass>IMPROVEMENTCLASS_GREATER_SPIRE_ANSCARCA</ImprovementClass>
 			<Description>TXT_KEY_IMPROVEMENT_NODE_ANSCARCA_IV</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_NODE_ANSCARCA_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_PYRE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_IMPROVEMENT_FLESHTENDRIL</ArtDefineTag>
 			<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>
 			<ImprovementPillage>IMPROVEMENTCLASS_CITADEL</ImprovementPillage>
 			<iDefenseModifier>-40</iDefenseModifier> <!-- Have to prevent enemy from reaching -->

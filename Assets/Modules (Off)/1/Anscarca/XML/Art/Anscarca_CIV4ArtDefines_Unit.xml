@@ -79,7 +79,7 @@
 		<UnitArtInfo>
 			<Type>ART_DEF_UNIT_OVERSEER_ANSCARCA</Type>
 			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaHeart.dds</Button>
-			<fScale>0.55</fScale>
+			<fScale>0.45</fScale>
 			<fInterfaceScale>0.45</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>

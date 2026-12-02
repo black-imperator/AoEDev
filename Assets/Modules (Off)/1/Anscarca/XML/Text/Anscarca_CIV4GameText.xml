@@ -727,11 +727,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_SPAWNING_ANSCARCA</Tag>
-		<English>Forming</English>
-		<French>Forming</French>
-		<German>Forming</German>
-		<Italian>Forming</Italian>
-		<Spanish>Forming</Spanish>
+		<English>Forming - Newborn</English>
+		<French>Forming - Newborn</French>
+		<German>Forming - Newborn</German>
+		<Italian>Forming - Newborn</Italian>
+		<Spanish>Forming - Newborn</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SPAWNING_ANSCARCA2</Tag>
+		<English>Forming - Fragile</English>
+		<French>Forming - Fragile</French>
+		<German>Forming - Fragile</German>
+		<Italian>Forming - Fragile</Italian>
+		<Spanish>Forming - Fragile</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SPAWNING_ANSCARCA3</Tag>
+		<English>Forming - Nearly whole</English>
+		<French>Forming - Nearly whole</French>
+		<German>Forming - Nearly whole</German>
+		<Italian>Forming - Nearly whole</Italian>
+		<Spanish>Forming - Nearly whole</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_FARM_ANSCARCA</Tag>
@@ -1922,6 +1938,30 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 		<Spanish>Primogenitor</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_FERAL_ANSCARCA</Tag>
+		<English>Feralborn</English>
+		<French>Feralborn</French>
+		<German>Feralborn</German>
+		<Italian>Feralborn</Italian>
+		<Spanish>Feralborn</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ALPHA_ANSCARCA</Tag>
+		<English>Alpha</English>
+		<French>Alpha</French>
+		<German>Alpha</German>
+		<Italian>Alpha</Italian>
+		<Spanish>Alpha</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_APEXEST_ANSCARCA</Tag>
+		<English>Apex</English>
+		<French>Apex</French>
+		<German>Apex</German>
+		<Italian>Apex</Italian>
+		<Spanish>Apex</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_HUNTER_ANSCARCA</Tag>
 		<English>Hunter</English>
 		<French>Hunter</French>
@@ -2333,6 +2373,62 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 		<German>Have the unit "offer" itself for the greater understanding of the collective.</German>
 		<Italian>Have the unit "offer" itself for the greater understanding of the collective.</Italian>
 		<Spanish>Have the unit "offer" itself for the greater understanding of the collective.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALIST_HEALER_ANSCARCA</Tag>
+		<English>Mind</English>
+		<French>Mind</French>
+		<German>Mind</German>
+		<Italian>Mind</Italian>
+		<Spanish>Mind</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALIST_HEALER_ANSCARCA_PEDIA</Tag>
+		<English>The Anscarca pool the figurative and literal greatest minds amongst them towards overcomming any obstacle. [NEWLINE][ICON_BULLET]Every Mind that is assigned in a city will increase the beakers of every other Mind in that city. The more you invest, the greater the result.</English>
+		<French>The Anscarca pool the figurative and literal greatest minds amongst them towards overcomming any obstacle. [NEWLINE][ICON_BULLET]Every Mind that is assigned in a city will increase the beakers of every other Mind in that city. The more you invest, the greater the result.</French>
+		<German>The Anscarca pool the figurative and literal greatest minds amongst them towards overcomming any obstacle. [NEWLINE][ICON_BULLET]Every Mind that is assigned in a city will increase the beakers of every other Mind in that city. The more you invest, the greater the result.</German>
+		<Italian>The Anscarca pool the figurative and literal greatest minds amongst them towards overcomming any obstacle. [NEWLINE][ICON_BULLET]Every Mind that is assigned in a city will increase the beakers of every other Mind in that city. The more you invest, the greater the result.</Italian>
+		<Spanish>The Anscarca pool the figurative and literal greatest minds amongst them towards overcomming any obstacle. [NEWLINE][ICON_BULLET]Every Mind that is assigned in a city will increase the beakers of every other Mind in that city. The more you invest, the greater the result.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALIST_CITIZEN_ANSCARCA</Tag>
+		<English>Hive</English>
+		<French>Hive</French>
+		<German>Hive</German>
+		<Italian>Hive</Italian>
+		<Spanish>Hive</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALIST_CITIZEN_ANSCARCA_PEDIA</Tag>
+		<English>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production for every Mind overseeing them.</English>
+		<French>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production for every Mind overseeing them.</French>
+		<German>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production for every Mind overseeing them.</German>
+		<Italian>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production for every Mind overseeing them.</Italian>
+		<Spanish>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production for every Mind overseeing them.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_OVERSEER_ANSCARCA</Tag>
+		<English>A</English>
+		<French>A</French>
+		<German>A</German>
+		<Italian>A</Italian>
+		<Spanish>A</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_</Tag>
+		<English>A</English>
+		<French>A</French>
+		<German>A</German>
+		<Italian>A</Italian>
+		<Spanish>A</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_</Tag>
+		<English>A</English>
+		<French>A</French>
+		<German>A</German>
+		<Italian>A</Italian>
+		<Spanish>A</Spanish>
 	</TEXT>
 	
 </Civ4GameText>
