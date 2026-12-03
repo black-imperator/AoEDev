@@ -214,6 +214,7 @@
 			<iAdvancedStartCostIncrease>50</iAdvancedStartCostIncrease>
 			<iMoves>2</iMoves>
 			<iAsset>0</iAsset>
+            <iAIWeight>20</iAIWeight>
 			<TerrainImpassables>
 				<TerrainImpassable>
 					<TerrainType>TERRAIN_OCEAN_DEEP</TerrainType>
@@ -526,7 +527,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_GUARDIAN_VINES</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_PLAGUE</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FreePromotions>
@@ -821,7 +822,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>3</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_DROWN</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_LURKER</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FreePromotions>
@@ -844,7 +845,7 @@
 			<iTier>1</iTier>
 			<iWeaponTierMax>3</iWeaponTierMax>
 		</UnitInfo>
-		<UnitInfo>        <!-- Overseer City -->
+		<UnitInfo>        <!-- Imprimature City -->
 			<Class>UNITCLASS_OVERSEER_ANSCARCA</Class>
 			<Type>UNIT_OVERSEER_ANSCARCA_CORE</Type>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
@@ -917,7 +918,7 @@
 				<Promotion>PROMOTION_DREAMER</Promotion>
 			</DenyPromotions>
 		</UnitInfo>
-		<UnitInfo>        <!-- Overseer Fort -->
+		<UnitInfo>        <!-- Imprimature Fort -->
 			<Class>UNITCLASS_FORT_COMMANDER</Class>
 			<Type>UNIT_OVERSEER_ANSCARCA</Type>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
@@ -1089,7 +1090,7 @@
 				<iRangedWaveSize>0</iRangedWaveSize>
 				<UnitMeshGroup>
 					<iRequired>2</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_ABOMINATION</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_FLESHWEAVER</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
 			<FreePromotions>
