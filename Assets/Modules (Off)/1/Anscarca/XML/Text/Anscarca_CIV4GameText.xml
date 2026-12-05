@@ -1,0 +1,2740 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Created with the FfH editor by Kael -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text - Units -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ANSCARCA_DESC</Tag>
+		<English>Anscarca</English>
+		<French>Anscarca</French>
+		<German>Anscarca</German>
+		<Italian>Anscarca</Italian>
+		<Spanish>Anscarca</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ANSCARCA_SHORT_DESC</Tag>
+		<English>Anscarca</English>
+		<French>Anscarca</French>
+		<German>Anscarca</German>
+		<Italian>Anscarca</Italian>
+		<Spanish>Anscarca</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ANSCARCA_ADJECTIVE</Tag>
+		<English>Anscarca</English>
+		<French>Anscarca:Anscarca:Anscarca:Anscarca</French>
+		<German>Anscarca:Anscarca:Anscarca</German>
+		<Italian>Anscarca</Italian>
+		<Spanish>Anscarca</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_ANSCARCA_NODE</Tag>
+		<English>Anscarca Node</English>
+		<French>Anscarca Node</French>
+		<German>Anscarca Node</German>
+		<Italian>Anscarca Node</Italian>
+		<Spanish>Anscarca Node</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_COMPOSTER</Tag>
+		<English>Mould Gardens</English>
+		<French>Mould Gardens</French>
+		<German>Mould Gardens</German>
+		<Italian>Mould Gardens</Italian>
+		<Spanish>Mould Gardens</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WINTER_PALACE_ANSCARCA</Tag>
+		<English>Nexus of Boundless Life</English>
+		<French>Nexus of Boundless Life</French>
+		<German>Nexus of Boundless Life</German>
+		<Italian>Nexus of Boundless Life</Italian>
+		<Spanish>Nexus of Boundless Life</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WINTER_PALACE_ANSCARCA</Tag>
+		<English>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life Even further.</English>
+		<French>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life Even further.</French>
+		<German>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life Even further.</German>
+		<Italian>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life Even further.</Italian>
+		<Spanish>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life Even further.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FORBIDDEN_PALACE_ANSCARCA</Tag>
+		<English>Vortex of Unified Life</English>
+		<French>Vortex of Unified Life</French>
+		<German>Vortex of Unified Life</German>
+		<Italian>Vortex of Unified Life</Italian>
+		<Spanish>Vortex of Unified Life</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FORBIDDEN_PALACE_ANSCARCA</Tag>
+		<English>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life itself.</English>
+		<French>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life itself.</French>
+		<German>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life itself.</German>
+		<Italian>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life itself.</Italian>
+		<Spanish>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life itself.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BAZAAR_OF_MAMMON_ANSCARCA</Tag>
+		<English>The Great Stomach</English>
+		<French>The Great Stomach</French>
+		<German>The Great Stomach</German>
+		<Italian>The Great Stomach</Italian>
+		<Spanish>The Great Stomach</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_COMPOSTER_PEDIA</Tag>
+		<English>Where most would look to turn wheat and grains into foods and spirits, the Anscarca instead see them as a cultivator for one of the life forms most closely connected to life: Mould.
+
+Vast, damp chambers are filled to the brim with these foodstuffs and cultivated into the sickly scent of a room blooming with spores and fungi, which are then harvested as a surprisingly efficient source of life.</English>
+		<French>Where most would look to turn wheat and grains into foods and spirits, the Anscarca instead see them as a cultivator for one of the life forms most closely connected to life: Mould.
+
+Vast, damp chambers are filled to the brim with these foodstuffs and cultivated into the sickly scent of a room blooming with spores and fungi, which are then harvested as a surprisingly efficient source of life.</French>
+		<German>Where most would look to turn wheat and grains into foods and spirits, the Anscarca instead see them as a cultivator for one of the life forms most closely connected to life: Mould.
+
+Vast, damp chambers are filled to the brim with these foodstuffs and cultivated into the sickly scent of a room blooming with spores and fungi, which are then harvested as a surprisingly efficient source of life.</German>
+		<Italian>Where most would look to turn wheat and grains into foods and spirits, the Anscarca instead see them as a cultivator for one of the life forms most closely connected to life: Mould.
+
+Vast, damp chambers are filled to the brim with these foodstuffs and cultivated into the sickly scent of a room blooming with spores and fungi, which are then harvested as a surprisingly efficient source of life.</Italian>
+		<Spanish>Where most would look to turn wheat and grains into foods and spirits, the Anscarca instead see them as a cultivator for one of the life forms most closely connected to life: Mould.
+
+Vast, damp chambers are filled to the brim with these foodstuffs and cultivated into the sickly scent of a room blooming with spores and fungi, which are then harvested as a surprisingly efficient source of life.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FOOD_INSPECTOR</Tag>
+		<English>Mass Harvesters</English>
+		<French>Mass Harvesters</French>
+		<German>Mass Harvesters</German>
+		<Italian>Mass Harvesters</Italian>
+		<Spanish>Mass Harvesters</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FOOD_INSPECTOR_PEDIA</Tag>
+		<English>The hive recyles first, and asks questions never.</English>
+		<French>The hive recyles first, and asks questions never.</French>
+		<German>The hive recyles first, and asks questions never.</German>
+		<Italian>The hive recyles first, and asks questions never.</Italian>
+		<Spanish>The hive recyles first, and asks questions never.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WHISPER</Tag>
+		<English>Whisper</English>
+		<French>Whisper</French>
+		<German>Whisper</German>
+		<Italian>Whisper</Italian>
+		<Spanish>Whisper</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WHISPER_PEDIA</Tag>
+		<English>The restless soul of the mage who birthed the Hivemind stll wanders Erebus, whispering calls to join the eternal fellowship. While faint, these whispers continue to grow in power as Anscarca spreads.</English>
+		<French>The restless soul of the mage who birthed the Hivemind stll wanders Erebus, whispering calls to join the eternal fellowship. While faint, these whispers continue to grow in power as Anscarca spreads.</French>
+		<German>The restless soul of the mage who birthed the Hivemind stll wanders Erebus, whispering calls to join the eternal fellowship. While faint, these whispers continue to grow in power as Anscarca spreads.</German>
+		<Italian>The restless soul of the mage who birthed the Hivemind stll wanders Erebus, whispering calls to join the eternal fellowship. While faint, these whispers continue to grow in power as Anscarca spreads.</Italian>
+		<Spanish>The restless soul of the mage who birthed the Hivemind stll wanders Erebus, whispering calls to join the eternal fellowship. While faint, these whispers continue to grow in power as Anscarca spreads.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WHISPER_STRATEGY</Tag>
+		<English>Starting with invisible, flying, and immortal, Whisper is the perfect unit for scouting and exploring those dangerous lairs.</English>
+		<French>Starting with invisible, flying, and immortal, Whisper is the perfect unit for scouting and exploring those dangerous lairs.</French>
+		<German>Starting with invisible, flying, and immortal, Whisper is the perfect unit for scouting and exploring those dangerous lairs.</German>
+		<Italian>Starting with invisible, flying, and immortal, Whisper is the perfect unit for scouting and exploring those dangerous lairs.</Italian>
+		<Spanish>Starting with invisible, flying, and immortal, Whisper is the perfect unit for scouting and exploring those dangerous lairs.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_HIVEMIND</Tag>
+		<English>Hivemind</English>
+		<French>Hivemind</French>
+		<German>Hivemind</German>
+		<Italian>Hivemind</Italian>
+		<Spanish>Hivemind</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_HIVEMIND_STRATEGY</Tag>
+		<English>TEXT_MUST_BE_WRITTEN</English>
+		<French>TEXT_MUST_BE_WRITTEN</French>
+		<German>TEXT_MUST_BE_WRITTEN</German>
+		<Italian>TEXT_MUST_BE_WRITTEN</Italian>
+		<Spanish>TEXT_MUST_BE_WRITTEN</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SWARMLINGS</Tag>
+		<English>Swarmers</English>
+		<French>Swarmers</French>
+		<German>Swarmers</German>
+		<Italian>Swarmers</Italian>
+		<Spanish>Swarmers</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SWARMLINGS_PEDIA</Tag>
+		<English>Quick and disposable, these creatures are sent out to scout, harrass, and bring back resources to the evergrowing Anscarca.</English>
+		<French>Quick and disposable, these creatures are sent out to scout, harrass, and bring back resources to the evergrowing Anscarca.</French>
+		<German>Quick and disposable, these creatures are sent out to scout, harrass, and bring back resources to the evergrowing Anscarca.</German>
+		<Italian>Quick and disposable, these creatures are sent out to scout, harrass, and bring back resources to the evergrowing Anscarca.</Italian>
+		<Spanish>Quick and disposable, these creatures are sent out to scout, harrass, and bring back resources to the evergrowing Anscarca.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_STRENGTHENING_ANSCARCA</Tag>
+		<English>Strengthening</English>
+		<French>Strengthening</French>
+		<German>Strengthening</German>
+		<Italian>Strengthening</Italian>
+		<Spanish>Strengthening</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CIV_ANSCARCA</Tag>
+		<English>Living Structures</English>
+		<French>Living Structures</French>
+		<German>Living Structures</German>
+		<Italian>Living Structures</Italian>
+		<Spanish>Living Structures</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CIV_ANSCARCA_PEDIA</Tag>
+		<English>The Anscarca build their realm from the remains of those whose mortal shell is no longer required now that they live within the hive mind.
+
+[ICON_BULLET]When the Anscarca begin construction of a building or wonder, growth will halt. 
+Plan around this by allowing new cities to produce units for a while as they establish their population.</English>
+		<French>The Anscarca build their realm from the remains of those whose mortal shell is no longer required now that they live within the hive mind.
+
+[ICON_BULLET]When the Anscarca begin construction of a building or wonder, growth will halt. 
+Plan around this by allowing new cities to produce units for a while as they establish their population.</French>
+		<German>The Anscarca build their realm from the remains of those whose mortal shell is no longer required now that they live within the hive mind.
+
+[ICON_BULLET]When the Anscarca begin construction of a building or wonder, growth will halt. 
+Plan around this by allowing new cities to produce units for a while as they establish their population.</German>
+		<Italian>The Anscarca build their realm from the remains of those whose mortal shell is no longer required now that they live within the hive mind.
+
+[ICON_BULLET]When the Anscarca begin construction of a building or wonder, growth will halt. 
+Plan around this by allowing new cities to produce units for a while as they establish their population.</Italian>
+		<Spanish>The Anscarca build their realm from the remains of those whose mortal shell is no longer required now that they live within the hive mind.
+
+[ICON_BULLET]When the Anscarca begin construction of a building or wonder, growth will halt. 
+Plan around this by allowing new cities to produce units for a while as they establish their population.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CIV_ANSCARCA_SHORT</Tag>
+		<English>LvngStruct</English>
+		<French>LvngStruct</French>
+		<German>LvngStruct</German>
+		<Italian>LvngStruct</Italian>
+		<Spanish>LvngStruct</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_INFESTATION</Tag>
+		<English>Infestation</English>
+		<French>Infestation</French>
+		<German>Infestation</German>
+		<Italian>Infestation</Italian>
+		<Spanish>Infestation</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_INFESTATION_SHORT</Tag>
+		<English>INF</English>
+		<French>INF</French>
+		<German>INF</German>
+		<Italian>INF</Italian>
+		<Spanish>INF</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_DOOMSDAY</Tag>
+		<English>Doomsday</English>
+		<French>Doomsday</French>
+		<German>Doomsday</German>
+		<Italian>Doomsday</Italian>
+		<Spanish>Doomsday</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_DOOMSDAY_SHORT</Tag>
+		<English>DOOM</English>
+		<French>DOOM</French>
+		<German>DOOM</German>
+		<Italian>DOOM</Italian>
+		<Spanish>DOOM</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_PANDEMIC</Tag>
+		<English>Pandemic</English>
+		<French>Pandemic</French>
+		<German>Pandemic</German>
+		<Italian>Pandemic</Italian>
+		<Spanish>Pandemic</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_PANDEMIC_SHORT</Tag>
+		<English>PAN</English>
+		<French>PAN</French>
+		<German>PAN</German>
+		<Italian>PAN</Italian>
+		<Spanish>PAN</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ANSCARCA1</Tag>
+		<English>Unification</English>
+		<French>Unification</French>
+		<German>Unification</German>
+		<Italian>Unification</Italian>
+		<Spanish>Unification</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ANSCARCA2</Tag>
+		<English>Survival</English>
+		<French>Survival</French>
+		<German>Survival</German>
+		<Italian>Survival</Italian>
+		<Spanish>Survival</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ANSCARCA3</Tag>
+		<English>Abundance</English>
+		<French>Abundance</French>
+		<German>Abundance</German>
+		<Italian>Abundance</Italian>
+		<Spanish>Abundance</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ANSCARCA4</Tag>
+		<English>Boundless Growth</English>
+		<French>Boundless Growth</French>
+		<German>Boundless Growth</German>
+		<Italian>Boundless Growth</Italian>
+		<Spanish>Boundless Growth</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ANSCARCA5</Tag>
+		<English>Gorged on Life</English>
+		<French>Gorged on Life</French>
+		<German>Gorged on Life</German>
+		<Italian>Gorged on Life</Italian>
+		<Spanish>Gorged on Life</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_LURKER</Tag>
+		<English>Lurker</English>
+		<French>Lurker</French>
+		<German>Lurker</German>
+		<Italian>Lurker</Italian>
+		<Spanish>Lurker</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_LURKER_PEDIA</Tag>
+		<English>Unlike their smaller brethren, most of these creatures lurk in the homeland, building, preparing, and hunting any prey foolish enough to enter their sight.</English>
+		<French>Unlike their smaller brethren, most of these creatures lurk in the homeland, building, preparing, and hunting any prey foolish enough to enter their sight.</French>
+		<German>Unlike their smaller brethren, most of these creatures lurk in the homeland, building, preparing, and hunting any prey foolish enough to enter their sight.</German>
+		<Italian>Unlike their smaller brethren, most of these creatures lurk in the homeland, building, preparing, and hunting any prey foolish enough to enter their sight.</Italian>
+		<Spanish>Unlike their smaller brethren, most of these creatures lurk in the homeland, building, preparing, and hunting any prey foolish enough to enter their sight.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_LURKER_STRATEGY</Tag>
+		<English>These units are randomly spawned from cities with an increased chance as the city grows bigger. They are stronger in the homeland gaining [LINK=PROMOTION_LURKER_ANSCARCA]Lurker[\LINK]. These also gain additional strength with every 20 city population.</English>
+		<French>These units are randomly spawned from cities with an increased chance as the city grows bigger. They are stronger in the homeland gaining [LINK=PROMOTION_LURKER_ANSCARCA]Lurker[\LINK]. These also gain additional strength with every 20 city population.</French>
+		<German>These units are randomly spawned from cities with an increased chance as the city grows bigger. They are stronger in the homeland gaining [LINK=PROMOTION_LURKER_ANSCARCA]Lurker[\LINK]. These also gain additional strength with every 20 city population.</German>
+		<Italian>These units are randomly spawned from cities with an increased chance as the city grows bigger. They are stronger in the homeland gaining [LINK=PROMOTION_LURKER_ANSCARCA]Lurker[\LINK]. These also gain additional strength with every 20 city population.</Italian>
+		<Spanish>These units are randomly spawned from cities with an increased chance as the city grows bigger. They are stronger in the homeland gaining [LINK=PROMOTION_LURKER_ANSCARCA]Lurker[\LINK]. These also gain additional strength with every 20 city population.</Spanish>
+	</TEXT>
+	
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PLAGUE</Tag>
+		<English>Plague</English>
+		<French>Plague</French>
+		<German>Plague</German>
+		<Italian>Plague</Italian>
+		<Spanish>Plague</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PLAGUE_ANSCARCA_PEDIA</Tag>
+		<English>Fevers are a colony of astoundingly tiny Anscarca lifeforms, which have been created to travel as a cloud through enemy defences undetected.
+
+Responding well to urgent emotional signals, the hive will choose to assign a newly unified individual as the surrogate for this swarm, allowing its disembodied "ghost" to be driven by the former desires that cling to it like cobwebs.
+
+The surrogate will often be compelled by things such as familiar places, memories, and people they used to have love for, and direct their colony to take them there.
+
+What follows is a predictable tragedy as the surrogate brings a swarm of disease with them to the things that mattered most to them, leading to the reunification of all they hold dear.
+
+The process is done to accelerate the unification of the surrogate, and to instigate new outbreaks deep in foreign territory.
+
+When a surrogate finds joy in seeing their former lives engulfed by the Anscarca, they become what is called a 'Plague'.</English>
+		<French>Fevers are a colony of astoundingly tiny Anscarca lifeforms, which have been created to travel as a cloud through enemy defences undetected.
+
+Responding well to urgent emotional signals, the hive will choose to assign a newly unified individual as the surrogate for this swarm, allowing its disembodied "ghost" to be driven by the former desires that cling to it like cobwebs.
+
+The surrogate will often be compelled by things such as familiar places, memories, and people they used to have love for, and direct their colony to take them there.
+
+What follows is a predictable tragedy as the surrogate brings a swarm of disease with them to the things that mattered most to them, leading to the reunification of all they hold dear.
+
+The process is done to accelerate the unification of the surrogate, and to instigate new outbreaks deep in foreign territory.
+
+When a surrogate finds joy in seeing their former lives engulfed by the Anscarca, they become what is called a 'Plague'.</French>
+		<German>Fevers are a colony of astoundingly tiny Anscarca lifeforms, which have been created to travel as a cloud through enemy defences undetected.
+
+Responding well to urgent emotional signals, the hive will choose to assign a newly unified individual as the surrogate for this swarm, allowing its disembodied "ghost" to be driven by the former desires that cling to it like cobwebs.
+
+The surrogate will often be compelled by things such as familiar places, memories, and people they used to have love for, and direct their colony to take them there.
+
+What follows is a predictable tragedy as the surrogate brings a swarm of disease with them to the things that mattered most to them, leading to the reunification of all they hold dear.
+
+The process is done to accelerate the unification of the surrogate, and to instigate new outbreaks deep in foreign territory.
+
+When a surrogate finds joy in seeing their former lives engulfed by the Anscarca, they become what is called a 'Plague'.</German>
+		<Italian>Fevers are a colony of astoundingly tiny Anscarca lifeforms, which have been created to travel as a cloud through enemy defences undetected.
+
+Responding well to urgent emotional signals, the hive will choose to assign a newly unified individual as the surrogate for this swarm, allowing its disembodied "ghost" to be driven by the former desires that cling to it like cobwebs.
+
+The surrogate will often be compelled by things such as familiar places, memories, and people they used to have love for, and direct their colony to take them there.
+
+What follows is a predictable tragedy as the surrogate brings a swarm of disease with them to the things that mattered most to them, leading to the reunification of all they hold dear.
+
+The process is done to accelerate the unification of the surrogate, and to instigate new outbreaks deep in foreign territory.
+
+When a surrogate finds joy in seeing their former lives engulfed by the Anscarca, they become what is called a 'Plague'.</Italian>
+		<Spanish>Fevers are a colony of astoundingly tiny Anscarca lifeforms, which have been created to travel as a cloud through enemy defences undetected.
+
+Responding well to urgent emotional signals, the hive will choose to assign a newly unified individual as the surrogate for this swarm, allowing its disembodied "ghost" to be driven by the former desires that cling to it like cobwebs.
+
+The surrogate will often be compelled by things such as familiar places, memories, and people they used to have love for, and direct their colony to take them there.
+
+What follows is a predictable tragedy as the surrogate brings a swarm of disease with them to the things that mattered most to them, leading to the reunification of all they hold dear.
+
+The process is done to accelerate the unification of the surrogate, and to instigate new outbreaks deep in foreign territory.
+
+When a surrogate finds joy in seeing their former lives engulfed by the Anscarca, they become what is called a 'Plague'.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FEVER</Tag>
+		<English>Fever</English>
+		<French>Fever</French>
+		<German>Fever</German>
+		<Italian>Fever</Italian>
+		<Spanish>Fever</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MONSTROSITY_ANSCARCA</Tag>
+		<English>Monstrosity</English>
+		<French>Monstrosity</French>
+		<German>Monstrosity</German>
+		<Italian>Monstrosity</Italian>
+		<Spanish>Monstrosity</Spanish>
+	</TEXT>
+    <TEXT>
+		<Tag>TXT_KEY_UNIT_DOOM_HERALD_ANSCARCA</Tag>
+		<English>Fleshweaver</English>
+		<French>Fleshweaver</French>
+		<German>Fleshweaver</German>
+		<Italian>Fleshweaver</Italian>
+		<Spanish>Fleshweaver</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MONSTROSITY_ANSCARCA_PEDIA</Tag>
+		<English>Monstrosities are the Hivemind's response to any barrier or predator that pose a threat to the collective. These creatures tower above the walls as their meaty, bulbous forms crash down from above. </English>
+		<French>Monstrosities are the Hivemind's response to any barrier or predator that pose a threat to the collective. These creatures tower above the walls as their meaty, bulbous forms crash down from above. </French>
+		<German>Monstrosities are the Hivemind's response to any barrier or predator that pose a threat to the collective. These creatures tower above the walls as their meaty, bulbous forms crash down from above. </German>
+		<Italian>Monstrosities are the Hivemind's response to any barrier or predator that pose a threat to the collective. These creatures tower above the walls as their meaty, bulbous forms crash down from above. </Italian>
+		<Spanish>Monstrosities are the Hivemind's response to any barrier or predator that pose a threat to the collective. These creatures tower above the walls as their meaty, bulbous forms crash down from above. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MONSTROSITY_ANSCARCA_STRATEGY</Tag>
+		<English>The cost of these units are high, reducing city population and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</English>
+		<French>The cost of these units are high, reducing city population and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</French>
+		<German>The cost of these units are high, reducing city population and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</German>
+		<Italian>The cost of these units are high, reducing city population and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</Italian>
+		<Spanish>The cost of these units are high, reducing city population and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</Spanish>
+	</TEXT>
+    <TEXT>
+		<Tag>TXT_KEY_UNIT_DOOM_HERALD_ANSCARCA_PEDIA</Tag>
+		<English>The Fleshweavers are able to control magic by harnassing the affinitys of the Countless victims of the unification.</English>
+		<French>The Fleshweavers are able to control magic by harnassing the affinitys of the Countless victims of the unification.</French>
+		<German>The Fleshweavers are able to control magic by harnassing the affinitys of the Countless victims of the unification.</German>
+		<Italian>The Fleshweavers are able to control magic by harnassing the affinitys of the Countless victims of the unification.</Italian>
+		<Spanish>The Fleshweavers are able to control magic by harnassing the affinitys of the Countless victims of the unification.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_DOOM_HERALD_ANSCARCA_STRATEGY</Tag>
+		<English>These have access to the full range of magic (except lichdom), twincast, and Death on the Wind promos. They start off very weak but with some life nodes, they can become powerful killers in their own right.</English>
+		<French>These have access to the full range of magic (except lichdom), twincast, and Death on the Wind promos. They start off very weak but with some life nodes, they can become powerful killers in their own right.</French>
+		<German>These have access to the full range of magic (except lichdom), twincast, and Death on the Wind promos. They start off very weak but with some life nodes, they can become powerful killers in their own right.</German>
+		<Italian>These have access to the full range of magic (except lichdom), twincast, and Death on the Wind promos. They start off very weak but with some life nodes, they can become powerful killers in their own right.</Italian>
+		<Spanish>These have access to the full range of magic (except lichdom), twincast, and Death on the Wind promos. They start off very weak but with some life nodes, they can become powerful killers in their own right.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_OVERSEER_ANSCARCA_CORE</Tag>
+		<English>Imprimatur</English>
+		<French>Imprimatur</French>
+		<German>Imprimatur</German>
+		<Italian>Imprimatur</Italian>
+		<Spanish>Imprimatur</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_OVERSEER_ANSCARCA</Tag>
+		<English>Imprimatur Tendril</English>
+		<French>Imprimatur Tendril</French>
+		<German>Imprimatur Tendril</German>
+		<Italian>Imprimatur Tendril</Italian>
+		<Spanish>Imprimatur Tendril</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_OVERSEER_ANSCARCA_PEDIA</Tag>
+		<English>As the Anscarca expands, new connections and minds are formed to locally control the growth and harvesting of the area. These organism closely controls the surrounding lurkers while sending off parts to further exploit the surrounding resources.</English>
+		<French>As the Anscarca expands, new connections and minds are formed to locally control the growth and harvesting of the area. These organism closely controls the surrounding lurkers while sending off parts to further exploit the surrounding resources.</French>
+		<German>As the Anscarca expands, new connections and minds are formed to locally control the growth and harvesting of the area. These organism closely controls the surrounding lurkers while sending off parts to further exploit the surrounding resources.</German>
+		<Italian>As the Anscarca expands, new connections and minds are formed to locally control the growth and harvesting of the area. These organism closely controls the surrounding lurkers while sending off parts to further exploit the surrounding resources.</Italian>
+		<Spanish>As the Anscarca expands, new connections and minds are formed to locally control the growth and harvesting of the area. These organism closely controls the surrounding lurkers while sending off parts to further exploit the surrounding resources.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_OVERSEER_ANSCARCA_STRATEGY</Tag>
+		<English>These units are core to any city, without an Imprimatur, the city will collapse. The city Imprimatur will directly scale in strength with the city population and gain a range attack at population 10. Any secondary city Imprimaturs or ones guarding locations outside will instead scale off the total population of the Anscarca and lose strength based off the number of secondary Imprimaturs. As an attacker, make sure to elimine any improvements and strarve the city of food to reduce their strength.</English>
+		<French>These units are core to any city, without an Imprimatur, the city will collapse. The city Imprimatur will directly scale in strength with the city population and gain a range attack at population 10. Any secondary city Imprimaturs or ones guarding locations outside will instead scale off the total population of the Anscarca and lose strength based off the number of secondary Imprimaturs. As an attacker, make sure to elimine any improvements and strarve the city of food to reduce their strength.</French>
+		<German>These units are core to any city, without an Imprimatur, the city will collapse. The city Imprimatur will directly scale in strength with the city population and gain a range attack at population 10. Any secondary city Imprimaturs or ones guarding locations outside will instead scale off the total population of the Anscarca and lose strength based off the number of secondary Imprimaturs. As an attacker, make sure to elimine any improvements and strarve the city of food to reduce their strength.</German>
+		<Italian>These units are core to any city, without an Imprimatur, the city will collapse. The city Imprimatur will directly scale in strength with the city population and gain a range attack at population 10. Any secondary city Imprimaturs or ones guarding locations outside will instead scale off the total population of the Anscarca and lose strength based off the number of secondary Imprimaturs. As an attacker, make sure to elimine any improvements and strarve the city of food to reduce their strength.</Italian>
+		<Spanish>These units are core to any city, without an Imprimatur, the city will collapse. The city Imprimatur will directly scale in strength with the city population and gain a range attack at population 10. Any secondary city Imprimaturs or ones guarding locations outside will instead scale off the total population of the Anscarca and lose strength based off the number of secondary Imprimaturs. As an attacker, make sure to elimine any improvements and strarve the city of food to reduce their strength.</Spanish>
+	</TEXT>
+	
+	
+	
+	
+	
+	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TARGET_SPEC_SIEGE</Tag>
+		<English>Target Spec - Siege</English>
+		<French>Target Spec - Siege</French>
+		<German>Target Spec - Siege</German>
+		<Italian>Target Spec - Siege</Italian>
+		<Spanish>Target Spec - Siege</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TARGET_SPEC_DISCIPLE</Tag>
+		<English>Target Spec - Disciple</English>
+		<French>Target Spec - Disciple</French>
+		<German>Target Spec - Disciple</German>
+		<Italian>Target Spec - Disciple</Italian>
+		<Spanish>Target Spec - Disciple</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TARGET_SPEC_ADEPT</Tag>
+		<English>Target Spec - Adept</English>
+		<French>Target Spec - Adept</French>
+		<German>Target Spec - Adept</German>
+		<Italian>Target Spec - Adept</Italian>
+		<Spanish>Target Spec - Adept</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TARGET_SPEC_COMMANDER</Tag>
+		<English>Target Spec - Commander</English>
+		<French>Target Spec - Commander</French>
+		<German>Target Spec - Commander</German>
+		<Italian>Target Spec - Commander</Italian>
+		<Spanish>Target Spec - Commander</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TARGET_SPEC_NONE</Tag>
+		<English>Target Spec - None</English>
+		<French>Target Spec - None</French>
+		<German>Target Spec - None</German>
+		<Italian>Target Spec - None</Italian>
+		<Spanish>Target Spec - None</Spanish>
+	</TEXT>
+	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DISEASE_ANSCARCA</Tag>
+		<English>Anscarca Infection I</English>
+		<French>Anscarca Infection I</French>
+		<German>Anscarca Infection I</German>
+		<Italian>Anscarca Infection I</Italian>
+		<Spanish>Anscarca Infection I</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DISEASE_ANSCARCA_2</Tag>
+		<English>Anscarca Infection II</English>
+		<French>Anscarca Infection II</French>
+		<German>Anscarca Infection II</German>
+		<Italian>Anscarca Infection II</Italian>
+		<Spanish>Anscarca Infection II</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DISEASE_ANSCARCA_3</Tag>
+		<English>Anscarca Infection III</English>
+		<French>Anscarca Infection III</French>
+		<German>Anscarca Infection III</German>
+		<Italian>Anscarca Infection III</Italian>
+		<Spanish>Anscarca Infection III</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DISEASE_ANSCARCA_4</Tag>
+		<English>Anscarca Infection IV</English>
+		<French>Anscarca Infection IV</French>
+		<German>Anscarca Infection IV</German>
+		<Italian>Anscarca Infection IV</Italian>
+		<Spanish>Anscarca Infection IV</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DISEASE_ANSCARCA_5</Tag>
+		<English>Anscarca Infection V</English>
+		<French>Anscarca Infection V</French>
+		<German>Anscarca Infection V</German>
+		<Italian>Anscarca Infection V</Italian>
+		<Spanish>Anscarca Infection V</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SOUL_FEVER_ANSCARCA</Tag>
+		<English>Anscarca Fever</English>
+		<French>Anscarca Fever</French>
+		<German>Anscarca Fever</German>
+		<Italian>Anscarca Fever</Italian>
+		<Spanish>Anscarca Fever</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SOUL_BURN_ANSCARCA</Tag>
+		<English>Fleshy Growths</English>
+		<French>Fleshy Growths</French>
+		<German>Fleshy Growths</German>
+		<Italian>Fleshy Growths</Italian>
+		<Spanish>Fleshy Growths</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SOUL_CORRUPTION_ANSCARCA</Tag>
+		<English>Rebellion of the Flesh</English>
+		<French>Rebellion of the Flesh</French>
+		<German>Rebellion of the Flesh</German>
+		<Italian>Rebellion of the Flesh</Italian>
+		<Spanish>Rebellion of the Flesh</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_INFESTATION_HELP</Tag>
+		<English>[NEWLINE][ICON_BULLET]Get an additional settler on creation of capital.[NEWLINE][ICON_BULLET]Each level of this trait strongly increases Lurker spawn rate.</English>
+		<French>[NEWLINE][ICON_BULLET]Get an additional settler on creation of capital.[NEWLINE][ICON_BULLET]Each level of this trait strongly increases Lurker spawn rate.</French>
+		<German>[NEWLINE][ICON_BULLET]Get an additional settler on creation of capital.[NEWLINE][ICON_BULLET]Each level of this trait strongly increases Lurker spawn rate.</German>
+		<Italian>[NEWLINE][ICON_BULLET]Get an additional settler on creation of capital.[NEWLINE][ICON_BULLET]Each level of this trait strongly increases Lurker spawn rate.</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Get an additional settler on creation of capital.[NEWLINE][ICON_BULLET]Each level of this trait strongly increases Lurker spawn rate.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_DOOMSDAY_HELP</Tag>
+		<English>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Flesh optimization Ritual by 4/16/64 per trait level.</English>
+		<French>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Flesh optimization Ritual by 4/16/64 per trait level.</French>
+		<German>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Flesh optimization Ritual by 4/16/64 per trait level.</German>
+		<Italian>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Flesh optimization Ritual by 4/16/64 per trait level.</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Flesh optimization Ritual by 4/16/64 per trait level.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_CALAMITY_GRADE_ANSCARCA</Tag>
+		<English>Gorged on Life</English>
+		<French>Gorged on Life</French>
+		<German>Gorged on Life</German>
+		<Italian>Gorged on Life</Italian>
+		<Spanish>Gorged on Life</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ENDLESS_COLLERAL</Tag>
+		<English>Endless Colleral</English>
+		<French>Endless Colleral</French>
+		<German>Endless Colleral</German>
+		<Italian>Endless Colleral</Italian>
+		<Spanish>Endless Colleral</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ENDLESS_SPEED</Tag>
+		<English>Endless Speed</English>
+		<French>Endless Speed</French>
+		<German>Endless Speed</German>
+		<Italian>Endless Speed</Italian>
+		<Spanish>Endless Speed</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ENDLESS_OFFENSE</Tag>
+		<English>Endless Offense</English>
+		<French>Endless Offense</French>
+		<German>Endless Offense</German>
+		<Italian>Endless Offense</Italian>
+		<Spanish>Endless Offense</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ENDLESS_DEFENSE</Tag>
+		<English>Endless Defense</English>
+		<French>Endless Defense</French>
+		<German>Endless Defense</German>
+		<Italian>Endless Defense</Italian>
+		<Spanish>Endless Defense</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ENDLESS_PROJECTILES</Tag>
+		<English>Endless Projectiles</English>
+		<French>Endless Projectiles</French>
+		<German>Endless Projectiles</German>
+		<Italian>Endless Projectiles</Italian>
+		<Spanish>Endless Projectiles</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_FLESH_ARTILLERY_ANSCARCA</Tag>
+		<English>Flesh Artillery</English>
+		<French>Flesh Artillery</French>
+		<German>Flesh Artillery</German>
+		<Italian>Flesh Artillery</Italian>
+		<Spanish>Flesh Artillery</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_FLESH_ARTILLERY_DAMAGE_ANSCARCA</Tag>
+		<English>Flesh Artillery Damage</English>
+		<French>Flesh Artillery Damage</French>
+		<German>Flesh Artillery Damage</German>
+		<Italian>Flesh Artillery Damage</Italian>
+		<Spanish>Flesh Artillery Damage</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_FLESH_ARTILLERY_RANGE_ANSCARCA</Tag>
+		<English>Flesh Artillery Range</English>
+		<French>Flesh Artillery Range</French>
+		<German>Flesh Artillery Range</German>
+		<Italian>Flesh Artillery Range</Italian>
+		<Spanish>Flesh Artillery Range</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SIEGE_MODE_ANSCARCA</Tag>
+		<English>Siege Mode</English>
+		<French>Siege Mode</French>
+		<German>Siege Mode</German>
+		<Italian>Siege Mode</Italian>
+		<Spanish>Siege Mode</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SIEGE_DAMAGE_ANSCARCA</Tag>
+		<English>Siege Mode Damage</English>
+		<French>Siege Mode Damage</French>
+		<German>Siege Mode Damage</German>
+		<Italian>Siege Mode Damage</Italian>
+		<Spanish>Siege Mode Damage</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SIEGE_RANGE_ANSCARCA</Tag>
+		<English>Siege Mode Range</English>
+		<French>Siege Mode Range</French>
+		<German>Siege Mode Range</German>
+		<Italian>Siege Mode Range</Italian>
+		<Spanish>Siege Mode Range</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PROJECTILES_ANSCARCA</Tag>
+		<English>Stinger Volley I</English>
+		<French>Stinger Volley I</French>
+		<German>Stinger Volley I</German>
+		<Italian>Stinger Volley I</Italian>
+		<Spanish>Stinger Volley I</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PROJECTILES_ANSCARCA_2</Tag>
+		<English>Stinger Volley II</English>
+		<French>Stinger Volley II</French>
+		<German>Stinger Volley II</German>
+		<Italian>Stinger Volley II</Italian>
+		<Spanish>Stinger Volley II</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PROJECTILES_ANSCARCA_3</Tag>
+		<English>Stinger Volley III</English>
+		<French>Stinger Volley III</French>
+		<German>Stinger Volley III</German>
+		<Italian>Stinger Volley III</Italian>
+		<Spanish>Stinger Volley III</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PROJECTILES_ANSCARCA_4</Tag>
+		<English>Stinger Volley IV</English>
+		<French>Stinger Volley IV</French>
+		<German>Stinger Volley IV</German>
+		<Italian>Stinger Volley IV</Italian>
+		<Spanish>Stinger Volley IV</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_COLLATERAL_ANSCARCA</Tag>
+		<English>Collateral I</English>
+		<French>Collateral I</French>
+		<German>Collateral I</German>
+		<Italian>Collateral I</Italian>
+		<Spanish>Collateral I</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_COLLATERAL_ANSCARCA_2</Tag>
+		<English>Collateral II</English>
+		<French>Collateral II</French>
+		<German>Collateral II</German>
+		<Italian>Collateral II</Italian>
+		<Spanish>Collateral II</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FOODEXCHANGER</Tag>
+		<English>Flesh Reabsorbtion</English>
+		<French>Flesh Reabsorbtion</French>
+		<German>Flesh Reabsorbtion</German>
+		<Italian>Flesh Reabsorbtion</Italian>
+		<Spanish>Flesh Reabsorbtion</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_BREEDING_ANSCARCA</Tag>
+		<English>Maturing</English>
+		<French>Maturing</French>
+		<German>Maturing</German>
+		<Italian>Maturing</Italian>
+		<Spanish>Maturing</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_DISEASE_BREEDER</Tag>
+		<English>Infection Chambers</English>
+		<French>Infection Chambers</French>
+		<German>Infection Chambers</German>
+		<Italian>Infection Chambers</Italian>
+		<Spanish>Infection Chambers</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_DISEASE_LAB</Tag>
+		<English>Pools of Disease</English>
+		<French>Pools of Disease</French>
+		<German>Pools of Disease</German>
+		<Italian>Pools of Disease</Italian>
+		<Spanish>Pools of Disease</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GROWTH_ANSCARCA</Tag>
+		<English>Growth</English>
+		<French>Growth</French>
+		<German>Growth</German>
+		<Italian>Growth</Italian>
+		<Spanish>Growth</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DIASTER_ANSCARCA</Tag>
+		<English>Death on the Wind</English>
+		<French>Death on the Wind</French>
+		<German>Death on the Wind</German>
+		<Italian>Death on the Wind</Italian>
+		<Spanish>Death on the Wind</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_LEASH_0_ANSCARCA</Tag>
+		<English>Imprimatur Dominion</English>
+		<French>Imprimatur Dominion</French>
+		<German>Imprimatur Dominion</German>
+		<Italian>Imprimatur Dominion</Italian>
+		<Spanish>Imprimatur Dominion</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SUMMMON_FEVER_ANSCARCA</Tag>
+		<English>Summon Fever</English>
+		<French>Summon Fever</French>
+		<German>Summon Fever</German>
+		<Italian>Summon Fever</Italian>
+		<Spanish>Summon Fever</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SUMMON_PLAGUE_ANSCARCA</Tag>
+		<English>Summon Plague</English>
+		<French>Summon Plague</French>
+		<German>Summon Plague</German>
+		<Italian>Summon Plague</Italian>
+		<Spanish>Summon Plague</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_IMMORTAL_ANSCARCA</Tag>
+		<English>Immortal</English>
+		<French>Immortal</French>
+		<German>Immortal</German>
+		<Italian>Immortal</Italian>
+		<Spanish>Immortal</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SPAWNING_ANSCARCA</Tag>
+		<English>Forming - Newborn</English>
+		<French>Forming - Newborn</French>
+		<German>Forming - Newborn</German>
+		<Italian>Forming - Newborn</Italian>
+		<Spanish>Forming - Newborn</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SPAWNING_ANSCARCA2</Tag>
+		<English>Forming - Fragile</English>
+		<French>Forming - Fragile</French>
+		<German>Forming - Fragile</German>
+		<Italian>Forming - Fragile</Italian>
+		<Spanish>Forming - Fragile</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SPAWNING_ANSCARCA3</Tag>
+		<English>Forming - Nearly whole</English>
+		<French>Forming - Nearly whole</French>
+		<German>Forming - Nearly whole</German>
+		<Italian>Forming - Nearly whole</Italian>
+		<Spanish>Forming - Nearly whole</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FARM_ANSCARCA</Tag>
+		<English>Flesh Spire (I)</English>
+		<French>Flesh Spire (I)</French>
+		<German>Flesh Spire (I)</German>
+		<Italian>Flesh Spire (I)</Italian>
+		<Spanish>Flesh Spire (I)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_ANSCARCA_FLESHSPIRE2</Tag>
+		<English>Flesh Spire (II)</English>
+		<French>Flesh Spire (II)</French>
+		<German>Flesh Spire (II)</German>
+		<Italian>Flesh Spire (II)</Italian>
+		<Spanish>Flesh Spire (II)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HARVESTER_ANSCARCA</Tag>
+		<English>Flesh Spire (III)</English>
+		<French>Flesh Spire (III)</French>
+		<German>Flesh Spire (III)</German>
+		<Italian>Flesh Spire (III)</Italian>
+		<Spanish>Flesh Spire (III)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_REAPER_ANSCARCA</Tag>
+		<English>Flesh Spire (IV)</English>
+		<French>Flesh Spire (IV)</French>
+		<German>Flesh Spire (IV)</German>
+		<Italian>Flesh Spire (IV)</Italian>
+		<Spanish>Flesh Spire (IV)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_ANSCARCA_CAMP_OCEAN</Tag>
+		<English>Watery Flesh Spire (I)</English>
+		<French>Watery Flesh Spire (I)</French>
+		<German>Watery Flesh Spire (I)</German>
+		<Italian>Watery Flesh Spire (I)</Italian>
+		<Spanish>Watery Flesh Spire (I)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_ANSCARCA_FLESHSPIRE2_OCEAN</Tag>
+		<English>Watery Flesh Spire (II)</English>
+		<French>Watery Flesh Spire (II)</French>
+		<German>Watery Flesh Spire (II)</German>
+		<Italian>Watery Flesh Spire (II)</Italian>
+		<Spanish>Watery Flesh Spire (II)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HARVESTER_ANSCARCA_OCEAN</Tag>
+		<English>Watery Flesh Spire (III)</English>
+		<French>Watery Flesh Spire (III)</French>
+		<German>Watery Flesh Spire (III)</German>
+		<Italian>Watery Flesh Spire (III)</Italian>
+		<Spanish>Watery Flesh Spire (III)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_REAPER_ANSCARCA_OCEAN</Tag>
+		<English>Watery Flesh Spire (IV)</English>
+		<French>Watery Flesh Spire (IV)</French>
+		<German>Watery Flesh Spire (IV)</German>
+		<Italian>Watery Flesh Spire (IV)</Italian>
+		<Spanish>Watery Flesh Spire (IV)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_MANA_LIFE_ANSCARCA</Tag>
+		<English>Font of Flesh</English>
+		<French>Font of Flesh</French>
+		<German>Font of Flesh</German>
+		<Italian>Font of Flesh</Italian>
+		<Spanish>Font of Flesh</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ANSCARCA_PEDIA</Tag>
+		<English>"Just a bit longer, just a bit longer. Soon the world will be unable to make us suffer any longer" the mad mage spoke to the room. However, the bodies simply lay lifeless in the tubes unable to respond to their collector. As the ritual continued, powerful lifeforce flowed into the room, causing bodies to bloat as their cells divided uncontrollably. A head explored into fleshy bits. Blood and moss mixed into a fleshy abomination growing up all the surfaces as some living organism. The mage slumped over, coughing as the life energies continued uncontrollably. With a smile, she whispered her final words, "Finally, all of us orphans... can live to..gether... For..e.."[NEWLINE][NEWLINE]Years later, a poor unnamed village was found by explorers. Instantly, they could feel something wrong, the fields were green and bloated with nutrition as expected given the life mage, but where were the animals? And more importantly, no humans could be seen despite all number of orphans that were sent years ago to establish a new town. The homes were empty, but felt preserved, almost like a memorial.[NEWLINE][NEWLINE]Setting up camp a distance away, the explorers discussed what they should report and if they should continue to the undocumented clearing they spotted.  away. It seemed like they had a long day because they seemed to hear a whispering voice somewhere from the empty village. A good night's rest was needed to clear their heads was the leader's decision, especially since some of the men seemed to have caught a slight fever. As the night grew longer, leader stood guard couldn't help but be alarmed that the whispers seemed to grow more audible. He could almost make out the words as he fell down lifeless as the shadowly figures approached the camp to reap the harvest.</English>
+		<French>"Just a bit longer, just a bit longer. Soon the world will be unable to make us suffer any longer" the mad mage spoke to the room. However, the bodies simply lay lifeless in the tubes unable to respond to their collector. As the ritual continued, powerful lifeforce flowed into the room, causing bodies to bloat as their cells divided uncontrollably. A head explored into fleshy bits. Blood and moss mixed into a fleshy abomination growing up all the surfaces as some living organism. The mage slumped over, coughing as the life energies continued uncontrollably. With a smile, she whispered her final words, "Finally, all of us orphans... can live to..gether... For..e.."[NEWLINE][NEWLINE]Years later, a poor unnamed village was found by explorers. Instantly, they could feel something wrong, the fields were green and bloated with nutrition as expected given the life mage, but where were the animals? And more importantly, no humans could be seen despite all number of orphans that were sent years ago to establish a new town. The homes were empty, but felt preserved, almost like a memorial.[NEWLINE][NEWLINE]Setting up camp a distance away, the explorers discussed what they should report and if they should continue to the undocumented clearing they spotted.  away. It seemed like they had a long day because they seemed to hear a whispering voice somewhere from the empty village. A good night's rest was needed to clear their heads was the leader's decision, especially since some of the men seemed to have caught a slight fever. As the night grew longer, leader stood guard couldn't help but be alarmed that the whispers seemed to grow more audible. He could almost make out the words as he fell down lifeless as the shadowly figures approached the camp to reap the harvest.</French>
+		<German>"Just a bit longer, just a bit longer. Soon the world will be unable to make us suffer any longer" the mad mage spoke to the room. However, the bodies simply lay lifeless in the tubes unable to respond to their collector. As the ritual continued, powerful lifeforce flowed into the room, causing bodies to bloat as their cells divided uncontrollably. A head explored into fleshy bits. Blood and moss mixed into a fleshy abomination growing up all the surfaces as some living organism. The mage slumped over, coughing as the life energies continued uncontrollably. With a smile, she whispered her final words, "Finally, all of us orphans... can live to..gether... For..e.."[NEWLINE][NEWLINE]Years later, a poor unnamed village was found by explorers. Instantly, they could feel something wrong, the fields were green and bloated with nutrition as expected given the life mage, but where were the animals? And more importantly, no humans could be seen despite all number of orphans that were sent years ago to establish a new town. The homes were empty, but felt preserved, almost like a memorial.[NEWLINE][NEWLINE]Setting up camp a distance away, the explorers discussed what they should report and if they should continue to the undocumented clearing they spotted.  away. It seemed like they had a long day because they seemed to hear a whispering voice somewhere from the empty village. A good night's rest was needed to clear their heads was the leader's decision, especially since some of the men seemed to have caught a slight fever. As the night grew longer, leader stood guard couldn't help but be alarmed that the whispers seemed to grow more audible. He could almost make out the words as he fell down lifeless as the shadowly figures approached the camp to reap the harvest.</German>
+		<Italian>"Just a bit longer, just a bit longer. Soon the world will be unable to make us suffer any longer" the mad mage spoke to the room. However, the bodies simply lay lifeless in the tubes unable to respond to their collector. As the ritual continued, powerful lifeforce flowed into the room, causing bodies to bloat as their cells divided uncontrollably. A head explored into fleshy bits. Blood and moss mixed into a fleshy abomination growing up all the surfaces as some living organism. The mage slumped over, coughing as the life energies continued uncontrollably. With a smile, she whispered her final words, "Finally, all of us orphans... can live to..gether... For..e.."[NEWLINE][NEWLINE]Years later, a poor unnamed village was found by explorers. Instantly, they could feel something wrong, the fields were green and bloated with nutrition as expected given the life mage, but where were the animals? And more importantly, no humans could be seen despite all number of orphans that were sent years ago to establish a new town. The homes were empty, but felt preserved, almost like a memorial.[NEWLINE][NEWLINE]Setting up camp a distance away, the explorers discussed what they should report and if they should continue to the undocumented clearing they spotted.  away. It seemed like they had a long day because they seemed to hear a whispering voice somewhere from the empty village. A good night's rest was needed to clear their heads was the leader's decision, especially since some of the men seemed to have caught a slight fever. As the night grew longer, leader stood guard couldn't help but be alarmed that the whispers seemed to grow more audible. He could almost make out the words as he fell down lifeless as the shadowly figures approached the camp to reap the harvest.</Italian>
+		<Spanish>"Just a bit longer, just a bit longer. Soon the world will be unable to make us suffer any longer" the mad mage spoke to the room. However, the bodies simply lay lifeless in the tubes unable to respond to their collector. As the ritual continued, powerful lifeforce flowed into the room, causing bodies to bloat as their cells divided uncontrollably. A head explored into fleshy bits. Blood and moss mixed into a fleshy abomination growing up all the surfaces as some living organism. The mage slumped over, coughing as the life energies continued uncontrollably. With a smile, she whispered her final words, "Finally, all of us orphans... can live to..gether... For..e.."[NEWLINE][NEWLINE]Years later, a poor unnamed village was found by explorers. Instantly, they could feel something wrong, the fields were green and bloated with nutrition as expected given the life mage, but where were the animals? And more importantly, no humans could be seen despite all number of orphans that were sent years ago to establish a new town. The homes were empty, but felt preserved, almost like a memorial.[NEWLINE][NEWLINE]Setting up camp a distance away, the explorers discussed what they should report and if they should continue to the undocumented clearing they spotted.  away. It seemed like they had a long day because they seemed to hear a whispering voice somewhere from the empty village. A good night's rest was needed to clear their heads was the leader's decision, especially since some of the men seemed to have caught a slight fever. As the night grew longer, leader stood guard couldn't help but be alarmed that the whispers seemed to grow more audible. He could almost make out the words as he fell down lifeless as the shadowly figures approached the camp to reap the harvest.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_VIRAL_LINK_ANSCARCA</Tag>
+		<English>Part of the Hivemind</English>
+		<French>Part of the Hivemind</French>
+		<German>Part of the Hivemind</German>
+		<Italian>Part of the Hivemind</Italian>
+		<Spanish>Part of the Hivemind</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_LURKER_ANSCARCA</Tag>
+		<English>Lurker</English>
+		<French>Lurker</French>
+		<German>Lurker</German>
+		<Italian>Lurker</Italian>
+		<Spanish>Lurker</Spanish>
+	</TEXT>
+	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DREAMER</Tag>
+		<English>Catatonic</English>
+		<French>Catatonic</French>
+		<German>Catatonic</German>
+		<Italian>Catatonic</Italian>
+		<Spanish>Catatonic</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DREAMING_ANSCARCA</Tag>
+		<English>Whispers of the Overlords</English>
+		<French>Whispers of the Overlords</French>
+		<German>Whispers of the Overlords</German>
+		<Italian>Whispers of the Overlords</Italian>
+		<Spanish>Whispers of the Overlords</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TOWER_OF_DREAMS</Tag>
+		<English>Collective Delirium</English>
+		<French>Collective Delirium</French>
+		<German>Collective Delirium</German>
+		<Italian>Collective Delirium</Italian>
+		<Spanish>Collective Delirium</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_UNHOLY_POWER</Tag>
+		<English>Unholy Power</English>
+		<French>Unholy Power</French>
+		<German>Unholy Power</German>
+		<Italian>Unholy Power</Italian>
+		<Spanish>Unholy Power</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_THE_GRAND_SIMULATION</Tag>
+		<English>Truth of Creation</English>
+		<French>Truth of Creation</French>
+		<German>Truth of Creation</German>
+		<Italian>Truth of Creation</Italian>
+		<Spanish>Truth of Creation</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_THE_GRAND_SIMULATION_PEDIA</Tag>
+		<English>The light of Lugus shines with blazing truth, revealing secrets and guiding the lost.
+
+The light of Lugus shines through every spawn of the Anscarca, honing the light into absolute revelation.</English>
+		<French>The light of Lugus shines with blazing truth, revealing secrets and guiding the lost.
+
+The light of Lugus shines through every spawn of the Anscarca, honing the light into absolute revelation.</French>
+		<German>The light of Lugus shines with blazing truth, revealing secrets and guiding the lost.
+
+The light of Lugus shines through every spawn of the Anscarca, honing the light into absolute revelation.</German>
+		<Italian>The light of Lugus shines with blazing truth, revealing secrets and guiding the lost.
+
+The light of Lugus shines through every spawn of the Anscarca, honing the light into absolute revelation.</Italian>
+		<Spanish>The light of Lugus shines with blazing truth, revealing secrets and guiding the lost.
+
+The light of Lugus shines through every spawn of the Anscarca, honing the light into absolute revelation.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BLOODLINE_COLLECTION</Tag>
+		<English>The Wilds Subsumed</English>
+		<French>The Wilds Subsumed</French>
+		<German>The Wilds Subsumed</German>
+		<Italian>The Wilds Subsumed</Italian>
+		<Spanish>The Wilds Subsumed</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BLOODLINE_COLLECTION_PEDIA</Tag>
+		<English>Every beast has its place in nature, a role to be fulfilled for the harmony of the wilds.
+
+Every beast also has its place in the hive, a role to be fulfilled for the will of the Unity.</English>
+		<French>Every beast has its place in nature, a role to be fulfilled for the harmony of the wilds.
+
+Every beast also has its place in the hive, a role to be fulfilled for the will of the Unity.</French>
+		<German>Every beast has its place in nature, a role to be fulfilled for the harmony of the wilds.
+
+Every beast also has its place in the hive, a role to be fulfilled for the will of the Unity.</German>
+		<Italian>Every beast has its place in nature, a role to be fulfilled for the harmony of the wilds.
+
+Every beast also has its place in the hive, a role to be fulfilled for the will of the Unity.</Italian>
+		<Spanish>Every beast has its place in nature, a role to be fulfilled for the harmony of the wilds.
+
+Every beast also has its place in the hive, a role to be fulfilled for the will of the Unity.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_THE_BETRAYAL</Tag>
+		<English>The Betrayal</English>
+		<French>The Betrayal</French>
+		<German>The Betrayal</German>
+		<Italian>The Betrayal</Italian>
+		<Spanish>The Betrayal</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_THE_BETRAYAL_PEDIA</Tag>
+		<English>Basium was the first, flanked by his Heralds as they marched through the glowing blue portal, light flashing in the ivory halls as each one disappeared across the threshold.
+
+After them, legions of Solar and Valkyries marched in lockstep across the barrier, their armour gleaming as if made of stars.
+The Ophanim were next; the ground shuddered under the crash of hoofs.
+With blinding radiance, the Seraphs' light made the Ivory gleam a golden blaze, making their way towards the gate like the sun marches across the sky.
+And after them came the angelic host, divine crusaders who had proven their mettle in the fires of hell for an age or more.
+
+But before the host could cross the barrier, the procession was interrupted; an angel had returned through the barrier.
+A Herald, drenched in blood and nursing his slashed belly, lurched forward on unsteady feet.
+Almost falling, he raised his horn to his lips and blew the signal for retreat.
+
+The Herald made it through one more repetition of the signal before being cut off, as dozens of fleshy claws reached out of the portal and latched onto the angel, pulling him through with a scream.</English>
+		<French>Basium was the first, flanked by his Heralds as they marched through the glowing blue portal, light flashing in the ivory halls as each one disappeared across the threshold.
+
+After them, legions of Solar and Valkyries marched in lockstep across the barrier, their armour gleaming as if made of stars.
+The Ophanim were next; the ground shuddered under the crash of hoofs.
+With blinding radiance, the Seraphs' light made the Ivory gleam a golden blaze, making their way towards the gate like the sun marches across the sky.
+And after them came the angelic host, divine crusaders who had proven their mettle in the fires of hell for an age or more.
+
+But before the host could cross the barrier, the procession was interrupted; an angel had returned through the barrier.
+A Herald, drenched in blood and nursing his slashed belly, lurched forward on unsteady feet.
+Almost falling, he raised his horn to his lips and blew the signal for retreat.
+
+The Herald made it through one more repetition of the signal before being cut off, as dozens of fleshy claws reached out of the portal and latched onto the angel, pulling him through with a scream.</French>
+		<German>Basium was the first, flanked by his Heralds as they marched through the glowing blue portal, light flashing in the ivory halls as each one disappeared across the threshold.
+
+After them, legions of Solar and Valkyries marched in lockstep across the barrier, their armour gleaming as if made of stars.
+The Ophanim were next; the ground shuddered under the crash of hoofs.
+With blinding radiance, the Seraphs' light made the Ivory gleam a golden blaze, making their way towards the gate like the sun marches across the sky.
+And after them came the angelic host, divine crusaders who had proven their mettle in the fires of hell for an age or more.
+
+But before the host could cross the barrier, the procession was interrupted; an angel had returned through the barrier.
+A Herald, drenched in blood and nursing his slashed belly, lurched forward on unsteady feet.
+Almost falling, he raised his horn to his lips and blew the signal for retreat.
+
+The Herald made it through one more repetition of the signal before being cut off, as dozens of fleshy claws reached out of the portal and latched onto the angel, pulling him through with a scream.</German>
+		<Italian>Basium was the first, flanked by his Heralds as they marched through the glowing blue portal, light flashing in the ivory halls as each one disappeared across the threshold.
+
+After them, legions of Solar and Valkyries marched in lockstep across the barrier, their armour gleaming as if made of stars.
+The Ophanim were next; the ground shuddered under the crash of hoofs.
+With blinding radiance, the Seraphs' light made the Ivory gleam a golden blaze, making their way towards the gate like the sun marches across the sky.
+And after them came the angelic host, divine crusaders who had proven their mettle in the fires of hell for an age or more.
+
+But before the host could cross the barrier, the procession was interrupted; an angel had returned through the barrier.
+A Herald, drenched in blood and nursing his slashed belly, lurched forward on unsteady feet.
+Almost falling, he raised his horn to his lips and blew the signal for retreat.
+
+The Herald made it through one more repetition of the signal before being cut off, as dozens of fleshy claws reached out of the portal and latched onto the angel, pulling him through with a scream.</Italian>
+		<Spanish>Basium was the first, flanked by his Heralds as they marched through the glowing blue portal, light flashing in the ivory halls as each one disappeared across the threshold.
+
+After them, legions of Solar and Valkyries marched in lockstep across the barrier, their armour gleaming as if made of stars.
+The Ophanim were next; the ground shuddered under the crash of hoofs.
+With blinding radiance, the Seraphs' light made the Ivory gleam a golden blaze, making their way towards the gate like the sun marches across the sky.
+And after them came the angelic host, divine crusaders who had proven their mettle in the fires of hell for an age or more.
+
+But before the host could cross the barrier, the procession was interrupted; an angel had returned through the barrier.
+A Herald, drenched in blood and nursing his slashed belly, lurched forward on unsteady feet.
+Almost falling, he raised his horn to his lips and blew the signal for retreat.
+
+The Herald made it through one more repetition of the signal before being cut off, as dozens of fleshy claws reached out of the portal and latched onto the angel, pulling him through with a scream.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FROZEN_STORAGE</Tag>
+		<English>Winter Adaptations</English>
+		<French>Winter Adaptations</French>
+		<German>Winter Adaptations</German>
+		<Italian>Winter Adaptations</Italian>
+		<Spanish>Winter Adaptations</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FROZEN_STORAGE_PEDIA</Tag>
+		<English>The flesh slows and sleeps, but does not die.</English>
+		<French>The flesh slows and sleeps, but does not die.</French>
+		<German>The flesh slows and sleeps, but does not die.</German>
+		<Italian>The flesh slows and sleeps, but does not die.</Italian>
+		<Spanish>The flesh slows and sleeps, but does not die.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RECYCLE_UNIT_ANSCARCA</Tag>
+		<English>Repurpose Flesh</English>
+		<French>Repurpose Flesh</French>
+		<German>Repurpose Flesh</German>
+		<Italian>Repurpose Flesh</Italian>
+		<Spanish>Repurpose Flesh</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_RECYCLE_UNIT_ANSCARCA_PEDIA</Tag>
+		<English>Chance to turn the caster into a Growth (worker)</English>
+		<French>Chance to turn the caster into a Growth (worker)</French>
+		<German>Chance to turn the caster into a Growth (worker)</German>
+		<Italian>Chance to turn the caster into a Growth (worker)</Italian>
+		<Spanish>Chance to turn the caster into a Growth (worker)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_RECYCLE_UNIT_ANSCARCA</Tag>
+		<English>Chance to turn the caster into a Growth (worker)</English>
+		<French>Chance to turn the caster into a Growth (worker)</French>
+		<German>Chance to turn the caster into a Growth (worker)</German>
+		<Italian>Chance to turn the caster into a Growth (worker)</Italian>
+		<Spanish>Chance to turn the caster into a Growth (worker)</Spanish>
+	</TEXT>
+	
+	
+	
+	
+	
+	
+	
+	<TEXT>
+		<Tag>TXT_KEY_CIV_ANSCARCA_STRATEGY</Tag>
+		<English>Anscarca is an experimental civilization that changes up many mechanics which I will try to outline below.
+[H2]Core Civilization Changes[\H2]
+[ICON_BULLET]No commercial. All research must come from specialists. Gold is set to 10 each turn to remove any buildup. Known issue: Civic costs aren't completely negatiated so you could lose units if you choose ones with upkeep. Base mod folder has a handicap file that can possibily overcome this issue but not fully tested and only has settings for a noble equivelent.
+[ICON_BULLET]Units (Lurkers/Monstrosities/Imprimaturs) grow in strength with population. Tower of Dreams and City of a Thousand Slums are both powerful due to an extra radius. Sacrifice the Weak likewise but Anscarca gets hurt from AC so it's a risk/reward balance.
+[ICON_BULLET][LINK=PROMOTION_VIRAL_LINK_ANSCARCA]Viral Link[\LINK] is how all Anscarca units are connected. This will cause unhealthy in cities so try to limit amount of city defenders. Non-native units will have it [LINK=PROMOTION_SOUL_CORRUPTION_ANSCARCA]forceably[\LINK] added.
+[ICON_BULLET]Default "settings" have been heavily changed as per the Viral Link. Experience is very slow to gain, are weak against taking cities, reduced regen, and have no vision by default. However, there are special promotions on creation and then with level/age that allow the unit to choose specializations.
+[ICON_BULLET]Recyclable units, all can be converted to "workers" although Swarmlings only have a chance.
+[ICON_BULLET]Quick initial pop growth with grassland/plains but slow/decreases as things turn into wasteland. Needs upgraded improvements.
+[ICON_BULLET]Endless Promotions. Certain promotions can be stacked although generally are very specialized where they reduce stats that they don't boost. Careful about taking these
+[ICON_BULLET]Flesh Optimization. As the Anscarca continues to gain experience from age, defeating enemies, recyling units, and conducting Flesh optimization rituals, free promotions will be given to new units once threasholds are met (100, 400, 900, etc). 
+
+[H2]Leader/Trait Overview[\H2]
+
+[ICON_BULLET]Conquest: Traits for aggression and expansion, starts with extra lurkers
+[ICON_BULLET]Adaptive: Flexibility in traits. Gets an additional lurker, fever, swarm and workers at start.
+[ICON_BULLET]Infestation: Heavy early game focus but might struggle late game. Gives up research speed and military production for a large increase in free spawn rate, extra city at start, free swarms, and extra worker per new city.
+[ICON_BULLET]Doomsday: Late game focused. No starting bonuses. Gets a free game ender unit(s) mid/late game and bonus to Flesh optimization ritual to allow for better scaling.
+[ICON_BULLET]Pandemic: This trait focuses on the rogue/recon lines. Instead of free lurker spawns, you will get fevers. Also, each kill builds up a bonus against that race (or just a generic strength bonus if that unit doesn't have a race).
+
+[H2]Religion Changes[\H2]
+
+Adopting a religion will give a chance to add these promotions to units on build/spawn
+[ICON_BULLET]Fellowship of Leaves: [LINK=PROMOTION_WOODSMAN1]Woodsman I[\LINK] and [LINK=PROMOTION_SUBDUE_ANIMAL]Subdue Animal[\LINK]
+[ICON_BULLET]The Order: [LINK=PROMOTION_INQUISITOR]Inquisitor[\LINK] and [LINK=PROMOTION_LIFE1]Life I[\LINK]
+[ICON_BULLET]Octopus Overlords: [LINK=PROMOTION_CRAZED]Crazed[\LINK]
+[ICON_BULLET]Runes of Kilmorph: [LINK=PROMOTION_GUERILLA1]Guerilla I[\LINK] and [LINK=PROMOTION_MOUNTAINEER]Mountaineer[\LINK]
+[ICON_BULLET]The Ashen Veil: [LINK=PROMOTION_PROPHECY_MARK]Prophecy Mark[\LINK], [LINK=PROMOTION_STIGMATA]Stigmata[\LINK], and [LINK=PROMOTION_DEMON]Demon[\LINK]
+[ICON_BULLET]The Empyrean: [LINK=PROMOTION_SUN1]Sun I[\LINK] 
+[ICON_BULLET]Council of Esus: [LINK=PROMOTION_HIDDEN_NATIONALITY]Hidden Nationality[\LINK]
+[ICON_BULLET]White Hand: [LINK=PROMOTION_WINTERBORN]Winterborn[\LINK]
+
+Each religion has a special promotion/building (Note: Many of these are world wonders)
+[ICON_BULLET]Fellowship of Leaves: [LINK=BUILDING_BLOODLINE_COLLECTION]Bloodline Collection[\LINK]
+[ICON_BULLET]The Order: [LINK=BUILDING_THE_BETRAYAL]The Betrayal[\LINK]
+[ICON_BULLET]Octopus Overlords: [LINK=BUILDING_TOWER_OF_DREAMS]Tower of Dreams[\LINK]
+[ICON_BULLET]Runes of Kilmorph: [LINK=BUILDING_MINES_OF_GALDUR_ANSCARCA]Mines of Galdur[\LINK] (Note: Anscarca version has additional attributes)
+[ICON_BULLET]The Ashen Veil: [LINK=PROMOTION_UNHOLY_POWER]Unholy Power[\LINK] (requires [LINK=PROMOTION_PROPHECY_MARK]Prophecy Mark[\LINK])
+[ICON_BULLET]The Empyrean: [LINK=BUILDING_THE_GRAND_SIMULATION]The Grand Simulation[\LINK]
+[ICON_BULLET]Council of Esus: N/A (Future patch to maybe give access to council specific promos)
+[ICON_BULLET]White Hand: [LINK=BUILDING_FROZEN_STORAGE]Frozen Storage[\LINK]
+
+[H2]Improvements[\H2]
+Most consume the worker but are built instantly. Here's the major new ones.
+[ICON_BULLET]Bore - Hammer focused, will remove mountains/hills
+[ICON_BULLET]Farm - Food focused, can be built on water
+[ICON_BULLET]Node - Built by Monstrosity/Herald, does not consume the unit. Allows Anscarca to aggressively spread borders although leaves your Monstrosity exposed for a few turns when constructing
+
+[H2]Units[\H2]
+
+Basic Units:
+[ICON_BULLET][LINK=UNIT_GROWTH_ANSCARCA]Growth[\LINK]: Worker replacement. Sacrifices to instantly build improvements
+[ICON_BULLET][LINK=UNIT_OVERSEER_ANSCARCA]Imprimaturs[\LINK]: These are your fort commanders and city cores. Do NOT let a city Imprimatur die unless you want to lose the city. Gains additional strength for city population over 10.
+[ICON_BULLET][LINK=UNIT_WHISPER]Whisper[\LINK]: An invisible immortal scout hero. Note: Death will remove any acquired promotions from events/dungeons. 
+[ICON_BULLET][LINK=UNIT_LURKER]Lurkers[\LINK]: These units are spawned randomly from cities. They are invisible inside borders. Will gain additional base strength with metal weapons and every 20 population.
+[ICON_BULLET][LINK=UNIT_SWARMLINGS]Swarmlings[\LINK]: These come in triplets although the firstborn will be stronger. They have numbers but not power. Good for scouting or infecting disease/light damage.
+[ICON_BULLET][LINK=UNIT_FEVER]Fever[\LINK]: Mobile assassin. Strikes hard then needs a few turns to recover stealth and strike. Can gain deadly disease promotion to weaken your enemies.
+
+Game-ending Units (Extreme build cost but powerful stats)
+[ICON_BULLET][LINK=UNIT_MONSTROSITY_ANSCARCA]Monstrosity[\LINK]: Elite Destroyers. Best city offense of any Anscarca unit, comes with bombard, high offense stat that increases with city population. [LINK=PROMOTION_FLESH_ARTILLERY_ANSCARCA]Flesh Artillerty[\LINK] gives a long ranged option if you prefer picking off your enemies from a distance.
+[ICON_BULLET][LINK=UNIT_DOOM_HERALD_ANSCARCA]Doom Herald[\LINK]: Your mages of doom. Coming with twincast and channeling I,II,III (except initial unit). With the starting Death on the Wind promotion, they are able to spam out fevers to inflict disease/damage on enemies. Note: Cost increases for each one on the field.
+[ICON_BULLET][LINK=UNIT_PLAGUE]Plague[\LINK]: Extremely mobile assassin with blitz and scaling off life mana. With enough time, these will become a complete [LINK=PROMOTION_CALAMITY_GRADE_ANSCARCA]Gorged on Life[\LINK] for your enemies.
+
+
+[H2]Promotions/Spells[\H2]
+Not a full list but highlighting some of the faction specific ones that should be considered
+
+City Level
+[ICON_BULLET][LINK=SPELL_OUTBREAK_ANSCARCA]Outbreak[\LINK] Worldspell that spawns Fevers/Plagues in each city. By default, this will only spawn a single fever but will spawn an extra fever for each 10 pop and plague for each 50 pop.
+[ICON_BULLET][LINK=SPELL_PLANETEXTRACTION_ANSCARCA]Planet Extractor[\LINK] is a city spell that allows you to exploit the planet for a large amount of production (Example: [LINK=BUILDINGCLASS_PLANETARY_EXTRACTOR_ANSCARCA_8]Extractor VIII[\LINK]) and discover ore resources ([LINK=BUILDINGCLASS_RESOURCE_CAVERN_ANSCARCA]Bronze[\LINK], [LINK=BUILDINGCLASS_LAVAFLOW_ANSCARCA]Iron[\LINK], [LINK=BUILDINGCLASS_LIFE_VEIN_ANSCARCA]Mithril[\LINK]). Just be warned that this comes at an increasing cost of AC increase, population, unrest, hell/improvement destruction, and chance of war with your neighbors.
+[ICON_BULLET][LINK=SPELL_CREATE_LURKER_LAIR_ANSCARCA]Create[\LINK]/[LINK=SPELL_REMOVE_LURKER_LAIR_ANSCARCA]Remove[\LINK] Lurker Lair allows you to control the spawning of Lurkers (free melee units).
+
+Unit Promotions
+[ICON_BULLET]All combat units are given three starting promotion options and then additional 6,4,2 options at age/level 50/5,150/10,400/20.
+[TAB][ICON_BULLET][LINK=PROMOTION_HUNTER_ANSCARCA]Hunter[\LINK] line specialize in aggression with bonuses to regen per turn outside of terrority, attack bonuses, and experience per kill.
+[TAB][ICON_BULLET][LINK=PROMOTION_OBSERVER_ANSCARCA]Observer[\LINK] line specialize in scouting with ability to see further, detect invisible, experience per turn, and withdrawal chance.
+[TAB][ICON_BULLET][LINK=PROMOTION_GUARDIAN_ANSCARCA]Guardian[\LINK] line specialize in protection of the Anscarca Terrority with wasteland bonus, defense, and healing in friendly lands.
+[TAB][ICON_BULLET][LINK=PROMOTION_STALKER_ANSCARCA]Stalker[\LINK] line specialize in stealth with the first promotion giving invisible to any unit (enhanced stealth to those already invisible) and then removing the revealed penalty at the second tier.
+[TAB][ICON_BULLET][LINK=PROMOTION_SEER_ANSCARCA]Seer[\LINK] offers the unit a random chance to gain a powerful vision buff revealing any invisible units and becoming immune to first strike/defensive strike for a turn.
+[ICON_BULLET][LINK=PROMOTION_IMMORTAL_ANSCARCA]Immortal[\LINK]: The Anscarca version of immortality differs from other civilization. The unit actually dies (allows the application of disease) but is given a new body with the same experience in the capital. This also means any acquired mutations or other promotions are removed. If the unit is killed when it's respawning, it is gone for good.
+[ICON_BULLET][LINK=PROMOTION_DISEASE_ANSCARCA]Disease[\LINK] line of promotions is primarily given to Fever/Plague allowing debuffs to be applied to enemies. Swarmlings/Lurkers only have access to the first two levels
+[ICON_BULLET][LINK=PROMOTION_DIASTER_ANSCARCA]Death on the Wind[\LINK]/[LINK=PROMOTION_CALAMITY_GRADE_ANSCARCA]Gorged on Life[\LINK] are given to very experienced Fevers/Plagues pushing them to new tiers of power.
+[ICON_BULLET][LINK=PROMOTION_FLESH_ARTILLERY_ANSCARCA]Flesh Artillery[\LINK] gives an ability to turn into a long ranged weapon capable of killing enemies. This will cause self harm which could be fatal if not used carefully!
+[ICON_BULLET][LINK=PROMOTION_PROJECTILES_ANSCARCA]Projectiles[\LINK] gives a basic ranged attack useful for weakening or harrassing enemies. 
+[ICON_BULLET][LINK=SPELL_TARGET_WEAKEST]Target Weakest/Strongest[\LINK] allows a Fever/Plauge to gain/remove Marksman promotion at a [LINK=BUILDING_HUNTING_LODGE]Hunting Lodge[\LINK]
+[ICON_BULLET][LINK=SPELL_TARGET_SIEGE]Targeting spec[\LINK] promos allows further customization of Fever/Plagues with the creation of a [LINK=BUILDING_DISEASE_LAB]Disease Lab[\LINK]
+[ICON_BULLET][LINK=PROMOTION_HERO]Heroes[\LINK] have no place in the Anscarca. Any instances will get replaced with [LINK=PROMOTION_HEROIC]Battle hardened[\LINK].
+
+
+Trait Specific Promos:
+[ICON_BULLET]Pandemic II/III: [LINK=PROMOTION_DISEASE_ANSCARCA_4]Disease IV[\LINK] and [LINK=PROMOTION_DISEASE_ANSCARCA_5]Disease V[\LINK] allows Fever/Plague/Whisper to inflict deadly debuffs.
+
+[H2]Technology[\H2]
+Units have been mostly replaced by promotions/buildings/improvements. Here are some of the highlights that might guide in which tech to head for.
+
+[ICON_BULLET]Metal Line allows Lurkers/Monstrosity access to weapons promotions and increasing base strength from building Barracks, Training yard, and Weaponsmith.
+[ICON_BULLET]Construction allows access to Flesh Artillery allowing long ranged deadly attacks at the cost of self damage of 40% (careful not to kill your unit, refunds not provided)
+[ICON_BULLET]Armoured Cavalvery allows railroad to be build providing movement and increased production from improvements
+[ICON_BULLET]Percision line gives a basic ranged attack
+[ICON_BULLET]Blasting Powder gives increased heavy artillery damage promotions at the cost of weaker base strength
+[ICON_BULLET]Animal mastery gives +1 food to farms
+[ICON_BULLET]Machinery gives +1 hammer to bores
+[ICON_BULLET]Magic line gives the ability to construct deadly Heralds which come with a hero's level of spell casting ability (twincast, channeling I,II,III)
+[ICON_BULLET]Trade line gives a number of food enhancing buildings instead of commercial which they can't use
+[ICON_BULLET]Rage - Collateral promotions
+[ICON_BULLET]Water line gives ability for units to enter the seas/oceans
+
+
+[H2]Feedback[\H2]
+[ICON_BULLET]Would love to hear any feedback whatever bugs, balancing, or suggestions on better naming/images/etc. Contact me @ "FoxXavier" in the "Ashes of Erebus" discord
+[ICON_BULLET]Only thing not in consideration is making this AI playable.</English>
+		<French>Anscarca is an experimental civilization that changes up many mechanics which I will try to outline below.
+[H2]Core Civilization Changes[\H2]
+[ICON_BULLET]No commercial. All research must come from specialists. Gold is set to 10 each turn to remove any buildup. Known issue: Civic costs aren't completely negatiated so you could lose units if you choose ones with upkeep. Base mod folder has a handicap file that can possibily overcome this issue but not fully tested and only has settings for a noble equivelent.
+[ICON_BULLET]Units (Lurkers/Monstrosities/Imprimaturs) grow in strength with population. Tower of Dreams and City of a Thousand Slums are both powerful due to an extra radius. Sacrifice the Weak likewise but Anscarca gets hurt from AC so it's a risk/reward balance.
+[ICON_BULLET][LINK=PROMOTION_VIRAL_LINK_ANSCARCA]Viral Link[\LINK] is how all Anscarca units are connected. This will cause unhealthy in cities so try to limit amount of city defenders. Non-native units will have it [LINK=PROMOTION_SOUL_CORRUPTION_ANSCARCA]forceably[\LINK] added.
+[ICON_BULLET]Default "settings" have been heavily changed as per the Viral Link. Experience is very slow to gain, are weak against taking cities, reduced regen, and have no vision by default. However, there are special promotions on creation and then with level/age that allow the unit to choose specializations.
+[ICON_BULLET]Recyclable units, all can be converted to "workers" although Swarmlings only have a chance.
+[ICON_BULLET]Quick initial pop growth with grassland/plains but slow/decreases as things turn into wasteland. Needs upgraded improvements.
+[ICON_BULLET]Endless Promotions. Certain promotions can be stacked although generally are very specialized where they reduce stats that they don't boost. Careful about taking these
+[ICON_BULLET]Flesh Optimization. As the Anscarca continues to gain experience from age, defeating enemies, recyling units, and conducting Flesh optimization rituals, free promotions will be given to new units once threasholds are met (100, 400, 900, etc). 
+
+[H2]Leader/Trait Overview[\H2]
+
+[ICON_BULLET]Conquest: Traits for aggression and expansion, starts with extra lurkers
+[ICON_BULLET]Adaptive: Flexibility in traits. Gets an additional lurker, fever, swarm and workers at start.
+[ICON_BULLET]Infestation: Heavy early game focus but might struggle late game. Gives up research speed and military production for a large increase in free spawn rate, extra city at start, free swarms, and extra worker per new city.
+[ICON_BULLET]Doomsday: Late game focused. No starting bonuses. Gets a free game ender unit(s) mid/late game and bonus to Flesh optimization ritual to allow for better scaling.
+[ICON_BULLET]Pandemic: This trait focuses on the rogue/recon lines. Instead of free lurker spawns, you will get fevers. Also, each kill builds up a bonus against that race (or just a generic strength bonus if that unit doesn't have a race).
+
+[H2]Religion Changes[\H2]
+
+Adopting a religion will give a chance to add these promotions to units on build/spawn
+[ICON_BULLET]Fellowship of Leaves: [LINK=PROMOTION_WOODSMAN1]Woodsman I[\LINK] and [LINK=PROMOTION_SUBDUE_ANIMAL]Subdue Animal[\LINK]
+[ICON_BULLET]The Order: [LINK=PROMOTION_INQUISITOR]Inquisitor[\LINK] and [LINK=PROMOTION_LIFE1]Life I[\LINK]
+[ICON_BULLET]Octopus Overlords: [LINK=PROMOTION_CRAZED]Crazed[\LINK]
+[ICON_BULLET]Runes of Kilmorph: [LINK=PROMOTION_GUERILLA1]Guerilla I[\LINK] and [LINK=PROMOTION_MOUNTAINEER]Mountaineer[\LINK]
+[ICON_BULLET]The Ashen Veil: [LINK=PROMOTION_PROPHECY_MARK]Prophecy Mark[\LINK], [LINK=PROMOTION_STIGMATA]Stigmata[\LINK], and [LINK=PROMOTION_DEMON]Demon[\LINK]
+[ICON_BULLET]The Empyrean: [LINK=PROMOTION_SUN1]Sun I[\LINK] 
+[ICON_BULLET]Council of Esus: [LINK=PROMOTION_HIDDEN_NATIONALITY]Hidden Nationality[\LINK]
+[ICON_BULLET]White Hand: [LINK=PROMOTION_WINTERBORN]Winterborn[\LINK]
+
+Each religion has a special promotion/building (Note: Many of these are world wonders)
+[ICON_BULLET]Fellowship of Leaves: [LINK=BUILDING_BLOODLINE_COLLECTION]Bloodline Collection[\LINK]
+[ICON_BULLET]The Order: [LINK=BUILDING_THE_BETRAYAL]The Betrayal[\LINK]
+[ICON_BULLET]Octopus Overlords: [LINK=BUILDING_TOWER_OF_DREAMS]Tower of Dreams[\LINK]
+[ICON_BULLET]Runes of Kilmorph: [LINK=BUILDING_MINES_OF_GALDUR_ANSCARCA]Mines of Galdur[\LINK] (Note: Anscarca version has additional attributes)
+[ICON_BULLET]The Ashen Veil: [LINK=PROMOTION_UNHOLY_POWER]Unholy Power[\LINK] (requires [LINK=PROMOTION_PROPHECY_MARK]Prophecy Mark[\LINK])
+[ICON_BULLET]The Empyrean: [LINK=BUILDING_THE_GRAND_SIMULATION]The Grand Simulation[\LINK]
+[ICON_BULLET]Council of Esus: N/A (Future patch to maybe give access to council specific promos)
+[ICON_BULLET]White Hand: [LINK=BUILDING_FROZEN_STORAGE]Frozen Storage[\LINK]
+
+[H2]Improvements[\H2]
+Most consume the worker but are built instantly. Here's the major new ones.
+[ICON_BULLET]Bore - Hammer focused, will remove mountains/hills
+[ICON_BULLET]Farm - Food focused, can be built on water
+[ICON_BULLET]Node - Built by Monstrosity/Herald, does not consume the unit. Allows Anscarca to aggressively spread borders although leaves your Monstrosity exposed for a few turns when constructing
+
+[H2]Units[\H2]
+
+Basic Units:
+[ICON_BULLET][LINK=UNIT_GROWTH_ANSCARCA]Growth[\LINK]: Worker replacement. Sacrifices to instantly build improvements
+[ICON_BULLET][LINK=UNIT_OVERSEER_ANSCARCA]Imprimaturs[\LINK]: These are your fort commanders and city cores. Do NOT let a city Imprimatur die unless you want to lose the city. Gains additional strength for city population over 10.
+[ICON_BULLET][LINK=UNIT_WHISPER]Whisper[\LINK]: An invisible immortal scout hero. Note: Death will remove any acquired promotions from events/dungeons. 
+[ICON_BULLET][LINK=UNIT_LURKER]Lurkers[\LINK]: These units are spawned randomly from cities. They are invisible inside borders. Will gain additional base strength with metal weapons and every 20 population.
+[ICON_BULLET][LINK=UNIT_SWARMLINGS]Swarmlings[\LINK]: These come in triplets although the firstborn will be stronger. They have numbers but not power. Good for scouting or infecting disease/light damage.
+[ICON_BULLET][LINK=UNIT_FEVER]Fever[\LINK]: Mobile assassin. Strikes hard then needs a few turns to recover stealth and strike. Can gain deadly disease promotion to weaken your enemies.
+
+Game-ending Units (Extreme build cost but powerful stats)
+[ICON_BULLET][LINK=UNIT_MONSTROSITY_ANSCARCA]Monstrosity[\LINK]: Elite Destroyers. Best city offense of any Anscarca unit, comes with bombard, high offense stat that increases with city population. [LINK=PROMOTION_FLESH_ARTILLERY_ANSCARCA]Flesh Artillerty[\LINK] gives a long ranged option if you prefer picking off your enemies from a distance.
+[ICON_BULLET][LINK=UNIT_DOOM_HERALD_ANSCARCA]Doom Herald[\LINK]: Your mages of doom. Coming with twincast and channeling I,II,III (except initial unit). With the starting Death on the Wind promotion, they are able to spam out fevers to inflict disease/damage on enemies. Note: Cost increases for each one on the field.
+[ICON_BULLET][LINK=UNIT_PLAGUE]Plague[\LINK]: Extremely mobile assassin with blitz and scaling off life mana. With enough time, these will become a complete [LINK=PROMOTION_CALAMITY_GRADE_ANSCARCA]Gorged on Life[\LINK] for your enemies.
+
+
+[H2]Promotions/Spells[\H2]
+Not a full list but highlighting some of the faction specific ones that should be considered
+
+City Level
+[ICON_BULLET][LINK=SPELL_OUTBREAK_ANSCARCA]Outbreak[\LINK] Worldspell that spawns Fevers/Plagues in each city. By default, this will only spawn a single fever but will spawn an extra fever for each 10 pop and plague for each 50 pop.
+[ICON_BULLET][LINK=SPELL_PLANETEXTRACTION_ANSCARCA]Planet Extractor[\LINK] is a city spell that allows you to exploit the planet for a large amount of production (Example: [LINK=BUILDINGCLASS_PLANETARY_EXTRACTOR_ANSCARCA_8]Extractor VIII[\LINK]) and discover ore resources ([LINK=BUILDINGCLASS_RESOURCE_CAVERN_ANSCARCA]Bronze[\LINK], [LINK=BUILDINGCLASS_LAVAFLOW_ANSCARCA]Iron[\LINK], [LINK=BUILDINGCLASS_LIFE_VEIN_ANSCARCA]Mithril[\LINK]). Just be warned that this comes at an increasing cost of AC increase, population, unrest, hell/improvement destruction, and chance of war with your neighbors.
+[ICON_BULLET][LINK=SPELL_CREATE_LURKER_LAIR_ANSCARCA]Create[\LINK]/[LINK=SPELL_REMOVE_LURKER_LAIR_ANSCARCA]Remove[\LINK] Lurker Lair allows you to control the spawning of Lurkers (free melee units).
+
+Unit Promotions
+[ICON_BULLET]All combat units are given three starting promotion options and then additional 6,4,2 options at age/level 50/5,150/10,400/20.
+[TAB][ICON_BULLET][LINK=PROMOTION_HUNTER_ANSCARCA]Hunter[\LINK] line specialize in aggression with bonuses to regen per turn outside of terrority, attack bonuses, and experience per kill.
+[TAB][ICON_BULLET][LINK=PROMOTION_OBSERVER_ANSCARCA]Observer[\LINK] line specialize in scouting with ability to see further, detect invisible, experience per turn, and withdrawal chance.
+[TAB][ICON_BULLET][LINK=PROMOTION_GUARDIAN_ANSCARCA]Guardian[\LINK] line specialize in protection of the Anscarca Terrority with wasteland bonus, defense, and healing in friendly lands.
+[TAB][ICON_BULLET][LINK=PROMOTION_STALKER_ANSCARCA]Stalker[\LINK] line specialize in stealth with the first promotion giving invisible to any unit (enhanced stealth to those already invisible) and then removing the revealed penalty at the second tier.
+[TAB][ICON_BULLET][LINK=PROMOTION_SEER_ANSCARCA]Seer[\LINK] offers the unit a random chance to gain a powerful vision buff revealing any invisible units and becoming immune to first strike/defensive strike for a turn.
+[ICON_BULLET][LINK=PROMOTION_IMMORTAL_ANSCARCA]Immortal[\LINK]: The Anscarca version of immortality differs from other civilization. The unit actually dies (allows the application of disease) but is given a new body with the same experience in the capital. This also means any acquired mutations or other promotions are removed. If the unit is killed when it's respawning, it is gone for good.
+[ICON_BULLET][LINK=PROMOTION_DISEASE_ANSCARCA]Disease[\LINK] line of promotions is primarily given to Fever/Plague allowing debuffs to be applied to enemies. Swarmlings/Lurkers only have access to the first two levels
+[ICON_BULLET][LINK=PROMOTION_DIASTER_ANSCARCA]Death on the Wind[\LINK]/[LINK=PROMOTION_CALAMITY_GRADE_ANSCARCA]Gorged on Life[\LINK] are given to very experienced Fevers/Plagues pushing them to new tiers of power.
+[ICON_BULLET][LINK=PROMOTION_FLESH_ARTILLERY_ANSCARCA]Flesh Artillery[\LINK] gives an ability to turn into a long ranged weapon capable of killing enemies. This will cause self harm which could be fatal if not used carefully!
+[ICON_BULLET][LINK=PROMOTION_PROJECTILES_ANSCARCA]Projectiles[\LINK] gives a basic ranged attack useful for weakening or harrassing enemies. 
+[ICON_BULLET][LINK=SPELL_TARGET_WEAKEST]Target Weakest/Strongest[\LINK] allows a Fever/Plauge to gain/remove Marksman promotion at a [LINK=BUILDING_HUNTING_LODGE]Hunting Lodge[\LINK]
+[ICON_BULLET][LINK=SPELL_TARGET_SIEGE]Targeting spec[\LINK] promos allows further customization of Fever/Plagues with the creation of a [LINK=BUILDING_DISEASE_LAB]Disease Lab[\LINK]
+[ICON_BULLET][LINK=PROMOTION_HERO]Heroes[\LINK] have no place in the Anscarca. Any instances will get replaced with [LINK=PROMOTION_HEROIC]Battle hardened[\LINK].
+
+
+Trait Specific Promos:
+[ICON_BULLET]Pandemic II/III: [LINK=PROMOTION_DISEASE_ANSCARCA_4]Disease IV[\LINK] and [LINK=PROMOTION_DISEASE_ANSCARCA_5]Disease V[\LINK] allows Fever/Plague/Whisper to inflict deadly debuffs.
+
+[H2]Technology[\H2]
+Units have been mostly replaced by promotions/buildings/improvements. Here are some of the highlights that might guide in which tech to head for.
+
+[ICON_BULLET]Metal Line allows Lurkers/Monstrosity access to weapons promotions and increasing base strength from building Barracks, Training yard, and Weaponsmith.
+[ICON_BULLET]Construction allows access to Flesh Artillery allowing long ranged deadly attacks at the cost of self damage of 40% (careful not to kill your unit, refunds not provided)
+[ICON_BULLET]Armoured Cavalvery allows railroad to be build providing movement and increased production from improvements
+[ICON_BULLET]Percision line gives a basic ranged attack
+[ICON_BULLET]Blasting Powder gives increased heavy artillery damage promotions at the cost of weaker base strength
+[ICON_BULLET]Animal mastery gives +1 food to farms
+[ICON_BULLET]Machinery gives +1 hammer to bores
+[ICON_BULLET]Magic line gives the ability to construct deadly Heralds which come with a hero's level of spell casting ability (twincast, channeling I,II,III)
+[ICON_BULLET]Trade line gives a number of food enhancing buildings instead of commercial which they can't use
+[ICON_BULLET]Rage - Collateral promotions
+[ICON_BULLET]Water line gives ability for units to enter the seas/oceans
+
+
+[H2]Feedback[\H2]
+[ICON_BULLET]Would love to hear any feedback whatever bugs, balancing, or suggestions on better naming/images/etc. Contact me @ "FoxXavier" in the "Ashes of Erebus" discord
+[ICON_BULLET]Only thing not in consideration is making this AI playable.</French>
+		<German>Anscarca is an experimental civilization that changes up many mechanics which I will try to outline below.
+[H2]Core Civilization Changes[\H2]
+[ICON_BULLET]No commercial. All research must come from specialists. Gold is set to 10 each turn to remove any buildup. Known issue: Civic costs aren't completely negatiated so you could lose units if you choose ones with upkeep. Base mod folder has a handicap file that can possibily overcome this issue but not fully tested and only has settings for a noble equivelent.
+[ICON_BULLET]Units (Lurkers/Monstrosities/Imprimaturs) grow in strength with population. Tower of Dreams and City of a Thousand Slums are both powerful due to an extra radius. Sacrifice the Weak likewise but Anscarca gets hurt from AC so it's a risk/reward balance.
+[ICON_BULLET][LINK=PROMOTION_VIRAL_LINK_ANSCARCA]Viral Link[\LINK] is how all Anscarca units are connected. This will cause unhealthy in cities so try to limit amount of city defenders. Non-native units will have it [LINK=PROMOTION_SOUL_CORRUPTION_ANSCARCA]forceably[\LINK] added.
+[ICON_BULLET]Default "settings" have been heavily changed as per the Viral Link. Experience is very slow to gain, are weak against taking cities, reduced regen, and have no vision by default. However, there are special promotions on creation and then with level/age that allow the unit to choose specializations.
+[ICON_BULLET]Recyclable units, all can be converted to "workers" although Swarmlings only have a chance.
+[ICON_BULLET]Quick initial pop growth with grassland/plains but slow/decreases as things turn into wasteland. Needs upgraded improvements.
+[ICON_BULLET]Endless Promotions. Certain promotions can be stacked although generally are very specialized where they reduce stats that they don't boost. Careful about taking these
+[ICON_BULLET]Flesh Optimization. As the Anscarca continues to gain experience from age, defeating enemies, recyling units, and conducting Flesh optimization rituals, free promotions will be given to new units once threasholds are met (100, 400, 900, etc). 
+
+[H2]Leader/Trait Overview[\H2]
+
+[ICON_BULLET]Conquest: Traits for aggression and expansion, starts with extra lurkers
+[ICON_BULLET]Adaptive: Flexibility in traits. Gets an additional lurker, fever, swarm and workers at start.
+[ICON_BULLET]Infestation: Heavy early game focus but might struggle late game. Gives up research speed and military production for a large increase in free spawn rate, extra city at start, free swarms, and extra worker per new city.
+[ICON_BULLET]Doomsday: Late game focused. No starting bonuses. Gets a free game ender unit(s) mid/late game and bonus to Flesh optimization ritual to allow for better scaling.
+[ICON_BULLET]Pandemic: This trait focuses on the rogue/recon lines. Instead of free lurker spawns, you will get fevers. Also, each kill builds up a bonus against that race (or just a generic strength bonus if that unit doesn't have a race).
+
+[H2]Religion Changes[\H2]
+
+Adopting a religion will give a chance to add these promotions to units on build/spawn
+[ICON_BULLET]Fellowship of Leaves: [LINK=PROMOTION_WOODSMAN1]Woodsman I[\LINK] and [LINK=PROMOTION_SUBDUE_ANIMAL]Subdue Animal[\LINK]
+[ICON_BULLET]The Order: [LINK=PROMOTION_INQUISITOR]Inquisitor[\LINK] and [LINK=PROMOTION_LIFE1]Life I[\LINK]
+[ICON_BULLET]Octopus Overlords: [LINK=PROMOTION_CRAZED]Crazed[\LINK]
+[ICON_BULLET]Runes of Kilmorph: [LINK=PROMOTION_GUERILLA1]Guerilla I[\LINK] and [LINK=PROMOTION_MOUNTAINEER]Mountaineer[\LINK]
+[ICON_BULLET]The Ashen Veil: [LINK=PROMOTION_PROPHECY_MARK]Prophecy Mark[\LINK], [LINK=PROMOTION_STIGMATA]Stigmata[\LINK], and [LINK=PROMOTION_DEMON]Demon[\LINK]
+[ICON_BULLET]The Empyrean: [LINK=PROMOTION_SUN1]Sun I[\LINK] 
+[ICON_BULLET]Council of Esus: [LINK=PROMOTION_HIDDEN_NATIONALITY]Hidden Nationality[\LINK]
+[ICON_BULLET]White Hand: [LINK=PROMOTION_WINTERBORN]Winterborn[\LINK]
+
+Each religion has a special promotion/building (Note: Many of these are world wonders)
+[ICON_BULLET]Fellowship of Leaves: [LINK=BUILDING_BLOODLINE_COLLECTION]Bloodline Collection[\LINK]
+[ICON_BULLET]The Order: [LINK=BUILDING_THE_BETRAYAL]The Betrayal[\LINK]
+[ICON_BULLET]Octopus Overlords: [LINK=BUILDING_TOWER_OF_DREAMS]Tower of Dreams[\LINK]
+[ICON_BULLET]Runes of Kilmorph: [LINK=BUILDING_MINES_OF_GALDUR_ANSCARCA]Mines of Galdur[\LINK] (Note: Anscarca version has additional attributes)
+[ICON_BULLET]The Ashen Veil: [LINK=PROMOTION_UNHOLY_POWER]Unholy Power[\LINK] (requires [LINK=PROMOTION_PROPHECY_MARK]Prophecy Mark[\LINK])
+[ICON_BULLET]The Empyrean: [LINK=BUILDING_THE_GRAND_SIMULATION]The Grand Simulation[\LINK]
+[ICON_BULLET]Council of Esus: N/A (Future patch to maybe give access to council specific promos)
+[ICON_BULLET]White Hand: [LINK=BUILDING_FROZEN_STORAGE]Frozen Storage[\LINK]
+
+[H2]Improvements[\H2]
+Most consume the worker but are built instantly. Here's the major new ones.
+[ICON_BULLET]Bore - Hammer focused, will remove mountains/hills
+[ICON_BULLET]Farm - Food focused, can be built on water
+[ICON_BULLET]Node - Built by Monstrosity/Herald, does not consume the unit. Allows Anscarca to aggressively spread borders although leaves your Monstrosity exposed for a few turns when constructing
+
+[H2]Units[\H2]
+
+Basic Units:
+[ICON_BULLET][LINK=UNIT_GROWTH_ANSCARCA]Growth[\LINK]: Worker replacement. Sacrifices to instantly build improvements
+[ICON_BULLET][LINK=UNIT_OVERSEER_ANSCARCA]Imprimaturs[\LINK]: These are your fort commanders and city cores. Do NOT let a city Imprimatur die unless you want to lose the city. Gains additional strength for city population over 10.
+[ICON_BULLET][LINK=UNIT_WHISPER]Whisper[\LINK]: An invisible immortal scout hero. Note: Death will remove any acquired promotions from events/dungeons. 
+[ICON_BULLET][LINK=UNIT_LURKER]Lurkers[\LINK]: These units are spawned randomly from cities. They are invisible inside borders. Will gain additional base strength with metal weapons and every 20 population.
+[ICON_BULLET][LINK=UNIT_SWARMLINGS]Swarmlings[\LINK]: These come in triplets although the firstborn will be stronger. They have numbers but not power. Good for scouting or infecting disease/light damage.
+[ICON_BULLET][LINK=UNIT_FEVER]Fever[\LINK]: Mobile assassin. Strikes hard then needs a few turns to recover stealth and strike. Can gain deadly disease promotion to weaken your enemies.
+
+Game-ending Units (Extreme build cost but powerful stats)
+[ICON_BULLET][LINK=UNIT_MONSTROSITY_ANSCARCA]Monstrosity[\LINK]: Elite Destroyers. Best city offense of any Anscarca unit, comes with bombard, high offense stat that increases with city population. [LINK=PROMOTION_FLESH_ARTILLERY_ANSCARCA]Flesh Artillerty[\LINK] gives a long ranged option if you prefer picking off your enemies from a distance.
+[ICON_BULLET][LINK=UNIT_DOOM_HERALD_ANSCARCA]Doom Herald[\LINK]: Your mages of doom. Coming with twincast and channeling I,II,III (except initial unit). With the starting Death on the Wind promotion, they are able to spam out fevers to inflict disease/damage on enemies. Note: Cost increases for each one on the field.
+[ICON_BULLET][LINK=UNIT_PLAGUE]Plague[\LINK]: Extremely mobile assassin with blitz and scaling off life mana. With enough time, these will become a complete [LINK=PROMOTION_CALAMITY_GRADE_ANSCARCA]Gorged on Life[\LINK] for your enemies.
+
+
+[H2]Promotions/Spells[\H2]
+Not a full list but highlighting some of the faction specific ones that should be considered
+
+City Level
+[ICON_BULLET][LINK=SPELL_OUTBREAK_ANSCARCA]Outbreak[\LINK] Worldspell that spawns Fevers/Plagues in each city. By default, this will only spawn a single fever but will spawn an extra fever for each 10 pop and plague for each 50 pop.
+[ICON_BULLET][LINK=SPELL_PLANETEXTRACTION_ANSCARCA]Planet Extractor[\LINK] is a city spell that allows you to exploit the planet for a large amount of production (Example: [LINK=BUILDINGCLASS_PLANETARY_EXTRACTOR_ANSCARCA_8]Extractor VIII[\LINK]) and discover ore resources ([LINK=BUILDINGCLASS_RESOURCE_CAVERN_ANSCARCA]Bronze[\LINK], [LINK=BUILDINGCLASS_LAVAFLOW_ANSCARCA]Iron[\LINK], [LINK=BUILDINGCLASS_LIFE_VEIN_ANSCARCA]Mithril[\LINK]). Just be warned that this comes at an increasing cost of AC increase, population, unrest, hell/improvement destruction, and chance of war with your neighbors.
+[ICON_BULLET][LINK=SPELL_CREATE_LURKER_LAIR_ANSCARCA]Create[\LINK]/[LINK=SPELL_REMOVE_LURKER_LAIR_ANSCARCA]Remove[\LINK] Lurker Lair allows you to control the spawning of Lurkers (free melee units).
+
+Unit Promotions
+[ICON_BULLET]All combat units are given three starting promotion options and then additional 6,4,2 options at age/level 50/5,150/10,400/20.
+[TAB][ICON_BULLET][LINK=PROMOTION_HUNTER_ANSCARCA]Hunter[\LINK] line specialize in aggression with bonuses to regen per turn outside of terrority, attack bonuses, and experience per kill.
+[TAB][ICON_BULLET][LINK=PROMOTION_OBSERVER_ANSCARCA]Observer[\LINK] line specialize in scouting with ability to see further, detect invisible, experience per turn, and withdrawal chance.
+[TAB][ICON_BULLET][LINK=PROMOTION_GUARDIAN_ANSCARCA]Guardian[\LINK] line specialize in protection of the Anscarca Terrority with wasteland bonus, defense, and healing in friendly lands.
+[TAB][ICON_BULLET][LINK=PROMOTION_STALKER_ANSCARCA]Stalker[\LINK] line specialize in stealth with the first promotion giving invisible to any unit (enhanced stealth to those already invisible) and then removing the revealed penalty at the second tier.
+[TAB][ICON_BULLET][LINK=PROMOTION_SEER_ANSCARCA]Seer[\LINK] offers the unit a random chance to gain a powerful vision buff revealing any invisible units and becoming immune to first strike/defensive strike for a turn.
+[ICON_BULLET][LINK=PROMOTION_IMMORTAL_ANSCARCA]Immortal[\LINK]: The Anscarca version of immortality differs from other civilization. The unit actually dies (allows the application of disease) but is given a new body with the same experience in the capital. This also means any acquired mutations or other promotions are removed. If the unit is killed when it's respawning, it is gone for good.
+[ICON_BULLET][LINK=PROMOTION_DISEASE_ANSCARCA]Disease[\LINK] line of promotions is primarily given to Fever/Plague allowing debuffs to be applied to enemies. Swarmlings/Lurkers only have access to the first two levels
+[ICON_BULLET][LINK=PROMOTION_DIASTER_ANSCARCA]Death on the Wind[\LINK]/[LINK=PROMOTION_CALAMITY_GRADE_ANSCARCA]Gorged on Life[\LINK] are given to very experienced Fevers/Plagues pushing them to new tiers of power.
+[ICON_BULLET][LINK=PROMOTION_FLESH_ARTILLERY_ANSCARCA]Flesh Artillery[\LINK] gives an ability to turn into a long ranged weapon capable of killing enemies. This will cause self harm which could be fatal if not used carefully!
+[ICON_BULLET][LINK=PROMOTION_PROJECTILES_ANSCARCA]Projectiles[\LINK] gives a basic ranged attack useful for weakening or harrassing enemies. 
+[ICON_BULLET][LINK=SPELL_TARGET_WEAKEST]Target Weakest/Strongest[\LINK] allows a Fever/Plauge to gain/remove Marksman promotion at a [LINK=BUILDING_HUNTING_LODGE]Hunting Lodge[\LINK]
+[ICON_BULLET][LINK=SPELL_TARGET_SIEGE]Targeting spec[\LINK] promos allows further customization of Fever/Plagues with the creation of a [LINK=BUILDING_DISEASE_LAB]Disease Lab[\LINK]
+[ICON_BULLET][LINK=PROMOTION_HERO]Heroes[\LINK] have no place in the Anscarca. Any instances will get replaced with [LINK=PROMOTION_HEROIC]Battle hardened[\LINK].
+
+
+Trait Specific Promos:
+[ICON_BULLET]Pandemic II/III: [LINK=PROMOTION_DISEASE_ANSCARCA_4]Disease IV[\LINK] and [LINK=PROMOTION_DISEASE_ANSCARCA_5]Disease V[\LINK] allows Fever/Plague/Whisper to inflict deadly debuffs.
+
+[H2]Technology[\H2]
+Units have been mostly replaced by promotions/buildings/improvements. Here are some of the highlights that might guide in which tech to head for.
+
+[ICON_BULLET]Metal Line allows Lurkers/Monstrosity access to weapons promotions and increasing base strength from building Barracks, Training yard, and Weaponsmith.
+[ICON_BULLET]Construction allows access to Flesh Artillery allowing long ranged deadly attacks at the cost of self damage of 40% (careful not to kill your unit, refunds not provided)
+[ICON_BULLET]Armoured Cavalvery allows railroad to be build providing movement and increased production from improvements
+[ICON_BULLET]Percision line gives a basic ranged attack
+[ICON_BULLET]Blasting Powder gives increased heavy artillery damage promotions at the cost of weaker base strength
+[ICON_BULLET]Animal mastery gives +1 food to farms
+[ICON_BULLET]Machinery gives +1 hammer to bores
+[ICON_BULLET]Magic line gives the ability to construct deadly Heralds which come with a hero's level of spell casting ability (twincast, channeling I,II,III)
+[ICON_BULLET]Trade line gives a number of food enhancing buildings instead of commercial which they can't use
+[ICON_BULLET]Rage - Collateral promotions
+[ICON_BULLET]Water line gives ability for units to enter the seas/oceans
+
+
+[H2]Feedback[\H2]
+[ICON_BULLET]Would love to hear any feedback whatever bugs, balancing, or suggestions on better naming/images/etc. Contact me @ "FoxXavier" in the "Ashes of Erebus" discord
+[ICON_BULLET]Only thing not in consideration is making this AI playable.</German>
+		<Italian>Anscarca is an experimental civilization that changes up many mechanics which I will try to outline below.
+[H2]Core Civilization Changes[\H2]
+[ICON_BULLET]No commercial. All research must come from specialists. Gold is set to 10 each turn to remove any buildup. Known issue: Civic costs aren't completely negatiated so you could lose units if you choose ones with upkeep. Base mod folder has a handicap file that can possibily overcome this issue but not fully tested and only has settings for a noble equivelent.
+[ICON_BULLET]Units (Lurkers/Monstrosities/Imprimaturs) grow in strength with population. Tower of Dreams and City of a Thousand Slums are both powerful due to an extra radius. Sacrifice the Weak likewise but Anscarca gets hurt from AC so it's a risk/reward balance.
+[ICON_BULLET][LINK=PROMOTION_VIRAL_LINK_ANSCARCA]Viral Link[\LINK] is how all Anscarca units are connected. This will cause unhealthy in cities so try to limit amount of city defenders. Non-native units will have it [LINK=PROMOTION_SOUL_CORRUPTION_ANSCARCA]forceably[\LINK] added.
+[ICON_BULLET]Default "settings" have been heavily changed as per the Viral Link. Experience is very slow to gain, are weak against taking cities, reduced regen, and have no vision by default. However, there are special promotions on creation and then with level/age that allow the unit to choose specializations.
+[ICON_BULLET]Recyclable units, all can be converted to "workers" although Swarmlings only have a chance.
+[ICON_BULLET]Quick initial pop growth with grassland/plains but slow/decreases as things turn into wasteland. Needs upgraded improvements.
+[ICON_BULLET]Endless Promotions. Certain promotions can be stacked although generally are very specialized where they reduce stats that they don't boost. Careful about taking these
+[ICON_BULLET]Flesh Optimization. As the Anscarca continues to gain experience from age, defeating enemies, recyling units, and conducting Flesh optimization rituals, free promotions will be given to new units once threasholds are met (100, 400, 900, etc). 
+
+[H2]Leader/Trait Overview[\H2]
+
+[ICON_BULLET]Conquest: Traits for aggression and expansion, starts with extra lurkers
+[ICON_BULLET]Adaptive: Flexibility in traits. Gets an additional lurker, fever, swarm and workers at start.
+[ICON_BULLET]Infestation: Heavy early game focus but might struggle late game. Gives up research speed and military production for a large increase in free spawn rate, extra city at start, free swarms, and extra worker per new city.
+[ICON_BULLET]Doomsday: Late game focused. No starting bonuses. Gets a free game ender unit(s) mid/late game and bonus to Flesh optimization ritual to allow for better scaling.
+[ICON_BULLET]Pandemic: This trait focuses on the rogue/recon lines. Instead of free lurker spawns, you will get fevers. Also, each kill builds up a bonus against that race (or just a generic strength bonus if that unit doesn't have a race).
+
+[H2]Religion Changes[\H2]
+
+Adopting a religion will give a chance to add these promotions to units on build/spawn
+[ICON_BULLET]Fellowship of Leaves: [LINK=PROMOTION_WOODSMAN1]Woodsman I[\LINK] and [LINK=PROMOTION_SUBDUE_ANIMAL]Subdue Animal[\LINK]
+[ICON_BULLET]The Order: [LINK=PROMOTION_INQUISITOR]Inquisitor[\LINK] and [LINK=PROMOTION_LIFE1]Life I[\LINK]
+[ICON_BULLET]Octopus Overlords: [LINK=PROMOTION_CRAZED]Crazed[\LINK]
+[ICON_BULLET]Runes of Kilmorph: [LINK=PROMOTION_GUERILLA1]Guerilla I[\LINK] and [LINK=PROMOTION_MOUNTAINEER]Mountaineer[\LINK]
+[ICON_BULLET]The Ashen Veil: [LINK=PROMOTION_PROPHECY_MARK]Prophecy Mark[\LINK], [LINK=PROMOTION_STIGMATA]Stigmata[\LINK], and [LINK=PROMOTION_DEMON]Demon[\LINK]
+[ICON_BULLET]The Empyrean: [LINK=PROMOTION_SUN1]Sun I[\LINK] 
+[ICON_BULLET]Council of Esus: [LINK=PROMOTION_HIDDEN_NATIONALITY]Hidden Nationality[\LINK]
+[ICON_BULLET]White Hand: [LINK=PROMOTION_WINTERBORN]Winterborn[\LINK]
+
+Each religion has a special promotion/building (Note: Many of these are world wonders)
+[ICON_BULLET]Fellowship of Leaves: [LINK=BUILDING_BLOODLINE_COLLECTION]Bloodline Collection[\LINK]
+[ICON_BULLET]The Order: [LINK=BUILDING_THE_BETRAYAL]The Betrayal[\LINK]
+[ICON_BULLET]Octopus Overlords: [LINK=BUILDING_TOWER_OF_DREAMS]Tower of Dreams[\LINK]
+[ICON_BULLET]Runes of Kilmorph: [LINK=BUILDING_MINES_OF_GALDUR_ANSCARCA]Mines of Galdur[\LINK] (Note: Anscarca version has additional attributes)
+[ICON_BULLET]The Ashen Veil: [LINK=PROMOTION_UNHOLY_POWER]Unholy Power[\LINK] (requires [LINK=PROMOTION_PROPHECY_MARK]Prophecy Mark[\LINK])
+[ICON_BULLET]The Empyrean: [LINK=BUILDING_THE_GRAND_SIMULATION]The Grand Simulation[\LINK]
+[ICON_BULLET]Council of Esus: N/A (Future patch to maybe give access to council specific promos)
+[ICON_BULLET]White Hand: [LINK=BUILDING_FROZEN_STORAGE]Frozen Storage[\LINK]
+
+[H2]Improvements[\H2]
+Most consume the worker but are built instantly. Here's the major new ones.
+[ICON_BULLET]Bore - Hammer focused, will remove mountains/hills
+[ICON_BULLET]Farm - Food focused, can be built on water
+[ICON_BULLET]Node - Built by Monstrosity/Herald, does not consume the unit. Allows Anscarca to aggressively spread borders although leaves your Monstrosity exposed for a few turns when constructing
+
+[H2]Units[\H2]
+
+Basic Units:
+[ICON_BULLET][LINK=UNIT_GROWTH_ANSCARCA]Growth[\LINK]: Worker replacement. Sacrifices to instantly build improvements
+[ICON_BULLET][LINK=UNIT_OVERSEER_ANSCARCA]Imprimaturs[\LINK]: These are your fort commanders and city cores. Do NOT let a city Imprimatur die unless you want to lose the city. Gains additional strength for city population over 10.
+[ICON_BULLET][LINK=UNIT_WHISPER]Whisper[\LINK]: An invisible immortal scout hero. Note: Death will remove any acquired promotions from events/dungeons. 
+[ICON_BULLET][LINK=UNIT_LURKER]Lurkers[\LINK]: These units are spawned randomly from cities. They are invisible inside borders. Will gain additional base strength with metal weapons and every 20 population.
+[ICON_BULLET][LINK=UNIT_SWARMLINGS]Swarmlings[\LINK]: These come in triplets although the firstborn will be stronger. They have numbers but not power. Good for scouting or infecting disease/light damage.
+[ICON_BULLET][LINK=UNIT_FEVER]Fever[\LINK]: Mobile assassin. Strikes hard then needs a few turns to recover stealth and strike. Can gain deadly disease promotion to weaken your enemies.
+
+Game-ending Units (Extreme build cost but powerful stats)
+[ICON_BULLET][LINK=UNIT_MONSTROSITY_ANSCARCA]Monstrosity[\LINK]: Elite Destroyers. Best city offense of any Anscarca unit, comes with bombard, high offense stat that increases with city population. [LINK=PROMOTION_FLESH_ARTILLERY_ANSCARCA]Flesh Artillerty[\LINK] gives a long ranged option if you prefer picking off your enemies from a distance.
+[ICON_BULLET][LINK=UNIT_DOOM_HERALD_ANSCARCA]Doom Herald[\LINK]: Your mages of doom. Coming with twincast and channeling I,II,III (except initial unit). With the starting Death on the Wind promotion, they are able to spam out fevers to inflict disease/damage on enemies. Note: Cost increases for each one on the field.
+[ICON_BULLET][LINK=UNIT_PLAGUE]Plague[\LINK]: Extremely mobile assassin with blitz and scaling off life mana. With enough time, these will become a complete [LINK=PROMOTION_CALAMITY_GRADE_ANSCARCA]Gorged on Life[\LINK] for your enemies.
+
+
+[H2]Promotions/Spells[\H2]
+Not a full list but highlighting some of the faction specific ones that should be considered
+
+City Level
+[ICON_BULLET][LINK=SPELL_OUTBREAK_ANSCARCA]Outbreak[\LINK] Worldspell that spawns Fevers/Plagues in each city. By default, this will only spawn a single fever but will spawn an extra fever for each 10 pop and plague for each 50 pop.
+[ICON_BULLET][LINK=SPELL_PLANETEXTRACTION_ANSCARCA]Planet Extractor[\LINK] is a city spell that allows you to exploit the planet for a large amount of production (Example: [LINK=BUILDINGCLASS_PLANETARY_EXTRACTOR_ANSCARCA_8]Extractor VIII[\LINK]) and discover ore resources ([LINK=BUILDINGCLASS_RESOURCE_CAVERN_ANSCARCA]Bronze[\LINK], [LINK=BUILDINGCLASS_LAVAFLOW_ANSCARCA]Iron[\LINK], [LINK=BUILDINGCLASS_LIFE_VEIN_ANSCARCA]Mithril[\LINK]). Just be warned that this comes at an increasing cost of AC increase, population, unrest, hell/improvement destruction, and chance of war with your neighbors.
+[ICON_BULLET][LINK=SPELL_CREATE_LURKER_LAIR_ANSCARCA]Create[\LINK]/[LINK=SPELL_REMOVE_LURKER_LAIR_ANSCARCA]Remove[\LINK] Lurker Lair allows you to control the spawning of Lurkers (free melee units).
+
+Unit Promotions
+[ICON_BULLET]All combat units are given three starting promotion options and then additional 6,4,2 options at age/level 50/5,150/10,400/20.
+[TAB][ICON_BULLET][LINK=PROMOTION_HUNTER_ANSCARCA]Hunter[\LINK] line specialize in aggression with bonuses to regen per turn outside of terrority, attack bonuses, and experience per kill.
+[TAB][ICON_BULLET][LINK=PROMOTION_OBSERVER_ANSCARCA]Observer[\LINK] line specialize in scouting with ability to see further, detect invisible, experience per turn, and withdrawal chance.
+[TAB][ICON_BULLET][LINK=PROMOTION_GUARDIAN_ANSCARCA]Guardian[\LINK] line specialize in protection of the Anscarca Terrority with wasteland bonus, defense, and healing in friendly lands.
+[TAB][ICON_BULLET][LINK=PROMOTION_STALKER_ANSCARCA]Stalker[\LINK] line specialize in stealth with the first promotion giving invisible to any unit (enhanced stealth to those already invisible) and then removing the revealed penalty at the second tier.
+[TAB][ICON_BULLET][LINK=PROMOTION_SEER_ANSCARCA]Seer[\LINK] offers the unit a random chance to gain a powerful vision buff revealing any invisible units and becoming immune to first strike/defensive strike for a turn.
+[ICON_BULLET][LINK=PROMOTION_IMMORTAL_ANSCARCA]Immortal[\LINK]: The Anscarca version of immortality differs from other civilization. The unit actually dies (allows the application of disease) but is given a new body with the same experience in the capital. This also means any acquired mutations or other promotions are removed. If the unit is killed when it's respawning, it is gone for good.
+[ICON_BULLET][LINK=PROMOTION_DISEASE_ANSCARCA]Disease[\LINK] line of promotions is primarily given to Fever/Plague allowing debuffs to be applied to enemies. Swarmlings/Lurkers only have access to the first two levels
+[ICON_BULLET][LINK=PROMOTION_DIASTER_ANSCARCA]Death on the Wind[\LINK]/[LINK=PROMOTION_CALAMITY_GRADE_ANSCARCA]Gorged on Life[\LINK] are given to very experienced Fevers/Plagues pushing them to new tiers of power.
+[ICON_BULLET][LINK=PROMOTION_FLESH_ARTILLERY_ANSCARCA]Flesh Artillery[\LINK] gives an ability to turn into a long ranged weapon capable of killing enemies. This will cause self harm which could be fatal if not used carefully!
+[ICON_BULLET][LINK=PROMOTION_PROJECTILES_ANSCARCA]Projectiles[\LINK] gives a basic ranged attack useful for weakening or harrassing enemies. 
+[ICON_BULLET][LINK=SPELL_TARGET_WEAKEST]Target Weakest/Strongest[\LINK] allows a Fever/Plauge to gain/remove Marksman promotion at a [LINK=BUILDING_HUNTING_LODGE]Hunting Lodge[\LINK]
+[ICON_BULLET][LINK=SPELL_TARGET_SIEGE]Targeting spec[\LINK] promos allows further customization of Fever/Plagues with the creation of a [LINK=BUILDING_DISEASE_LAB]Disease Lab[\LINK]
+[ICON_BULLET][LINK=PROMOTION_HERO]Heroes[\LINK] have no place in the Anscarca. Any instances will get replaced with [LINK=PROMOTION_HEROIC]Battle hardened[\LINK].
+
+
+Trait Specific Promos:
+[ICON_BULLET]Pandemic II/III: [LINK=PROMOTION_DISEASE_ANSCARCA_4]Disease IV[\LINK] and [LINK=PROMOTION_DISEASE_ANSCARCA_5]Disease V[\LINK] allows Fever/Plague/Whisper to inflict deadly debuffs.
+
+[H2]Technology[\H2]
+Units have been mostly replaced by promotions/buildings/improvements. Here are some of the highlights that might guide in which tech to head for.
+
+[ICON_BULLET]Metal Line allows Lurkers/Monstrosity access to weapons promotions and increasing base strength from building Barracks, Training yard, and Weaponsmith.
+[ICON_BULLET]Construction allows access to Flesh Artillery allowing long ranged deadly attacks at the cost of self damage of 40% (careful not to kill your unit, refunds not provided)
+[ICON_BULLET]Armoured Cavalvery allows railroad to be build providing movement and increased production from improvements
+[ICON_BULLET]Percision line gives a basic ranged attack
+[ICON_BULLET]Blasting Powder gives increased heavy artillery damage promotions at the cost of weaker base strength
+[ICON_BULLET]Animal mastery gives +1 food to farms
+[ICON_BULLET]Machinery gives +1 hammer to bores
+[ICON_BULLET]Magic line gives the ability to construct deadly Heralds which come with a hero's level of spell casting ability (twincast, channeling I,II,III)
+[ICON_BULLET]Trade line gives a number of food enhancing buildings instead of commercial which they can't use
+[ICON_BULLET]Rage - Collateral promotions
+[ICON_BULLET]Water line gives ability for units to enter the seas/oceans
+
+
+[H2]Feedback[\H2]
+[ICON_BULLET]Would love to hear any feedback whatever bugs, balancing, or suggestions on better naming/images/etc. Contact me @ "FoxXavier" in the "Ashes of Erebus" discord
+[ICON_BULLET]Only thing not in consideration is making this AI playable.</Italian>
+		<Spanish>Anscarca is an experimental civilization that changes up many mechanics which I will try to outline below.
+[H2]Core Civilization Changes[\H2]
+[ICON_BULLET]No commercial. All research must come from specialists. Gold is set to 10 each turn to remove any buildup. Known issue: Civic costs aren't completely negatiated so you could lose units if you choose ones with upkeep. Base mod folder has a handicap file that can possibily overcome this issue but not fully tested and only has settings for a noble equivelent.
+[ICON_BULLET]Units (Lurkers/Monstrosities/Imprimaturs) grow in strength with population. Tower of Dreams and City of a Thousand Slums are both powerful due to an extra radius. Sacrifice the Weak likewise but Anscarca gets hurt from AC so it's a risk/reward balance.
+[ICON_BULLET][LINK=PROMOTION_VIRAL_LINK_ANSCARCA]Viral Link[\LINK] is how all Anscarca units are connected. This will cause unhealthy in cities so try to limit amount of city defenders. Non-native units will have it [LINK=PROMOTION_SOUL_CORRUPTION_ANSCARCA]forceably[\LINK] added.
+[ICON_BULLET]Default "settings" have been heavily changed as per the Viral Link. Experience is very slow to gain, are weak against taking cities, reduced regen, and have no vision by default. However, there are special promotions on creation and then with level/age that allow the unit to choose specializations.
+[ICON_BULLET]Recyclable units, all can be converted to "workers" although Swarmlings only have a chance.
+[ICON_BULLET]Quick initial pop growth with grassland/plains but slow/decreases as things turn into wasteland. Needs upgraded improvements.
+[ICON_BULLET]Endless Promotions. Certain promotions can be stacked although generally are very specialized where they reduce stats that they don't boost. Careful about taking these
+[ICON_BULLET]Flesh Optimization. As the Anscarca continues to gain experience from age, defeating enemies, recyling units, and conducting Flesh optimization rituals, free promotions will be given to new units once threasholds are met (100, 400, 900, etc). 
+
+[H2]Leader/Trait Overview[\H2]
+
+[ICON_BULLET]Conquest: Traits for aggression and expansion, starts with extra lurkers
+[ICON_BULLET]Adaptive: Flexibility in traits. Gets an additional lurker, fever, swarm and workers at start.
+[ICON_BULLET]Infestation: Heavy early game focus but might struggle late game. Gives up research speed and military production for a large increase in free spawn rate, extra city at start, free swarms, and extra worker per new city.
+[ICON_BULLET]Doomsday: Late game focused. No starting bonuses. Gets a free game ender unit(s) mid/late game and bonus to Flesh optimization ritual to allow for better scaling.
+[ICON_BULLET]Pandemic: This trait focuses on the rogue/recon lines. Instead of free lurker spawns, you will get fevers. Also, each kill builds up a bonus against that race (or just a generic strength bonus if that unit doesn't have a race).
+
+[H2]Religion Changes[\H2]
+
+Adopting a religion will give a chance to add these promotions to units on build/spawn
+[ICON_BULLET]Fellowship of Leaves: [LINK=PROMOTION_WOODSMAN1]Woodsman I[\LINK] and [LINK=PROMOTION_SUBDUE_ANIMAL]Subdue Animal[\LINK]
+[ICON_BULLET]The Order: [LINK=PROMOTION_INQUISITOR]Inquisitor[\LINK] and [LINK=PROMOTION_LIFE1]Life I[\LINK]
+[ICON_BULLET]Octopus Overlords: [LINK=PROMOTION_CRAZED]Crazed[\LINK]
+[ICON_BULLET]Runes of Kilmorph: [LINK=PROMOTION_GUERILLA1]Guerilla I[\LINK] and [LINK=PROMOTION_MOUNTAINEER]Mountaineer[\LINK]
+[ICON_BULLET]The Ashen Veil: [LINK=PROMOTION_PROPHECY_MARK]Prophecy Mark[\LINK], [LINK=PROMOTION_STIGMATA]Stigmata[\LINK], and [LINK=PROMOTION_DEMON]Demon[\LINK]
+[ICON_BULLET]The Empyrean: [LINK=PROMOTION_SUN1]Sun I[\LINK] 
+[ICON_BULLET]Council of Esus: [LINK=PROMOTION_HIDDEN_NATIONALITY]Hidden Nationality[\LINK]
+[ICON_BULLET]White Hand: [LINK=PROMOTION_WINTERBORN]Winterborn[\LINK]
+
+Each religion has a special promotion/building (Note: Many of these are world wonders)
+[ICON_BULLET]Fellowship of Leaves: [LINK=BUILDING_BLOODLINE_COLLECTION]Bloodline Collection[\LINK]
+[ICON_BULLET]The Order: [LINK=BUILDING_THE_BETRAYAL]The Betrayal[\LINK]
+[ICON_BULLET]Octopus Overlords: [LINK=BUILDING_TOWER_OF_DREAMS]Tower of Dreams[\LINK]
+[ICON_BULLET]Runes of Kilmorph: [LINK=BUILDING_MINES_OF_GALDUR_ANSCARCA]Mines of Galdur[\LINK] (Note: Anscarca version has additional attributes)
+[ICON_BULLET]The Ashen Veil: [LINK=PROMOTION_UNHOLY_POWER]Unholy Power[\LINK] (requires [LINK=PROMOTION_PROPHECY_MARK]Prophecy Mark[\LINK])
+[ICON_BULLET]The Empyrean: [LINK=BUILDING_THE_GRAND_SIMULATION]The Grand Simulation[\LINK]
+[ICON_BULLET]Council of Esus: N/A (Future patch to maybe give access to council specific promos)
+[ICON_BULLET]White Hand: [LINK=BUILDING_FROZEN_STORAGE]Frozen Storage[\LINK]
+
+[H2]Improvements[\H2]
+Most consume the worker but are built instantly. Here's the major new ones.
+[ICON_BULLET]Bore - Hammer focused, will remove mountains/hills
+[ICON_BULLET]Farm - Food focused, can be built on water
+[ICON_BULLET]Node - Built by Monstrosity/Herald, does not consume the unit. Allows Anscarca to aggressively spread borders although leaves your Monstrosity exposed for a few turns when constructing
+
+[H2]Units[\H2]
+
+Basic Units:
+[ICON_BULLET][LINK=UNIT_GROWTH_ANSCARCA]Growth[\LINK]: Worker replacement. Sacrifices to instantly build improvements
+[ICON_BULLET][LINK=UNIT_OVERSEER_ANSCARCA]Imprimaturs[\LINK]: These are your fort commanders and city cores. Do NOT let a city Imprimatur die unless you want to lose the city. Gains additional strength for city population over 10.
+[ICON_BULLET][LINK=UNIT_WHISPER]Whisper[\LINK]: An invisible immortal scout hero. Note: Death will remove any acquired promotions from events/dungeons. 
+[ICON_BULLET][LINK=UNIT_LURKER]Lurkers[\LINK]: These units are spawned randomly from cities. They are invisible inside borders. Will gain additional base strength with metal weapons and every 20 population.
+[ICON_BULLET][LINK=UNIT_SWARMLINGS]Swarmlings[\LINK]: These come in triplets although the firstborn will be stronger. They have numbers but not power. Good for scouting or infecting disease/light damage.
+[ICON_BULLET][LINK=UNIT_FEVER]Fever[\LINK]: Mobile assassin. Strikes hard then needs a few turns to recover stealth and strike. Can gain deadly disease promotion to weaken your enemies.
+
+Game-ending Units (Extreme build cost but powerful stats)
+[ICON_BULLET][LINK=UNIT_MONSTROSITY_ANSCARCA]Monstrosity[\LINK]: Elite Destroyers. Best city offense of any Anscarca unit, comes with bombard, high offense stat that increases with city population. [LINK=PROMOTION_FLESH_ARTILLERY_ANSCARCA]Flesh Artillerty[\LINK] gives a long ranged option if you prefer picking off your enemies from a distance.
+[ICON_BULLET][LINK=UNIT_DOOM_HERALD_ANSCARCA]Doom Herald[\LINK]: Your mages of doom. Coming with twincast and channeling I,II,III (except initial unit). With the starting Death on the Wind promotion, they are able to spam out fevers to inflict disease/damage on enemies. Note: Cost increases for each one on the field.
+[ICON_BULLET][LINK=UNIT_PLAGUE]Plague[\LINK]: Extremely mobile assassin with blitz and scaling off life mana. With enough time, these will become a complete [LINK=PROMOTION_CALAMITY_GRADE_ANSCARCA]Gorged on Life[\LINK] for your enemies.
+
+
+[H2]Promotions/Spells[\H2]
+Not a full list but highlighting some of the faction specific ones that should be considered
+
+City Level
+[ICON_BULLET][LINK=SPELL_OUTBREAK_ANSCARCA]Outbreak[\LINK] Worldspell that spawns Fevers/Plagues in each city. By default, this will only spawn a single fever but will spawn an extra fever for each 10 pop and plague for each 50 pop.
+[ICON_BULLET][LINK=SPELL_PLANETEXTRACTION_ANSCARCA]Planet Extractor[\LINK] is a city spell that allows you to exploit the planet for a large amount of production (Example: [LINK=BUILDINGCLASS_PLANETARY_EXTRACTOR_ANSCARCA_8]Extractor VIII[\LINK]) and discover ore resources ([LINK=BUILDINGCLASS_RESOURCE_CAVERN_ANSCARCA]Bronze[\LINK], [LINK=BUILDINGCLASS_LAVAFLOW_ANSCARCA]Iron[\LINK], [LINK=BUILDINGCLASS_LIFE_VEIN_ANSCARCA]Mithril[\LINK]). Just be warned that this comes at an increasing cost of AC increase, population, unrest, hell/improvement destruction, and chance of war with your neighbors.
+[ICON_BULLET][LINK=SPELL_CREATE_LURKER_LAIR_ANSCARCA]Create[\LINK]/[LINK=SPELL_REMOVE_LURKER_LAIR_ANSCARCA]Remove[\LINK] Lurker Lair allows you to control the spawning of Lurkers (free melee units).
+
+Unit Promotions
+[ICON_BULLET]All combat units are given three starting promotion options and then additional 6,4,2 options at age/level 50/5,150/10,400/20.
+[TAB][ICON_BULLET][LINK=PROMOTION_HUNTER_ANSCARCA]Hunter[\LINK] line specialize in aggression with bonuses to regen per turn outside of terrority, attack bonuses, and experience per kill.
+[TAB][ICON_BULLET][LINK=PROMOTION_OBSERVER_ANSCARCA]Observer[\LINK] line specialize in scouting with ability to see further, detect invisible, experience per turn, and withdrawal chance.
+[TAB][ICON_BULLET][LINK=PROMOTION_GUARDIAN_ANSCARCA]Guardian[\LINK] line specialize in protection of the Anscarca Terrority with wasteland bonus, defense, and healing in friendly lands.
+[TAB][ICON_BULLET][LINK=PROMOTION_STALKER_ANSCARCA]Stalker[\LINK] line specialize in stealth with the first promotion giving invisible to any unit (enhanced stealth to those already invisible) and then removing the revealed penalty at the second tier.
+[TAB][ICON_BULLET][LINK=PROMOTION_SEER_ANSCARCA]Seer[\LINK] offers the unit a random chance to gain a powerful vision buff revealing any invisible units and becoming immune to first strike/defensive strike for a turn.
+[ICON_BULLET][LINK=PROMOTION_IMMORTAL_ANSCARCA]Immortal[\LINK]: The Anscarca version of immortality differs from other civilization. The unit actually dies (allows the application of disease) but is given a new body with the same experience in the capital. This also means any acquired mutations or other promotions are removed. If the unit is killed when it's respawning, it is gone for good.
+[ICON_BULLET][LINK=PROMOTION_DISEASE_ANSCARCA]Disease[\LINK] line of promotions is primarily given to Fever/Plague allowing debuffs to be applied to enemies. Swarmlings/Lurkers only have access to the first two levels
+[ICON_BULLET][LINK=PROMOTION_DIASTER_ANSCARCA]Death on the Wind[\LINK]/[LINK=PROMOTION_CALAMITY_GRADE_ANSCARCA]Gorged on Life[\LINK] are given to very experienced Fevers/Plagues pushing them to new tiers of power.
+[ICON_BULLET][LINK=PROMOTION_FLESH_ARTILLERY_ANSCARCA]Flesh Artillery[\LINK] gives an ability to turn into a long ranged weapon capable of killing enemies. This will cause self harm which could be fatal if not used carefully!
+[ICON_BULLET][LINK=PROMOTION_PROJECTILES_ANSCARCA]Projectiles[\LINK] gives a basic ranged attack useful for weakening or harrassing enemies. 
+[ICON_BULLET][LINK=SPELL_TARGET_WEAKEST]Target Weakest/Strongest[\LINK] allows a Fever/Plauge to gain/remove Marksman promotion at a [LINK=BUILDING_HUNTING_LODGE]Hunting Lodge[\LINK]
+[ICON_BULLET][LINK=SPELL_TARGET_SIEGE]Targeting spec[\LINK] promos allows further customization of Fever/Plagues with the creation of a [LINK=BUILDING_DISEASE_LAB]Disease Lab[\LINK]
+[ICON_BULLET][LINK=PROMOTION_HERO]Heroes[\LINK] have no place in the Anscarca. Any instances will get replaced with [LINK=PROMOTION_HEROIC]Battle hardened[\LINK].
+
+
+Trait Specific Promos:
+[ICON_BULLET]Pandemic II/III: [LINK=PROMOTION_DISEASE_ANSCARCA_4]Disease IV[\LINK] and [LINK=PROMOTION_DISEASE_ANSCARCA_5]Disease V[\LINK] allows Fever/Plague/Whisper to inflict deadly debuffs.
+
+[H2]Technology[\H2]
+Units have been mostly replaced by promotions/buildings/improvements. Here are some of the highlights that might guide in which tech to head for.
+
+[ICON_BULLET]Metal Line allows Lurkers/Monstrosity access to weapons promotions and increasing base strength from building Barracks, Training yard, and Weaponsmith.
+[ICON_BULLET]Construction allows access to Flesh Artillery allowing long ranged deadly attacks at the cost of self damage of 40% (careful not to kill your unit, refunds not provided)
+[ICON_BULLET]Armoured Cavalvery allows railroad to be build providing movement and increased production from improvements
+[ICON_BULLET]Percision line gives a basic ranged attack
+[ICON_BULLET]Blasting Powder gives increased heavy artillery damage promotions at the cost of weaker base strength
+[ICON_BULLET]Animal mastery gives +1 food to farms
+[ICON_BULLET]Machinery gives +1 hammer to bores
+[ICON_BULLET]Magic line gives the ability to construct deadly Heralds which come with a hero's level of spell casting ability (twincast, channeling I,II,III)
+[ICON_BULLET]Trade line gives a number of food enhancing buildings instead of commercial which they can't use
+[ICON_BULLET]Rage - Collateral promotions
+[ICON_BULLET]Water line gives ability for units to enter the seas/oceans
+
+
+[H2]Feedback[\H2]
+[ICON_BULLET]Would love to hear any feedback whatever bugs, balancing, or suggestions on better naming/images/etc. Contact me @ "FoxXavier" in the "Ashes of Erebus" discord
+[ICON_BULLET]Only thing not in consideration is making this AI playable.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_DEFEATED_ANSCARCA</Tag>
+		<English>Why do you insist on suffering and not living together in eternal harmony?</English>
+		<French>Why do you insist on suffering and not living together in eternal harmony?</French>
+		<German>Why do you insist on suffering and not living together in eternal harmony?</German>
+		<Italian>Why do you insist on suffering and not living together in eternal harmony?</Italian>
+		<Spanish>Why do you insist on suffering and not living together in eternal harmony?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_ANSCARCA_PEDIA</Tag>
+		<English>To be written</English>
+		<French>To be written</French>
+		<German>To be written</German>
+		<Italian>To be written</Italian>
+		<Spanish>To be written</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PALACE_ANSCARCA</Tag>
+		<English>Birthplace of the Hive.</English>
+		<French>Birthplace of the Hive.</French>
+		<German>Birthplace of the Hive.</German>
+		<Italian>Birthplace of the Hive.</Italian>
+		<Spanish>Birthplace of the Hive.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_NODE_ANSCARCA</Tag>
+		<English>Imprimatur Link</English>
+		<French>Imprimatur Link</French>
+		<German>Imprimatur Link</German>
+		<Italian>Imprimatur Link</Italian>
+		<Spanish>Imprimatur Link</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_NODE_ANSCARCA_PEDIA</Tag>
+		<English>To be written</English>
+		<French>To be written</French>
+		<German>To be written</German>
+		<Italian>To be written</Italian>
+		<Spanish>To be written</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FEVER_PEDIA</Tag>
+		<English>To be written</English>
+		<French>To be written</French>
+		<German>To be written</German>
+		<Italian>To be written</Italian>
+		<Spanish>To be written</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PLAGUE_ANSCARCA_PEDIA</Tag>
+		<English>To be written</English>
+		<French>To be written</French>
+		<German>To be written</German>
+		<Italian>To be written</Italian>
+		<Spanish>To be written</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FEVER_STRATEGY</Tag>
+		<English>Starting with invisible, these can assist your army in taking down targets. Be careful to protect these units from a counter attack since they are weak on defense and will be exposed for a few turns after attacking. Should one get to a high enough level, they will gain the powerful [LINK=PROMOTION_DIASTER_ANSCARCA]Death on the Wind[\LINK] and [LINK=PROMOTION_CALAMITY_GRADE_ANSCARCA]Gorged on Life[\LINK] promotions</English>
+		<French>Starting with invisible, these can assist your army in taking down targets. Be careful to protect these units from a counter attack since they are weak on defense and will be exposed for a few turns after attacking. Should one get to a high enough level, they will gain the powerful [LINK=PROMOTION_DIASTER_ANSCARCA]Death on the Wind[\LINK] and [LINK=PROMOTION_CALAMITY_GRADE_ANSCARCA]Gorged on Life[\LINK] promotions</French>
+		<German>Starting with invisible, these can assist your army in taking down targets. Be careful to protect these units from a counter attack since they are weak on defense and will be exposed for a few turns after attacking. Should one get to a high enough level, they will gain the powerful [LINK=PROMOTION_DIASTER_ANSCARCA]Death on the Wind[\LINK] and [LINK=PROMOTION_CALAMITY_GRADE_ANSCARCA]Gorged on Life[\LINK] promotions</German>
+		<Italian>Starting with invisible, these can assist your army in taking down targets. Be careful to protect these units from a counter attack since they are weak on defense and will be exposed for a few turns after attacking. Should one get to a high enough level, they will gain the powerful [LINK=PROMOTION_DIASTER_ANSCARCA]Death on the Wind[\LINK] and [LINK=PROMOTION_CALAMITY_GRADE_ANSCARCA]Gorged on Life[\LINK] promotions</Italian>
+		<Spanish>Starting with invisible, these can assist your army in taking down targets. Be careful to protect these units from a counter attack since they are weak on defense and will be exposed for a few turns after attacking. Should one get to a high enough level, they will gain the powerful [LINK=PROMOTION_DIASTER_ANSCARCA]Death on the Wind[\LINK] and [LINK=PROMOTION_CALAMITY_GRADE_ANSCARCA]Gorged on Life[\LINK] promotions</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_TARGET_WEAKEST</Tag>
+		<English>Seek Easy Prey</English>
+		<French>Seek Easy Prey</French>
+		<German>Seek Easy Prey</German>
+		<Italian>Seek Easy Prey</Italian>
+		<Spanish>Seek Easy Prey</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_TARGET_STRONGEST</Tag>
+		<English>Seek Worthy Prey</English>
+		<French>Seek Worthy Prey</French>
+		<German>Seek Worthy Prey</German>
+		<Italian>Seek Worthy Prey</Italian>
+		<Spanish>Seek Worthy Prey</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CREATE_NODE_ANSCARCA</Tag>
+		<English>Create Node</English>
+		<French>Create Node</French>
+		<German>Create Node</German>
+		<Italian>Create Node</Italian>
+		<Spanish>Create Node</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_NODE_ANSCARCA_I</Tag>
+		<English>Hive Tendril (I)</English>
+		<French>Hive Tendril (I)</French>
+		<German>Hive Tendril (I)</German>
+		<Italian>Hive Tendril (I)</Italian>
+		<Spanish>Hive Tendril (I)</Spanish>
+	</TEXT>
+    <TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_NODE_ANSCARCA_II</Tag>
+		<English>Hive Foothold  (II)</English>
+		<French>Hive Foothold  (II)</French>
+		<German>Hive Foothold  (II)</German>
+		<Italian>Hive Foothold  (II)</Italian>
+		<Spanish>Hive Foothold  (II)</Spanish>
+	</TEXT>
+    <TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_NODE_ANSCARCA_III</Tag>
+		<English>Hive Bastion (III)</English>
+		<French>Hive Bastion (III)</French>
+		<German>Hive Bastion (III)</German>
+		<Italian>Hive Bastion (III)</Italian>
+		<Spanish>Hive Bastion (III)</Spanish>
+	</TEXT>
+    <TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_NODE_ANSCARCA_IV</Tag>
+		<English>Hive Stranglehold (IV)</English>
+		<French>Hive Stranglehold (IV)</French>
+		<German>Hive Stranglehold (IV)</German>
+		<Italian>Hive Stranglehold (IV)</Italian>
+		<Spanish>Hive Stranglehold (IV)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_NODE_ANSCARCA_PEDIA</Tag>
+		<English>Spreads culture influence allowing the Hivemind to dominate the region and strengthens nearby Anscarca units, but is extremely vulnerable and must be protected.</English>
+		<French>Spreads culture influence allowing the Hivemind to dominate the region and strengthens nearby Anscarca units, but is extremely vulnerable and must be protected.</French>
+		<German>Spreads culture influence allowing the Hivemind to dominate the region and strengthens nearby Anscarca units, but is extremely vulnerable and must be protected.</German>
+		<Italian>Spreads culture influence allowing the Hivemind to dominate the region and strengthens nearby Anscarca units, but is extremely vulnerable and must be protected.</Italian>
+		<Spanish>Spreads culture influence allowing the Hivemind to dominate the region and strengthens nearby Anscarca units, but is extremely vulnerable and must be protected.</Spanish>
+	</TEXT>
+	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA</Tag>
+		<English>Erebus as One I</English>
+		<French>Erebus as One I</French>
+		<German>Erebus as One I</German>
+		<Italian>Erebus as One I</Italian>
+		<Spanish>Erebus as One I</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_2</Tag>
+		<English>Erebus as One II</English>
+		<French>Erebus as One II</French>
+		<German>Erebus as One II</German>
+		<Italian>Erebus as One II</Italian>
+		<Spanish>Erebus as One II</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_3</Tag>
+		<English>Erebus as One III</English>
+		<French>Erebus as One III</French>
+		<German>Erebus as One III</German>
+		<Italian>Erebus as One III</Italian>
+		<Spanish>Erebus as One III</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_4</Tag>
+		<English>Erebus as One IV</English>
+		<French>Erebus as One IV</French>
+		<German>Erebus as One IV</German>
+		<Italian>Erebus as One IV</Italian>
+		<Spanish>Erebus as One IV</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_5</Tag>
+		<English>Erebus as One V</English>
+		<French>Erebus as One V</French>
+		<German>Erebus as One V</German>
+		<Italian>Erebus as One V</Italian>
+		<Spanish>Erebus as One V</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_6</Tag>
+		<English>Erebus as One VI</English>
+		<French>Erebus as One VI</French>
+		<German>Erebus as One VI</German>
+		<Italian>Erebus as One VI</Italian>
+		<Spanish>Erebus as One VI</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_7</Tag>
+		<English>Erebus as One VII</English>
+		<French>Erebus as One VII</French>
+		<German>Erebus as One VII</German>
+		<Italian>Erebus as One VII</Italian>
+		<Italian>Erebus as One VII</Italian>
+		<Spanish>Erebus as One VII</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_8</Tag>
+		<English>Erebus as One VIII</English>
+		<French>Erebus as One VIII</French>
+		<German>Erebus as One VIII</German>
+		<Italian>Erebus as One VIII</Italian>
+		<Spanish>Erebus as One VIII</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_9</Tag>
+		<English>Erebus as One IX</English>
+		<French>Erebus as One IX</French>
+		<German>Erebus as One IX</German>
+		<Italian>Erebus as One IX</Italian>
+		<Spanish>Erebus as One IX</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_10</Tag>
+		<English>Erebus as One X</English>
+		<French>Erebus as One X</French>
+		<German>Erebus as One X</German>
+		<Italian>Erebus as One X</Italian>
+		<Spanish>Erebus as One X</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_PEDIA</Tag>
+		<English>By sending tendrils of the hive deep underground, resources from the depths of Erebus can be harvested. Anscarca can gain increasing bonuses at a cost. Further depths have greater bonuses and better resources but increases the chance of other civilizations finding out and declaring war to prevent the Anscarca from destroying the plane.</English>
+		<French>By sending tendrils of the hive deep underground, resources from the depths of Erebus can be harvested. Anscarca can gain increasing bonuses at a cost. Further depths have greater bonuses and better resources but increases the chance of other civilizations finding out and declaring war to prevent the Anscarca from destroying the plane.</French>
+		<German>By sending tendrils of the hive deep underground, resources from the depths of Erebus can be harvested. Anscarca can gain increasing bonuses at a cost. Further depths have greater bonuses and better resources but increases the chance of other civilizations finding out and declaring war to prevent the Anscarca from destroying the plane.</German>
+		<Italian>By sending tendrils of the hive deep underground, resources from the depths of Erebus can be harvested. Anscarca can gain increasing bonuses at a cost. Further depths have greater bonuses and better resources but increases the chance of other civilizations finding out and declaring war to prevent the Anscarca from destroying the plane.</Italian>
+		<Spanish>By sending tendrils of the hive deep underground, resources from the depths of Erebus can be harvested. Anscarca can gain increasing bonuses at a cost. Further depths have greater bonuses and better resources but increases the chance of other civilizations finding out and declaring war to prevent the Anscarca from destroying the plane.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_RESOURCE_CAVERN_ANSCARCA</Tag>
+		<English>Resource Cavern</English>
+		<French>Resource Cavern</French>
+		<German>Resource Cavern</German>
+		<Italian>Resource Cavern</Italian>
+		<Spanish>Resource Cavern</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_LAVAFLOW_ANSCARCA</Tag>
+		<English>Lavaflow</English>
+		<French>Lavaflow</French>
+		<German>Lavaflow</German>
+		<Italian>Lavaflow</Italian>
+		<Spanish>Lavaflow</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_LIFE_VEIN_ANSCARCA</Tag>
+		<English>Life Vein</English>
+		<French>Life Vein</French>
+		<German>Life Vein</German>
+		<Italian>Life Vein</Italian>
+		<Spanish>Life Vein</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_EXTRACTION_BONUS_PEDIA</Tag>
+		<English>Each new depth level has a chance of finding these resources. [LINK=BUILDING_RESOURCE_CAVERN_ANSCARCA]Resource Caverns[\LINK] can be found at depths 1-5, [LINK=BUILDING_LAVAFLOW_ANSCARCA]Lavaflows[\LINK] at 3-7, and [LINK=BUILDING_LIFE_VEIN_ANSCARCA]Life Veins[\LINK] at 5-9. Note: The chances increase up to 100% at the upper limit.</English>
+		<French>Each new depth level has a chance of finding these resources. [LINK=BUILDING_RESOURCE_CAVERN_ANSCARCA]Resource Caverns[\LINK] can be found at depths 1-5, [LINK=BUILDING_LAVAFLOW_ANSCARCA]Lavaflows[\LINK] at 3-7, and [LINK=BUILDING_LIFE_VEIN_ANSCARCA]Life Veins[\LINK] at 5-9. Note: The chances increase up to 100% at the upper limit.</French>
+		<German>Each new depth level has a chance of finding these resources. [LINK=BUILDING_RESOURCE_CAVERN_ANSCARCA]Resource Caverns[\LINK] can be found at depths 1-5, [LINK=BUILDING_LAVAFLOW_ANSCARCA]Lavaflows[\LINK] at 3-7, and [LINK=BUILDING_LIFE_VEIN_ANSCARCA]Life Veins[\LINK] at 5-9. Note: The chances increase up to 100% at the upper limit.</German>
+		<Italian>Each new depth level has a chance of finding these resources. [LINK=BUILDING_RESOURCE_CAVERN_ANSCARCA]Resource Caverns[\LINK] can be found at depths 1-5, [LINK=BUILDING_LAVAFLOW_ANSCARCA]Lavaflows[\LINK] at 3-7, and [LINK=BUILDING_LIFE_VEIN_ANSCARCA]Life Veins[\LINK] at 5-9. Note: The chances increase up to 100% at the upper limit.</Italian>
+		<Spanish>Each new depth level has a chance of finding these resources. [LINK=BUILDING_RESOURCE_CAVERN_ANSCARCA]Resource Caverns[\LINK] can be found at depths 1-5, [LINK=BUILDING_LAVAFLOW_ANSCARCA]Lavaflows[\LINK] at 3-7, and [LINK=BUILDING_LIFE_VEIN_ANSCARCA]Life Veins[\LINK] at 5-9. Note: The chances increase up to 100% at the upper limit.</Spanish>
+	</TEXT>
+	
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_OUTBREAK_ANSCARCA</Tag>
+		<English>Malaise</English>
+		<French>Malaise</French>
+		<German>Malaise</German>
+		<Italian>Malaise</Italian>
+		<Spanish>Malaise</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_OUTBREAK_ANSCARCA_PEDIA</Tag>
+		<English>Spawns fevers/plagues in each city based on population with [LINK=PROMOTION_PLAGUE_CARRIER]Plague Carrier[\LINK] and [LINK=PROMOTION_CRAZED]Crazed[\LINK]. This will also increase the AC counter.</English>
+		<French>Spawns fevers/plagues in each city based on population with [LINK=PROMOTION_PLAGUE_CARRIER]Plague Carrier[\LINK] and [LINK=PROMOTION_CRAZED]Crazed[\LINK]. This will also increase the AC counter.</French>
+		<German>Spawns fevers/plagues in each city based on population with [LINK=PROMOTION_PLAGUE_CARRIER]Plague Carrier[\LINK] and [LINK=PROMOTION_CRAZED]Crazed[\LINK]. This will also increase the AC counter.</German>
+		<Italian>Spawns fevers/plagues in each city based on population with [LINK=PROMOTION_PLAGUE_CARRIER]Plague Carrier[\LINK] and [LINK=PROMOTION_CRAZED]Crazed[\LINK]. This will also increase the AC counter.</Italian>
+		<Spanish>Spawns fevers/plagues in each city based on population with [LINK=PROMOTION_PLAGUE_CARRIER]Plague Carrier[\LINK] and [LINK=PROMOTION_CRAZED]Crazed[\LINK]. This will also increase the AC counter.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_OUTBREAK_ANSCARCA_HELP</Tag>
+		<English>Spawns Fevers/Plagues in each city based on pop</English>
+		<French>Spawns Fevers/Plagues in each city based on pop</French>
+		<German>Spawns Fevers/Plagues in each city based on pop</German>
+		<Italian>Spawns Fevers/Plagues in each city based on pop</Italian>
+		<Spanish>Spawns Fevers/Plagues in each city based on pop</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_REVEALED_ANSCARCA</Tag>
+		<English>Revealed</English>
+		<French>Revealed</French>
+		<German>Revealed</German>
+		<Italian>Revealed</Italian>
+		<Spanish>Revealed</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_LURKER_LAIR_ANSCARCA</Tag>
+		<English>Lurker Brood</English>
+		<French>Lurker Brood</French>
+		<German>Lurker Brood</German>
+		<Italian>Lurker Brood</Italian>
+		<Spanish>Lurker Brood</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_REMOVE_LURKER_LAIR_ANSCARCA</Tag>
+		<English>Remove Lurker Brood</English>
+		<French>Remove Lurker Brood</French>
+		<German>Remove Lurker Brood</German>
+		<Italian>Remove Lurker Brood</Italian>
+		<Spanish>Remove Lurker Brood</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_CREATE_LURKER_LAIR_ANSCARCA</Tag>
+		<English>Create Lurker Brood</English>
+		<French>Create Lurker Brood</French>
+		<German>Create Lurker Brood</German>
+		<Italian>Create Lurker Brood</Italian>
+		<Spanish>Create Lurker Brood</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_WEAKEN_LINK_ANSCARCA</Tag>
+		<English>Weakened Link</English>
+		<French>Weakened Link</French>
+		<German>Weakened Link</German>
+		<Italian>Weakened Link</Italian>
+		<Spanish>Weakened Link</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_GENE_OPTIMIZATION_ANSCARCA</Tag>
+		<English>Evolutionary Leap (Repeatable)</English>
+		<French>Evolutionary Leap (Repeatable)</French>
+		<German>Evolutionary Leap (Repeatable)</German>
+		<Italian>Evolutionary Leap (Repeatable)</Italian>
+		<Spanish>Evolutionary Leap (Repeatable)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_GENE_OPTIMIZATION_ANSCARCA_STRATEGY</Tag>
+		<English>Evolutionary Leap removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</English>
+		<French>Evolutionary Leap removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</French>
+		<German>Evolutionary Leap removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</German>
+		<Italian>Evolutionary Leap removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</Italian>
+		<Spanish>Evolutionary Leap removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_PLANETEXTRACTION_ANSCARCA</Tag>
+		<English>Erebus as One</English>
+		<French>Erebus as One</French>
+		<German>Erebus as One</German>
+		<Italian>Erebus as One</Italian>
+		<Spanish>Erebus as One</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_PLANETEXTRACTION_ANSCARCA_PEDIA</Tag>
+		<English>Erebus as One creates a city improvement boosting production and has a chance of finding resources at the cost of population, increasing AC, causing unrest, and chance to spawn hell/remove improvements nearby. Costs an increasing number of population starting at 11, 21, 31, 51 pop...</English>
+		<French>Erebus as One creates a city improvement boosting production and has a chance of finding resources at the cost of population, increasing AC, causing unrest, and chance to spawn hell/remove improvements nearby. Costs an increasing number of population starting at 11, 21, 31, 51 pop...</French>
+		<German>Erebus as One creates a city improvement boosting production and has a chance of finding resources at the cost of population, increasing AC, causing unrest, and chance to spawn hell/remove improvements nearby. Costs an increasing number of population starting at 11, 21, 31, 51 pop...</German>
+		<Italian>Erebus as One creates a city improvement boosting production and has a chance of finding resources at the cost of population, increasing AC, causing unrest, and chance to spawn hell/remove improvements nearby. Costs an increasing number of population starting at 11, 21, 31, 51 pop...</Italian>
+		<Spanish>Erebus as One creates a city improvement boosting production and has a chance of finding resources at the cost of population, increasing AC, causing unrest, and chance to spawn hell/remove improvements nearby. Costs an increasing number of population starting at 11, 21, 31, 51 pop...</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UPGRADE_FEVER_ANSCARCA</Tag>
+		<English>Upgrade Fever</English>
+		<French>Upgrade Fever</French>
+		<German>Upgrade Fever</German>
+		<Italian>Upgrade Fever</Italian>
+		<Spanish>Upgrade Fever</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_OVERLOAD_ANSCARCA</Tag>
+		<English>Will of the Hive</English>
+		<French>Will of the Hive</French>
+		<German>Will of the Hive</German>
+		<Italian>Will of the Hive</Italian>
+		<Spanish>Will of the Hive</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_PANDEMIC_HELP</Tag>
+		<English>[NEWLINE][ICON_BULLET]Allows access to Disease IV/V promotions at pandemic 2/3</English>
+		<French>[NEWLINE][ICON_BULLET]Allows access to Disease IV/V promotions at pandemic 2/3</French>
+		<German>[NEWLINE][ICON_BULLET]Allows access to Disease IV/V promotions at pandemic 2/3</German>
+		<Italian>[NEWLINE][ICON_BULLET]Allows access to Disease IV/V promotions at pandemic 2/3</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Allows access to Disease IV/V promotions at pandemic 2/3</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LINK_EXTENSION_ANSCARCA</Tag>
+		<English>Hivemeind Link Extension</English>
+		<French>Hivemeind Link Extension</French>
+		<German>Hivemeind Link Extension</German>
+		<Italian>Hivemeind Link Extension</Italian>
+		<Spanish>Hivemeind Link Extension</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_GENE_OVERLOAD</Tag>
+		<English>Will of the Hive</English>
+		<French>Will of the Hive</French>
+		<German>Will of the Hive</German>
+		<Italian>Will of the Hive</Italian>
+		<Spanish>Will of the Hive</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_DOOM_HERALD_ANSCARCA</Tag>
+		<English>Fleshweaver</English>
+		<French>Fleshweaver</French>
+		<German>Fleshweaver</German>
+		<Italian>Fleshweaver</Italian>
+		<Spanish>Fleshweaver</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ELDER_ANSCARCA</Tag>
+		<English>Firstborn</English>
+		<French>Firstborn</French>
+		<German>Firstborn</German>
+		<Italian>Firstborn</Italian>
+		<Spanish>Firstborn</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ANCESTOR_ANSCARCA</Tag>
+		<English>Ancestor</English>
+		<French>Ancestor</French>
+		<German>Ancestor</German>
+		<Italian>Ancestor</Italian>
+		<Spanish>Ancestor</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PRIMOGENITOR_ANSCARCA</Tag>
+		<English>Primogenitor</English>
+		<French>Primogenitor</French>
+		<German>Primogenitor</German>
+		<Italian>Primogenitor</Italian>
+		<Spanish>Primogenitor</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FERAL_ANSCARCA</Tag>
+		<English>Feralborn</English>
+		<French>Feralborn</French>
+		<German>Feralborn</German>
+		<Italian>Feralborn</Italian>
+		<Spanish>Feralborn</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ALPHA_ANSCARCA</Tag>
+		<English>Alpha</English>
+		<French>Alpha</French>
+		<German>Alpha</German>
+		<Italian>Alpha</Italian>
+		<Spanish>Alpha</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_APEXEST_ANSCARCA</Tag>
+		<English>Apex</English>
+		<French>Apex</French>
+		<German>Apex</German>
+		<Italian>Apex</Italian>
+		<Spanish>Apex</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HUNTER_ANSCARCA</Tag>
+		<English>Hunter</English>
+		<French>Hunter</French>
+		<German>Hunter</German>
+		<Italian>Hunter</Italian>
+		<Spanish>Hunter</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HUNTER_II_ANSCARCA</Tag>
+		<English>Hunter II</English>
+		<French>Hunter II</French>
+		<German>Hunter II</German>
+		<Italian>Hunter II</Italian>
+		<Spanish>Hunter II</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HUNTER_III_ANSCARCA</Tag>
+		<English>Hunter III</English>
+		<French>Hunter III</French>
+		<German>Hunter III</German>
+		<Italian>Hunter III</Italian>
+		<Spanish>Hunter III</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_OBSERVER_ANSCARCA</Tag>
+		<English>Observer</English>
+		<French>Observer</French>
+		<German>Observer</German>
+		<Italian>Observer</Italian>
+		<Spanish>Observer</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_OBSERVER_II_ANSCARCA</Tag>
+		<English>Observer II</English>
+		<French>Observer II</French>
+		<German>Observer II</German>
+		<Italian>Observer II</Italian>
+		<Spanish>Observer II</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_OBSERVER_III_ANSCARCA</Tag>
+		<English>Observer III</English>
+		<French>Observer III</French>
+		<German>Observer III</German>
+		<Italian>Observer III</Italian>
+		<Spanish>Observer III</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_GUARDIAN_ANSCARCA</Tag>
+		<English>Guardian</English>
+		<French>Guardian</French>
+		<German>Guardian</German>
+		<Italian>Guardian</Italian>
+		<Spanish>Guardian</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_GUARDIAN_II_ANSCARCA</Tag>
+		<English>Guardian II</English>
+		<French>Guardian II</French>
+		<German>Guardian II</German>
+		<Italian>Guardian II</Italian>
+		<Spanish>Guardian II</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_GUARDIAN_III_ANSCARCA</Tag>
+		<English>Guardian III</English>
+		<French>Guardian III</French>
+		<German>Guardian III</German>
+		<Italian>Guardian III</Italian>
+		<Spanish>Guardian III</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_STALKER_ANSCARCA</Tag>
+		<English>Stalker</English>
+		<French>Stalker</French>
+		<German>Stalker</German>
+		<Italian>Stalker</Italian>
+		<Spanish>Stalker</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_STALKER_II_ANSCARCA</Tag>
+		<English>Stalker II</English>
+		<French>Stalker II</French>
+		<German>Stalker II</German>
+		<Italian>Stalker II</Italian>
+		<Spanish>Stalker II</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SEER_ANSCARCA</Tag>
+		<English>Eye of the Hive</English>
+		<French>Eye of the Hive</French>
+		<German>Eye of the Hive</German>
+		<Italian>Eye of the Hive</Italian>
+		<Spanish>Eye of the Hive</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_REVELATION_ANSCARCA</Tag>
+		<English>Hivemind Breakthrough</English>
+		<French>Hivemind Breakthrough</French>
+		<German>Hivemind Breakthrough</German>
+		<Italian>Hivemind Breakthrough</Italian>
+		<Spanish>Hivemind Breakthrough</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_APEX_ANSCARCA</Tag>
+		<English>Prime Hunter</English>
+		<French>Prime Hunter</French>
+		<German>Prime Hunter</German>
+		<Italian>Prime Hunter</Italian>
+		<Spanish>Prime Hunter</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ETERNAL_ANSCARCA</Tag>
+		<English>Prime Hiveguard</English>
+		<French>Prime Hiveguard</French>
+		<German>Prime Hiveguard</German>
+		<Italian>Prime Hiveguard</Italian>
+		<Spanish>Prime Hiveguard</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COVERT_ANSCARCA</Tag>
+		<English>Creeping</English>
+		<French>Creeping</French>
+		<German>Creeping</German>
+		<Italian>Creeping</Italian>
+		<Spanish>Creeping</Spanish>
+	</TEXT>
+	
+	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PANDEMIC_ANSCARCA</Tag>
+		<English>Dissection</English>
+		<French>Dissection</French>
+		<German>Dissection</German>
+		<Italian>Dissection</Italian>
+		<Spanish>Dissection</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_GENERAL_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% Strength</English>
+		<French>[ICON_BULLET]%d1% Strength</French>
+		<German>[ICON_BULLET]%d1% Strength</German>
+		<Italian>[ICON_BULLET]%d1% Strength</Italian>
+		<Spanish>[ICON_BULLET]%d1% Strength</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ANGEL_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Angel</English>
+		<French>[ICON_BULLET]%d1% vs Angel</French>
+		<German>[ICON_BULLET]%d1% vs Angel</German>
+		<Italian>[ICON_BULLET]%d1% vs Angel</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Angel</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_CENTAUR_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Centaur</English>
+		<French>[ICON_BULLET]%d1% vs Centaur</French>
+		<German>[ICON_BULLET]%d1% vs Centaur</German>
+		<Italian>[ICON_BULLET]%d1% vs Centaur</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Centaur</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DEMON_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Demon</English>
+		<French>[ICON_BULLET]%d1% vs Demon</French>
+		<German>[ICON_BULLET]%d1% vs Demon</German>
+		<Italian>[ICON_BULLET]%d1% vs Demon</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Demon</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DRAGON_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Dragon</English>
+		<French>[ICON_BULLET]%d1% vs Dragon</French>
+		<German>[ICON_BULLET]%d1% vs Dragon</German>
+		<Italian>[ICON_BULLET]%d1% vs Dragon</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Dragon</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DWARF_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Dwarf</English>
+		<French>[ICON_BULLET]%d1% vs Dwarf</French>
+		<German>[ICON_BULLET]%d1% vs Dwarf</German>
+		<Italian>[ICON_BULLET]%d1% vs Dwarf</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Dwarf</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ELEMENTAL_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Elemental</English>
+		<French>[ICON_BULLET]%d1% vs Elemental</French>
+		<German>[ICON_BULLET]%d1% vs Elemental</German>
+		<Italian>[ICON_BULLET]%d1% vs Elemental</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Elemental</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ELF_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Elf</English>
+		<French>[ICON_BULLET]%d1% vs Elf</French>
+		<German>[ICON_BULLET]%d1% vs Elf</German>
+		<Italian>[ICON_BULLET]%d1% vs Elf</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Elf</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SATYR_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Satyr</English>
+		<French>[ICON_BULLET]%d1% vs Satyr</French>
+		<German>[ICON_BULLET]%d1% vs Satyr</German>
+		<Italian>[ICON_BULLET]%d1% vs Satyr</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Satyr</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_FROSTLING_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Frostling</English>
+		<French>[ICON_BULLET]%d1% contre les Gelbiontes</French>
+		<German>[ICON_BULLET]%d1% vs Frostling</German>
+		<Italian>[ICON_BULLET]%d1% vs Frostling</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Frostling</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_GIANTKIN_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Giantkin</English>
+		<French>[ICON_BULLET]%d1% vs Giantkin</French>
+		<German>[ICON_BULLET]%d1% vs Giantkin</German>
+		<Italian>[ICON_BULLET]%d1% vs Giantkin</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Giantkin</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_GOBLIN_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Goblin</English>
+		<French>[ICON_BULLET]%d1% vs Goblin</French>
+		<German>[ICON_BULLET]%d1% vs Goblin</German>
+		<Italian>[ICON_BULLET]%d1% vs Goblin</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Goblin</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_GOLEM_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Golem</English>
+		<French>[ICON_BULLET]%d1% vs Golem</French>
+		<German>[ICON_BULLET]%d1% vs Golem</German>
+		<Italian>[ICON_BULLET]%d1% vs Golem</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Golem</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ILLUSION_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Illusion</English>
+		<French>[ICON_BULLET]%d1% vs Illusion</French>
+		<German>[ICON_BULLET]%d1% vs Illusion</German>
+		<Italian>[ICON_BULLET]%d1% vs Illusion</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Illusion</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_LIZARDMAN_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Lizardman</English>
+		<French>[ICON_BULLET]%d1% vs Lizardman</French>
+		<German>[ICON_BULLET]%d1% vs Lizardman</German>
+		<Italian>[ICON_BULLET]%d1% vs Lizardman</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Lizardman</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_MINOTAUR_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Minotaur</English>
+		<French>[ICON_BULLET]%d1% vs Minotaur</French>
+		<German>[ICON_BULLET]%d1% vs Minotaur</German>
+		<Italian>[ICON_BULLET]%d1% vs Minotaur</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Minotaur</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_MUSTEVAL_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Musteval</English>
+		<French>[ICON_BULLET]%d1% vs Musteval</French>
+		<German>[ICON_BULLET]%d1% vs Musteval</German>
+		<Italian>[ICON_BULLET]%d1% vs Musteval</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Musteval</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ORC_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Orc</English>
+		<French>[ICON_BULLET]%d1% vs Orc</French>
+		<German>[ICON_BULLET]%d1% vs Orc</German>
+		<Italian>[ICON_BULLET]%d1% vs Orc</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Orc</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SHADE_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Shade</English>
+		<French>[ICON_BULLET]%d1% vs Shade</French>
+		<German>[ICON_BULLET]%d1% vs Shade</German>
+		<Italian>[ICON_BULLET]%d1% vs Shade</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Shade</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TROLLKIN_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Trollkin</English>
+		<French>[ICON_BULLET]%d1% vs Trollkin</French>
+		<German>[ICON_BULLET]%d1% vs Trollkin</German>
+		<Italian>[ICON_BULLET]%d1% vs Trollkin</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Trollkin</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_UNDEAD_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Undead</English>
+		<French>[ICON_BULLET]%d1% vs Undead</French>
+		<German>[ICON_BULLET]%d1% vs Undead</German>
+		<Italian>[ICON_BULLET]%d1% vs Undead</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Undead</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PANDEMIC_ANSCARCA_PEDIA</Tag>
+		<English>Kills have chance of adding stats to Whisper and the next generation of units</English>
+		<French>Kills have chance of adding stats to Whisper and the next generation of units</French>
+		<German>Kills have chance of adding stats to Whisper and the next generation of units</German>
+		<Italian>Kills have chance of adding stats to Whisper and the next generation of units</Italian>
+		<Spanish>Kills have chance of adding stats to Whisper and the next generation of units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_OPTIMIZATION_ANSCARCA</Tag>
+		<English>Unified</English>
+		<French>Unified</French>
+		<German>Unified</German>
+		<Italian>Unified</Italian>
+		<Spanish>Unified</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_GENE_OPTIMIZATION_ANSCARCA</Tag>
+		<English>Flesh Unification</English>
+		<French>Flesh Unification</French>
+		<German>Flesh Unification</German>
+		<Italian>Flesh Unification</Italian>
+		<Spanish>Flesh Unification</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_INFECTION_ANSCARCA</Tag>
+		<English>Infection - Major</English>
+		<French>Infection - Major</French>
+		<German>Infection - Major</German>
+		<Italian>Infection - Major</Italian>
+		<Spanish>Infection - Major</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_INFECTION_ANSCARCA2</Tag>
+		<English>Infection - Minor</English>
+		<French>Infection - Minor</French>
+		<German>Infection - Minor</German>
+		<Italian>Infection - Minor</Italian>
+		<Spanish>Infection - Minor</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_REAPER_I_ANSCARCA</Tag>
+		<English>Reaper I</English>
+		<French>Reaper I</French>
+		<German>Reaper I</German>
+		<Italian>Reaper I</Italian>
+		<Spanish>Reaper I</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_REAPER_II_ANSCARCA</Tag>
+		<English>Reaper II</English>
+		<French>Reaper II</French>
+		<German>Reaper II</German>
+		<Italian>Reaper II</Italian>
+		<Spanish>Reaper II</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_REAPER_III_ANSCARCA</Tag>
+		<English>Reaper III</English>
+		<French>Reaper III</French>
+		<German>Reaper III</German>
+		<Italian>Reaper III</Italian>
+		<Spanish>Reaper III</Spanish>
+	</TEXT>
+	
+	
+	<!-- Event Text -->
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_SICKNESS_ANSCARCA</Tag>
+		<English>Cut off the rotten flesh and turn it on our enemies!</English>
+		<French>Cut off the rotten flesh and turn it on our enemies!</French>
+		<German>Cut off the rotten flesh and turn it on our enemies!</German>
+		<Italian>Cut off the rotten flesh and turn it on our enemies!</Italian>
+		<Spanish>Cut off the rotten flesh and turn it on our enemies!</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_STRANGE_ADVISOR_ANSCARCA</Tag>
+		<English>Recyle the offending flesh, the collective does not approve of such strange behavior.</English>
+		<French>Recyle the offending flesh, the collective does not approve of such strange behavior.</French>
+		<German>Recyle the offending flesh, the collective does not approve of such strange behavior.</German>
+		<Italian>Recyle the offending flesh, the collective does not approve of such strange behavior.</Italian>
+		<Spanish>Recyle the offending flesh, the collective does not approve of such strange behavior.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_DUNGEON_ANSCARCA</Tag>
+		<English>Welcome him to the collective. I'm sure some "convincing" will liberate such information for everyone's benefit.</English>
+		<French>Welcome him to the collective. I'm sure some "convincing" will liberate such information for everyone's benefit.</French>
+		<German>Welcome him to the collective. I'm sure some "convincing" will liberate such information for everyone's benefit.</German>
+		<Italian>Welcome him to the collective. I'm sure some "convincing" will liberate such information for everyone's benefit.</Italian>
+		<Spanish>Welcome him to the collective. I'm sure some "convincing" will liberate such information for everyone's benefit.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_FOOD_SICKNESS_DETOX_ANSCARCA</Tag>
+		<English>Take this opportunity for a full cleanse and optimization.</English>
+		<French>Take this opportunity for a full cleanse and optimization.</French>
+		<German>Take this opportunity for a full cleanse and optimization.</German>
+		<Italian>Take this opportunity for a full cleanse and optimization.</Italian>
+		<Spanish>Take this opportunity for a full cleanse and optimization.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_FOOD_SICKNESS_RESEARCH_ANSCARCA</Tag>
+		<English>Have the unit "offer" itself for the greater understanding of the collective.</English>
+		<French>Have the unit "offer" itself for the greater understanding of the collective.</French>
+		<German>Have the unit "offer" itself for the greater understanding of the collective.</German>
+		<Italian>Have the unit "offer" itself for the greater understanding of the collective.</Italian>
+		<Spanish>Have the unit "offer" itself for the greater understanding of the collective.</Spanish>
+	</TEXT>
+	<TEXT> <!-- Ti's Misc -->
+		<Tag>TXT_KEY_SPECIALIST_HEALER_ANSCARCA</Tag>
+		<English>Mind</English>
+		<French>Mind</French>
+		<German>Mind</German>
+		<Italian>Mind</Italian>
+		<Spanish>Mind</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALIST_HEALER_ANSCARCA_PEDIA</Tag>
+		<English>The Anscarca pool the figurative and literal greatest minds amongst them towards overcomming any obstacle. [NEWLINE][ICON_BULLET]Every Mind that is assigned in a city will increase the beakers of every other Mind in that city. The more you invest, the greater the result.</English>
+		<French>The Anscarca pool the figurative and literal greatest minds amongst them towards overcomming any obstacle. [NEWLINE][ICON_BULLET]Every Mind that is assigned in a city will increase the beakers of every other Mind in that city. The more you invest, the greater the result.</French>
+		<German>The Anscarca pool the figurative and literal greatest minds amongst them towards overcomming any obstacle. [NEWLINE][ICON_BULLET]Every Mind that is assigned in a city will increase the beakers of every other Mind in that city. The more you invest, the greater the result.</German>
+		<Italian>The Anscarca pool the figurative and literal greatest minds amongst them towards overcomming any obstacle. [NEWLINE][ICON_BULLET]Every Mind that is assigned in a city will increase the beakers of every other Mind in that city. The more you invest, the greater the result.</Italian>
+		<Spanish>The Anscarca pool the figurative and literal greatest minds amongst them towards overcomming any obstacle. [NEWLINE][ICON_BULLET]Every Mind that is assigned in a city will increase the beakers of every other Mind in that city. The more you invest, the greater the result.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALIST_CITIZEN_ANSCARCA</Tag>
+		<English>Hive</English>
+		<French>Hive</French>
+		<German>Hive</German>
+		<Italian>Hive</Italian>
+		<Spanish>Hive</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALIST_CITIZEN_ANSCARCA_PEDIA</Tag>
+		<English>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production for every Mind overseeing them.</English>
+		<French>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production for every Mind overseeing them.</French>
+		<German>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production for every Mind overseeing them.</German>
+		<Italian>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production for every Mind overseeing them.</Italian>
+		<Spanish>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production for every Mind overseeing them.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PROPHET_ANSCARCA</Tag>
+		<English>Prophet of the Choir</English>
+		<French>Prophet of the Choir</French>
+		<German>Prophet of the Choir</German>
+		<Italian>Prophet of the Choir</Italian>
+		<Spanish>Prophet of the Choir</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PROPHET_ANSCARCA_PEDIA</Tag>
+		<English>When one soul bows down in piety, prostrating themself at a god's shrine, the divine and their angels will look down upon this...  Insect... and weigh their deeds and sins to choose whether they are worthy.
+
+We are not so different; We... pray. We... worship.
+We have the faith of ten thousand souls.
+What then does your god think when instead of a lone insect, it is a choir of locusts, praising their name and working as one to uphold the laws of that god?
+Would they not... love... this choir? ...want to embrace it? ...Kiss it upon the brow?
+
+We do not falter; we do not... sin.
+We are perfect.
+
+And when this god embraces us, then our god will be perfect too.</English>
+		<French>When one soul bows down in piety, prostrating themself at a god's shrine, the divine and their angels will look down upon this...  Insect... and weigh their deeds and sins to choose whether they are worthy.
+
+We are not so different; We... pray. We... worship.
+We have the faith of ten thousand souls.
+What then does your god think when instead of a lone insect, it is a choir of locusts, praising their name and working as one to uphold the laws of that god?
+Would they not... love... this choir? ...want to embrace it? ...Kiss it upon the brow?
+
+We do not falter; we do not... sin.
+We are perfect.
+
+And when this god embraces us, then our god will be perfect too.</French>
+		<German>When one soul bows down in piety, prostrating themself at a god's shrine, the divine and their angels will look down upon this...  Insect... and weigh their deeds and sins to choose whether they are worthy.
+
+We are not so different; We... pray. We... worship.
+We have the faith of ten thousand souls.
+What then does your god think when instead of a lone insect, it is a choir of locusts, praising their name and working as one to uphold the laws of that god?
+Would they not... love... this choir? ...want to embrace it? ...Kiss it upon the brow?
+
+We do not falter; we do not... sin.
+We are perfect.
+
+And when this god embraces us, then our god will be perfect too.</German>
+		<Italian>When one soul bows down in piety, prostrating themself at a god's shrine, the divine and their angels will look down upon this...  Insect... and weigh their deeds and sins to choose whether they are worthy.
+
+We are not so different; We... pray. We... worship.
+We have the faith of ten thousand souls.
+What then does your god think when instead of a lone insect, it is a choir of locusts, praising their name and working as one to uphold the laws of that god?
+Would they not... love... this choir? ...want to embrace it? ...Kiss it upon the brow?
+
+We do not falter; we do not... sin.
+We are perfect.
+
+And when this god embraces us, then our god will be perfect too.</Italian>
+		<Spanish>When one soul bows down in piety, prostrating themself at a god's shrine, the divine and their angels will look down upon this...  Insect... and weigh their deeds and sins to choose whether they are worthy.
+
+We are not so different; We... pray. We... worship.
+We have the faith of ten thousand souls.
+What then does your god think when instead of a lone insect, it is a choir of locusts, praising their name and working as one to uphold the laws of that god?
+Would they not... love... this choir? ...want to embrace it? ...Kiss it upon the brow?
+
+We do not falter; we do not... sin.
+We are perfect.
+
+And when this god embraces us, then our god will be perfect too.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_COMMANDER_ANSCARCA</Tag>
+		<English>Hive Overlord</English>
+		<French>Hive Overlord</French>
+		<German>Hive Overlord</German>
+		<Italian>Hive Overlord</Italian>
+		<Spanish>Hive Overlord</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_COMMANDER_ANSCARCA_PEDIA</Tag>
+		<English>As the wars between Anscarca and the ununified of Erebus escalate to a full-blown fight for survival, the Anscarca begin to develop mobile fortresses, so-called Overlords, who can serve as remote links to the central Hive, strengthening and focusing the Spawns and Lurkers as they throw themself at the panicked defenders.</English>
+		<French>As the wars between Anscarca and the ununified of Erebus escalate to a full-blown fight for survival, the Anscarca begin to develop mobile fortresses, so-called Overlords, who can serve as remote links to the central Hive, strengthening and focusing the Spawns and Lurkers as they throw themself at the panicked defenders.</French>
+		<German>As the wars between Anscarca and the ununified of Erebus escalate to a full-blown fight for survival, the Anscarca begin to develop mobile fortresses, so-called Overlords, who can serve as remote links to the central Hive, strengthening and focusing the Spawns and Lurkers as they throw themself at the panicked defenders.</German>
+		<Italian>As the wars between Anscarca and the ununified of Erebus escalate to a full-blown fight for survival, the Anscarca begin to develop mobile fortresses, so-called Overlords, who can serve as remote links to the central Hive, strengthening and focusing the Spawns and Lurkers as they throw themself at the panicked defenders.</Italian>
+		<Spanish>As the wars between Anscarca and the ununified of Erebus escalate to a full-blown fight for survival, the Anscarca begin to develop mobile fortresses, so-called Overlords, who can serve as remote links to the central Hive, strengthening and focusing the Spawns and Lurkers as they throw themself at the panicked defenders.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_COMMANDER_ANSCARCA_STRATEGY</Tag>
+		<English>The more intense the reunification process becomes, the more Overlords will be grown, pick fights with neighbours to get these key mobility units up and allow your armies to traverse oceans more easily.
+
+These units are the only Naval units for the Anscarca and serve as both troop air transport and central command, as they boost units standing close enough to be within their sphere of influence.</English>
+		<French>The more intense the reunification process becomes, the more Overlords will be grown, pick fights with neighbours to get these key mobility units up and allow your armies to traverse oceans more easily.
+
+These units are the only Naval units for the Anscarca and serve as both troop air transport and central command, as they boost units standing close enough to be within their sphere of influence.</French>
+		<German>The more intense the reunification process becomes, the more Overlords will be grown, pick fights with neighbours to get these key mobility units up and allow your armies to traverse oceans more easily.
+
+These units are the only Naval units for the Anscarca and serve as both troop air transport and central command, as they boost units standing close enough to be within their sphere of influence.</German>
+		<Italian>The more intense the reunification process becomes, the more Overlords will be grown, pick fights with neighbours to get these key mobility units up and allow your armies to traverse oceans more easily.
+
+These units are the only Naval units for the Anscarca and serve as both troop air transport and central command, as they boost units standing close enough to be within their sphere of influence.</Italian>
+		<Spanish>The more intense the reunification process becomes, the more Overlords will be grown, pick fights with neighbours to get these key mobility units up and allow your armies to traverse oceans more easily.
+
+These units are the only Naval units for the Anscarca and serve as both troop air transport and central command, as they boost units standing close enough to be within their sphere of influence.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FORT_ANSCARCA</Tag>
+		<English>Create a [LINK=IMPROVEMENT_NODE_ANSCARCA]Hive Tendril (I)[\LINK]</English>
+		<French>Create a [LINK=IMPROVEMENT_NODE_ANSCARCA]Hive Tendril (I)[\LINK]</French>
+		<German>Create a [LINK=IMPROVEMENT_NODE_ANSCARCA]Hive Tendril (I)[\LINK]</German>
+		<Italian>Create a [LINK=IMPROVEMENT_NODE_ANSCARCA]Hive Tendril (I)[\LINK]</Italian>
+		<Spanish>Create a [LINK=IMPROVEMENT_NODE_ANSCARCA]Hive Tendril (I)[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FARM_ANSCARCA</Tag>
+		<English>Create a [LINK=IMPROVEMENT_CAMP_ANSCARCA]Flesh Spire (I)[\LINK]</English>
+		<French>Create a [LINK=IMPROVEMENT_CAMP_ANSCARCA]Flesh Spire (I)[\LINK]</French>
+		<German>Create a [LINK=IMPROVEMENT_CAMP_ANSCARCA]Flesh Spire (I)[\LINK]</German>
+		<Italian>Create a [LINK=IMPROVEMENT_CAMP_ANSCARCA]Flesh Spire (I)[\LINK]</Italian>
+		<Spanish>Create a [LINK=IMPROVEMENT_CAMP_ANSCARCA]Flesh Spire (I)[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_OVERLORD_AURA</Tag>
+		<English>Overlord Hivelink</English>
+		<French>Overlord Hivelink</French>
+		<German>Overlord Hivelink</German>
+		<Italian>Overlord Hivelink</Italian>
+		<Spanish>Overlord Hivelink</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_OVERLORD_AURA_EFFECT</Tag>
+		<English>Overlord Hivelink - Effect</English>
+		<French>Overlord Hivelink - Effect</French>
+		<German>Overlord Hivelink - Effect</German>
+		<Italian>Overlord Hivelink - Effect</Italian>
+		<Spanish>Overlord Hivelink - Effect</Spanish>
+	</TEXT>
+	
+</Civ4GameText>
