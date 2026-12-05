@@ -1281,13 +1281,13 @@
 		
 		
 		<PromotionInfo>		<!-- Dreamer, stronger version of crazed promo for the choosen -->
-			<Type>PROMOTION_DREAMER</Type>
+			<Type>PROMOTION_DREAMER_ANSCARCA</Type>
 			<Description>TXT_KEY_PROMOTION_DREAMER</Description>
 			<iPromotionRandomApplyChance>1</iPromotionRandomApplyChance>
 			<Button>Art/Interface/Buttons/Promotions/AeronsChosen.dds</Button>
 			<iMinLevel>-1</iMinLevel>
 			<bPrereqAlive>1</bPrereqAlive>
-			<PromotionRandomApply>PROMOTION_DREAMING</PromotionRandomApply>
+			<PromotionRandomApply>PROMOTION_DREAMING_ANSCARCA</PromotionRandomApply>
 			<PromotionExcludes>
 				<Promotion>PROMOTION_CRAZED</Promotion>
 			</PromotionExcludes>
@@ -1296,7 +1296,7 @@
 			</PromotionOverwrites>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Dreaming -->
-			<Type>PROMOTION_DREAMING</Type>
+			<Type>PROMOTION_DREAMING_ANSCARCA</Type>
 			<Description>TXT_KEY_PROMOTION_DREAMING</Description>
 			<Button>Art/Interface/Buttons/Promotions/Crazed.dds</Button>
 			<iMinLevel>-1</iMinLevel>
@@ -3543,6 +3543,31 @@
 				</PromotionCombatMod>
 			</PromotionCombatMods>
 			<Button>Art/Interface/Buttons/Units/Wraith.dds</Button>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Overlord Auara -->
+			<Type>PROMOTION_OVERLORD_AURA</Type>
+			<Description>TXT_KEY_PROMOTION_OVERLORD_AURA</Description>
+			<bNoXP>1</bNoXP>
+			<AuraBonuses>
+				<AuraBonus>
+					<bApplyEnemy>0</bApplyEnemy>
+					<bApplyRival>0</bApplyRival>
+					<bApplyTeam>0</bApplyTeam>
+					<bApplySelf>1</bApplySelf>
+					<iBonusRange>1</iBonusRange>
+					<Promotion>PROMOTION_OVERLORD_AURA_EFFECT</Promotion>
+				</AuraBonus>
+			</AuraBonuses>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/OverlordAura.dds</Button>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Overlord Aura Effect -->
+			<Type>PROMOTION_OVERLORD_AURA_EFFECT</Type>
+			<Description>TXT_KEY_PROMOTION_OVERLORD_AURA_EFFECT</Description>
+			<bNoXP>1</bNoXP>
+			<bLeveledImmortality>1</bLeveledImmortality>
+			<bImmuneToFear>1</bImmuneToFear>
+			<iPromotionDuration>2</iPromotionDuration>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/OverlordAura.dds</Button>
 		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>

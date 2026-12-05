@@ -10,24 +10,24 @@
 			<Type>SPECIALIST_HEALER_ANSCARCA</Type>
 			<SpecialistClass>SPECIALISTCLASS_HEALER</SpecialistClass>
 			<Description>TXT_KEY_SPECIALIST_HEALER_ANSCARCA</Description>
-			<Civilopedia>TXT_KEY_CONCEPT_SPECIALISTS_ANSCARCA_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_SPECIALIST_HEALER_ANSCARCA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_SPECIALIST_HEALER_ANSCARCA_STRATEGY</Strategy>
-			<Texture>Art/Civs/CivSpecialists/Human/Healer.dds</Texture>
+			<Texture>Modules/1/Anscarca/Art/Interface/Buttons/Specialists/Mind.dds</Texture>
 			<bVisible>1</bVisible>
-			<GreatPeopleUnitClass>UNITCLASS_ASSASSIN</GreatPeopleUnitClass>
+			<GreatPeopleUnitClass>UNITCLASS_PROPHET</GreatPeopleUnitClass>
 			<iGreatPeopleRateChange>3</iGreatPeopleRateChange>
 			<iHealth>4</iHealth>
 			<Commerces>
 				<iCommerce>0</iCommerce>
 				<iCommerce>1</iCommerce>
 			</Commerces>
-			<Button>Art/Civs/CivSpecialists/Human/Healer.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Specialists/Mind.dds</Button>
 			<SpecialistClassCommerceChanges>
 				<SpecialistClassCommerceChange>
 					<SpecialistClass>SPECIALISTCLASS_HEALER</SpecialistClass>
 					<SpecialistClassCommerces>
 						<iCommerce>0</iCommerce>
-						<iCommerce>2</iCommerce>
+						<iCommerce>1</iCommerce>
 						<iCommerce>0</iCommerce>
 					</SpecialistClassCommerces>
 				</SpecialistClassCommerceChange>
@@ -37,7 +37,7 @@
 					<SpecialistClass>SPECIALISTCLASS_CITIZEN</SpecialistClass>
 					<SpecialistClassYields>
 						<iYield>0</iYield>
-						<iYield>2</iYield>
+						<iYield>1</iYield>
 						<iYield>0</iYield>
 					</SpecialistClassYields>
 				</SpecialistClassYieldChange>
@@ -47,15 +47,15 @@
 			<Type>SPECIALIST_CITIZEN_ANSCARCA</Type>
 			<SpecialistClass>SPECIALISTCLASS_CITIZEN</SpecialistClass>
 			<Description>TXT_KEY_SPECIALIST_CITIZEN_ANSCARCA</Description>
-			<Civilopedia>TXT_KEY_CONCEPT_SPECIALISTS_ANSCARCA_PEDIA</Civilopedia>
-			<Texture>Art/Civs/CivSpecialists/Human/Citizen.dds</Texture>
+			<Civilopedia>TXT_KEY_SPECIALIST_CITIZEN_ANSCARCA_PEDIA</Civilopedia>
+			<Texture>Modules/1/Anscarca/Art/Interface/Buttons/Specialists/Hive.dds</Texture>
 			<bVisible>1</bVisible>
 			<Yields>
 				<iYield>0</iYield>
 				<iYield>1</iYield>
 				<iYield>0</iYield>
 			</Yields>
-			<Button>Art/Civs/CivSpecialists/Human/Citizen.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Specialists/Hive.dds</Button>
 		</SpecialistInfo>
 	</SpecialistInfos>
 </Civ4SpecialistInfos>

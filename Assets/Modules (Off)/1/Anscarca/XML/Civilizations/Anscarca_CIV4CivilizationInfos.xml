@@ -82,32 +82,12 @@
 					<BuildingType>BUILDING_COMPOSTER</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_MASTER_SMITH</BuildingClassType>
-					<BuildingType>BUILDING_MASTER_SMITH_ANSCARCA</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_MASTER_FLETCHER</BuildingClassType>
-					<BuildingType>BUILDING_MASTER_FLETCHER_ANSCARCA</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_MASTER_OUTFITTER</BuildingClassType>
-					<BuildingType>BUILDING_MASTER_OUTFITTER_ANSCARCA</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_MASTER_BREEDER</BuildingClassType>
-					<BuildingType>BUILDING_MASTER_BREEDER_ANSCARCA</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_FARMERS_MARKET</BuildingClassType>
-					<BuildingType>BUILDING_FARMERS_MARKET_ANSCARCA</BuildingType>
-				</Building>
-				<Building>
 					<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
-					<BuildingType>BUILDING_MARKET_ANSCARCA</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_PUBLIC_BATHS</BuildingClassType>
-					<BuildingType>BUILDING_FOOD_PROCESSOR</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_TAX_OFFICE</BuildingClassType>
@@ -118,32 +98,12 @@
 					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_BASILICA</BuildingClassType>
-					<BuildingType>BUILDING_BASILICA_ANSCARCA</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_TAVERN</BuildingClassType>
-					<BuildingType>BUILDING_TAVERN_ANSCARCA</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
-					<BuildingType>BUILDING_AQUEDUCT_ANSCARCA</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_TEMPLE_OF_THE_HAND</BuildingClassType>
-					<BuildingType>BUILDING_TEMPLE_OF_THE_HAND_ANSCARCA</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_TEMPLE_OF_KILMORPH</BuildingClassType>
-					<BuildingType>BUILDING_TEMPLE_OF_KILMORPH_ANSCARCA</BuildingType>
-				</Building>
-				<Building>
 					<BuildingClassType>BUILDINGCLASS_BAZAAR_OF_MAMMON</BuildingClassType>
 					<BuildingType>BUILDING_BAZAAR_OF_MAMMON_ANSCARCA</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_GAMBLING_HOUSE</BuildingClassType>
-					<BuildingType>BUILDING_HOUSE_OF_GLUTTONY</BuildingType>
+					<BuildingType>NONE</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_MONEYCHANGER</BuildingClassType>
@@ -186,10 +146,6 @@
 					<BuildingType>BUILDING_DISEASE_LAB</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_SEWERS</BuildingClassType>
-					<BuildingType>BUILDING_SEWERS_ANSCARCA</BuildingType>
-				</Building>
-				<Building>
 					<BuildingClassType>BUILDINGCLASS_FROZEN_STORAGE</BuildingClassType>
 					<BuildingType>BUILDING_FROZEN_STORAGE</BuildingType>
 				</Building>
@@ -202,24 +158,12 @@
 					<BuildingType>BUILDING_THE_BETRAYAL</BuildingType>
 				</Building>
 				<Building>
-					<BuildingClassType>BUILDINGCLASS_MINES_OF_GALDUR</BuildingClassType>
-					<BuildingType>BUILDING_MINES_OF_GALDUR_ANSCARCA</BuildingType>
-				</Building>
-				<Building>
 					<BuildingClassType>BUILDINGCLASS_GRAND_MENAGERIE</BuildingClassType>
 					<BuildingType>BUILDING_BLOODLINE_COLLECTION</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_THE_GRAND_SIMULATION</BuildingClassType>
 					<BuildingType>BUILDING_THE_GRAND_SIMULATION</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType>
-					<BuildingType>BUILDING_LIGHTHOUSE_ANSCARCA</BuildingType>
-				</Building>
-				<Building>
-					<BuildingClassType>BUILDINGCLASS_COMMAND_POST</BuildingClassType>
-					<BuildingType>BUILDING_COMMAND_POST_ANSCARCA</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_MAGE_GUILD</BuildingClassType>
@@ -303,6 +247,14 @@
 				</Building>
 			</Buildings>
 			<Units>
+				<Unit>
+					<UnitClassType>UNITCLASS_PROPHET</UnitClassType>
+					<UnitType>UNIT_PROPHET_ANSCARCA</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_COMMANDER</UnitClassType>
+					<UnitType>UNIT_COMMANDER_ANSCARCA</UnitType>
+				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_WORKER</UnitClassType>
 					<UnitType>UNIT_GROWTH_ANSCARCA</UnitType>

@@ -39,67 +39,85 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_COMPOSTER</Tag>
-		<English>Composter</English>
-		<French>Composter</French>
-		<German>Composter</German>
-		<Italian>Composter</Italian>
-		<Spanish>Composter</Spanish>
+		<English>Mould Gardens</English>
+		<French>Mould Gardens</French>
+		<German>Mould Gardens</German>
+		<Italian>Mould Gardens</Italian>
+		<Spanish>Mould Gardens</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WINTER_PALACE_ANSCARCA</Tag>
+		<English>Nexus of Boundless Life</English>
+		<French>Nexus of Boundless Life</French>
+		<German>Nexus of Boundless Life</German>
+		<Italian>Nexus of Boundless Life</Italian>
+		<Spanish>Nexus of Boundless Life</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_WINTER_PALACE_ANSCARCA</Tag>
+		<English>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life Even further.</English>
+		<French>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life Even further.</French>
+		<German>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life Even further.</German>
+		<Italian>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life Even further.</Italian>
+		<Spanish>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life Even further.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FORBIDDEN_PALACE_ANSCARCA</Tag>
+		<English>Vortex of Unified Life</English>
+		<French>Vortex of Unified Life</French>
+		<German>Vortex of Unified Life</German>
+		<Italian>Vortex of Unified Life</Italian>
+		<Spanish>Vortex of Unified Life</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FORBIDDEN_PALACE_ANSCARCA</Tag>
+		<English>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life itself.</English>
+		<French>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life itself.</French>
+		<German>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life itself.</German>
+		<Italian>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life itself.</Italian>
+		<Spanish>The endless cycles of rebirth and perfecting that the hivemind has undergone has strengthened their affinity to life itself.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BAZAAR_OF_MAMMON_ANSCARCA</Tag>
+		<English>The Great Stomach</English>
+		<French>The Great Stomach</French>
+		<German>The Great Stomach</German>
+		<Italian>The Great Stomach</Italian>
+		<Spanish>The Great Stomach</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_COMPOSTER_PEDIA</Tag>
-		<English>TEXT_MUST_BE_WRITTEN</English>
-		<French>TEXT_MUST_BE_WRITTEN</French>
-		<German>TEXT_MUST_BE_WRITTEN</German>
-		<Italian>TEXT_MUST_BE_WRITTEN</Italian>
-		<Spanish>TEXT_MUST_BE_WRITTEN</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_FOOD_PROCESSOR</Tag>
-		<English>Food Processor</English>
-		<French>Food Processor</French>
-		<German>Food Processor</German>
-		<Italian>Food Processor</Italian>
-		<Spanish>Food Processor</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_FOOD_PROCESSOR_PEDIA</Tag>
-		<English>TEXT_MUST_BE_WRITTEN</English>
-		<French>TEXT_MUST_BE_WRITTEN</French>
-		<German>TEXT_MUST_BE_WRITTEN</German>
-		<Italian>TEXT_MUST_BE_WRITTEN</Italian>
-		<Spanish>TEXT_MUST_BE_WRITTEN</Spanish>
+		<English>Where most would look to turn wheat and grains into foods and spirits, the Anscarca instead see them as a cultivator for one of the life forms most closely connected to life: Mould.
+
+Vast, damp chambers are filled to the brim with these foodstuffs and cultivated into the sickly scent of a room blooming with spores and fungi, which are then harvested as a surprisingly efficient source of life.</English>
+		<French>Where most would look to turn wheat and grains into foods and spirits, the Anscarca instead see them as a cultivator for one of the life forms most closely connected to life: Mould.
+
+Vast, damp chambers are filled to the brim with these foodstuffs and cultivated into the sickly scent of a room blooming with spores and fungi, which are then harvested as a surprisingly efficient source of life.</French>
+		<German>Where most would look to turn wheat and grains into foods and spirits, the Anscarca instead see them as a cultivator for one of the life forms most closely connected to life: Mould.
+
+Vast, damp chambers are filled to the brim with these foodstuffs and cultivated into the sickly scent of a room blooming with spores and fungi, which are then harvested as a surprisingly efficient source of life.</German>
+		<Italian>Where most would look to turn wheat and grains into foods and spirits, the Anscarca instead see them as a cultivator for one of the life forms most closely connected to life: Mould.
+
+Vast, damp chambers are filled to the brim with these foodstuffs and cultivated into the sickly scent of a room blooming with spores and fungi, which are then harvested as a surprisingly efficient source of life.</Italian>
+		<Spanish>Where most would look to turn wheat and grains into foods and spirits, the Anscarca instead see them as a cultivator for one of the life forms most closely connected to life: Mould.
+
+Vast, damp chambers are filled to the brim with these foodstuffs and cultivated into the sickly scent of a room blooming with spores and fungi, which are then harvested as a surprisingly efficient source of life.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FOOD_INSPECTOR</Tag>
-		<English>Food Inspector</English>
-		<French>Food Inspector</French>
-		<German>Food Inspector</German>
-		<Italian>Food Inspector</Italian>
-		<Spanish>Food Inspector</Spanish>
+		<English>Mass Harvesters</English>
+		<French>Mass Harvesters</French>
+		<German>Mass Harvesters</German>
+		<Italian>Mass Harvesters</Italian>
+		<Spanish>Mass Harvesters</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FOOD_INSPECTOR_PEDIA</Tag>
-		<English>TEXT_MUST_BE_WRITTEN</English>
-		<French>TEXT_MUST_BE_WRITTEN</French>
-		<German>TEXT_MUST_BE_WRITTEN</German>
-		<Italian>TEXT_MUST_BE_WRITTEN</Italian>
-		<Spanish>TEXT_MUST_BE_WRITTEN</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_HOUSE_OF_GLUTTONY</Tag>
-		<English>House of Gluttony</English>
-		<French>House of Gluttony</French>
-		<German>House of Gluttony</German>
-		<Italian>House of Gluttony</Italian>
-		<Spanish>House of Gluttony</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_BUILDING_HOUSE_OF_GLUTTONY_PEDIA</Tag>
-		<English>TEXT_MUST_BE_WRITTEN</English>
-		<French>TEXT_MUST_BE_WRITTEN</French>
-		<German>TEXT_MUST_BE_WRITTEN</German>
-		<Italian>TEXT_MUST_BE_WRITTEN</Italian>
-		<Spanish>TEXT_MUST_BE_WRITTEN</Spanish>
+		<English>The hive recyles first, and asks questions never.</English>
+		<French>The hive recyles first, and asks questions never.</French>
+		<German>The hive recyles first, and asks questions never.</German>
+		<Italian>The hive recyles first, and asks questions never.</Italian>
+		<Spanish>The hive recyles first, and asks questions never.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WHISPER</Tag>
@@ -164,6 +182,45 @@
 		<German>Strengthening</German>
 		<Italian>Strengthening</Italian>
 		<Spanish>Strengthening</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CIV_ANSCARCA</Tag>
+		<English>Living Structures</English>
+		<French>Living Structures</French>
+		<German>Living Structures</German>
+		<Italian>Living Structures</Italian>
+		<Spanish>Living Structures</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CIV_ANSCARCA_PEDIA</Tag>
+		<English>The Anscarca build their realm from the remains of those whose mortal shell is no longer required now that they live within the hive mind.
+
+[ICON_BULLET]When the Anscarca begin construction of a building or wonder, growth will halt. 
+Plan around this by allowing new cities to produce units for a while as they establish their population.</English>
+		<French>The Anscarca build their realm from the remains of those whose mortal shell is no longer required now that they live within the hive mind.
+
+[ICON_BULLET]When the Anscarca begin construction of a building or wonder, growth will halt. 
+Plan around this by allowing new cities to produce units for a while as they establish their population.</French>
+		<German>The Anscarca build their realm from the remains of those whose mortal shell is no longer required now that they live within the hive mind.
+
+[ICON_BULLET]When the Anscarca begin construction of a building or wonder, growth will halt. 
+Plan around this by allowing new cities to produce units for a while as they establish their population.</German>
+		<Italian>The Anscarca build their realm from the remains of those whose mortal shell is no longer required now that they live within the hive mind.
+
+[ICON_BULLET]When the Anscarca begin construction of a building or wonder, growth will halt. 
+Plan around this by allowing new cities to produce units for a while as they establish their population.</Italian>
+		<Spanish>The Anscarca build their realm from the remains of those whose mortal shell is no longer required now that they live within the hive mind.
+
+[ICON_BULLET]When the Anscarca begin construction of a building or wonder, growth will halt. 
+Plan around this by allowing new cities to produce units for a while as they establish their population.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CIV_ANSCARCA_SHORT</Tag>
+		<English>LvngStruct</English>
+		<French>LvngStruct</French>
+		<German>LvngStruct</German>
+		<Italian>LvngStruct</Italian>
+		<Spanish>LvngStruct</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_INFESTATION</Tag>
@@ -239,19 +296,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_ANSCARCA4</Tag>
-		<English>Apocalypse Mode</English>
-		<French>Apocalypse Mode</French>
-		<German>Apocalypse Mode</German>
-		<Italian>Apocalypse Mode</Italian>
-		<Spanish>Apocalypse Mode</Spanish>
+		<English>Boundless Growth</English>
+		<French>Boundless Growth</French>
+		<German>Boundless Growth</German>
+		<Italian>Boundless Growth</Italian>
+		<Spanish>Boundless Growth</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_ANSCARCA5</Tag>
-		<English>Gorged on Life Rite</English>
-		<French>Gorged on Life Rite</French>
-		<German>Gorged on Life Rite</German>
-		<Italian>Gorged on Life Rite</Italian>
-		<Spanish>Gorged on Life Rite</Spanish>
+		<English>Gorged on Life</English>
+		<French>Gorged on Life</French>
+		<German>Gorged on Life</German>
+		<Italian>Gorged on Life</Italian>
+		<Spanish>Gorged on Life</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LURKER</Tag>
@@ -287,6 +344,64 @@
 		<Spanish>Plague</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_UNIT_PLAGUE_ANSCARCA_PEDIA</Tag>
+		<English>Fevers are a colony of astoundingly tiny Anscarca lifeforms, which have been created to travel as a cloud through enemy defences undetected.
+
+Responding well to urgent emotional signals, the hive will choose to assign a newly unified individual as the surrogate for this swarm, allowing its disembodied "ghost" to be driven by the former desires that cling to it like cobwebs.
+
+The surrogate will often be compelled by things such as familiar places, memories, and people they used to have love for, and direct their colony to take them there.
+
+What follows is a predictable tragedy as the surrogate brings a swarm of disease with them to the things that mattered most to them, leading to the reunification of all they hold dear.
+
+The process is done to accelerate the unification of the surrogate, and to instigate new outbreaks deep in foreign territory.
+
+When a surrogate finds joy in seeing their former lives engulfed by the Anscarca, they become what is called a 'Plague'.</English>
+		<French>Fevers are a colony of astoundingly tiny Anscarca lifeforms, which have been created to travel as a cloud through enemy defences undetected.
+
+Responding well to urgent emotional signals, the hive will choose to assign a newly unified individual as the surrogate for this swarm, allowing its disembodied "ghost" to be driven by the former desires that cling to it like cobwebs.
+
+The surrogate will often be compelled by things such as familiar places, memories, and people they used to have love for, and direct their colony to take them there.
+
+What follows is a predictable tragedy as the surrogate brings a swarm of disease with them to the things that mattered most to them, leading to the reunification of all they hold dear.
+
+The process is done to accelerate the unification of the surrogate, and to instigate new outbreaks deep in foreign territory.
+
+When a surrogate finds joy in seeing their former lives engulfed by the Anscarca, they become what is called a 'Plague'.</French>
+		<German>Fevers are a colony of astoundingly tiny Anscarca lifeforms, which have been created to travel as a cloud through enemy defences undetected.
+
+Responding well to urgent emotional signals, the hive will choose to assign a newly unified individual as the surrogate for this swarm, allowing its disembodied "ghost" to be driven by the former desires that cling to it like cobwebs.
+
+The surrogate will often be compelled by things such as familiar places, memories, and people they used to have love for, and direct their colony to take them there.
+
+What follows is a predictable tragedy as the surrogate brings a swarm of disease with them to the things that mattered most to them, leading to the reunification of all they hold dear.
+
+The process is done to accelerate the unification of the surrogate, and to instigate new outbreaks deep in foreign territory.
+
+When a surrogate finds joy in seeing their former lives engulfed by the Anscarca, they become what is called a 'Plague'.</German>
+		<Italian>Fevers are a colony of astoundingly tiny Anscarca lifeforms, which have been created to travel as a cloud through enemy defences undetected.
+
+Responding well to urgent emotional signals, the hive will choose to assign a newly unified individual as the surrogate for this swarm, allowing its disembodied "ghost" to be driven by the former desires that cling to it like cobwebs.
+
+The surrogate will often be compelled by things such as familiar places, memories, and people they used to have love for, and direct their colony to take them there.
+
+What follows is a predictable tragedy as the surrogate brings a swarm of disease with them to the things that mattered most to them, leading to the reunification of all they hold dear.
+
+The process is done to accelerate the unification of the surrogate, and to instigate new outbreaks deep in foreign territory.
+
+When a surrogate finds joy in seeing their former lives engulfed by the Anscarca, they become what is called a 'Plague'.</Italian>
+		<Spanish>Fevers are a colony of astoundingly tiny Anscarca lifeforms, which have been created to travel as a cloud through enemy defences undetected.
+
+Responding well to urgent emotional signals, the hive will choose to assign a newly unified individual as the surrogate for this swarm, allowing its disembodied "ghost" to be driven by the former desires that cling to it like cobwebs.
+
+The surrogate will often be compelled by things such as familiar places, memories, and people they used to have love for, and direct their colony to take them there.
+
+What follows is a predictable tragedy as the surrogate brings a swarm of disease with them to the things that mattered most to them, leading to the reunification of all they hold dear.
+
+The process is done to accelerate the unification of the surrogate, and to instigate new outbreaks deep in foreign territory.
+
+When a surrogate finds joy in seeing their former lives engulfed by the Anscarca, they become what is called a 'Plague'.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_UNIT_FEVER</Tag>
 		<English>Fever</English>
 		<French>Fever</French>
@@ -320,19 +435,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MONSTROSITY_ANSCARCA_STRATEGY</Tag>
-		<English>The cost of these units are high, reducing city population by 5 and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</English>
-		<French>The cost of these units are high, reducing city population by 5 and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</French>
-		<German>The cost of these units are high, reducing city population by 5 and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</German>
-		<Italian>The cost of these units are high, reducing city population by 5 and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</Italian>
-		<Spanish>The cost of these units are high, reducing city population by 5 and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</Spanish>
+		<English>The cost of these units are high, reducing city population and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</English>
+		<French>The cost of these units are high, reducing city population and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</French>
+		<German>The cost of these units are high, reducing city population and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</German>
+		<Italian>The cost of these units are high, reducing city population and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</Italian>
+		<Spanish>The cost of these units are high, reducing city population and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</Spanish>
 	</TEXT>
     <TEXT>
 		<Tag>TXT_KEY_UNIT_DOOM_HERALD_ANSCARCA_PEDIA</Tag>
-		<English>The Fleshweavers are able to control magic by harnassing the affinitys of the cauntless victims of the Anscarca unification.</English>
-		<French>The Fleshweavers are able to control magic by harnassing the affinitys of the cauntless victims of the Anscarca unification.</French>
-		<German>The Fleshweavers are able to control magic by harnassing the affinitys of the cauntless victims of the Anscarca unification.</German>
-		<Italian>The Fleshweavers are able to control magic by harnassing the affinitys of the cauntless victims of the Anscarca unification.</Italian>
-		<Spanish>The Fleshweavers are able to control magic by harnassing the affinitys of the cauntless victims of the Anscarca unification.</Spanish>
+		<English>The Fleshweavers are able to control magic by harnassing the affinitys of the Countless victims of the unification.</English>
+		<French>The Fleshweavers are able to control magic by harnassing the affinitys of the Countless victims of the unification.</French>
+		<German>The Fleshweavers are able to control magic by harnassing the affinitys of the Countless victims of the unification.</German>
+		<Italian>The Fleshweavers are able to control magic by harnassing the affinitys of the Countless victims of the unification.</Italian>
+		<Spanish>The Fleshweavers are able to control magic by harnassing the affinitys of the Countless victims of the unification.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_DOOM_HERALD_ANSCARCA_STRATEGY</Tag>
@@ -455,11 +570,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_DISEASE_ANSCARCA_5</Tag>
-		<English>Disease V</English>
-		<French>Disease V</French>
-		<German>Disease V</German>
-		<Italian>Disease V</Italian>
-		<Spanish>Disease V</Spanish>
+		<English>Anscarca Infection V</English>
+		<French>Anscarca Infection V</French>
+		<German>Anscarca Infection V</German>
+		<Italian>Anscarca Infection V</Italian>
+		<Spanish>Anscarca Infection V</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_SOUL_FEVER_ANSCARCA</Tag>
@@ -479,11 +594,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_SOUL_CORRUPTION_ANSCARCA</Tag>
-		<English>Flesh Corruption</English>
-		<French>Flesh Corruption</French>
-		<German>Flesh Corruption</German>
-		<Italian>Flesh Corruption</Italian>
-		<Spanish>Flesh Corruption</Spanish>
+		<English>Rebellion of the Flesh</English>
+		<French>Rebellion of the Flesh</French>
+		<German>Rebellion of the Flesh</German>
+		<Italian>Rebellion of the Flesh</Italian>
+		<Spanish>Rebellion of the Flesh</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_INFESTATION_HELP</Tag>
@@ -647,11 +762,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FOODEXCHANGER</Tag>
-		<English>Food Exchanger</English>
-		<French>Food Exchanger</French>
-		<German>Food Exchanger</German>
-		<Italian>Food Exchanger</Italian>
-		<Spanish>Food Exchanger</Spanish>
+		<English>Flesh Reabsorbtion</English>
+		<French>Flesh Reabsorbtion</French>
+		<German>Flesh Reabsorbtion</German>
+		<Italian>Flesh Reabsorbtion</Italian>
+		<Spanish>Flesh Reabsorbtion</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_BREEDING_ANSCARCA</Tag>
@@ -663,19 +778,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DISEASE_BREEDER</Tag>
-		<English>Disease Breeder</English>
-		<French>Disease Breeder</French>
-		<German>Disease Breeder</German>
-		<Italian>Disease Breeder</Italian>
-		<Spanish>Disease Breeder</Spanish>
+		<English>Infection Chambers</English>
+		<French>Infection Chambers</French>
+		<German>Infection Chambers</German>
+		<Italian>Infection Chambers</Italian>
+		<Spanish>Infection Chambers</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_DISEASE_LAB</Tag>
-		<English>Disease Lab</English>
-		<French>Disease Lab</French>
-		<German>Disease Lab</German>
-		<Italian>Disease Lab</Italian>
-		<Spanish>Disease Lab</Spanish>
+		<English>Pools of Disease</English>
+		<French>Pools of Disease</French>
+		<German>Pools of Disease</German>
+		<Italian>Pools of Disease</Italian>
+		<Spanish>Pools of Disease</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_GROWTH_ANSCARCA</Tag>
@@ -848,27 +963,27 @@
 	
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_DREAMER</Tag>
-		<English>Dreamer</English>
-		<French>Dreamer</French>
-		<German>Dreamer</German>
-		<Italian>Dreamer</Italian>
-		<Spanish>Dreamer</Spanish>
+		<English>Catatonic</English>
+		<French>Catatonic</French>
+		<German>Catatonic</German>
+		<Italian>Catatonic</Italian>
+		<Spanish>Catatonic</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_PROMOTION_DREAMING</Tag>
-		<English>Dreaming</English>
-		<French>Dreaming</French>
-		<German>Dreaming</German>
-		<Italian>Dreaming</Italian>
-		<Spanish>Dreaming</Spanish>
+		<Tag>TXT_KEY_PROMOTION_DREAMING_ANSCARCA</Tag>
+		<English>Whispers of the Overlords</English>
+		<French>Whispers of the Overlords</French>
+		<German>Whispers of the Overlords</German>
+		<Italian>Whispers of the Overlords</Italian>
+		<Spanish>Whispers of the Overlords</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TOWER_OF_DREAMS</Tag>
-		<English>Tower of Dreams</English>
-		<French>Tower of Dreams</French>
-		<German>Tower of Dreams</German>
-		<Italian>Tower of Dreams</Italian>
-		<Spanish>Tower of Dreams</Spanish>
+		<English>Collective Delirium</English>
+		<French>Collective Delirium</French>
+		<German>Collective Delirium</German>
+		<Italian>Collective Delirium</Italian>
+		<Spanish>Collective Delirium</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_UNHOLY_POWER</Tag>
@@ -880,19 +995,55 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_THE_GRAND_SIMULATION</Tag>
-		<English>The Grand Simulation</English>
-		<French>The Grand Simulation</French>
-		<German>The Grand Simulation</German>
-		<Italian>The Grand Simulation</Italian>
-		<Spanish>The Grand Simulation</Spanish>
+		<English>Truth of Creation</English>
+		<French>Truth of Creation</French>
+		<German>Truth of Creation</German>
+		<Italian>Truth of Creation</Italian>
+		<Spanish>Truth of Creation</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_THE_GRAND_SIMULATION_PEDIA</Tag>
+		<English>The light of Lugus shines with blazing truth, revealing secrets and guiding the lost.
+
+The light of Lugus shines through every spawn of the Anscarca, honing the light into absolute revelation.</English>
+		<French>The light of Lugus shines with blazing truth, revealing secrets and guiding the lost.
+
+The light of Lugus shines through every spawn of the Anscarca, honing the light into absolute revelation.</French>
+		<German>The light of Lugus shines with blazing truth, revealing secrets and guiding the lost.
+
+The light of Lugus shines through every spawn of the Anscarca, honing the light into absolute revelation.</German>
+		<Italian>The light of Lugus shines with blazing truth, revealing secrets and guiding the lost.
+
+The light of Lugus shines through every spawn of the Anscarca, honing the light into absolute revelation.</Italian>
+		<Spanish>The light of Lugus shines with blazing truth, revealing secrets and guiding the lost.
+
+The light of Lugus shines through every spawn of the Anscarca, honing the light into absolute revelation.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BLOODLINE_COLLECTION</Tag>
-		<English>Bloodline Collection</English>
-		<French>Bloodline Collection</French>
-		<German>Bloodline Collection</German>
-		<Italian>Bloodline Collection</Italian>
-		<Spanish>Bloodline Collection</Spanish>
+		<English>The Wilds Subsumed</English>
+		<French>The Wilds Subsumed</French>
+		<German>The Wilds Subsumed</German>
+		<Italian>The Wilds Subsumed</Italian>
+		<Spanish>The Wilds Subsumed</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BLOODLINE_COLLECTION_PEDIA</Tag>
+		<English>Every beast has its place in nature, a role to be fulfilled for the harmony of the wilds.
+
+Every beast also has its place in the hive, a role to be fulfilled for the will of the Unity.</English>
+		<French>Every beast has its place in nature, a role to be fulfilled for the harmony of the wilds.
+
+Every beast also has its place in the hive, a role to be fulfilled for the will of the Unity.</French>
+		<German>Every beast has its place in nature, a role to be fulfilled for the harmony of the wilds.
+
+Every beast also has its place in the hive, a role to be fulfilled for the will of the Unity.</German>
+		<Italian>Every beast has its place in nature, a role to be fulfilled for the harmony of the wilds.
+
+Every beast also has its place in the hive, a role to be fulfilled for the will of the Unity.</Italian>
+		<Spanish>Every beast has its place in nature, a role to be fulfilled for the harmony of the wilds.
+
+Every beast also has its place in the hive, a role to be fulfilled for the will of the Unity.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_THE_BETRAYAL</Tag>
@@ -903,12 +1054,83 @@
 		<Spanish>The Betrayal</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BUILDING_THE_BETRAYAL_PEDIA</Tag>
+		<English>Basium was the first, flanked by his Heralds as they marched through the glowing blue portal, light flashing in the ivory halls as each one disappeared across the threshold.
+
+After them, legions of Solar and Valkyries marched in lockstep across the barrier, their armour gleaming as if made of stars.
+The Ophanim were next; the ground shuddered under the crash of hoofs.
+With blinding radiance, the Seraphs' light made the Ivory gleam a golden blaze, making their way towards the gate like the sun marches across the sky.
+And after them came the angelic host, divine crusaders who had proven their mettle in the fires of hell for an age or more.
+
+But before the host could cross the barrier, the procession was interrupted; an angel had returned through the barrier.
+A Herald, drenched in blood and nursing his slashed belly, lurched forward on unsteady feet.
+Almost falling, he raised his horn to his lips and blew the signal for retreat.
+
+The Herald made it through one more repetition of the signal before being cut off, as dozens of fleshy claws reached out of the portal and latched onto the angel, pulling him through with a scream.</English>
+		<French>Basium was the first, flanked by his Heralds as they marched through the glowing blue portal, light flashing in the ivory halls as each one disappeared across the threshold.
+
+After them, legions of Solar and Valkyries marched in lockstep across the barrier, their armour gleaming as if made of stars.
+The Ophanim were next; the ground shuddered under the crash of hoofs.
+With blinding radiance, the Seraphs' light made the Ivory gleam a golden blaze, making their way towards the gate like the sun marches across the sky.
+And after them came the angelic host, divine crusaders who had proven their mettle in the fires of hell for an age or more.
+
+But before the host could cross the barrier, the procession was interrupted; an angel had returned through the barrier.
+A Herald, drenched in blood and nursing his slashed belly, lurched forward on unsteady feet.
+Almost falling, he raised his horn to his lips and blew the signal for retreat.
+
+The Herald made it through one more repetition of the signal before being cut off, as dozens of fleshy claws reached out of the portal and latched onto the angel, pulling him through with a scream.</French>
+		<German>Basium was the first, flanked by his Heralds as they marched through the glowing blue portal, light flashing in the ivory halls as each one disappeared across the threshold.
+
+After them, legions of Solar and Valkyries marched in lockstep across the barrier, their armour gleaming as if made of stars.
+The Ophanim were next; the ground shuddered under the crash of hoofs.
+With blinding radiance, the Seraphs' light made the Ivory gleam a golden blaze, making their way towards the gate like the sun marches across the sky.
+And after them came the angelic host, divine crusaders who had proven their mettle in the fires of hell for an age or more.
+
+But before the host could cross the barrier, the procession was interrupted; an angel had returned through the barrier.
+A Herald, drenched in blood and nursing his slashed belly, lurched forward on unsteady feet.
+Almost falling, he raised his horn to his lips and blew the signal for retreat.
+
+The Herald made it through one more repetition of the signal before being cut off, as dozens of fleshy claws reached out of the portal and latched onto the angel, pulling him through with a scream.</German>
+		<Italian>Basium was the first, flanked by his Heralds as they marched through the glowing blue portal, light flashing in the ivory halls as each one disappeared across the threshold.
+
+After them, legions of Solar and Valkyries marched in lockstep across the barrier, their armour gleaming as if made of stars.
+The Ophanim were next; the ground shuddered under the crash of hoofs.
+With blinding radiance, the Seraphs' light made the Ivory gleam a golden blaze, making their way towards the gate like the sun marches across the sky.
+And after them came the angelic host, divine crusaders who had proven their mettle in the fires of hell for an age or more.
+
+But before the host could cross the barrier, the procession was interrupted; an angel had returned through the barrier.
+A Herald, drenched in blood and nursing his slashed belly, lurched forward on unsteady feet.
+Almost falling, he raised his horn to his lips and blew the signal for retreat.
+
+The Herald made it through one more repetition of the signal before being cut off, as dozens of fleshy claws reached out of the portal and latched onto the angel, pulling him through with a scream.</Italian>
+		<Spanish>Basium was the first, flanked by his Heralds as they marched through the glowing blue portal, light flashing in the ivory halls as each one disappeared across the threshold.
+
+After them, legions of Solar and Valkyries marched in lockstep across the barrier, their armour gleaming as if made of stars.
+The Ophanim were next; the ground shuddered under the crash of hoofs.
+With blinding radiance, the Seraphs' light made the Ivory gleam a golden blaze, making their way towards the gate like the sun marches across the sky.
+And after them came the angelic host, divine crusaders who had proven their mettle in the fires of hell for an age or more.
+
+But before the host could cross the barrier, the procession was interrupted; an angel had returned through the barrier.
+A Herald, drenched in blood and nursing his slashed belly, lurched forward on unsteady feet.
+Almost falling, he raised his horn to his lips and blew the signal for retreat.
+
+The Herald made it through one more repetition of the signal before being cut off, as dozens of fleshy claws reached out of the portal and latched onto the angel, pulling him through with a scream.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FROZEN_STORAGE</Tag>
-		<English>Frozen Storage</English>
-		<French>Frozen Storage</French>
-		<German>Frozen Storage</German>
-		<Italian>Frozen Storage</Italian>
-		<Spanish>Frozen Storage</Spanish>
+		<English>Winter Adaptations</English>
+		<French>Winter Adaptations</French>
+		<German>Winter Adaptations</German>
+		<Italian>Winter Adaptations</Italian>
+		<Spanish>Winter Adaptations</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_FROZEN_STORAGE_PEDIA</Tag>
+		<English>The flesh slows and sleeps, but does not die.</English>
+		<French>The flesh slows and sleeps, but does not die.</French>
+		<German>The flesh slows and sleeps, but does not die.</German>
+		<Italian>The flesh slows and sleeps, but does not die.</Italian>
+		<Spanish>The flesh slows and sleeps, but does not die.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_RECYCLE_UNIT_ANSCARCA</Tag>
@@ -933,30 +1155,6 @@
 		<German>Chance to turn the caster into a Growth (worker)</German>
 		<Italian>Chance to turn the caster into a Growth (worker)</Italian>
 		<Spanish>Chance to turn the caster into a Growth (worker)</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MORPH_OVERSEER_ANSCARCA</Tag>
-		<English>Morph Into Imprimatur</English>
-		<French>Morph Into Imprimatur</French>
-		<German>Morph Into Imprimatur</German>
-		<Italian>Morph Into Imprimatur</Italian>
-		<Spanish>Morph Into Imprimatur</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_SPELL_MORPH_OVERSEER_ANSCARCA_PEDIA</Tag>
-		<English>Morph Into Imprimatur</English>
-		<French>Morph Into Imprimatur</French>
-		<German>Morph Into Imprimatur</German>
-		<Italian>Morph Into Imprimatur</Italian>
-		<Spanish>Morph Into Imprimatur</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_SPELL_MORPH_OVERSEER_ANSCARCA</Tag>
-		<English>Morph Into Imprimatur</English>
-		<French>Morph Into Imprimatur</French>
-		<German>Morph Into Imprimatur</German>
-		<Italian>Morph Into Imprimatur</Italian>
-		<Spanish>Morph Into Imprimatur</Spanish>
 	</TEXT>
 	
 	
@@ -2374,7 +2572,7 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 		<Italian>Have the unit "offer" itself for the greater understanding of the collective.</Italian>
 		<Spanish>Have the unit "offer" itself for the greater understanding of the collective.</Spanish>
 	</TEXT>
-	<TEXT>
+	<TEXT> <!-- Ti's Misc -->
 		<Tag>TXT_KEY_SPECIALIST_HEALER_ANSCARCA</Tag>
 		<English>Mind</English>
 		<French>Mind</French>
@@ -2407,28 +2605,136 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 		<Spanish>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production for every Mind overseeing them.</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_OVERSEER_ANSCARCA</Tag>
-		<English>A</English>
-		<French>A</French>
-		<German>A</German>
-		<Italian>A</Italian>
-		<Spanish>A</Spanish>
+		<Tag>TXT_KEY_UNIT_PROPHET_ANSCARCA</Tag>
+		<English>Prophet of the Choir</English>
+		<French>Prophet of the Choir</French>
+		<German>Prophet of the Choir</German>
+		<Italian>Prophet of the Choir</Italian>
+		<Spanish>Prophet of the Choir</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_</Tag>
-		<English>A</English>
-		<French>A</French>
-		<German>A</German>
-		<Italian>A</Italian>
-		<Spanish>A</Spanish>
+		<Tag>TXT_KEY_UNIT_PROPHET_ANSCARCA_PEDIA</Tag>
+		<English>When one soul bows down in piety, prostrating themself at a god's shrine, the divine and their angels will look down upon this...  Insect... and weigh their deeds and sins to choose whether they are worthy.
+
+We are not so different; We... pray. We... worship.
+We have the faith of ten thousand souls.
+What then does your god think when instead of a lone insect, it is a choir of locusts, praising their name and working as one to uphold the laws of that god?
+Would they not... love... this choir? ...want to embrace it? ...Kiss it upon the brow?
+
+We do not falter; we do not... sin.
+We are perfect.
+
+And when this god embraces us, then our god will be perfect too.</English>
+		<French>When one soul bows down in piety, prostrating themself at a god's shrine, the divine and their angels will look down upon this...  Insect... and weigh their deeds and sins to choose whether they are worthy.
+
+We are not so different; We... pray. We... worship.
+We have the faith of ten thousand souls.
+What then does your god think when instead of a lone insect, it is a choir of locusts, praising their name and working as one to uphold the laws of that god?
+Would they not... love... this choir? ...want to embrace it? ...Kiss it upon the brow?
+
+We do not falter; we do not... sin.
+We are perfect.
+
+And when this god embraces us, then our god will be perfect too.</French>
+		<German>When one soul bows down in piety, prostrating themself at a god's shrine, the divine and their angels will look down upon this...  Insect... and weigh their deeds and sins to choose whether they are worthy.
+
+We are not so different; We... pray. We... worship.
+We have the faith of ten thousand souls.
+What then does your god think when instead of a lone insect, it is a choir of locusts, praising their name and working as one to uphold the laws of that god?
+Would they not... love... this choir? ...want to embrace it? ...Kiss it upon the brow?
+
+We do not falter; we do not... sin.
+We are perfect.
+
+And when this god embraces us, then our god will be perfect too.</German>
+		<Italian>When one soul bows down in piety, prostrating themself at a god's shrine, the divine and their angels will look down upon this...  Insect... and weigh their deeds and sins to choose whether they are worthy.
+
+We are not so different; We... pray. We... worship.
+We have the faith of ten thousand souls.
+What then does your god think when instead of a lone insect, it is a choir of locusts, praising their name and working as one to uphold the laws of that god?
+Would they not... love... this choir? ...want to embrace it? ...Kiss it upon the brow?
+
+We do not falter; we do not... sin.
+We are perfect.
+
+And when this god embraces us, then our god will be perfect too.</Italian>
+		<Spanish>When one soul bows down in piety, prostrating themself at a god's shrine, the divine and their angels will look down upon this...  Insect... and weigh their deeds and sins to choose whether they are worthy.
+
+We are not so different; We... pray. We... worship.
+We have the faith of ten thousand souls.
+What then does your god think when instead of a lone insect, it is a choir of locusts, praising their name and working as one to uphold the laws of that god?
+Would they not... love... this choir? ...want to embrace it? ...Kiss it upon the brow?
+
+We do not falter; we do not... sin.
+We are perfect.
+
+And when this god embraces us, then our god will be perfect too.</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_</Tag>
-		<English>A</English>
-		<French>A</French>
-		<German>A</German>
-		<Italian>A</Italian>
-		<Spanish>A</Spanish>
+		<Tag>TXT_KEY_UNIT_COMMANDER_ANSCARCA</Tag>
+		<English>Hive Overlord</English>
+		<French>Hive Overlord</French>
+		<German>Hive Overlord</German>
+		<Italian>Hive Overlord</Italian>
+		<Spanish>Hive Overlord</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_COMMANDER_ANSCARCA_PEDIA</Tag>
+		<English>As the wars between Anscarca and the ununified of Erebus escalate to a full-blown fight for survival, the Anscarca begin to develop mobile fortresses, so-called Overlords, who can serve as remote links to the central Hive, strengthening and focusing the Spawns and Lurkers as they throw themself at the panicked defenders.</English>
+		<French>As the wars between Anscarca and the ununified of Erebus escalate to a full-blown fight for survival, the Anscarca begin to develop mobile fortresses, so-called Overlords, who can serve as remote links to the central Hive, strengthening and focusing the Spawns and Lurkers as they throw themself at the panicked defenders.</French>
+		<German>As the wars between Anscarca and the ununified of Erebus escalate to a full-blown fight for survival, the Anscarca begin to develop mobile fortresses, so-called Overlords, who can serve as remote links to the central Hive, strengthening and focusing the Spawns and Lurkers as they throw themself at the panicked defenders.</German>
+		<Italian>As the wars between Anscarca and the ununified of Erebus escalate to a full-blown fight for survival, the Anscarca begin to develop mobile fortresses, so-called Overlords, who can serve as remote links to the central Hive, strengthening and focusing the Spawns and Lurkers as they throw themself at the panicked defenders.</Italian>
+		<Spanish>As the wars between Anscarca and the ununified of Erebus escalate to a full-blown fight for survival, the Anscarca begin to develop mobile fortresses, so-called Overlords, who can serve as remote links to the central Hive, strengthening and focusing the Spawns and Lurkers as they throw themself at the panicked defenders.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_COMMANDER_ANSCARCA_STRATEGY</Tag>
+		<English>The more intense the reunification process becomes, the more Overlords will be grown, pick fights with neighbours to get these key mobility units up and allow your armies to traverse oceans more easily.
+
+These units are the only Naval units for the Anscarca and serve as both troop air transport and central command, as they boost units standing close enough to be within their sphere of influence.</English>
+		<French>The more intense the reunification process becomes, the more Overlords will be grown, pick fights with neighbours to get these key mobility units up and allow your armies to traverse oceans more easily.
+
+These units are the only Naval units for the Anscarca and serve as both troop air transport and central command, as they boost units standing close enough to be within their sphere of influence.</French>
+		<German>The more intense the reunification process becomes, the more Overlords will be grown, pick fights with neighbours to get these key mobility units up and allow your armies to traverse oceans more easily.
+
+These units are the only Naval units for the Anscarca and serve as both troop air transport and central command, as they boost units standing close enough to be within their sphere of influence.</German>
+		<Italian>The more intense the reunification process becomes, the more Overlords will be grown, pick fights with neighbours to get these key mobility units up and allow your armies to traverse oceans more easily.
+
+These units are the only Naval units for the Anscarca and serve as both troop air transport and central command, as they boost units standing close enough to be within their sphere of influence.</Italian>
+		<Spanish>The more intense the reunification process becomes, the more Overlords will be grown, pick fights with neighbours to get these key mobility units up and allow your armies to traverse oceans more easily.
+
+These units are the only Naval units for the Anscarca and serve as both troop air transport and central command, as they boost units standing close enough to be within their sphere of influence.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FORT_ANSCARCA</Tag>
+		<English>Create a [LINK=IMPROVEMENT_NODE_ANSCARCA]Hive Tendril (I)[\LINK]</English>
+		<French>Create a [LINK=IMPROVEMENT_NODE_ANSCARCA]Hive Tendril (I)[\LINK]</French>
+		<German>Create a [LINK=IMPROVEMENT_NODE_ANSCARCA]Hive Tendril (I)[\LINK]</German>
+		<Italian>Create a [LINK=IMPROVEMENT_NODE_ANSCARCA]Hive Tendril (I)[\LINK]</Italian>
+		<Spanish>Create a [LINK=IMPROVEMENT_NODE_ANSCARCA]Hive Tendril (I)[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_FARM_ANSCARCA</Tag>
+		<English>Create a [LINK=IMPROVEMENT_CAMP_ANSCARCA]Flesh Spire (I)[\LINK]</English>
+		<French>Create a [LINK=IMPROVEMENT_CAMP_ANSCARCA]Flesh Spire (I)[\LINK]</French>
+		<German>Create a [LINK=IMPROVEMENT_CAMP_ANSCARCA]Flesh Spire (I)[\LINK]</German>
+		<Italian>Create a [LINK=IMPROVEMENT_CAMP_ANSCARCA]Flesh Spire (I)[\LINK]</Italian>
+		<Spanish>Create a [LINK=IMPROVEMENT_CAMP_ANSCARCA]Flesh Spire (I)[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_OVERLORD_AURA</Tag>
+		<English>Overlord Hivelink</English>
+		<French>Overlord Hivelink</French>
+		<German>Overlord Hivelink</German>
+		<Italian>Overlord Hivelink</Italian>
+		<Spanish>Overlord Hivelink</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_OVERLORD_AURA_EFFECT</Tag>
+		<English>Overlord Hivelink - Effect</English>
+		<French>Overlord Hivelink - Effect</French>
+		<German>Overlord Hivelink - Effect</German>
+		<Italian>Overlord Hivelink - Effect</Italian>
+		<Spanish>Overlord Hivelink - Effect</Spanish>
 	</TEXT>
 	
 </Civ4GameText>

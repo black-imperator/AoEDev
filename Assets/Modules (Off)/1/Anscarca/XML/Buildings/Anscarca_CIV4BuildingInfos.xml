@@ -12,7 +12,7 @@
 			<Description>TXT_KEY_BUILDING_PALACE_ANSCARCA</Description>
 			<Civilopedia>TXT_KEY_BUILDING_PALACE_PEDIA</Civilopedia>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BOAR_PEN</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_BIRTH_ANSCARCA</ArtDefineTag>
 			<FreeBonus>BONUS_MANA_LIFE</FreeBonus>
 			<FreeBuilding>BUILDINGCLASS_ANSCARCA_NODE</FreeBuilding>
 			<iNumFreeBonuses>1</iNumFreeBonuses>
@@ -45,7 +45,8 @@
 			</SpecialistClassCounts>
 			<iCrime>0</iCrime>
 			<!--<iPlotRadius>3</iPlotRadius>-->
-			<FreeBonus2>BONUS_MANA_CREATION</FreeBonus2>
+			<FreeBonus2>BONUS_MANA_BODY</FreeBonus2>
+			<FreeBonus3>BONUS_MANA_SPIRIT</FreeBonus3>
 			<iAlignmentModifier>-1</iAlignmentModifier>
 		</BuildingInfo>
 		<BuildingInfo>		<!-- Anscarca Node -->
@@ -95,7 +96,7 @@
 		</BuildingInfo>
 		
 		
-		<BuildingInfo>		<!-- Master Smith -->
+		<!--<BuildingInfo>		<!{1}** Master Smith **{1}>
 			<BuildingClass>BUILDINGCLASS_MASTER_SMITH</BuildingClass>
 			<Type>BUILDING_MASTER_SMITH_ANSCARCA</Type>
 			<Description>TXT_KEY_BUILDING_MASTER_SMITH</Description>
@@ -150,7 +151,7 @@
 				</PrereqBuildingClass>
 			</PrereqTeamBuildingClassANDs>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Master Fletcher -->
+		<BuildingInfo>		<!{1}** Master Fletcher **{1}>
 			<BuildingClass>BUILDINGCLASS_MASTER_FLETCHER</BuildingClass>
 			<Type>BUILDING_MASTER_FLETCHER_ANSCARCA</Type>
 			<Description>TXT_KEY_BUILDING_MASTER_FLETCHER</Description>
@@ -205,7 +206,7 @@
 				</PrereqBuildingClass>
 			</PrereqTeamBuildingClassANDs>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Master Outfitter -->
+		<BuildingInfo>		<!{1}** Master Outfitter **{1}>
 			<BuildingClass>BUILDINGCLASS_MASTER_OUTFITTER</BuildingClass>
 			<Type>BUILDING_MASTER_OUTFITTER_ANSCARCA</Type>
 			<Description>TXT_KEY_BUILDING_MASTER_OUTFITTER</Description>
@@ -260,7 +261,7 @@
 				</PrereqBuildingClass>
 			</PrereqTeamBuildingClassANDs>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Master Breeder -->
+		<BuildingInfo>		<!{1}** Master Breeder **{1}>
 			<BuildingClass>BUILDINGCLASS_MASTER_BREEDER</BuildingClass>
 			<Type>BUILDING_MASTER_BREEDER_ANSCARCA</Type>
 			<Description>TXT_KEY_BUILDING_MASTER_BREEDER</Description>
@@ -317,7 +318,7 @@
 				</PrereqBuildingClass>
 			</PrereqTeamBuildingClassANDs>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Command Post -->
+		<BuildingInfo>		<!{1}** Command Post **{1}>
 			<BuildingClass>BUILDINGCLASS_COMMAND_POST</BuildingClass>
 			<Type>BUILDING_COMMAND_POST_ANSCARCA</Type>
 			<Description>TXT_KEY_BUILDING_COMMAND_POST</Description>
@@ -340,7 +341,7 @@
 			</DomainFreeExperiences>
 			<PrereqTrait>TRAIT_ORGANIZED</PrereqTrait>
 			<PrereqTrait2>TRAIT_INSTRUCTOR</PrereqTrait2>
-		</BuildingInfo>
+		</BuildingInfo>-->
 		
 		<!--<BuildingInfo>		 Master Siegesmith: Getting C++ exception when trying so until I figure out, this isn't avaliable
 			<BuildingClass>BUILDINGCLASS_MASTER_SIEGE</BuildingClass>
@@ -398,7 +399,7 @@
 				</PrereqBuildingClass>
 			</PrereqTeamBuildingClassANDs>
 		</BuildingInfo>-->
-		<BuildingInfo>		<!-- Basilica                                                   Religious Building -->
+		<!--<BuildingInfo>		<!{1}** Basilica                                                   Religious Building **{1}>
 			<BuildingClass>BUILDINGCLASS_BASILICA</BuildingClass>
 			<Type>BUILDING_BASILICA_ANSCARCA</Type>
 			<Description>TXT_KEY_BUILDING_BASILICA</Description>
@@ -442,7 +443,7 @@
 			</Flavors>
 			<iCrime>-10</iCrime>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Farmers Market -->
+		<BuildingInfo>		<!{1}** Farmers Market **{1}>
 			<BuildingClass>BUILDINGCLASS_FARMERS_MARKET</BuildingClass>
 			<Type>BUILDING_FARMERS_MARKET_ANSCARCA</Type>
 			<Description>TXT_KEY_BUILDING_FARMERS_MARKET</Description>
@@ -506,7 +507,7 @@
 				</Flavor>
 			</Flavors>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Market -->
+		<BuildingInfo>		<!{1}** Market **{1}>
 			<BuildingClass>BUILDINGCLASS_MARKET</BuildingClass>
 			<Type>BUILDING_MARKET_ANSCARCA</Type>
 			<Description>TXT_KEY_BUILDING_MARKET</Description>
@@ -545,8 +546,8 @@
 					<iFlavor>10</iFlavor>
 				</Flavor>
 			</Flavors>
-		</BuildingInfo>
-		<BuildingInfo>		<!-- Lighthouse -->
+		</BuildingInfo>-->
+		<!--<BuildingInfo>		<!{1}** Lighthouse **{1}>
 			<BuildingClass>BUILDINGCLASS_LIGHTHOUSE</BuildingClass>
 			<Type>BUILDING_LIGHTHOUSE_ANSCARCA</Type>
 			<Description>TXT_KEY_BUILDING_LIGHTHOUSE</Description>
@@ -579,8 +580,8 @@
 					<iFlavor>10</iFlavor>
 				</Flavor>
 			</Flavors>
-		</BuildingInfo>
-		<BuildingInfo>		<!-- Tavern -->
+		</BuildingInfo>--><!--
+		<BuildingInfo>		<!{1}** Tavern **{1}>
 			<BuildingClass>BUILDINGCLASS_TAVERN</BuildingClass>
 			<Type>BUILDING_TAVERN_ANSCARCA</Type>
 			<Description>TXT_KEY_BUILDING_TAVERN</Description>
@@ -607,8 +608,8 @@
 				</Flavor>
 			</Flavors>
 			<iCrime>2</iCrime>
-		</BuildingInfo>
-		<BuildingInfo>		<!-- Aqueduct -->
+		</BuildingInfo>-->
+		<!--<BuildingInfo>		<!{1}** Aqueduct **{1}>
 			<BuildingClass>BUILDINGCLASS_AQUEDUCT</BuildingClass>
 			<Type>BUILDING_AQUEDUCT_ANSCARCA</Type>
 			<Description>TXT_KEY_BUILDING_AQUEDUCT</Description>
@@ -638,8 +639,8 @@
 			</Flavors>
 			<bCarriesFreshWater>1</bCarriesFreshWater>
 			<bPrereqNoFreshWater>1</bPrereqNoFreshWater>
-		</BuildingInfo>
-		<BuildingInfo>		<!-- Temple Of The Hand                                         Religious Building -->
+		</BuildingInfo>--><!--
+		<BuildingInfo>		<!{1}** Temple Of The Hand                                         Religious Building **{1}>
 			<BuildingClass>BUILDINGCLASS_TEMPLE_OF_THE_HAND</BuildingClass>
 			<Type>BUILDING_TEMPLE_OF_THE_HAND_ANSCARCA</Type>
 			<Description>TXT_KEY_BUILDING_TEMPLE_OF_THE_HAND</Description>
@@ -695,7 +696,7 @@
 				</Flavor>
 			</Flavors>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Temple Of Kilmorph                                         Religious Building -->
+		<BuildingInfo>		<!{1}** Temple Of Kilmorph                                         Religious Building **{1}>
 			<BuildingClass>BUILDINGCLASS_TEMPLE_OF_KILMORPH</BuildingClass>
 			<Type>BUILDING_TEMPLE_OF_KILMORPH_ANSCARCA</Type>
 			<SpecialBuildingType>SPECIALBUILDING_TEMPLE</SpecialBuildingType>
@@ -731,11 +732,11 @@
 					<iFlavor>5</iFlavor>
 				</Flavor>
 			</Flavors>
-		</BuildingInfo>
+		</BuildingInfo>-->
 		<BuildingInfo>		<!-- Bazaar Of Mammon                                           National Wonder -->
 			<BuildingClass>BUILDINGCLASS_BAZAAR_OF_MAMMON</BuildingClass>
 			<Type>BUILDING_BAZAAR_OF_MAMMON_ANSCARCA</Type>
-			<Description>TXT_KEY_BUILDING_BAZAAR_OF_MAMMON</Description>
+			<Description>TXT_KEY_BUILDING_BAZAAR_OF_MAMMON_ANSCARCA</Description>
 			<Civilopedia>TXT_KEY_BUILDING_BAZAAR_OF_MAMMON_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_BAZAAR_OF_MAMMON_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
@@ -788,6 +789,7 @@
 					<iSpecialistClassCount>2</iSpecialistClassCount>
 				</SpecialistClassCount>
 			</SpecialistClassCounts>
+			<FreeBonus>BONUS_MANA_LIFE</FreeBonus>
 			<BonusYieldModifiers>
 				<BonusYieldModifier>
 					<BonusType>BONUS_CORN</BonusType>
@@ -820,8 +822,8 @@
 					<iFlavor>10</iFlavor>
 				</Flavor>
 			</Flavors>
-		</BuildingInfo>
-		<BuildingInfo>		<!-- Food processor, replaces public baths -->
+		</BuildingInfo><!--
+		<BuildingInfo>		<!{1}** Food processor, replaces public baths **{1}>
 			<BuildingClass>BUILDINGCLASS_PUBLIC_BATHS</BuildingClass>
 			<Type>BUILDING_FOOD_PROCESSOR</Type>
 			<Description>TXT_KEY_BUILDING_FOOD_PROCESSOR</Description>
@@ -834,7 +836,7 @@
 			<iCost>400</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
-			<iHealth>-2</iHealth>
+			<iHealth>-1</iHealth>
 			<iAsset>3</iAsset>
 			<fVisibilityPriority>1</fVisibilityPriority>
 			<YieldChanges>
@@ -849,7 +851,7 @@
 					<iFlavor>10</iFlavor>
 				</Flavor>
 			</Flavors>
-		</BuildingInfo>
+		</BuildingInfo>-->
 		<BuildingInfo>		<!-- Food Inspector, replaces Tax Office -->
 			<BuildingClass>BUILDINGCLASS_TAX_OFFICE</BuildingClass>
 			<Type>BUILDING_FOOD_INSPECTOR</Type>
@@ -876,8 +878,8 @@
 				</SpecialistClassCount>
 			</SpecialistClassCounts>
 			<ConstructSound>AS2D_BUILD_BANK</ConstructSound>
-		</BuildingInfo>
-		<BuildingInfo>		<!-- House of Gluttony, replaces Gambling House -->
+		</BuildingInfo><!--
+		<BuildingInfo>		<!{1}** House of Gluttony, replaces Gambling House **{1}>
 			<BuildingClass>BUILDINGCLASS_GAMBLING_HOUSE</BuildingClass>
 			<Type>BUILDING_HOUSE_OF_GLUTTONY</Type>
 			<Description>TXT_KEY_BUILDING_HOUSE_OF_GLUTTONY</Description>
@@ -898,7 +900,7 @@
 				<iYield>0</iYield>
 			</YieldChanges>
 			<iCrime>5</iCrime>
-		</BuildingInfo>
+		</BuildingInfo>-->
 		
 		<BuildingInfo>		<!-- Moneychanger -->
 			<BuildingClass>BUILDINGCLASS_MONEYCHANGER</BuildingClass>
@@ -931,11 +933,10 @@
 		<BuildingInfo>		<!-- Summer Palace                                              National Wonder -->
 			<BuildingClass>BUILDINGCLASS_FORBIDDEN_PALACE</BuildingClass>
 			<Type>BUILDING_FORBIDDEN_PALACE_ANSCARCA</Type>
-			<Description>TXT_KEY_BUILDING_FORBIDDEN_PALACE</Description>
-			<Civilopedia>TXT_KEY_BUILDING_FORBIDDEN_PALACE_PEDIA</Civilopedia>
+			<Description>TXT_KEY_BUILDING_FORBIDDEN_PALACE_ANSCARCA</Description>
+			<Civilopedia>TXT_KEY_BUILDING_FORBIDDEN_PALACE_ANSCARCA_PEDIA</Civilopedia>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GREAT_PALACE</ArtDefineTag>
-			<MovieDefineTag>ART_DEF_MOVIE_FORBIDDEN_PALACE</MovieDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_HIVE_CLUSTER</ArtDefineTag>
 			<bGovernmentCenter>1</bGovernmentCenter>
 			<iAIWeight>30</iAIWeight>
 			<bNeverCapture>1</bNeverCapture>
@@ -943,7 +944,7 @@
 			<iCost>300</iCost>
 			<iCrime>-10</iCrime>
 			<iConquestProb>0</iConquestProb>
-			<iCitiesPrereq>10</iCitiesPrereq>
+			<iCitiesPrereq>8</iCitiesPrereq>
 			<iAsset>8</iAsset>
 			<fVisibilityPriority>100</fVisibilityPriority>
 			<FreeBonus>BONUS_MANA_LIFE</FreeBonus>
@@ -959,11 +960,11 @@
 		<BuildingInfo>		<!-- Winter Palace -->
 			<BuildingClass>BUILDINGCLASS_WINTER_PALACE</BuildingClass>
 			<Type>BUILDING_WINTER_PALACE_ANSCARCA</Type>
-			<Description>TXT_KEY_BUILDING_WINTER_PALACE</Description>
-			<Civilopedia>TXT_KEY_BUILDING_WINTER_PALACE_PEDIA</Civilopedia>
+			<Description>TXT_KEY_BUILDING_WINTER_PALACE_ANSCARCA</Description>
+			<Civilopedia>TXT_KEY_BUILDING_WINTER_PALACE_ANSCARCA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_WINTER_PALACE_STRATEGY</Strategy>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_VERSAILLES</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_HIVE_CLUSTER_GRAND</ArtDefineTag>
 			<PrereqTech>TECH_CODE_OF_LAWS</PrereqTech>
 			<bTeamShare>1</bTeamShare>
 			<bGovernmentCenter>1</bGovernmentCenter>
@@ -992,7 +993,7 @@
 			<Description>TXT_KEY_BUILDING_DISEASE_BREEDER</Description>
 			<Civilopedia>TXT_KEY_BUILDING_HUNTERS_HALL_PEDIA</Civilopedia>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_HUNTING_LODGE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_DISEASE_CHAMB</ArtDefineTag>
 			<PrereqTech>TECH_TRACKING</PrereqTech>
 			<iAIWeight>20</iAIWeight>
 			<iCost>100</iCost>
@@ -1026,7 +1027,7 @@
 			<Description>TXT_KEY_BUILDING_DISEASE_LAB</Description>
 			<Civilopedia>TXT_KEY_BUILDING_GROVE_PEDIA</Civilopedia>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GROVE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_POOL_DISEASE</ArtDefineTag>
 			<PrereqTech>TECH_FERAL_BOND</PrereqTech>
 			<iAIWeight>40</iAIWeight>
 			<iCost>300</iCost>
@@ -1050,7 +1051,7 @@
 			</TrainXPCaps>
 		</BuildingInfo>
 		
-		<BuildingInfo>		<!-- Sewers -->
+		<!--<BuildingInfo>		<!{1}** Sewers **{1}>
 			<BuildingClass>BUILDINGCLASS_SEWERS</BuildingClass>
 			<Type>BUILDING_SEWERS_ANSCARCA</Type>
 			<Description>TXT_KEY_BUILDING_SEWER</Description>
@@ -1061,14 +1062,14 @@
 			<PrereqTech>TECH_SANITATION</PrereqTech>
 			<bBuildingOnlyHealthy>1</bBuildingOnlyHealthy>
 			<bCenterInCity>1</bCenterInCity>
-			<iCost>800</iCost> <!-- Heavily increasing the cost due to how much health gives by taking away building unhealthy -->
+			<iCost>800</iCost> <!{1}** Heavily increasing the cost due to how much health gives by taking away building unhealthy **{1}>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
 			<iHealth>1</iHealth>
 			<iAsset>4</iAsset>
 			<fVisibilityPriority>10240000</fVisibilityPriority>
 			<ConstructSound>AS2D_BUILD_AQUEDUCT</ConstructSound>
-		</BuildingInfo>
+		</BuildingInfo>-->
 		
 		
 		<BuildingInfo>		<!-- Fozen Storage                                               The White Hand Unique Building -->
@@ -1118,7 +1119,7 @@
 			<StateReligion>RELIGION_OCTOPUS_OVERLORDS</StateReligion>
 			<PrereqReligion>RELIGION_OCTOPUS_OVERLORDS</PrereqReligion>
 			<PrereqTech>TECH_MIND_STAPLING</PrereqTech>
-			<FreePromotion>PROMOTION_DREAMER</FreePromotion>
+			<FreePromotion>PROMOTION_DREAMER_ANSCARCA</FreePromotion>
 			<iAIWeight>30</iAIWeight>
 			<iCost>1000</iCost>
 			<iCrime>-50</iCrime>
@@ -1149,15 +1150,15 @@
 			<iAsset>12</iAsset>
 			<iPower>4</iPower>
 			<iHealth>1</iHealth>
-			<iAreaHealth>1</iAreaHealth>
+			<iAreaHealth>5</iAreaHealth>
 			<fVisibilityPriority>100</fVisibilityPriority>
 			<iPrereqBroadAlignment>0</iPrereqBroadAlignment>
 			<iAlignmentModifier>-300</iAlignmentModifier>
 			<iModifyGlobalCounter>10</iModifyGlobalCounter>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Mines Of Galdur                                            Religious World Wonder-->
+		<!--<BuildingInfo>		<!{1}** Mines Of Galdur                                            Religious World Wonder**{1}>
 			<BuildingClass>BUILDINGCLASS_MINES_OF_GALDUR</BuildingClass>
-			<Type>BUILDING_MINES_OF_GALDUR_ANSCARCA</Type> <!-- Boosting advantages since Anscarca doesn't have the other religious advantages -->
+			<Type>BUILDING_MINES_OF_GALDUR_ANSCARCA</Type> <!{1}** Boosting advantages since Anscarca doesn't have the other religious advantages **{1}>
 			<Description>TXT_KEY_BUILDING_MINES_OF_GALDUR</Description>
 			<Civilopedia>TXT_KEY_BUILDING_MINES_OF_GALDUR_PEDIA</Civilopedia>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
@@ -1193,14 +1194,14 @@
 				</Flavor>
 			</Flavors>
 			<bApplyFreePromotionOnMove>1</bApplyFreePromotionOnMove>
-		</BuildingInfo>
+		</BuildingInfo>-->
 		<BuildingInfo>		<!-- Bloodline Collection                               Religious World Wonder -->
 			<BuildingClass>BUILDINGCLASS_GRAND_MENAGERIE</BuildingClass>
 			<Type>BUILDING_BLOODLINE_COLLECTION</Type>
 			<Description>TXT_KEY_BUILDING_BLOODLINE_COLLECTION</Description>
 			<Civilopedia>TXT_KEY_BUILDING_BLOODLINE_COLLECTION_PEDIA</Civilopedia>
 			<Advisor>ADVISOR_CULTURE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_NATIONAL_PARK</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_NATURE_SUB</ArtDefineTag>
 			<PrereqTech>TECH_FERAL_BOND</PrereqTech>
 			<FreeBuilding>BUILDINGCLASS_GROVE</FreeBuilding>
 			<StateReligion>RELIGION_FELLOWSHIP_OF_LEAVES</StateReligion>
@@ -1212,12 +1213,8 @@
 			<fVisibilityPriority>10</fVisibilityPriority>
 			<FreeSpecialistClassCounts>
 				<FreeSpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_SCIENTIST</SpecialistClass>
-					<iFreeSpecialistClassCount>1</iFreeSpecialistClassCount>
-				</FreeSpecialistClassCount>
-				<FreeSpecialistClassCount>
 					<SpecialistClass>SPECIALISTCLASS_HEALER</SpecialistClass>
-					<iFreeSpecialistClassCount>1</iFreeSpecialistClassCount>
+					<iFreeSpecialistClassCount>2</iFreeSpecialistClassCount>
 				</FreeSpecialistClassCount>
 			</FreeSpecialistClassCounts>
 			<ConstructSound>AS2D_BUILD_CARNIVAL</ConstructSound>
@@ -1251,27 +1248,27 @@
 			<Description>TXT_KEY_BUILDING_THE_GRAND_SIMULATION</Description>
 			<Civilopedia>TXT_KEY_BUILDING_BUILDING_THE_GRAND_SIMULATION_PEDIA</Civilopedia>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_ACADEMY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_TRUTH_OF_CREATION</ArtDefineTag>
 			<iAIWeight>10</iAIWeight>
 			<iAsset>6</iAsset>
 			<fVisibilityPriority>10</fVisibilityPriority>
-			<PrereqTech>TECH_OMNISCIENCE</PrereqTech>
+			<PrereqTech>TECH_HONOR</PrereqTech>
 			<StateReligion>RELIGION_THE_EMPYREAN</StateReligion>
 			<PrereqReligion>RELIGION_THE_EMPYREAN</PrereqReligion>
 			<FreePromotion>PROMOTION_GCF_LEADERSHIP</FreePromotion>
 			<iFreePromotionPick>1</iFreePromotionPick>
 			<iAIWeight>70</iAIWeight>
-			<iCost>2000</iCost>
+			<iCost>750</iCost>
 			<iDefense>100</iDefense> <!-- It can compute 5 moves ahead, better get on your game -->
 			<CommerceModifiers>
 				<iCommerce>0</iCommerce>
-				<iCommerce>100</iCommerce>
+				<iCommerce>50</iCommerce>
 				<iCommerce>0</iCommerce>
 			</CommerceModifiers>
 			<ConstructSound>AS2D_BUILD_LIBRARY</ConstructSound>
 			<FreeSpecialistClassCounts>
 				<FreeSpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_SCIENTIST</SpecialistClass>
+					<SpecialistClass>SPECIALISTCLASS_HEALER</SpecialistClass>
 					<iFreeSpecialistClassCount>3</iFreeSpecialistClassCount>
 				</FreeSpecialistClassCount>
 			</FreeSpecialistClassCounts>
