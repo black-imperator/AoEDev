@@ -1119,14 +1119,6 @@
 					</FeatureYields>
 				</FeatureYieldChange>
 				<FeatureYieldChange>
-					<FeatureType>FEATURE_SCRUB</FeatureType>
-					<FeatureYields>
-						<iYield>1</iYield>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-					</FeatureYields>
-				</FeatureYieldChange>
-				<FeatureYieldChange>
 					<FeatureType>FEATURE_FLOOD_PLAINS</FeatureType>
 					<FeatureYields>
 						<iYield>-1</iYield>

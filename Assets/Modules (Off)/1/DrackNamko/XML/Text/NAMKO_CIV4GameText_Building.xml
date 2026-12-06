@@ -6,8 +6,8 @@
 <Civ4GameText xmlns="http://www.firaxis.com">
     <!-- Help -->
     <TEXT>  
-        <Tag>TXT_KEY_BUILDING_PALACE_HELP</Tag>
-        <English>[ICON_BULLET]Increase Population cap +3 and increases other population increasements.</English>
+        <Tag>TXT_KEY_BUILDING_NAMKO_PALACE_HELP</Tag>
+        <English>[ICON_BULLET]Activates population increasements of other buildings likes a Recreation Furnace.</English>
     </TEXT>
     <TEXT>
         <Tag>TEXT_BUILDING_ARISEN_HOUSING_HELP</Tag>

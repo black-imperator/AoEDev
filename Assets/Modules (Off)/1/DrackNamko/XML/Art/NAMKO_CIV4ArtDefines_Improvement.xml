@@ -8,10 +8,10 @@
     <ImprovementArtInfos>
         <ImprovementArtInfo>		<!-- Boneweaver House -->
 			<Type>ART_DEF_IMPROVEMENT_NAMKO_BONEWEAVER_HOUSE</Type>
-			<bExtraAnimations>1</bExtraAnimations>
-            <fScale>2</fScale>
-            <fInterfaceScale>0.8</fInterfaceScale>
-			<NIF>Art/Structures/Improvements/nomadcamp/nomadcamp.nif</NIF>
+			<bExtraAnimations>0</bExtraAnimations>
+			<fScale>15</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Art/Structures/Improvements/Lairs/Barrow/Stone Resource/shadowquarry.nif</NIF>
 			<KFM/>
 			<Button>Modules\1\DrackNamko\Art\Buildings\BoneTemple.dds</Button> 
 		</ImprovementArtInfo>
