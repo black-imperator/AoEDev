@@ -13,60 +13,35 @@
 			<Adjective>TXT_KEY_CIV_ANSCARCA_ADJECTIVE</Adjective>
 			<Civilopedia>TXT_KEY_CIV_ANSCARCA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CIV_ANSCARCA_STRATEGY</Strategy>
-			<DefaultPlayerColor>PLAYERCOLOR_DURAL</DefaultPlayerColor>
+			<DefaultPlayerColor>PLAYERCOLOR_ANSCARCA</DefaultPlayerColor>
 			<ArtDefineTag>ART_DEF_CIVILIZATION_ANSCARCA</ArtDefineTag>
-			<ArtStyleType>ARTSTYLE_CIVILIZED</ArtStyleType>
+			<ArtStyleType>ARTSTYLE_INFERNAL</ArtStyleType>
 			<Image>Modules/1/Anscarca/Art/Interface/Popups/AnscarcaBanner1.dds</Image>
 			<bPlayable>1</bPlayable>
 			<bAIPlayable>1</bAIPlayable>
 			<bNoCrimeCiv>1</bNoCrimeCiv>
 			<Cities>
-				<City>GroundZero</City>
-				<City>Outbreak</City>
-				<City>Tumor</City>
-				<City>Defect</City>
-				<City>Diaster</City>
-				<City>Infection</City>
-				<City>Fever</City>
-				<City>Virus</City>
-				<City>Breakdown</City>
-				<City>Malady</City>
-				<City>Disorder</City>
-				<City>Stroke</City>
-				<City>Sickness</City>
-				<City>Collapse</City>
-				<City>Contagion</City>
-				<City>Plague</City>
-				<City>Cancer</City>
-				<City>Misery</City>
-				<City>Seizure</City>
-				<City>Adversity</City>
-				<City>Epidemic</City>
-				<City>Anguish</City>
-				<City>Calamity</City>
-				<City>Distress</City>
-				<City>Scourge</City>
-				<City>Torment</City>
-				<City>Woe</City>
-				<City>Breakdown</City>
-				<City>Disease</City>
-				<City>Corruption</City>
-				<City>Decay</City>
-				<City>Defilement</City>
-				<City>Filth</City>
-				<City>Infection</City>
-				<City>Taint</City>
-				<City>Rottenness</City>
-				<City>Pestilence</City>
-				<City>Pollution</City>
-				<City>Foulness</City>
-				<City>Impurity</City>
-				<City>Parasite</City>
-				<City>Abuse</City>
-				<City>Cruelty</City>
-				<City>Wrongness</City>
-				<City>Suffering</City>
-				<City>Tribulation</City>
+				<City>Leucet</City>
+				<City>Greys</City>
+				<City>Kez</City>
+				<City>Carn</City>
+				<City>Maje</City>
+				<City>Barbat</City>
+				<City>Gabel</City>
+				<City>Jenk</City>
+				<City>Velg</City>
+				<City>Asmod</City>
+				<City>Dyl</City>
+				<City>Paim</City>
+				<City>Ba</City>
+				<City>Soq</City>
+				<City>Gast</City>
+				<City>Perpe</City>
+				<City>Herv</City>
+				<City>Wod</City>
+				<City>Lar</City>
+				<City>Tames</City>
+				<City>Tren</City>
 			</Cities>
 			<Buildings>
 				<Building>

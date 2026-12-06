@@ -8,8 +8,8 @@
 	<CivilizationArtInfos>
 		<CivilizationArtInfo>
 			<Type>ART_DEF_CIVILIZATION_ANSCARCA</Type>
-			<Button>,Art/Interface/Teamcolor/Duralbutton.dds</Button>
-			<Path>Modules/1/Anscarca/Art/Interface/TeamColor/Anscarca2.dds</Path>
+			<Button>Modules/1/Anscarca/Art/Interface/TeamColor/AnscarcaButton.dds</Button>
+			<Path>Modules/1/Anscarca/Art/Interface/TeamColor/Anscarca.dds</Path>
 			<bWhiteFlag>0</bWhiteFlag>
 		</CivilizationArtInfo>
 	</CivilizationArtInfos>

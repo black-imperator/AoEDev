@@ -11,18 +11,19 @@ import CvEventInterface
 gc = CyGlobalContext()
 
 def reqLichdomAnsarca(caster):
-	if caster.isHasPromotion(gc.getInfoTypeForString('PROMOTION_PUPPET')):
+	#if caster.getUnitClassType() == getInfoType('UNITCLASS_FLESH_GOLEM'):
+		#return False
+	if caster.isHasPromotion(getInfoType('PROMOTION_PUPPET')):
+		return False
+	if caster.isHasPromotion(getInfoType('PROMOTION_DRAGON')):
 		return False
 	if isWorldUnitClass(caster.getUnitClassType()):
 		return False
-		
-	pPlayer		= gc.getPlayer(caster.getOwner())
-	eCiv		= pPlayer.getCivilizationType()
-		
 	if eCiv == gc.getInfoTypeForString("CIVILIZATION_ANSCARCA"):
 		return False
+	#pyPlayer = PyPlayer(caster.getOwner()) TODO REMOVE
 	pPlayer = gc.getPlayer(caster.getOwner())
-	return not pPlayer.isUnitClassMaxedOut(gc.getInfoTypeForString('UNITCLASS_LICH'),0)
+	return not pPlayer.isUnitClassMaxedOut(getInfoType('UNITCLASS_LICH'),0)
 
 def escapeAnsaraca(caster):
 	caster.setHasPromotion(gc.getInfoTypeForString("PROMOTION_SPAWNING_ANSCARCA_2"), True)
@@ -31,6 +32,9 @@ def escapeAnsaraca(caster):
 def reqRecyleUnit(caster):
 	return caster.isHasPromotion(gc.getInfoTypeForString('PROMOTION_VIRAL_LINK_ANSCARCA')) \
 		and caster.getUnitType() != gc.getInfoTypeForString('UNIT_OVERSEER_ANSCARCA') \
+		and caster.getUnitType() != gc.getInfoTypeForString('UNIT_OVERSEER_ANSCARCA_CORE') \
+		and caster.getUnitType() != gc.getInfoTypeForString('UNIT_COMMANDER_ANSCARCA') \
+		and caster.getUnitType() != gc.getInfoTypeForString('UNIT_PROPHET_ANSCARCA') \
 		and caster.getUnitType() != gc.getInfoTypeForString('UNIT_WHISPER') \
 		and caster.getUnitType() != gc.getInfoTypeForString('UNIT_GROWTH_ANSCARCA') \
 		and caster.getUnitType() != gc.getInfoTypeForString('UNIT_SETTLER_ANSCARCA') \
@@ -49,10 +53,13 @@ def spellRecyleUnit(caster):
 	
 	# Cheaper units don't get a perfect chance to convert
 	if iUnitType == gc.getInfoTypeForString('UNIT_SWARMLINGS'):
-		if randNum(1000, "ANSCARCA_RECYLE") < 500: #90% chance of failure
+		if randNum(1000, "ANSCARCA_RECYLE") < 900: #90% chance of failure
+			return
+	elif iUnitType == gc.getInfoTypeForString('UNIT_LURKER'):
+		if randNum(1000, "ANSCARCA_RECYLE") < 600: #60% chance of failure
 			return
 	elif iUnitType == gc.getInfoTypeForString('UNIT_PLAGUE') or iUnitType == gc.getInfoTypeForString('UNIT_MONSTROSITY_ANSCARCA') or iUnitType == gc.getInfoTypeForString('UNIT_DOOM_HERALD_ANSCARCA'):
-		growthCount = 20
+		growthCount = 10
 			
 	iUnit = gc.getInfoTypeForString("UNIT_GROWTH_ANSCARCA")
 	for i in range(growthCount):

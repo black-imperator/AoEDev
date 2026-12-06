@@ -7,24 +7,24 @@
 <Civ4ColorVals xmlns="x-schema:Anscarca_CIV4InterfaceSchema.xml">
 	<ColorVals>
 		<ColorVal>
-			<Type>COLOR_PLAYER_DURAL</Type>
-			<fRed>0.75</fRed>
-			<fGreen>0.3</fGreen>
-			<fBlue>0.2</fBlue>
+			<Type>COLOR_PLAYER_ANSCARCA</Type>
+			<fRed>0.29</fRed>
+			<fGreen>0.64</fGreen>
+			<fBlue>0.34</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
-			<Type>COLOR_PLAYER_DURAL_BLUE</Type>
-			<fRed>0.545</fRed>
-			<fGreen>0.584</fGreen>
-			<fBlue>0.756</fBlue>
+			<Type>COLOR_PLAYER_ANSCARCA_SECOND</Type>
+			<fRed>0.68</fRed>
+			<fGreen>0.0</fGreen>
+			<fBlue>0.0</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 		<ColorVal>
-			<Type>COLOR_PLAYER_DURAL_TEXT</Type>
-			<fRed>0.75</fRed>
-			<fGreen>0.3</fGreen>
-			<fBlue>0.2</fBlue>
+			<Type>COLOR_PLAYER_ANSCARCA_TEXT</Type>
+			<fRed>0.0</fRed>
+			<fGreen>0.58</fGreen>
+			<fBlue>0.7</fBlue>
 			<fAlpha>1.00</fAlpha>
 		</ColorVal>
 	</ColorVals>

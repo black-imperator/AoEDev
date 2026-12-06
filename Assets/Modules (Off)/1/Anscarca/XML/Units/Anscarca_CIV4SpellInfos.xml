@@ -112,7 +112,7 @@
 			<Civilopedia>TXT_KEY_SPELL_ESCAPE_PEDIA</Civilopedia>
 			<Help>TXT_KEY_SPELL_ESCAPE_HELP</Help>
 			<PromotionPrereq1>PROMOTION_STALKER_II_ANSCARCA</PromotionPrereq1>
-			<bAllowAI>1</bAllowAI>
+			<bAllowAI>0</bAllowAI>
 			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
 			<bHasCasted>1</bHasCasted>
 			<PyResult>escapeAnsaraca(pCaster)</PyResult>
@@ -131,7 +131,7 @@
 			<AddPromotions>
 				<AddPromotion>PROMOTION_GENE_OVERLOAD</AddPromotion>
 			</AddPromotions>
-			<Button>Art/Interface/Buttons/Promotions/Marksman.dds</Button>
+			<Button>/Modules/1/Anscarca/Art/Interface/Buttons/Promotions/OverlordAura.dds</Button>
 		</SpellInfo>
 	
 		<SpellInfo>			<!-- Siege Mode -->
@@ -154,6 +154,8 @@
 			<CivilizationPrereq>CIVILIZATION_ANSCARCA</CivilizationPrereq>
 			<PromotionPrereq1>PROMOTION_DIASTER_ANSCARCA</PromotionPrereq1>
 			<bHasCasted>1</bHasCasted>
+			<bAllowAI>1</bAllowAI>
+			<iAIWeight>10</iAIWeight>
 			<CreateUnitType>UNIT_FEVER</CreateUnitType>
 			<iCreateUnitNum>2</iCreateUnitNum>
 			<Effect>EFFECT_SPELL1</Effect>
@@ -167,11 +169,13 @@
 			<CivilizationPrereq>CIVILIZATION_ANSCARCA</CivilizationPrereq>
 			<PromotionPrereq1>PROMOTION_CALAMITY_GRADE_ANSCARCA</PromotionPrereq1>
 			<bHasCasted>1</bHasCasted>
+			<bAllowAI>1</bAllowAI>
+			<iAIWeight>10</iAIWeight>
 			<CreateUnitType>UNIT_PLAGUE</CreateUnitType>
 			<iCreateUnitNum>2</iCreateUnitNum>
 			<Effect>EFFECT_SPELL1</Effect>
 			<Sound>AS3D_MECHANOS2</Sound>
-			<Button>Art/Interface/Buttons/Units/Guardian Vines.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Units/Plague.dds</Button>
 		</SpellInfo>
 		
 		
@@ -357,6 +361,8 @@
 			<bSacrificeCaster>1</bSacrificeCaster>
 			<iRange>2</iRange>
 			<bDispel>1</bDispel>
+			<bAllowAI>1</bAllowAI>
+			<iAIWeight>10</iAIWeight>
 			<PyResult>spellDispelMagic(pCaster)</PyResult>
 			<PyRequirement>reqDispelMagic(pCaster)</PyRequirement>
 			<Effect>EFFECT_SPELL1</Effect>
@@ -391,9 +397,8 @@
 			<Help>TXT_KEY_SPELL_REMOVE_LURKER_LAIR_ANSCARCA</Help>
 			<CivilizationPrereq>CIVILIZATION_ANSCARCA</CivilizationPrereq>
 			<bCityAction>1</bCityAction>
-			<bAllowAI>1</bAllowAI>
+			<bAllowAI>0</bAllowAI>
 			<BuildingPrereq>BUILDING_LURKER_LAIR_ANSCARCA</BuildingPrereq>
-			<iAIWeight>300</iAIWeight>
 			<bHasCasted>1</bHasCasted>
 			<PyResult>removeLurkerLair(pCaster)</PyResult>
 			<Effect>EFFECT_SPELL1</Effect>
@@ -429,7 +434,7 @@
 			<bCityAction>1</bCityAction>
 			<bAllowAI>1</bAllowAI>
 			<Quote>TXT_KEY_GLOBALSPELL_WORLDBREAK</Quote>
-			<iAIWeight>300</iAIWeight>
+			<iAIWeight>5</iAIWeight>
 			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
 			<bHasCasted>1</bHasCasted>
 			<PyResult>spellPlanetExtraction(pCaster)</PyResult>

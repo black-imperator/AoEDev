@@ -211,6 +211,7 @@
 				</ProductionTrait>
 			</ProductionTraits>
 			<iCost>500</iCost>
+			<iPopCost>1</iPopCost>
 			<iAdvancedStartCostIncrease>50</iAdvancedStartCostIncrease>
 			<iMoves>2</iMoves>
 			<iAsset>0</iAsset>
@@ -362,7 +363,7 @@
 			<Class>UNITCLASS_SCOUT</Class>
 			<Type>UNIT_FEVER</Type>
 			<Combat>UNITCOMBAT_ROGUE</Combat>
-			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<Description>TXT_KEY_UNIT_FEVER</Description>
 			<Civilopedia>TXT_KEY_UNIT_PLAGUE_ANSCARCA_PEDIA</Civilopedia>
@@ -477,15 +478,11 @@
 					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
 			</UnitAIs>
 			<PrereqTech>TECH_POISONS</PrereqTech>
 			<iCityAttack>20</iCityAttack>
 			<iCost>3000</iCost>
-			<iMoves>6</iMoves>
+			<iMoves>4</iMoves>
 			<bIgnoreTerrainCost>1</bIgnoreTerrainCost>
 			<iCombat>4</iCombat>
 			<iCombatDefense>0</iCombatDefense>
@@ -583,6 +580,14 @@
 					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_COLLATERAL</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
 			</UnitAIs>
 			<ProductionTraits>
 				<ProductionTrait>
@@ -664,7 +669,7 @@
 			<Class>UNITCLASS_WARRIOR</Class>
 			<Type>UNIT_SWARMLINGS</Type>
 			<Combat>UNITCOMBAT_MELEE</Combat>
-			<DefaultUnitAI>UNITAI_CITY_DEFENSE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Description>TXT_KEY_UNIT_SWARMLINGS</Description>
 			<Civilopedia>TXT_KEY_UNIT_SWARMLINGS_PEDIA</Civilopedia>
 			<Advisor>ADVISOR_MILITARY</Advisor>
@@ -673,6 +678,10 @@
 			<UnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_CITY_DEFENSE</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_RESERVE</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
@@ -753,7 +762,7 @@
 			<Class>UNITCLASS_LURKER</Class>
 			<Type>UNIT_LURKER</Type>
 			<Combat>UNITCOMBAT_MELEE</Combat>
-			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_CITY_DEFENSE</DefaultUnitAI>
 			<Description>TXT_KEY_UNIT_LURKER</Description>
 			<Civilopedia>TXT_KEY_UNIT_LURKER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_LURKER_STRATEGY</Strategy>
@@ -769,6 +778,10 @@
 				</UnitAI>
 				<UnitAI>
 					<UnitAIType>UNITAI_ATTACK</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_RESERVE</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
@@ -1020,6 +1033,14 @@
 				</UnitAI>
 				<UnitAI>
 					<UnitAIType>UNITAI_TERRAFORMER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>

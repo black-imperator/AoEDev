@@ -54,7 +54,7 @@
 		</UnitArtInfo>
 		<UnitArtInfo>   <!-- Growths -->
 			<Type>ART_DEF_UNIT_GROWTH</Type>
-			<Button>Art/Interface/Buttons/Units/Water Elemental.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Units/Growth.dds</Button>
 			<fScale>0.15</fScale>
 			<fInterfaceScale>0.55</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>

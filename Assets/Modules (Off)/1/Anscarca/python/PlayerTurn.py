@@ -111,14 +111,14 @@ def onUnitBuilt(self, argsList):
 #			pCity.setOccupationTimer(unrest)
 		if iUnitType == gc.getInfoTypeForString("UNIT_LURKER"):
 			lurkerPromos(pCity, pUnit)
-		elif iUnitType == gc.getInfoTypeForString("UNIT_SETTLER_ANSCARCA"):
-			newPop = pCity.getPopulation() - unrest
-			unrestTime = 1
-			if newPop < 1:
-				unrestTime = 2 - newPop
-				newPop = 1
-			pCity.setPopulation(newPop)
-			pCity.setOccupationTimer(unrestTime)
+#		elif iUnitType == gc.getInfoTypeForString("UNIT_SETTLER_ANSCARCA"):
+#			newPop = pCity.getPopulation() - unrest
+#			unrestTime = 1
+#			if newPop < 1:
+#				unrestTime = 2 - newPop
+#				newPop = 1
+#			pCity.setPopulation(newPop)
+#			pCity.setOccupationTimer(unrestTime)
 		elif iUnitType == gc.getInfoTypeForString("UNIT_SWARMLINGS"): #Comes in triplets
 			iX = pCity.getX()
 			iY = pCity.getY()

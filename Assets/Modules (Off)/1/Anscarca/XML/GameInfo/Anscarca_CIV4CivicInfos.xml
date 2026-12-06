@@ -8,7 +8,7 @@
 			<Description>TXT_KEY_CIVIC_HIVEMIND</Description>
 			<Civilopedia>NONE</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_HIVEMIND_STRATEGY</Strategy>
-			<Button>Art/Civs/Jotnar/buttons/jot_traditions.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaUnity.dds</Button>
 			<iAnarchyLength>1</iAnarchyLength>
 			<bOverflowProduction>1</bOverflowProduction>
 			<bNoForeignTrade>1</bNoForeignTrade>

@@ -15,7 +15,7 @@
 			<PrereqCivilizations>
 				<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>
 			</PrereqCivilizations>
-			<Button>Art/Interface/Buttons/Projects/Natures Revolt.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/EvolLeap.dds</Button>
 			<iModifyGlobalCounter>10</iModifyGlobalCounter>
 		</ProjectInfo>
 	</ProjectInfos>

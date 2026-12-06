@@ -762,7 +762,7 @@
 					<iSpecialistClassCount>3</iSpecialistClassCount>
 				</SpecialistClassCount>
 			</SpecialistClassCounts>
-			<iCrime>10</iCrime>
+			<iCrime>0</iCrime>
 		</BuildingInfo>
 		
 		
@@ -790,6 +790,7 @@
 				</SpecialistClassCount>
 			</SpecialistClassCounts>
 			<FreeBonus>BONUS_MANA_LIFE</FreeBonus>
+			<iNumFreeBonuses>1</iNumFreeBonuses>
 			<BonusYieldModifiers>
 				<BonusYieldModifier>
 					<BonusType>BONUS_CORN</BonusType>
@@ -858,7 +859,7 @@
 			<Description>TXT_KEY_BUILDING_FOOD_INSPECTOR</Description>
 			<Civilopedia>TXT_KEY_BUILDING_FOOD_INSPECTOR_PEDIA</Civilopedia>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BANK</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_MASS_HARV</ArtDefineTag>
 			<PrereqTech>TECH_TAXATION</PrereqTech>
 			<iAIWeight>10</iAIWeight>
 			<iCost>200</iCost>
@@ -908,7 +909,7 @@
 			<Description>TXT_KEY_BUILDING_FOODEXCHANGER</Description>
 			<Civilopedia>TXT_KEY_BUILDING_MONEYCHANGER_PEDIA</Civilopedia>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MONEYCHANGER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_BUILDING_REABSORB</ArtDefineTag>
 			<PrereqTech>TECH_CURRENCY</PrereqTech>
 			<iAIWeight>20</iAIWeight>
 			<iCost>300</iCost>
@@ -942,7 +943,7 @@
 			<bNeverCapture>1</bNeverCapture>
 			<bNukeImmune>1</bNukeImmune>
 			<iCost>300</iCost>
-			<iCrime>-10</iCrime>
+			<iCrime>0</iCrime>
 			<iConquestProb>0</iConquestProb>
 			<iCitiesPrereq>8</iCitiesPrereq>
 			<iAsset>8</iAsset>
@@ -955,7 +956,7 @@
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 			</YieldChanges>
-			<iCrime>-10</iCrime>
+			<iCrime>0</iCrime>
 		</BuildingInfo>
 		<BuildingInfo>		<!-- Winter Palace -->
 			<BuildingClass>BUILDINGCLASS_WINTER_PALACE</BuildingClass>
@@ -973,7 +974,7 @@
 			<iAIWeight>10</iAIWeight>
 			<iCost>800</iCost>
 			<iConquestProb>0</iConquestProb>
-			<iCitiesPrereq>20</iCitiesPrereq>
+			<iCitiesPrereq>12</iCitiesPrereq>
 			<iAsset>8</iAsset>
 			<FreeBonus>BONUS_MANA_LIFE</FreeBonus>
 			<iNumFreeBonuses>1</iNumFreeBonuses>
@@ -1122,7 +1123,7 @@
 			<FreePromotion>PROMOTION_DREAMER_ANSCARCA</FreePromotion>
 			<iAIWeight>30</iAIWeight>
 			<iCost>1000</iCost>
-			<iCrime>-50</iCrime>
+			<iCrime>0</iCrime>
 			<iDomesticGreatGeneralRateModifier>20</iDomesticGreatGeneralRateModifier>
 			<iMilitaryProductionModifier>20</iMilitaryProductionModifier>
 			<iAsset>8</iAsset>

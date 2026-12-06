@@ -6,7 +6,7 @@
 <!-- Leader Infos and AI Settings -->
 <Civ4LeaderHeadInfos xmlns="x-schema:Anscarca_CIV4CivilizationsSchema.xml">
 	<LeaderHeadInfos>
-		<LeaderHeadInfo>		<!-- Dannmos -->
+		<LeaderHeadInfo>		<!-- Unification -->
 			<Type>LEADER_ANSCARCA1</Type>
 			<Description>TXT_KEY_LEADER_ANSCARCA1</Description>
 			<Civilopedia>TXT_KEY_LEADER_ANSCARCA_PEDIA</Civilopedia>
@@ -611,7 +611,7 @@
 		</LeaderHeadInfo>
 	
 	
-		<LeaderHeadInfo>		<!-- Dannmos -->
+		<LeaderHeadInfo>		<!-- Survival -->
 			<Type>LEADER_ANSCARCA2</Type>
 			<Description>TXT_KEY_LEADER_ANSCARCA2</Description>
 			<Civilopedia>TXT_KEY_LEADER_ANSCARCA_PEDIA</Civilopedia>
@@ -1206,7 +1206,7 @@
 		</LeaderHeadInfo>
 		
 		
-		<LeaderHeadInfo>		<!-- Dannmos -->
+		<LeaderHeadInfo>		<!-- Abundance -->
 			<Type>LEADER_ANSCARCA3</Type>
 			<Description>TXT_KEY_LEADER_ANSCARCA3</Description>
 			<Civilopedia>TXT_KEY_LEADER_ANSCARCA_PEDIA</Civilopedia>
@@ -1762,7 +1762,7 @@
 			<iAttitudeToMales>0</iAttitudeToMales>
 			<iSomniumAggressiveness>30</iSomniumAggressiveness>
 			<Alignment>ALIGNMENT_GOOD</Alignment>
-			<LeaderClass>LEADERCLASS_EMERGENT</LeaderClass>
+			<LeaderClass>LEADERCLASS_EMERGENT_PUNISHING</LeaderClass>
 			<bTraitGain>0</bTraitGain>
 			<bTraitLoss>0</bTraitLoss>
 			<iAlignmentModifier>550</iAlignmentModifier>
@@ -1806,13 +1806,13 @@
 			</ReligionWeightModifiers>
 		</LeaderHeadInfo>
 		
-		<LeaderHeadInfo>		<!-- Dannmos -->
+		<LeaderHeadInfo>		<!-- Boundless Growth -->
 			<Type>LEADER_ANSCARCA4</Type>
 			<Description>TXT_KEY_LEADER_ANSCARCA4</Description>
 			<Civilopedia>TXT_KEY_LEADER_ANSCARCA_PEDIA</Civilopedia>
 			<DefeatQuote>TXT_KEY_POPUP_DEFEATED_ANSCARCA</DefeatQuote>
 			<Image>art/interface/popups/Mahon.dds</Image>
-			<ArtDefineTag>ART_DEF_LEADER_MAHON</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_ANSCARCA4</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
 			<iBaseAttitude>3</iBaseAttitude>
 			<iBasePeaceWeight>10</iBasePeaceWeight>
@@ -2407,13 +2407,13 @@
 		</LeaderHeadInfo>
 		
 		
-		<LeaderHeadInfo>		<!-- Dannmos -->
+		<LeaderHeadInfo>		<!-- Gorged on Life -->
 			<Type>LEADER_ANSCARCA5</Type>
 			<Description>TXT_KEY_LEADER_ANSCARCA5</Description>
 			<Civilopedia>TXT_KEY_LEADER_ANSCARCA_PEDIA</Civilopedia>
 			<DefeatQuote>TXT_KEY_POPUP_DEFEATED_ANSCARCA</DefeatQuote>
 			<Image>art/interface/popups/Mahon.dds</Image>
-			<ArtDefineTag>ART_DEF_LEADER_MAHON</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_LEADER_ANSCARCA5</ArtDefineTag>
 			<iWonderConstructRand>40</iWonderConstructRand>
 			<iBaseAttitude>3</iBaseAttitude>
 			<iBasePeaceWeight>10</iBasePeaceWeight>

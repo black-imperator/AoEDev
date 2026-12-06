@@ -93,7 +93,7 @@
 		</TraitTriggerInfo>
 		
 		<!-- Trying to balance for DynRel mod and how Anscarca gains land much more quickly, ideally one time negative effect to balance things... -->
-		<TraitTriggerInfo> <!-- Gain promo          Worker           gains Revelation             -->
+		<!--<TraitTriggerInfo> <!{1}** Gain promo          Worker           gains Revelation             **{1}>
 			<Type>TRAITTRIGGER_ANSCARCA_DYNAMIC_RELIGION</Type>
 			
 			<CounterChanges>
@@ -119,6 +119,6 @@
 			<TraitHookType>TRAITHOOK_UNIT_GAIN_PROMOTION</TraitHookType>
 			<PrereqUnitCombatType>UNITCOMBAT_WORKER</PrereqUnitCombatType>
 			<PrereqPromotionType>PROMOTION_REVELATION_ANSCARCA</PrereqPromotionType>
-		</TraitTriggerInfo>
+		</TraitTriggerInfo>-->
 	</TraitTriggerInfos>
 </Civ4TraitTriggerInfos>

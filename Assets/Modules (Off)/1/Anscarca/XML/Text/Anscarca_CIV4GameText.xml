@@ -169,11 +169,11 @@ Vast, damp chambers are filled to the brim with these foodstuffs and cultivated 
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SWARMLINGS_PEDIA</Tag>
-		<English>Quick and disposable, these creatures are sent out to scout, harrass, and bring back resources to the evergrowing Anscarca.</English>
-		<French>Quick and disposable, these creatures are sent out to scout, harrass, and bring back resources to the evergrowing Anscarca.</French>
-		<German>Quick and disposable, these creatures are sent out to scout, harrass, and bring back resources to the evergrowing Anscarca.</German>
-		<Italian>Quick and disposable, these creatures are sent out to scout, harrass, and bring back resources to the evergrowing Anscarca.</Italian>
-		<Spanish>Quick and disposable, these creatures are sent out to scout, harrass, and bring back resources to the evergrowing Anscarca.</Spanish>
+		<English>Quick and disposable, these creatures are sent out to scout, harrass, and bring back resources to the evergrowing Anscarca.[NEWLINE][ICON_BULLET]When a Swarmer is produced, it will spawn two lesser swarmers with it who are weaker.</English>
+		<French>Quick and disposable, these creatures are sent out to scout, harrass, and bring back resources to the evergrowing Anscarca.[NEWLINE][ICON_BULLET]When a Swarmer is produced, it will spawn two lesser swarmers with it who are weaker.</French>
+		<German>Quick and disposable, these creatures are sent out to scout, harrass, and bring back resources to the evergrowing Anscarca.[NEWLINE][ICON_BULLET]When a Swarmer is produced, it will spawn two lesser swarmers with it who are weaker.</German>
+		<Italian>Quick and disposable, these creatures are sent out to scout, harrass, and bring back resources to the evergrowing Anscarca.[NEWLINE][ICON_BULLET]When a Swarmer is produced, it will spawn two lesser swarmers with it who are weaker.</Italian>
+		<Spanish>Quick and disposable, these creatures are sent out to scout, harrass, and bring back resources to the evergrowing Anscarca.[NEWLINE][ICON_BULLET]When a Swarmer is produced, it will spawn two lesser swarmers with it who are weaker.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_STRENGTHENING_ANSCARCA</Tag>
@@ -229,6 +229,22 @@ Plan around this by allowing new cities to produce units for a while as they est
 		<German>Infestation</German>
 		<Italian>Infestation</Italian>
 		<Spanish>Infestation</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADERCLASS_EMERGENT_PUNISHING</Tag>
+		<English>Punishing Emergent</English>
+		<French>Punishing Emergent</French>
+		<German>Punishing Emergent</German>
+		<Italian>Punishing Emergent</Italian>
+		<Spanish>Punishing Emergent</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAITCLASS_EMERGENT_PUNISHING</Tag>
+		<English>Punishing Emergent</English>
+		<French>Punishing Emergent</French>
+		<German>Punishing Emergent</German>
+		<Italian>Punishing Emergent</Italian>
+		<Spanish>Punishing Emergent</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_INFESTATION_SHORT</Tag>
@@ -435,11 +451,11 @@ When a surrogate finds joy in seeing their former lives engulfed by the Anscarca
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_MONSTROSITY_ANSCARCA_STRATEGY</Tag>
-		<English>The cost of these units are high, reducing city population and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</English>
-		<French>The cost of these units are high, reducing city population and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</French>
-		<German>The cost of these units are high, reducing city population and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</German>
-		<Italian>The cost of these units are high, reducing city population and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</Italian>
-		<Spanish>The cost of these units are high, reducing city population and causing unrest when built. However, they scale off city population gaining a point of strength for each 8 population.</Spanish>
+		<English>The cost of these units are high, reducing city population on build.</English>
+		<French>The cost of these units are high, reducing city population on build.</French>
+		<German>The cost of these units are high, reducing city population on build.</German>
+		<Italian>The cost of these units are high, reducing city population on build.</Italian>
+		<Spanish>The cost of these units are high, reducing city population on build.</Spanish>
 	</TEXT>
     <TEXT>
 		<Tag>TXT_KEY_UNIT_DOOM_HERALD_ANSCARCA_PEDIA</Tag>
@@ -1142,11 +1158,11 @@ The Herald made it through one more repetition of the signal before being cut of
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_RECYCLE_UNIT_ANSCARCA_PEDIA</Tag>
-		<English>Chance to turn the caster into a Growth (worker)</English>
-		<French>Chance to turn the caster into a Growth (worker)</French>
-		<German>Chance to turn the caster into a Growth (worker)</German>
-		<Italian>Chance to turn the caster into a Growth (worker)</Italian>
-		<Spanish>Chance to turn the caster into a Growth (worker)</Spanish>
+		<English>Turns the unit into a Growth.</English>
+		<French>[NEWLINE][ICON_BULLET]Turns the unit into a Growth.[NEWLINE][ICON_BULLET]90% chance of Failure on Swarmers, 60% on Lurkers, and guarentee of ten Growths if used on Plagues, Fleshweavers, or Monstrosities.</French>
+		<German>[NEWLINE][ICON_BULLET]Turns the unit into a Growth.[NEWLINE][ICON_BULLET]90% chance of Failure on Swarmers, 60% on Lurkers, and guarentee of ten Growths if used on Plagues, Fleshweavers, or Monstrosities.</German>
+		<Italian>[NEWLINE][ICON_BULLET]Turns the unit into a Growth.[NEWLINE][ICON_BULLET]90% chance of Failure on Swarmers, 60% on Lurkers, and guarentee of ten Growths if used on Plagues, Fleshweavers, or Monstrosities.</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Turns the unit into a Growth.[NEWLINE][ICON_BULLET]90% chance of Failure on Swarmers, 60% on Lurkers, and guarentee of ten Growths if used on Plagues, Fleshweavers, or Monstrosities.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_RECYCLE_UNIT_ANSCARCA</Tag>
