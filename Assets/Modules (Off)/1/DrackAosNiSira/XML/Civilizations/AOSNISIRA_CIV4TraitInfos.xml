@@ -144,16 +144,16 @@
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<FeatureYields>
 						<iYield>0</iYield>
-						<iYield>-1</iYield>
 						<iYield>0</iYield>
+						<iYield>1</iYield>
 					</FeatureYields>
 				</FeatureYieldChange>
 				<FeatureYieldChange>
 					<FeatureType>FEATURE_FOREST_ANCIENT</FeatureType>
 					<FeatureYields>
 						<iYield>0</iYield>
-						<iYield>-1</iYield>
 						<iYield>0</iYield>
+						<iYield>1</iYield>
 					</FeatureYields>
 				</FeatureYieldChange>
 			</FeatureYieldChanges>
@@ -201,7 +201,7 @@
 					<FeatureType>FEATURE_FOREST</FeatureType>
 					<FeatureYields>
 						<iYield>0</iYield>
-						<iYield>1</iYield>
+						<iYield>0</iYield>
 						<iYield>1</iYield>
 					</FeatureYields>
 				</FeatureYieldChange>
@@ -209,7 +209,7 @@
 					<FeatureType>FEATURE_FOREST_ANCIENT</FeatureType>
 					<FeatureYields>
 						<iYield>0</iYield>
-						<iYield>1</iYield>
+						<iYield>0</iYield>
 						<iYield>1</iYield>
 					</FeatureYields>
 				</FeatureYieldChange>

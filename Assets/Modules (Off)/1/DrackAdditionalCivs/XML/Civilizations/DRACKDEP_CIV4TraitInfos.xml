@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Soren Johnson (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Leader Trait Infos -->
+<Civ4TraitInfos xmlns="x-schema:DRACKA_CIV4CivilizationsSchema.xml">
+    <TraitInfos>
+		<TraitInfo> <!-- Agronomist -->
+            <Type>TRAIT_DRACKA_AGRONOMIST</Type>
+			<AndDependencyTypes>
+				<DependencyType>MODULE_DRACKAOSNISIRA</DependencyType>
+			</AndDependencyTypes>
+			<ImprovementYieldChanges>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_FAIRY_SHROOM_FARM</ImprovementType>
+					<ImprovementYields>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
+			</ImprovementYieldChanges>
+        </TraitInfo>
+		<TraitInfo> <!-- Agronomist -->
+            <Type>TRAIT_DRACKA_AGRONOMIST</Type>
+			<AndDependencyTypes>
+				<DependencyType>MODULE_NAMKO</DependencyType>
+			</AndDependencyTypes>
+			<bTypeDependency>1</bTypeDependency>
+			<ImprovementYieldChanges>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_NAMKO_BONEWEAVER_HOUSE</ImprovementType>
+					<ImprovementYields>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
+			</ImprovementYieldChanges>
+        </TraitInfo>
+		<TraitInfo> <!-- Agronomist -->
+            <Type>TRAIT_DRACKA_AGRONOMIST</Type>
+			<AndDependencyTypes>
+				<DependencyType>MODULE_VICIOUSSEAS</DependencyType>
+			</AndDependencyTypes>
+			<bTypeDependency>1</bTypeDependency>
+			<ImprovementYieldChanges>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_AIFON_LAND</ImprovementType>
+					<ImprovementYields>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
+			</ImprovementYieldChanges>
+        </TraitInfo>
+    </TraitInfos>
+</Civ4TraitInfos>

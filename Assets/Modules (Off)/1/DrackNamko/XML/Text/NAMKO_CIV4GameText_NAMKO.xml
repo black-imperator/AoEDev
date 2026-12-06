@@ -38,7 +38,7 @@ Deathless Namko is an undead nation of with a strong focus on disciple units.
 
 [H2]Hints[\H2]
 [ICON_BULLET] Every 5 cities, you can later build Recreation Furnaces. Plan your cities ahead. 4 of them will never grow big, while every 5th will become a powerhouse.
-[ICON_BULLET] Build a Recreation Furnace in your capital.
+[ICON_BULLET] Your capital is working like an improved Recreation Furnace. It will most likely be your strongest City.
 [ICON_BULLET] You won't need food. Concentrade on Commerce and Production.
 [ICON_BULLET] Namko ignores Health.
 
@@ -53,7 +53,8 @@ Deathless Namko is an undead nation of with a strong focus on disciple units.
 [ICON_BULLET] Capital has a base population cap of 5.
 [ICON_BULLET] Build [LINK=BUILDING_NAMKO_ARISEN_HOUSINGS]Arisen Housings[\LINK] [LINK=BUILDING_NAMKO_MONEYCHANGER]Soul Exchange[\LINK], [LINK=BUILDING_NAMKO_LIBRARY]Eternal Halls[\LINK] in every city to rise your Population cap to 5 (12 if Capital).
 [ICON_BULLET] You require 5 cities with Arisen Housings to build one [LINK=BUILDING_NAMKO_RECREATION_FURNACE]Recreation Furnace[\LINK]. Build them in your important cities. It increases the range of your city to 3 and increases the population caps with certain buildings.
-[ICON_BULLET] For cities with Recreation Furnaces and all other special buildings, the population cap is 20. (34 if capital)
+[ICON_BULLET] For cities with Recreation Furnaces and all other special buildings, the population cap is 20.
+[ICON_BULLET] The Max Size for the capital with all special buildings is 34.
 [ICON_BULLET] Cities grow per turn to population 3. From 3 to 15, they require 3 turns to grow. Beyond that, they grow only once every 5 turns.
 </English>
     </TEXT>

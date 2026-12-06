@@ -454,7 +454,7 @@
 			<LeaderClass>LEADERCLASS_HISTORICAL</LeaderClass>
 			<Traits>
 				<Trait>
-					<TraitType>TRAIT_PLOW_SWORD</TraitType>
+					<TraitType>TRAIT_DRACKA_AGRONOMIST</TraitType>
 					<bTrait>1</bTrait>
 				</Trait>
 				<Trait>

@@ -53,23 +53,24 @@ def getNamkoMaxPopulation(pCity):
 		if isCapital:
 			iMax += 1
 
+	# Capital Works as a better Recreation Furnace
+	if isCapital:
+		if getN(bFortress) == 1:
+			iMax += 6
+		if getN(bMageQuarters) == 1:
+			iMax += 5
+		if getN(bTemple) == 1:
+			iMax += 11
+
 	# If Capital, Size is increased further if Furnace was build
 	# MaxSize: 20 (34 if Capital)
 	if getN(bRecreation):
-		if isCapital:
-			if getN(bFortress) == 1:
-				iMax += 6
-			if getN(bMageQuarters) == 1:
-				iMax += 5
-			if getN(bTemple) == 1:
-				iMax += 11
-		else:
-			if getN(bFortress) == 1:
-				iMax += 4
-			if getN(bMageQuarters) == 1:
-				iMax += 4
-			if getN(bTemple) == 1:
-				iMax += 7
+		if getN(bFortress) == 1:
+			iMax += 4
+		if getN(bMageQuarters) == 1:
+			iMax += 4
+		if getN(bTemple) == 1:
+			iMax += 7
 
 	# Base Cities Max Size = 5
 	# Furnace City Max Size = 20

@@ -54,7 +54,7 @@
 			<bMustMaintain>1</bMustMaintain>
 			<bNoXP>1</bNoXP>
 			<iCombatPercent>25</iCombatPercent>
-			<iCombatPercentDefense>-50</iCombatPercentDefense>
+			<iCombatPercentDefense>-75</iCombatPercentDefense>
             <iWithdrawalChange>-50</iWithdrawalChange>
             <UnitCombats>
 				<UnitCombat>
@@ -76,8 +76,8 @@
             <bAutoAcquire>1</bAutoAcquire>
 			<bMustMaintain>1</bMustMaintain>
 			<bNoXP>1</bNoXP>
-			<iCombatPercent>-25</iCombatPercent>
-			<iCombatPercentDefense>50</iCombatPercentDefense>
+			<iCombatPercent>-50</iCombatPercent>
+			<iCombatPercentDefense>75</iCombatPercentDefense>
             <iWithdrawalChange>-50</iWithdrawalChange>
             <UnitCombats>
 				<UnitCombat>
@@ -101,7 +101,7 @@
 			<bNoXP>1</bNoXP>
             <iExtraCombatStr>-1</iExtraCombatStr>
 			<iExtraCombatDefense>-1</iExtraCombatDefense>
-            <iCombatPercent>-15</iCombatPercent>
+            <iCombatPercent>-25</iCombatPercent>
             <iAirCombat>2</iAirCombat>
 			<iAirCombatLimitBoost>10</iAirCombatLimitBoost>
 			<iAirRangeChange>1</iAirRangeChange>
@@ -225,7 +225,8 @@
 			<bMustMaintain>1</bMustMaintain>
 			<bNoXP>1</bNoXP>
             <iVisibilityChange>1</iVisibilityChange>
-            <iExtraCombatStr>-1</iExtraCombatStr>
+			<iCityAttack>-25</iCityAttack>
+            <iCityDefense>-25</iCityDefense>
 			<iExtraCombatDefense>-1</iExtraCombatDefense>
             <UnitCombats>
 				<UnitCombat>
@@ -247,6 +248,7 @@
             <bAutoAcquire>1</bAutoAcquire>
 			<bMustMaintain>1</bMustMaintain>
 			<bNoXP>1</bNoXP>
+			<iCityAttack>-50</iCityAttack>
             <CityBonuses>
 				<CityBonus>
 					<bApplySelf>1</bApplySelf>
