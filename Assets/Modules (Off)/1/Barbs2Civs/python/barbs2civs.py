@@ -20,7 +20,7 @@ lEarlyGameCivs = ["CIVILIZATION_CLAN_OF_EMBERS", "CIVILIZATION_DOVIELLO", "CIVIL
 
 lMidGameCivs = ["CIVILIZATION_BALSERAPHS", "CIVILIZATION_SHEAIM", "CIVILIZATION_CUALLI", "CIVILIZATION_MAZATL", "CIVILIZATION_SVARTALFAR", "CIVILIZATION_LANUN", "CIVILIZATION_MEKARA_V2", "CIVILIZATION_CHISLEV"]
 
-lLateGameCivs =["CIVILIZATION_CALABIM", "CIVILIZATION_DTESH", "CIVILIZATION_ILLIANS"]
+lLateGameCivs =["CIVILIZATION_CALABIM", "CIVILIZATION_DTESH", "CIVILIZATION_ILLIANS", "CIVILIZATION_GRIGORI"]
 
 def onBeginGameTurn(self, argsList):
 	'Called at the beginning of the end of each turn'
@@ -44,8 +44,8 @@ def onBeginGameTurn(self, argsList):
     
     # Define scaling parameters (using 1000 for 0.1% precision)
 	iBaseChance = 10      # 1.0% starting chance
-	iChancePerTurn = 5    # +0.5% increase per turn
-	iMaxChance = 400      # Cap at 40.0%
+	iChancePerTurn = 2    # +0.2% increase per turn
+	iMaxChance = 300      # Cap at 30.0%
     
     # Calculate current threshold and clamp it to the cap
 	iCurrentChance = min(iBaseChance + (iElapsedTurns * iChancePerTurn), iMaxChance)
@@ -74,6 +74,14 @@ def onBeginGameTurn(self, argsList):
 	if gc.getInfoTypeForString("MODULE_DRACKAOSNISIRA") != -1:
 		if "CIVILIZATION_AOSNISIRA" not in lMidGameCivs:
 			lMidGameCivs.append("CIVILIZATION_AOSNISIRA")
+
+	if gc.getInfoTypeForString("MODULE_JOTNAR") != -1:
+		if "CIVILIZATION_JOTNAR" not in lMidGameCivs:
+			lLateGameCivs.append("CIVILIZATION_JOTNAR")
+
+	if gc.getInfoTypeForString("MODULE_GOBLIN") != -1:
+		if "CIVILIZATION_GOBLIN" not in lEarlyGameCivs:
+			lEarlyGameCivs.append("CIVILIZATION_GOBLIN")
 
 	#if barb cities do exist, go through the existing candidate pool to see if any are eligible to spawn in general or if they are already in the game
 	if lBarbCities:
@@ -151,6 +159,12 @@ def onBeginGameTurn(self, argsList):
 				canTriggerBarbAosEmerge(lBarbCities)
 			if sCivChosen == "CIVILIZATION_CHISLEV":
 				canTriggerBarbChislevEmerge(lBarbCities)
+			if sCivChosen == "CIVILIZATION_JOTNAR":
+				canTriggerBarbJotnarEmerge(lBarbCities)
+			if sCivChosen == "CIVILIZATION_GOBLIN":
+				canTriggerBarbChimarEmerge(lBarbCities)
+			if sCivChosen == "CIVILIZATION_GRIGORI":
+				canTriggerBarbGrigoriEmerge(lBarbCities)
 
 
 #Checks if limit has already been reached
@@ -662,6 +676,42 @@ def doBarbIllianEmerge(lBarbCities):
 
 	doCityBarbConvert(sCiv, sLeader, lBarbCities)
 
+##GRIGORI - requires mysticism and a city near Letum Frigis
+def canTriggerBarbGrigoriEmerge(lBarbCities):
+	if lBarbCities:
+		pBarbPlayer = gc.getPlayer(gc.getBARBARIAN_PLAYER())
+
+		if not pBarbPlayer.isHasTech(gc.getInfoTypeForString('TECH_EDUCATION')):
+			return False
+
+		if pBarbPlayer.isHasTech(gc.getInfoTypeForString('TECH_FANATICISM')):
+			return False
+
+		bReligionFounded = False
+		for iReligion in range(gc.getNumReligionInfos()):
+			if CyGame().isReligionFounded(iReligion):
+				bReligionFounded = True
+				break
+		if not bReligionFounded:
+			return False
+
+		lEligibleCandidateCities = []
+		for pCity in lBarbCities:
+			if not pCity.isNone() and pCity.getPopulation() >= 5:
+				lEligibleCandidateCities.append(pCity)
+				break
+
+		if lEligibleCandidateCities:
+			doBarbGrigoriEmerge(lEligibleCandidateCities)
+
+	return False
+
+def doBarbGrigoriEmerge(lBarbCities):
+	sCiv = 'CIVILIZATION_GRIGORI'
+	sLeader = 'LEADER_CASSIEL'
+
+	doCityBarbConvert(sCiv, sLeader, lBarbCities)
+
 ##BALSERAPHS - requires knowledge of the ether or drama and a city near tower of eyes
 def canTriggerBarbBalseraphEmerge(lBarbCities):
 	if lBarbCities:
@@ -804,7 +854,7 @@ def doBarbDreamhEmerge(lBarbCities):
 
 	doCityBarbConvert(sCiv, sLeader, lBarbCities)
 
-##BALSERAPHS - requires tracking and Fellowship of Leaves to have been founded, and a city near forest, before Ion Working
+##AOS NI SARA - requires hunting and Fellowship of Leaves to have been founded, and a city near forest, before Ion Working
 def canTriggerBarbAosEmerge(lBarbCities):
 	if gc.getInfoTypeForString("MODULE_DRACKAOSNISIRA") ==-1:
 		return False
@@ -840,6 +890,88 @@ def canTriggerBarbAosEmerge(lBarbCities):
 def doBarbAosEmerge(lBarbCities):
 	sCiv = 'CIVILIZATION_AOSNISIRA'
 	sLeader = 'LEADER_NEIFARA'
+
+	doCityBarbConvert(sCiv, sLeader, lBarbCities)
+
+#JOTNAR MODULE - requires Bronze Working or Education, a city with less than 5 population and that is near hills, and before Guilds
+def canTriggerBarbJotnarEmerge(lBarbCities):
+	if gc.getInfoTypeForString("MODULE_JOTNAR") ==-1:
+		return False
+
+	if lBarbCities:
+		pBarbPlayer = gc.getPlayer(gc.getBARBARIAN_PLAYER())
+
+		if not pBarbPlayer.isHasTech(gc.getInfoTypeForString('TECH_BRONZE_WORKING')) and not pBarbPlayer.isHasTech(gc.getInfoTypeForString('TECH_EDUCATION')):
+			return False
+
+		if pBarbPlayer.isHasTech(gc.getInfoTypeForString('TECH_GUILDS')):
+			return False
+
+		lEligibleCandidateCities = []
+		for pCity in lBarbCities:
+			if not pCity.isNone():
+				pPlot = pCity.plot()
+				for iiX, iiY in plotsInRange(pPlot.getX(), pPlot.getY(), 2):
+					pLoopPlot = CyMap().plot(iiX, iiY)
+					if pLoopPlot.isHills():
+						lEligibleCandidateCities.append(pCity)
+						break
+
+		if lEligibleCandidateCities:
+			doBarbJotnarEmerge(lEligibleCandidateCities)
+			return True
+	return False
+
+def doBarbJotnarEmerge(lBarbCities):
+	sCiv = 'CIVILIZATION_JOTNAR'
+	sLeader = 'LEADER_TUNDOSS_FAITHFUL_PROTECTOR'
+
+	if CyGame().getGlobalCounter() > 10 and CyGame.getGlobalCounter() < 20:
+		sLeader = 'LEADER_FATHER_KASHGENAL'
+
+	if CyGame().getGlobalCounter() >= 20:
+		sLeader = 'LEADER_UXOL'
+
+	doCityBarbConvert(sCiv, sLeader, lBarbCities)
+
+#CHIMAR MODULE - requires Archery or Trade, and before Iron Working
+def canTriggerBarbChimarEmerge(lBarbCities):
+	if gc.getInfoTypeForString("MODULE_GOBLIN") ==-1:
+		return False
+
+	if lBarbCities:
+		pBarbPlayer = gc.getPlayer(gc.getBARBARIAN_PLAYER())
+
+		if not pBarbPlayer.isHasTech(gc.getInfoTypeForString('TECH_ARCHERY')) and not pBarbPlayer.isHasTech(gc.getInfoTypeForString('TECH_TRADE')):
+			return False
+
+		if pBarbPlayer.isHasTech(gc.getInfoTypeForString('TECH_IRON_WORKING')):
+			return False
+
+		lEligibleCandidateCities = []
+		for pCity in lBarbCities:
+			if not pCity.isNone():
+				if not pCity.isCoastal(10):
+					bIsValid = True
+					pPlot = pCity.plot()
+					for iiX, iiY in plotsInRange(pPlot.getX(), pPlot.getY(), 1):
+						pLoopPlot = CyMap().plot(iiX, iiY)
+						if pLoopPlot.isHills() or pLoopPlot.isPeak():
+							bIsValid = False
+							break
+					if not bIsValid:
+						continue
+					else:
+						lEligibleCandidateCities.append(pCity)
+
+		if lEligibleCandidateCities:
+			doBarbChimarEmerge(lEligibleCandidateCities)
+			return True
+	return False
+
+def doBarbChimarEmerge(lBarbCities):
+	sCiv = 'CIVILIZATION_GOBLIN'
+	sLeader = 'LEADER_GOBLIN'
 
 	doCityBarbConvert(sCiv, sLeader, lBarbCities)
 

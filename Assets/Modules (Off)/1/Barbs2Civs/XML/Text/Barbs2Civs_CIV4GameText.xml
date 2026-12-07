@@ -154,6 +154,30 @@
 		<Spanish>Rumors say that the local wildlife has turned against the tribes of a distant land. Their attacks are relentless yet calculated in a way that suggests an uncanny degree of intelligence.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_EVENT_BARB_EMERGE_CIVILIZATION_GRIGORI</Tag>
+		<English>Strange rumors speak of an angel appearing in a distant land, enrapturing the savages with his words. Now people of all backgrounds, races, and creeds flock to him, eager to hear his wisdom. He tells them to abandon the gods and forge their own paths.</English>
+		<French>Strange rumors speak of an angel appearing in a distant land, enrapturing the savages with his words. Now people of all backgrounds, races, and creeds flock to him, eager to hear his wisdom. He tells them to abandon the gods and forge their own paths.</French>
+		<German>Strange rumors speak of an angel appearing in a distant land, enrapturing the savages with his words. Now people of all backgrounds, races, and creeds flock to him, eager to hear his wisdom. He tells them to abandon the gods and forge their own paths.</German>
+		<Italian>Strange rumors speak of an angel appearing in a distant land, enrapturing the savages with his words. Now people of all backgrounds, races, and creeds flock to him, eager to hear his wisdom. He tells them to abandon the gods and forge their own paths.</Italian>
+		<Spanish>Strange rumors speak of an angel appearing in a distant land, enrapturing the savages with his words. Now people of all backgrounds, races, and creeds flock to him, eager to hear his wisdom. He tells them to abandon the gods and forge their own paths.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_BARB_EMERGE_CIVILIZATION_JOTNAR</Tag>
+		<English>Rumors say that the giants of a distant land have gathered together to form a great city. They work as one, guided by the stern hand of traditions long-forgotten by the other races of Erebus.</English>
+		<French>Rumors say that the giants of a distant land have gathered together to form a great city. They work as one, guided by the stern hand of traditions long-forgotten by the other races of Erebus.</French>
+		<German>Rumors say that the giants of a distant land have gathered together to form a great city. They work as one, guided by the stern hand of traditions long-forgotten by the other races of Erebus.</German>
+		<Italian>Rumors say that the giants of a distant land have gathered together to form a great city. They work as one, guided by the stern hand of traditions long-forgotten by the other races of Erebus.</Italian>
+		<Spanish>Rumors say that the giants of a distant land have gathered together to form a great city. They work as one, guided by the stern hand of traditions long-forgotten by the other races of Erebus.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_BARB_EMERGE_CIVILIZATION_GOBLIN</Tag>
+		<English>Rumors say that the lowly goblin clans of a distant land have organized into their own confederation. This uneasy alliance of a once-fragmented people has proven powerful, driving out orcs and lizardfolk alike in their newly claimed territories.</English>
+		<French>Rumors say that the lowly goblin clans of a distant land have organized into their own confederation. This uneasy alliance of a once-fragmented people has proven powerful, driving out orcs and lizardfolk alike in their newly claimed territories.</French>
+		<German>Rumors say that the lowly goblin clans of a distant land have organized into their own confederation. This uneasy alliance of a once-fragmented people has proven powerful, driving out orcs and lizardfolk alike in their newly claimed territories.</German>
+		<Italian>Rumors say that the lowly goblin clans of a distant land have organized into their own confederation. This uneasy alliance of a once-fragmented people has proven powerful, driving out orcs and lizardfolk alike in their newly claimed territories.</Italian>
+		<Spanish>Rumors say that the lowly goblin clans of a distant land have organized into their own confederation. This uneasy alliance of a once-fragmented people has proven powerful, driving out orcs and lizardfolk alike in their newly claimed territories.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MODULE_BARBS2CIVS</Tag>
 		<English>Barb2Civs</English>
 		<French>Barb2Civs</French>

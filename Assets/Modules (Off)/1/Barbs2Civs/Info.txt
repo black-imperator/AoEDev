@@ -12,7 +12,7 @@ Wonderblundr
 
 ;Use this for versions of your own module. 1.0, 1.1, A, etc.
 [version]
-1.3
+1.4
 
 ;What version of AoE this module was last updated for. This template was introduced v387.
 ;Refer to the SVN ver, or version.txt in the mod folder (assuming Black Imperator updated it...)
@@ -43,6 +43,7 @@ Mech, Event
 ;If this module should NOT be run alongside another (e.g. you both overhaul the same leader)
 ;As dependency, use the exact folder name of that module, NOT the [name] field!
 [incompatible]
+Barbs2CivsLite
 
 ;This shows up as a tooltip when the user mouses over it in the launcher.
 ;Please keep it as short as possible, ideally even shorter than this line here.
@@ -140,6 +141,12 @@ CHISLEV
 	- Requires that the barbarians have access to the Bronze Working or Tracking technology
 	- The Chislev will no longer be able to emerge if barbarians have researched Guilds
 
+GRIGORI
+ 	- Requires a Barbarian city with at least 5 population
+	- Requires that the barbarians have access to the Education technology
+	- Requires that at least one religion has been founded
+	- The Grigori will no longer be able to emerge if barbarians have researched Fanaticism
+
 --==| Module-Specific Civs |==-
 
 BEZERI (REQUIRES VICIOUS SEAS MODULE)
@@ -158,3 +165,13 @@ AOS NI SIRA (REQUIRES DRACKS AOS NI SIRA MODULE)
 	- Requires that the Fellowship of Leaves religion has been founded
 	- Requires that the barbarians have access to the Hunting technology
 	- Aos Ni Sira will no longer be able to emerge if barbarians have researched Iron Working
+
+JOTNAR (REQUIRES JOTNAR MODULE)
+ 	- Requires a Barbarian city that is near hills
+	- Requires that the barbarians have access to the Bronze Working or Education technology
+	- Jotnar will no longer be able to emerge if barbarians have researched Guilds
+
+CHIMAR CONFEDERATION (REQUIRES GOBLIN MODULE)
+ 	- Requires a Barbarian city that is on flat land
+	- Requires that the barbarians have access to the Archery or Trade technology
+	- Chimar will no longer be able to emerge if barbarians have researched Iron Working
