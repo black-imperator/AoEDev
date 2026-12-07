@@ -83,6 +83,20 @@
 				</SpecialistClassCount>
 			</SpecialistClassCounts>
 			<iAlignmentModifier>-1</iAlignmentModifier>
+			<UnitClassPlayerInstancesChanges>
+				<UnitClassPlayerInstancesChange>
+					<UnitClassType>UNITCLASS_MONSTROSITY_ANSCARCA</UnitClassType>
+					<iPlayerInstancesChange>1</iPlayerInstancesChange>
+				</UnitClassPlayerInstancesChange>
+				<UnitClassPlayerInstancesChange>
+					<UnitClassType>UNITCLASS_DOOM_HERALD_ANSCARCA</UnitClassType>
+					<iPlayerInstancesChange>1</iPlayerInstancesChange>
+				</UnitClassPlayerInstancesChange>
+				<UnitClassPlayerInstancesChange>
+					<UnitClassType>UNITCLASS_PLAGUE_ANSCARCA</UnitClassType>
+					<iPlayerInstancesChange>1</iPlayerInstancesChange>
+				</UnitClassPlayerInstancesChange>
+			</UnitClassPlayerInstancesChanges>
 		</BuildingInfo>
 		<BuildingInfo>		<!-- Lurker Lair, flag for if lurkers should spawn -->
 			<BuildingClass>BUILDINGCLASS_LURKER_LAIR_ANSCARCA</BuildingClass>
@@ -956,6 +970,20 @@
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 			</YieldChanges>
+			<UnitClassPlayerInstancesChanges>
+				<UnitClassPlayerInstancesChange>
+					<UnitClassType>UNITCLASS_MONSTROSITY_ANSCARCA</UnitClassType>
+					<iPlayerInstancesChange>1</iPlayerInstancesChange>
+				</UnitClassPlayerInstancesChange>
+				<UnitClassPlayerInstancesChange>
+					<UnitClassType>UNITCLASS_DOOM_HERALD_ANSCARCA</UnitClassType>
+					<iPlayerInstancesChange>1</iPlayerInstancesChange>
+				</UnitClassPlayerInstancesChange>
+				<UnitClassPlayerInstancesChange>
+					<UnitClassType>UNITCLASS_PLAGUE_ANSCARCA</UnitClassType>
+					<iPlayerInstancesChange>1</iPlayerInstancesChange>
+				</UnitClassPlayerInstancesChange>
+			</UnitClassPlayerInstancesChanges>
 			<iCrime>0</iCrime>
 		</BuildingInfo>
 		<BuildingInfo>		<!-- Winter Palace -->
@@ -984,6 +1012,20 @@
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 			</YieldChanges>
+			<UnitClassPlayerInstancesChanges>
+				<UnitClassPlayerInstancesChange>
+					<UnitClassType>UNITCLASS_MONSTROSITY_ANSCARCA</UnitClassType>
+					<iPlayerInstancesChange>1</iPlayerInstancesChange>
+				</UnitClassPlayerInstancesChange>
+				<UnitClassPlayerInstancesChange>
+					<UnitClassType>UNITCLASS_DOOM_HERALD_ANSCARCA</UnitClassType>
+					<iPlayerInstancesChange>1</iPlayerInstancesChange>
+				</UnitClassPlayerInstancesChange>
+				<UnitClassPlayerInstancesChange>
+					<UnitClassType>UNITCLASS_PLAGUE_ANSCARCA</UnitClassType>
+					<iPlayerInstancesChange>1</iPlayerInstancesChange>
+				</UnitClassPlayerInstancesChange>
+			</UnitClassPlayerInstancesChanges>
 		</BuildingInfo>
 		
 		
@@ -1247,7 +1289,7 @@
 			<BuildingClass>BUILDINGCLASS_THE_GRAND_SIMULATION</BuildingClass>
 			<Type>BUILDING_THE_GRAND_SIMULATION</Type>
 			<Description>TXT_KEY_BUILDING_THE_GRAND_SIMULATION</Description>
-			<Civilopedia>TXT_KEY_BUILDING_BUILDING_THE_GRAND_SIMULATION_PEDIA</Civilopedia>
+			<Civilopedia>TXT_KEY_BUILDING_THE_GRAND_SIMULATION_PEDIA</Civilopedia>
 			<Advisor>ADVISOR_SCIENCE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_TRUTH_OF_CREATION</ArtDefineTag>
 			<iAIWeight>10</iAIWeight>
@@ -1283,9 +1325,9 @@
 		</BuildingInfo>
 		
 		
+		<!-- Neat idea, too far outside scope. Maybe for a delving type of civ? -->
 		
-		
-		<BuildingInfo>		<!-- Anscarca Planetary Extractor 1 -->
+		<!--<BuildingInfo>		<!{1}** Anscarca Planetary Extractor 1 **{1}>
 			<BuildingClass>BUILDINGCLASS_PLANETARY_EXTRACTOR_ANSCARCA_1</BuildingClass>
 			<Type>BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_1</Type>
 			<Description>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA</Description>
@@ -1309,7 +1351,7 @@
 				<iYield>0</iYield>
 			</YieldModifiers>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Anscarca Planetary Extractor 2 -->
+		<BuildingInfo>		<!{1}** Anscarca Planetary Extractor 2 **{1}>
 			<BuildingClass>BUILDINGCLASS_PLANETARY_EXTRACTOR_ANSCARCA_2</BuildingClass>
 			<Type>BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_2</Type>
 			<Description>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_2</Description>
@@ -1333,7 +1375,7 @@
 				<iYield>0</iYield>
 			</YieldModifiers>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Anscarca Planetary Extractor 3 -->
+		<BuildingInfo>		<!{1}** Anscarca Planetary Extractor 3 **{1}>
 			<BuildingClass>BUILDINGCLASS_PLANETARY_EXTRACTOR_ANSCARCA_3</BuildingClass>
 			<Type>BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_3</Type>
 			<Description>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_3</Description>
@@ -1357,7 +1399,7 @@
 				<iYield>0</iYield>
 			</YieldModifiers>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Anscarca Planetary Extractor 4 -->
+		<BuildingInfo>		<!{1}** Anscarca Planetary Extractor 4 **{1}>
 			<BuildingClass>BUILDINGCLASS_PLANETARY_EXTRACTOR_ANSCARCA_4</BuildingClass>
 			<Type>BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_4</Type>
 			<Description>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_4</Description>
@@ -1381,7 +1423,7 @@
 				<iYield>0</iYield>
 			</YieldModifiers>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Anscarca Planetary Extractor 5 -->
+		<BuildingInfo>		<!{1}** Anscarca Planetary Extractor 5 **{1}>
 			<BuildingClass>BUILDINGCLASS_PLANETARY_EXTRACTOR_ANSCARCA_5</BuildingClass>
 			<Type>BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_5</Type>
 			<Description>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_5</Description>
@@ -1405,7 +1447,7 @@
 				<iYield>0</iYield>
 			</YieldModifiers>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Anscarca Planetary Extractor 6 -->
+		<BuildingInfo>		<!{1}** Anscarca Planetary Extractor 6 **{1}>
 			<BuildingClass>BUILDINGCLASS_PLANETARY_EXTRACTOR_ANSCARCA_6</BuildingClass>
 			<Type>BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_6</Type>
 			<Description>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_6</Description>
@@ -1429,7 +1471,7 @@
 				<iYield>0</iYield>
 			</YieldModifiers>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Anscarca Planetary Extractor 7 -->
+		<BuildingInfo>		<!{1}** Anscarca Planetary Extractor 7 **{1}>
 			<BuildingClass>BUILDINGCLASS_PLANETARY_EXTRACTOR_ANSCARCA_7</BuildingClass>
 			<Type>BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_7</Type>
 			<Description>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_7</Description>
@@ -1453,7 +1495,7 @@
 				<iYield>0</iYield>
 			</YieldModifiers>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Anscarca Planetary Extractor 8 -->
+		<BuildingInfo>		<!{1}** Anscarca Planetary Extractor 8 **{1}>
 			<BuildingClass>BUILDINGCLASS_PLANETARY_EXTRACTOR_ANSCARCA_8</BuildingClass>
 			<Type>BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_8</Type>
 			<Description>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_8</Description>
@@ -1477,7 +1519,7 @@
 				<iYield>0</iYield>
 			</YieldModifiers>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Anscarca Planetary Extractor 9 (Uncertain if this tier is possible) -->
+		<BuildingInfo>		<!{1}** Anscarca Planetary Extractor 9 (Uncertain if this tier is possible) **{1}>
 			<BuildingClass>BUILDINGCLASS_PLANETARY_EXTRACTOR_ANSCARCA_9</BuildingClass>
 			<Type>BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_9</Type>
 			<Description>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_9</Description>
@@ -1501,7 +1543,7 @@
 				<iYield>0</iYield>
 			</YieldModifiers>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Anscarca Planetary Extractor 10 (Very uncertain if this tier is possible) -->
+		<BuildingInfo>		<!{1}** Anscarca Planetary Extractor 10 (Very uncertain if this tier is possible) **{1}>
 			<BuildingClass>BUILDINGCLASS_PLANETARY_EXTRACTOR_ANSCARCA_10</BuildingClass>
 			<Type>BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_10</Type>
 			<Description>TXT_KEY_BUILDING_PLANETARY_EXTRACTOR_ANSCARCA_10</Description>
@@ -1525,7 +1567,7 @@
 				<iYield>0</iYield>
 			</YieldModifiers>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Resource Cavern -->
+		<BuildingInfo>		<!{1}** Resource Cavern **{1}>
 			<BuildingClass>BUILDINGCLASS_RESOURCE_CAVERN_ANSCARCA</BuildingClass>
 			<Type>BUILDING_RESOURCE_CAVERN_ANSCARCA</Type>
 			<Description>TXT_KEY_BUILDING_RESOURCE_CAVERN_ANSCARCA</Description>
@@ -1537,7 +1579,7 @@
 			<iCost>-1</iCost>
 			<FreeBonus2>BONUS_MUSHROOMS</FreeBonus2>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Lavaflow -->
+		<BuildingInfo>		<!{1}** Lavaflow **{1}>
 			<BuildingClass>BUILDINGCLASS_LAVAFLOW_ANSCARCA</BuildingClass>
 			<Type>BUILDING_LAVAFLOW_ANSCARCA</Type>
 			<Description>TXT_KEY_BUILDING_LAVAFLOW_ANSCARCA</Description>
@@ -1549,7 +1591,7 @@
 			<iCost>-1</iCost>
 			<FreeBonus2>BONUS_MANA_EARTH</FreeBonus2>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Life Vein -->
+		<BuildingInfo>		<!{1}** Life Vein **{1}>
 			<BuildingClass>BUILDINGCLASS_LIFE_VEIN_ANSCARCA</BuildingClass>
 			<Type>BUILDING_LIFE_VEIN_ANSCARCA</Type>
 			<Description>TXT_KEY_BUILDING_LIFE_VEIN_ANSCARCA</Description>
@@ -1560,7 +1602,7 @@
 			<bNeverCapture>1</bNeverCapture>
 			<iCost>-1</iCost>
 			<FreeBonus2>BONUS_MANA_LIFE</FreeBonus2>
-		</BuildingInfo>
+		</BuildingInfo>-->
 		
 		
 		

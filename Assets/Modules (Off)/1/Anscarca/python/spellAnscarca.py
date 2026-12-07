@@ -10,20 +10,22 @@ import CvEventInterface
 
 gc = CyGlobalContext()
 
-def reqLichdomAnsarca(caster):
-	#if caster.getUnitClassType() == getInfoType('UNITCLASS_FLESH_GOLEM'):
-		#return False
-	if caster.isHasPromotion(getInfoType('PROMOTION_PUPPET')):
-		return False
-	if caster.isHasPromotion(getInfoType('PROMOTION_DRAGON')):
-		return False
-	if isWorldUnitClass(caster.getUnitClassType()):
-		return False
-	if eCiv == gc.getInfoTypeForString("CIVILIZATION_ANSCARCA"):
-		return False
-	#pyPlayer = PyPlayer(caster.getOwner()) TODO REMOVE
-	pPlayer = gc.getPlayer(caster.getOwner())
-	return not pPlayer.isUnitClassMaxedOut(getInfoType('UNITCLASS_LICH'),0)
+#def reqLichdomAnsarca(caster):
+#	#if caster.getUnitClassType() == getInfoType('UNITCLASS_FLESH_GOLEM'):
+#		#return False
+#	getInfoType         = gc.getInfoTypeForString
+#	if caster.isHasPromotion(getInfoType('PROMOTION_PUPPET')):
+#		return False
+#	if caster.isHasPromotion(getInfoType('PROMOTION_DRAGON')):
+#		return False
+#	if isWorldUnitClass(caster.getUnitClassType()):
+#		return False
+#	eCiv 			= pPlayer.getCivilizationType()
+#	if eCiv == gc.getInfoTypeForString("CIVILIZATION_ANSCARCA"):
+#		return False
+#	#pyPlayer = PyPlayer(caster.getOwner()) TODO REMOVE
+#	pPlayer = gc.getPlayer(caster.getOwner())
+#	return not pPlayer.isUnitClassMaxedOut(getInfoType('UNITCLASS_LICH'),0)
 
 def escapeAnsaraca(caster):
 	caster.setHasPromotion(gc.getInfoTypeForString("PROMOTION_SPAWNING_ANSCARCA_2"), True)
@@ -77,18 +79,18 @@ def reqImproveMana(caster):
 	return False
 	
 	
-def spellAnscarcaBore(caster):
-	pPlot = caster.plot()
-	pPlot.setPlotType(PlotTypes.PLOT_HILLS, True, True)
-	pPlot.setFeatureType(-1, -1)
-	pPlot.setImprovementType(gc.getInfoTypeForString('IMPROVEMENT_BORE'))
+#def spellAnscarcaBore(caster):
+#	pPlot = caster.plot()
+#	pPlot.setPlotType(PlotTypes.PLOT_HILLS, True, True)
+#	pPlot.setFeatureType(-1, -1)
+#	pPlot.setImprovementType(gc.getInfoTypeForString('IMPROVEMENT_BORE'))
 	
-def spellAnscarcaFarm(caster):
-	pPlot = caster.plot()
-	pPlot.setFeatureType(-1, -1)
-	if not pPlot.isWater():
-		pPlot.setPlotType(PlotTypes.PLOT_LAND, True, True)
-	pPlot.setImprovementType(gc.getInfoTypeForString('IMPROVEMENT_CAMP_ANSCARCA'))
+#def spellAnscarcaFarm(caster):
+#	pPlot = caster.plot()
+#	pPlot.setFeatureType(-1, -1)
+#	if not pPlot.isWater():
+#		pPlot.setPlotType(PlotTypes.PLOT_LAND, True, True)
+#	pPlot.setImprovementType(gc.getInfoTypeForString('IMPROVEMENT_CAMP_ANSCARCA'))
 
 def reqImprovePlot(caster, waterImprovement, improvementName):
 	pPlot = caster.plot()
@@ -144,13 +146,13 @@ def reqImprovePlot(caster, waterImprovement, improvementName):
 	return True
 	
 	
-def spellCreateRoad(caster):
-	pPlot = caster.plot()
-	pPlot.setRouteType(gc.getInfoTypeForString('ROUTE_ROAD'))
+#def spellCreateRoad(caster):
+#	pPlot = caster.plot()
+#	pPlot.setRouteType(gc.getInfoTypeForString('ROUTE_ROAD'))
 
-def spellCreateRailroad(caster):
-	pPlot = caster.plot()
-	pPlot.setRouteType(gc.getInfoTypeForString('ROUTE_RAILROAD'))
+#def spellCreateRailroad(caster):
+#	pPlot = caster.plot()
+#	pPlot.setRouteType(gc.getInfoTypeForString('ROUTE_RAILROAD'))
 
 #Nodes are a Anscarca exclusive improvement so other civs moving onto it will destroy and give them gold for destroying the Anscarca
 def onMoveNode(pCaster, pPlot, tier):
@@ -169,39 +171,39 @@ def reqCreateOverseer(caster):
 		
 	return False
 	
-def spellAnscarcaNode(caster):
-	pPlot = caster.plot()
-	iPlayer = caster.getOwner()
-	iPlayer2 = pPlot.getOwner()
-	iImprovement = gc.getInfoTypeForString('IMPROVEMENT_NODE_ANSCARCA')
-	pPlot.setImprovementType(iImprovement)
-
-	pPlot.clearCultureControl(iPlayer2, iImprovement, 1)
-	pPlot.setImprovementOwner(iPlayer)
-	pPlot.addCultureControl(iPlayer, iImprovement, 1)
+#def spellAnscarcaNode(caster):
+#	pPlot = caster.plot()
+#	iPlayer = caster.getOwner()
+#	iPlayer2 = pPlot.getOwner()
+#	iImprovement = gc.getInfoTypeForString('IMPROVEMENT_NODE_ANSCARCA')
+#	pPlot.setImprovementType(iImprovement)
+#
+#	pPlot.clearCultureControl(iPlayer2, iImprovement, 1)
+#	pPlot.setImprovementOwner(iPlayer)
+#	pPlot.addCultureControl(iPlayer, iImprovement, 1)
+#	
+#	if not pPlot.isWater():
+#		pPlot.setTerrainType(gc.getInfoTypeForString('TERRAIN_WASTELAND'),True,True)
 	
-	if not pPlot.isWater():
-		pPlot.setTerrainType(gc.getInfoTypeForString('TERRAIN_WASTELAND'),True,True)
 	
 	
-	
-def spellAnscarcaFort(caster):
-	pPlot = caster.plot()
-	iPlayer = caster.getOwner()
-	iPlayer2 = pPlot.getOwner()
-	iImprovement = gc.getInfoTypeForString('IMPROVEMENT_FORT')
-	pPlot.setImprovementType(iImprovement)
-	
-	pPlayer = gc.getPlayer(caster.getOwner())
-	iUnit = gc.getInfoTypeForString('UNIT_OVERSEER_ANSCARCA')
-	newUnit = pPlayer.initUnit(iUnit, caster.getX(), caster.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_NORTH)
-
-	pPlot.clearCultureControl(iPlayer2, iImprovement, 1)
-	pPlot.setImprovementOwner(iPlayer)
-	pPlot.addCultureControl(iPlayer, iImprovement, 1)
-	
-	if not pPlot.isWater():
-		pPlot.setTerrainType(gc.getInfoTypeForString('TERRAIN_WASTELAND'),True,True)
+#def spellAnscarcaFort(caster):
+#	pPlot = caster.plot()
+#	iPlayer = caster.getOwner()
+#	iPlayer2 = pPlot.getOwner()
+#	iImprovement = gc.getInfoTypeForString('IMPROVEMENT_FORT')
+#	pPlot.setImprovementType(iImprovement)
+#	
+#	pPlayer = gc.getPlayer(caster.getOwner())
+#	iUnit = gc.getInfoTypeForString('UNIT_OVERSEER_ANSCARCA')
+#	newUnit = pPlayer.initUnit(iUnit, caster.getX(), caster.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_NORTH)
+#
+#	pPlot.clearCultureControl(iPlayer2, iImprovement, 1)
+#	pPlot.setImprovementOwner(iPlayer)
+#	pPlot.addCultureControl(iPlayer, iImprovement, 1)
+#	
+#	if not pPlot.isWater():
+#		pPlot.setTerrainType(gc.getInfoTypeForString('TERRAIN_WASTELAND'),True,True)
 	
 	
 def spellOutbreakAnscarca(pCity):
@@ -255,12 +257,15 @@ def removeLurkerLair(pCity):
 	pCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_LURKER_LAIR_ANSCARCA"), 0)
 
 def reqPlanetExtraction(pCity):
-	popCost = [0,10,20,30,50,80,130,210,340,550,890] #Congratulations to those who know the sequence
+    pPlayer = gc.getPlayer(pCity.getOwner())
+    popCost = [0,10,20,30,50,80,130,210,340,550,890] #Congratulations to those who know the sequence
 
-	extractionTier = getExtractionTier(pCity) + 1 #Adding one since that's the tier we want to upgrade to
-	
-	#Tier 10 is the max hence the length check
-	return extractionTier < len(popCost) and pCity.getPopulation() > popCost[extractionTier]
+    extractionTier = getExtractionTier(pCity) + 1 #Adding one since that's the tier we want to upgrade to
+    iCost = popCost[extractionTier]
+    if not pPlayer.isHuman():
+        iCost += 15
+    #Tier 10 is the max hence the length check
+    return extractionTier < len(popCost) and pCity.getPopulation() > iCost
 	
 def spellPlanetExtraction(pCity):
 	game = CyGame()

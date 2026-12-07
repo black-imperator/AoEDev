@@ -2,10 +2,10 @@
 <!-- Spell Infos -->
 <Civ4SpellInfos xmlns="x-schema:Anscarca_CIV4UnitSpellSchema.xml">
 	<SpellInfos>
-		<SpellInfo>            <!-- Death 3 - Lichdom - Overwride to prevent Ansarca from accessing. -->
+		<!--<SpellInfo>            <!{1}** Death 3 - Lichdom - Overwride to prevent Ansarca from accessing. **{1}>
 			<Type>SPELL_LICHDOM</Type>
 			<PyRequirement>reqLichdomAnsarca(pCaster)</PyRequirement>
-		</SpellInfo>
+		</SpellInfo>-->
 		<SpellInfo>			<!-- Recon - Marksman -->
 			<Type>SPELL_TARGET_WEAKEST</Type>
 			<Description>TXT_KEY_SPELL_TARGET_WEAKEST</Description>
@@ -181,9 +181,9 @@
 		
 		<SpellInfo>			<!-- Create Growth/Worker (Easier to just have one unit to worry about) -->
 			<Type>SPELL_RECYCLE_UNIT_ANSCARCA</Type>
-			<Description>TXT_KEY_RECYCLE_UNIT_ANSCARCA</Description>
+			<Description>TXT_KEY_SPELL_RECYCLE_UNIT_ANSCARCA</Description>
 			<Civilopedia>TXT_KEY_SPELL_RECYCLE_UNIT_ANSCARCA_PEDIA</Civilopedia>
-			<Help>TXT_KEY_SPELL_RECYCLE_UNIT_ANSCARCA</Help>
+			<Help>TXT_KEY_SPELL_RECYCLE_UNIT_ANSCARCA_PEDIA</Help>
 			<CivilizationPrereq>CIVILIZATION_ANSCARCA</CivilizationPrereq>
 			<PyResult>spellRecyleUnit(pCaster)</PyResult>
 			<PyRequirement>reqRecyleUnit(pCaster)</PyRequirement>
@@ -423,18 +423,18 @@
 		</SpellInfo>
 
 
+		<!-- Extraction is outside of the civs scope -->
 		
-		
-		<SpellInfo>		<!--	 Planet Extraction      Anscarca spell to increase their city's production -->
+		<!--<SpellInfo>		<!{1}**	 Planet Extraction      Anscarca spell to increase their city's production **{1}>
 			<Type>SPELL_PLANETEXTRACTION_ANSCARCA</Type>
 			<Description>TXT_KEY_SPELL_PLANETEXTRACTION_ANSCARCA</Description>
 			<Civilopedia>TXT_KEY_SPELL_PLANETEXTRACTION_ANSCARCA_PEDIA</Civilopedia>
 			<Help>TXT_KEY_SPELL_PLANETEXTRACTION_ANSCARCA</Help>
 			<CivilizationPrereq>CIVILIZATION_ANSCARCA</CivilizationPrereq>
 			<bCityAction>1</bCityAction>
-			<bAllowAI>1</bAllowAI>
+			<bAllowAI>0</bAllowAI>
 			<Quote>TXT_KEY_GLOBALSPELL_WORLDBREAK</Quote>
-			<iAIWeight>5</iAIWeight>
+			<iAIWeight>0</iAIWeight>
 			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
 			<bHasCasted>1</bHasCasted>
 			<PyResult>spellPlanetExtraction(pCaster)</PyResult>
@@ -442,6 +442,6 @@
 			<Effect>EFFECT_SPELL1</Effect>
 			<Sound>AS3D_SPELL_DEFILE</Sound>
 			<Button>,Art/Interface/Buttons/Builds/BuildQuarry.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,9</Button>
-		</SpellInfo>
+		</SpellInfo>-->
 	</SpellInfos>
 </Civ4SpellInfos>

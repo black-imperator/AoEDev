@@ -177,11 +177,27 @@ Vast, damp chambers are filled to the brim with these foodstuffs and cultivated 
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_STRENGTHENING_ANSCARCA</Tag>
-		<English>Strengthening</English>
-		<French>Strengthening</French>
-		<German>Strengthening</German>
-		<Italian>Strengthening</Italian>
-		<Spanish>Strengthening</Spanish>
+		<English>Strengthening - Muscle Mass</English>
+		<French>Strengthening - Muscle Mass</French>
+		<German>Strengthening - Muscle Mass</German>
+		<Italian>Strengthening - Muscle Mass</Italian>
+		<Spanish>Strengthening - Muscle Mass</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_STRENGTHENING_RANGED_ANSCARCA</Tag>
+		<English>Strengthening - Reflexes</English>
+		<French>Strengthening - Reflexes</French>
+		<German>Strengthening - Reflexes</German>
+		<Italian>Strengthening - Reflexes</Italian>
+		<Spanish>Strengthening - Reflexes</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_STRENGTHENING_RANGED_DMG_ANSCARCA</Tag>
+		<English>Strengthening - Range Damage</English>
+		<French>Strengthening - Range Damage</French>
+		<German>Strengthening - Range Damage</German>
+		<Italian>Strengthening - Range Damage</Italian>
+		<Spanish>Strengthening - Range Damage</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CIV_ANSCARCA</Tag>
@@ -272,19 +288,19 @@ Plan around this by allowing new cities to produce units for a while as they est
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PANDEMIC</Tag>
-		<English>Pandemic</English>
-		<French>Pandemic</French>
-		<German>Pandemic</German>
-		<Italian>Pandemic</Italian>
-		<Spanish>Pandemic</Spanish>
+		<English>Pestilence</English>
+		<French>Pestilence</French>
+		<German>Pestilence</German>
+		<Italian>Pestilence</Italian>
+		<Spanish>Pestilence</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PANDEMIC_SHORT</Tag>
-		<English>PAN</English>
-		<French>PAN</French>
-		<German>PAN</German>
-		<Italian>PAN</Italian>
-		<Spanish>PAN</Spanish>
+		<English>PEST</English>
+		<French>PEST</French>
+		<German>PEST</German>
+		<Italian>PEST</Italian>
+		<Spanish>PEST</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LEADER_ANSCARCA1</Tag>
@@ -850,11 +866,11 @@ When a surrogate finds joy in seeing their former lives engulfed by the Anscarca
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_IMMORTAL_ANSCARCA</Tag>
-		<English>Immortal</English>
-		<French>Immortal</French>
-		<German>Immortal</German>
-		<Italian>Immortal</Italian>
-		<Spanish>Immortal</Spanish>
+		<English>Immortal Design</English>
+		<French>Immortal Design</French>
+		<German>Immortal Design</German>
+		<Italian>Immortal Design</Italian>
+		<Spanish>Immortal Design</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_SPAWNING_ANSCARCA</Tag>
@@ -1149,7 +1165,7 @@ The Herald made it through one more repetition of the signal before being cut of
 		<Spanish>The flesh slows and sleeps, but does not die.</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_RECYCLE_UNIT_ANSCARCA</Tag>
+		<Tag>TXT_KEY_SPELL_RECYCLE_UNIT_ANSCARCA</Tag>
 		<English>Repurpose Flesh</English>
 		<French>Repurpose Flesh</French>
 		<German>Repurpose Flesh</German>
@@ -1158,19 +1174,11 @@ The Herald made it through one more repetition of the signal before being cut of
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_RECYCLE_UNIT_ANSCARCA_PEDIA</Tag>
-		<English>Turns the unit into a Growth.</English>
+		<English>[NEWLINE][ICON_BULLET]Turns the unit into a Growth.[NEWLINE][ICON_BULLET]90% chance of Failure on Swarmers, 60% on Lurkers, and guarentee of ten Growths if used on Plagues, Fleshweavers, or Monstrosities.</English>
 		<French>[NEWLINE][ICON_BULLET]Turns the unit into a Growth.[NEWLINE][ICON_BULLET]90% chance of Failure on Swarmers, 60% on Lurkers, and guarentee of ten Growths if used on Plagues, Fleshweavers, or Monstrosities.</French>
 		<German>[NEWLINE][ICON_BULLET]Turns the unit into a Growth.[NEWLINE][ICON_BULLET]90% chance of Failure on Swarmers, 60% on Lurkers, and guarentee of ten Growths if used on Plagues, Fleshweavers, or Monstrosities.</German>
 		<Italian>[NEWLINE][ICON_BULLET]Turns the unit into a Growth.[NEWLINE][ICON_BULLET]90% chance of Failure on Swarmers, 60% on Lurkers, and guarentee of ten Growths if used on Plagues, Fleshweavers, or Monstrosities.</Italian>
 		<Spanish>[NEWLINE][ICON_BULLET]Turns the unit into a Growth.[NEWLINE][ICON_BULLET]90% chance of Failure on Swarmers, 60% on Lurkers, and guarentee of ten Growths if used on Plagues, Fleshweavers, or Monstrosities.</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_SPELL_RECYCLE_UNIT_ANSCARCA</Tag>
-		<English>Chance to turn the caster into a Growth (worker)</English>
-		<French>Chance to turn the caster into a Growth (worker)</French>
-		<German>Chance to turn the caster into a Growth (worker)</German>
-		<Italian>Chance to turn the caster into a Growth (worker)</Italian>
-		<Spanish>Chance to turn the caster into a Growth (worker)</Spanish>
 	</TEXT>
 	
 	
@@ -2049,11 +2057,11 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROJECT_GENE_OPTIMIZATION_ANSCARCA</Tag>
-		<English>Evolutionary Leap (Repeatable)</English>
-		<French>Evolutionary Leap (Repeatable)</French>
-		<German>Evolutionary Leap (Repeatable)</German>
-		<Italian>Evolutionary Leap (Repeatable)</Italian>
-		<Spanish>Evolutionary Leap (Repeatable)</Spanish>
+		<English>Metamorphosis (Repeatable)</English>
+		<French>Metamorphosis (Repeatable)</French>
+		<German>Metamorphosis (Repeatable)</German>
+		<Italian>Metamorphosis (Repeatable)</Italian>
+		<Spanish>Metamorphosis (Repeatable)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROJECT_GENE_OPTIMIZATION_ANSCARCA_STRATEGY</Tag>
@@ -2062,6 +2070,14 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 		<German>Evolutionary Leap removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</German>
 		<Italian>Evolutionary Leap removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</Italian>
 		<Spanish>Evolutionary Leap removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_GENE_OPTIMIZATION_ANSCARCA_HELP</Tag>
+		<English>[NEWLINE][ICON_BULLET]Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</English>
+		<French>[NEWLINE][ICON_BULLET]Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</French>
+		<German>[NEWLINE][ICON_BULLET]Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</German>
+		<Italian>[NEWLINE][ICON_BULLET]Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_PLANETEXTRACTION_ANSCARCA</Tag>

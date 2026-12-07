@@ -11,6 +11,7 @@
 			<Description>TXT_KEY_PROJECT_GENE_OPTIMIZATION_ANSCARCA</Description>
 			<Civilopedia>TXT_KEY_PROJECT_GENE_OPTIMIZATION_ANSCARCA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_PROJECT_GENE_OPTIMIZATION_ANSCARCA_STRATEGY</Strategy>
+			<Help>TXT_KEY_PROJECT_GENE_OPTIMIZATION_ANSCARCA_HELP</Help>
 			<iCost>1000</iCost>
 			<PrereqCivilizations>
 				<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>

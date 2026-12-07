@@ -210,8 +210,8 @@
 					<iProductionTrait>100</iProductionTrait>
 				</ProductionTrait>
 			</ProductionTraits>
-			<iCost>500</iCost>
-			<iPopCost>1</iPopCost>
+			<iCost>200</iCost>
+			<iPopCost>5</iPopCost>
 			<iAdvancedStartCostIncrease>50</iAdvancedStartCostIncrease>
 			<iMoves>2</iMoves>
 			<iAsset>0</iAsset>
@@ -255,11 +255,7 @@
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 				<FreePromotion>
-					<PromotionType>PROMOTION_SENTRY</PromotionType>
-					<iNumApplied>1</iNumApplied>
-				</FreePromotion>
-				<FreePromotion>
-					<PromotionType>PROMOTION_SENTRY2</PromotionType>
+					<PromotionType>PROMOTION_LURKER_ANSCARCA_STALKER</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 				<FreePromotion> <!-- Increasing the base vision since Anscarca starts with two settlers and capital gets 3 radius so can be difficult finding a good start -->
@@ -363,12 +359,13 @@
 			<Class>UNITCLASS_SCOUT</Class>
 			<Type>UNIT_FEVER</Type>
 			<Combat>UNITCOMBAT_ROGUE</Combat>
-			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<Description>TXT_KEY_UNIT_FEVER</Description>
 			<Civilopedia>TXT_KEY_UNIT_PLAGUE_ANSCARCA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_FEVER_STRATEGY</Strategy>
 			<Advisor>ADVISOR_GROWTH</Advisor>
+			<PrereqTech>TECH_HUNTING</PrereqTech>
 			<UnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
@@ -459,7 +456,7 @@
 			<iAIWeight>5</iAIWeight>
 		</UnitInfo>
 		<UnitInfo>        <!-- Plague -->
-			<Class>UNITCLASS_ASSASSIN</Class>
+			<Class>UNITCLASS_PLAGUE_ANSCARCA</Class>
 			<Type>UNIT_PLAGUE</Type>
 			<Combat>UNITCOMBAT_ROGUE</Combat>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
@@ -478,13 +475,17 @@
 					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_RESERVE</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
 			</UnitAIs>
-			<PrereqTech>TECH_POISONS</PrereqTech>
+			<PrereqTech>TECH_MEDICINE</PrereqTech>
 			<iCityAttack>20</iCityAttack>
 			<iCost>3000</iCost>
-			<iMoves>4</iMoves>
+			<iMoves>6</iMoves>
 			<bIgnoreTerrainCost>1</bIgnoreTerrainCost>
-			<iCombat>4</iCombat>
+			<iCombat>6</iCombat>
 			<iCombatDefense>0</iCombatDefense>
 			<iFirstStrikes>2</iFirstStrikes>
 			<iWithdrawalProb>25</iWithdrawalProb>
@@ -570,7 +571,7 @@
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<bPillage>1</bPillage>
 			<iCollateralDamageLimit>0</iCollateralDamageLimit>
-			<PrereqTech>TECH_CONSTRUCTION</PrereqTech>
+			<PrereqTech>TECH_ANIMAL_HANDLING</PrereqTech>
 			<UnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_ATTACK</UnitAIType>
@@ -604,7 +605,7 @@
 			<iMoves>1</iMoves>
 			<iCityAttack>20</iCityAttack>
 			<iCombat>18</iCombat>
-			<iCombatDefense>6</iCombatDefense>
+			<iCombatDefense>10</iCombatDefense>
 			<iCultureGarrison>3</iCultureGarrison>
 			<iAsset>1</iAsset>
 			<iBombardRate>5</iBombardRate>
@@ -1056,6 +1057,7 @@
 					<bBuild>1</bBuild>
 				</Build>
 			</Builds>
+			<iPopCost>5</iPopCost>
 			<PrereqTech>TECH_SORCERY</PrereqTech>
 			<TerrainImpassables>
 				<TerrainImpassable>
@@ -1085,7 +1087,7 @@
 					<PassableTech>TECH_SAILING</PassableTech>
 				</TerrainPassableTech>
 			</TerrainPassableTechs>
-			<iAIWeight>0</iAIWeight>
+			<!--<iAIWeight>0</iAIWeight>-->
 			<ProductionTraits>
 				<ProductionTrait>
 					<ProductionTraitType>TRAIT_DOOMSDAY2</ProductionTraitType>
@@ -1100,7 +1102,7 @@
 			<iCityAttack>20</iCityAttack>
 			<iMoves>1</iMoves>
 			<iWorkRate>300</iWorkRate>
-			<iCombat>0</iCombat>
+			<iCombat>10</iCombat>
 			<iCultureGarrison>3</iCultureGarrison>
 			<iAsset>3</iAsset>
 			<UnitMeshGroups>

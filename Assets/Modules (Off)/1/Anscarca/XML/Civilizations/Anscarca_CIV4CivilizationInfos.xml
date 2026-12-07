@@ -247,7 +247,7 @@
 					<UnitType>UNIT_FEVER</UnitType>
 				</Unit>
 				<Unit>
-					<UnitClassType>UNITCLASS_ASSASSIN</UnitClassType>
+					<UnitClassType>UNITCLASS_PLAGUE_ANSCARCA</UnitClassType>
 					<UnitType>UNIT_PLAGUE</UnitType>
 				</Unit>
 				<Unit>
@@ -276,6 +276,10 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_AXEMAN</UnitClassType>
+					<UnitType>NONE</UnitType>
+				</Unit>
+				<Unit>
+					<UnitClassType>UNITCLASS_ASSASSIN</UnitClassType>
 					<UnitType>NONE</UnitType>
 				</Unit>
 				<Unit>
@@ -976,7 +980,7 @@
 				<TerrainYieldChange>
 					<TerrainType>TERRAIN_DESERT</TerrainType>
 					<TerrainYields>
-						<iYield>0</iYield>
+						<iYield>1</iYield>
 						<iYield>1</iYield>
 						<iYield>-9</iYield>
 					</TerrainYields>

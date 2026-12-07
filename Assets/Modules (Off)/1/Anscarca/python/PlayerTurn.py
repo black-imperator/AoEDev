@@ -449,7 +449,7 @@ def religiousPromos(pReligion, pUnit, pCity):
 			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_HIDDEN"), True)
 	elif pReligion == gc.getInfoTypeForString('RELIGION_THE_ASHEN_VEIL'):
 		if randNum(1000, "ANSCARCA_AV") < 100: #Trying to make AC counter a possible issue. There's not a free lunch partnering with demons
-			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_PROPHECY_MARK"), True)
+			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_UNHOLY_TAINT"), True)
 			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_STIGMATA"), True)
 			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_DEMON"), True)
 	elif pReligion == gc.getInfoTypeForString('RELIGION_FELLOWSHIP_OF_LEAVES'):
@@ -460,6 +460,7 @@ def religiousPromos(pReligion, pUnit, pCity):
 		if randNum(1000, "ANSCARCA_Order") < 100:
 			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_INQUISITOR"), True)
 			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_LIFE1"), True)
+			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_FANATIC"), True)
 	elif pReligion == gc.getInfoTypeForString('RELIGION_RUNES_OF_KILMORPH'):
 		if randNum(1000, "ANSCARCA_RUNES") < 100:
 			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_GUERILLA1"), True)
@@ -473,6 +474,7 @@ def religiousPromos(pReligion, pUnit, pCity):
 	elif pReligion == gc.getInfoTypeForString('RELIGION_COUNCIL_OF_ESUS'):
 		if randNum(1000, "ANSCARCA_COUNCIL") < 200:
 			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_HIDDEN_NATIONALITY"), True)
+			pUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_AMBUSH1"), True)
 			
 	#Extra cases for special WW
 	if pCity.getNumBuilding(gc.getInfoTypeForString("BUILDING_BLOODLINE_COLLECTION")) > 0:

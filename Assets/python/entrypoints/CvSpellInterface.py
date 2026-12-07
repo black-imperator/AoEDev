@@ -2538,6 +2538,8 @@ def reqLichdom(caster):
 		return False
 	if isWorldUnitClass(caster.getUnitClassType()):
 		return False
+	if gc.getInfoTypeForString("MODULE_ANSCARCA")==1 and eCiv == gc.getInfoTypeForString("CIVILIZATION_ANSCARCA"):
+		return False
 	#pyPlayer = PyPlayer(caster.getOwner()) TODO REMOVE
 	pPlayer = gc.getPlayer(caster.getOwner())
 	return not pPlayer.isUnitClassMaxedOut(getInfoType('UNITCLASS_LICH'),0)
