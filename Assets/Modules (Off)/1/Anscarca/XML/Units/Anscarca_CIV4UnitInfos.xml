@@ -35,7 +35,7 @@
 					<bBuild>1</bBuild>
 				</Build>
 				<Build>
-					<BuildType>BUILD_FISHING_BOATS</BuildType>
+					<BuildType>BUILD_FISHING_BOATS_ANSCARCA</BuildType>
 					<bBuild>1</bBuild>
 				</Build>
 				<Build>
@@ -105,10 +105,6 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_WATER_WALKING</PromotionType>
-					<iNumApplied>1</iNumApplied>
-				</FreePromotion>
-				<FreePromotion>
-					<PromotionType>PROMOTION_MOUNTAINEER</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 			</FreePromotions>
@@ -254,10 +250,6 @@
 					<PromotionType>PROMOTION_WATER_WALKING</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
-				<FreePromotion>
-					<PromotionType>PROMOTION_LURKER_ANSCARCA_STALKER</PromotionType>
-					<iNumApplied>1</iNumApplied>
-				</FreePromotion>
 				<FreePromotion> <!-- Increasing the base vision since Anscarca starts with two settlers and capital gets 3 radius so can be difficult finding a good start -->
 					<PromotionType>PROMOTION_REVELATION_ANSCARCA</PromotionType>
 					<iNumApplied>1</iNumApplied>
@@ -281,12 +273,12 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
-			<iInvisibleLevel>3</iInvisibleLevel>
+			<iInvisibleLevel>1</iInvisibleLevel>
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<iAIWeight>200</iAIWeight>
 			<iCost>-1</iCost>
 			<iMoves>1</iMoves>
-			<iCombat>0</iCombat>
+			<iCombat>1</iCombat>
 			<bCanMoveAllTerrain>1</bCanMoveAllTerrain>
 			<bHiddenNationality>1</bHiddenNationality>
 			<bRivalTerritory>1</bRivalTerritory>
@@ -335,10 +327,6 @@
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 				<FreePromotion>
-					<PromotionType>PROMOTION_MARKSMAN</PromotionType>
-					<iNumApplied>1</iNumApplied>
-				</FreePromotion>
-				<FreePromotion>
 					<PromotionType>PROMOTION_IMMORTAL_ANSCARCA</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
@@ -347,12 +335,6 @@
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 			</FreePromotions>
-			<BonusAffinities>
-				<BonusAffinity>
-					<BonusType>BONUS_MANA_LIFE</BonusType>
-					<iAffinity>1</iAffinity>
-				</BonusAffinity>
-			</BonusAffinities>
 			<iTier>2</iTier>
 		</UnitInfo>
 		<UnitInfo>        <!-- Fever -->
@@ -483,7 +465,8 @@
 			<PrereqTech>TECH_MEDICINE</PrereqTech>
 			<iCityAttack>20</iCityAttack>
 			<iCost>3000</iCost>
-			<iMoves>6</iMoves>
+			<iMoves>4</iMoves>
+			<iPopCost>5</iPopCost>
 			<bIgnoreTerrainCost>1</bIgnoreTerrainCost>
 			<iCombat>6</iCombat>
 			<iCombatDefense>0</iCombatDefense>
@@ -664,7 +647,6 @@
 			<DenyPromotions>
 				<Promotion>PROMOTION_TAME</Promotion>
 			</DenyPromotions>
-			<iWeaponTierMax>3</iWeaponTierMax>
 		</UnitInfo>
 		<UnitInfo>        <!-- Swarmlings -->
 			<Class>UNITCLASS_WARRIOR</Class>
@@ -702,7 +684,7 @@
 				</ProductionTrait>
 			</ProductionTraits>
 			<iMoves>3</iMoves>
-			<iCombat>3</iCombat>
+			<iCombat>2</iCombat>
 			<iCombatDefense>1</iCombatDefense>
 			<iCultureGarrison>3</iCultureGarrison>
 			<iAsset>1</iAsset>
@@ -757,7 +739,6 @@
 				<PromotionType>PROMOTION_MOBILITY2</PromotionType>
 			</AllowPromotions>
 			<iTier>1</iTier>
-			<iWeaponTierMax>3</iWeaponTierMax>
 		</UnitInfo>
 		<UnitInfo>        <!-- Lurker -->
 			<Class>UNITCLASS_LURKER</Class>
@@ -772,6 +753,7 @@
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<bPillage>1</bPillage>
 			<iCollateralDamageLimit>0</iCollateralDamageLimit>
+			<PrereqTech>TECH_ANIMAL_HUSBANDRY</PrereqTech>
 			<UnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_CITY_DEFENSE</UnitAIType>
@@ -798,7 +780,7 @@
 				</ProductionTrait>
 			</ProductionTraits>
 			<iMoves>1</iMoves>
-			<iCombat>4</iCombat>
+			<iCombat>3</iCombat>
 			<iCombatDefense>2</iCombatDefense>
 			<iCultureGarrison>3</iCultureGarrison>
 			<iAsset>1</iAsset>
@@ -848,16 +830,11 @@
 					<PromotionType>PROMOTION_WATER_WALKING</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
-				<FreePromotion> <!-- Will be auto-acquired but makes it easier to see what the unit has -->
-					<PromotionType>PROMOTION_LURKER_ANSCARCA</PromotionType>
-					<iNumApplied>1</iNumApplied>
-				</FreePromotion>
 			</FreePromotions>
 			<AllowPromotions>
 				<PromotionType>PROMOTION_MOBILITY2</PromotionType>
 			</AllowPromotions>
 			<iTier>1</iTier>
-			<iWeaponTierMax>3</iWeaponTierMax>
 		</UnitInfo>
 		<UnitInfo>        <!-- Imprimature City -->
 			<Class>UNITCLASS_OVERSEER_ANSCARCA</Class>
@@ -1102,7 +1079,7 @@
 			<iCityAttack>20</iCityAttack>
 			<iMoves>1</iMoves>
 			<iWorkRate>300</iWorkRate>
-			<iCombat>10</iCombat>
+			<iCombat>8</iCombat>
 			<iCultureGarrison>3</iCultureGarrison>
 			<iAsset>3</iAsset>
 			<UnitMeshGroups>
@@ -1130,23 +1107,11 @@
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 				<FreePromotion>
-					<PromotionType>PROMOTION_TWINCAST</PromotionType>
-					<iNumApplied>1</iNumApplied>
-				</FreePromotion>
-				<FreePromotion>
-					<PromotionType>PROMOTION_DIASTER_ANSCARCA</PromotionType>
-					<iNumApplied>1</iNumApplied>
-				</FreePromotion>
-				<FreePromotion>
 					<PromotionType>PROMOTION_VIRAL_LINK_ANSCARCA</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_WATER_WALKING</PromotionType>
-					<iNumApplied>1</iNumApplied>
-				</FreePromotion>
-				<FreePromotion>
-					<PromotionType>PROMOTION_PROPHECY_MARK</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 			</FreePromotions>

@@ -28,8 +28,9 @@
 				<iYield>0</iYield>
 			</CommerceModifiers>
 			<iGreatPeopleRateModifier>-60</iGreatPeopleRateModifier>
-			<iDistanceMaintenanceModifier>-100</iDistanceMaintenanceModifier>
-			<iNumCitiesMaintenanceModifier>-100</iNumCitiesMaintenanceModifier>
+			<iDistanceMaintenanceModifier>-999</iDistanceMaintenanceModifier>
+			<iNumCitiesMaintenanceModifier>-999</iNumCitiesMaintenanceModifier>
+			<iFreeUnitsPopulationPercent>100</iFreeUnitsPopulationPercent>
 			<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>
 		</CivicInfo>
 	</CivicInfos>

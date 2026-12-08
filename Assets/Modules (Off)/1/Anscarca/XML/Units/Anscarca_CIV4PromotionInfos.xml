@@ -13,6 +13,9 @@
 			<bNoSupply>1</bNoSupply>
 			<bNoSupport>1</bNoSupport>
 			<bAlwaysHeal>1</bAlwaysHeal>
+			<Affinities>
+				<Affinity>AFFINITY_ANSCARCA</Affinity>
+			</Affinities>
 			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/ViralLink.dds</Button>
 			<iExtraSupport>-1</iExtraSupport>
 			<PrereqCivilizations>
@@ -167,7 +170,7 @@
 			<bStackEffect>1</bStackEffect>
 		</PromotionInfo>
 		
-		<PromotionInfo>		<!-- Lurker -->
+		<!--<PromotionInfo>		<!{1}** Lurker **{1}>
 			<Type>PROMOTION_LURKER_ANSCARCA</Type>
 			<Description>TXT_KEY_PROMOTION_LURKER_ANSCARCA</Description>
 			<PrereqCivilizations>
@@ -192,7 +195,7 @@
 				<Promotion>PROMOTION_REVEALED_ANSCARCA</Promotion>
 			</PromotionDegradesTo>
 			<Button>Art/Interface/Buttons/Units/Shadow.dds</Button>
-		</PromotionInfo>
+		</PromotionInfo>-->
 		<PromotionInfo>		<!-- Lurker (from Stalker) -->
 			<Type>PROMOTION_LURKER_ANSCARCA_STALKER</Type>
 			<Description>TXT_KEY_PROMOTION_LURKER_ANSCARCA</Description>
@@ -248,10 +251,6 @@
 				</PrereqPromotionAND>
 			</PrereqPromotionANDs>
 			<PrereqPromotionORs>
-				<PrereqPromotionOR>
-					<PromotionType>PROMOTION_LURKER_ANSCARCA</PromotionType>
-					<iPrereqApplications>1</iPrereqApplications>
-				</PrereqPromotionOR>
 				<PrereqPromotionOR>
 					<PromotionType>PROMOTION_HIDDEN_ANSCARCA</PromotionType>
 					<iPrereqApplications>1</iPrereqApplications>
@@ -331,12 +330,10 @@
 			</UnitCombats>
 			<PromotionExcludes>
 				<Promotion>PROMOTION_HIDDEN_ANSCARCA</Promotion>
-				<Promotion>PROMOTION_LURKER_ANSCARCA</Promotion>
 				<Promotion>PROMOTION_STEALTH_ANSCARCA</Promotion>
 			</PromotionExcludes>
 			<PromotionOverwrites>
 				<Promotion>PROMOTION_HIDDEN_ANSCARCA</Promotion>
-				<Promotion>PROMOTION_LURKER_ANSCARCA</Promotion>
 				<Promotion>PROMOTION_STEALTH_ANSCARCA</Promotion>
 			</PromotionOverwrites>
 			<iPromotionDuration>5</iPromotionDuration>
@@ -2156,11 +2153,10 @@
 			<PromotionExcludes>
 				<Promotion>PROMOTION_HUNTER_ANSCARCA</Promotion>
 				<Promotion>PROMOTION_OBSERVER_ANSCARCA</Promotion>
-				<Promotion>PROMOTION_LURKER_ANSCARCA</Promotion>
-			</PromotionExcludes>
+			</PromotionExcludes><!--
 			<PromotionOverwrites>
 				<Promotion>PROMOTION_LURKER_ANSCARCA</Promotion>
-			</PromotionOverwrites>
+			</PromotionOverwrites>-->
 			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/DefenderAnscarca1.dds</Button>
 		</PromotionInfo>
 		

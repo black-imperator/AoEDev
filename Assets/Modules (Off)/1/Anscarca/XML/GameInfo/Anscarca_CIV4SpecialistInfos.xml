@@ -16,7 +16,7 @@
 			<bVisible>1</bVisible>
 			<GreatPeopleUnitClass>UNITCLASS_PROPHET</GreatPeopleUnitClass>
 			<iGreatPeopleRateChange>3</iGreatPeopleRateChange>
-			<iHealth>4</iHealth>
+			<iHealth>2</iHealth>
 			<Commerces>
 				<iCommerce>0</iCommerce>
 				<iCommerce>1</iCommerce>

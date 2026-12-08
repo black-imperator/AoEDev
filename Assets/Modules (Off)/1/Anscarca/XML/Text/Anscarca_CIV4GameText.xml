@@ -2768,5 +2768,21 @@ These units are the only Naval units for the Anscarca and serve as both troop ai
 		<Italian>Overlord Hivelink - Effect</Italian>
 		<Spanish>Overlord Hivelink - Effect</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AFFINITY_ANSCARCA</Tag>
+		<English>Weapon Resource Affinity</English>
+		<French>Weapon Resource Affinity</French>
+		<German>Weapon Resource Affinity</German>
+		<Italian>Weapon Resource Affinity</Italian>
+		<Spanish>Weapon Resource Affinity</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_AFFINITY_ANSCARCA_PEDIA</Tag>
+		<English>Iron and fiber are important health supplements for a growing mass</English>
+		<French>Iron and fiber are important health supplements for a growing mass</French>
+		<German>Iron and fiber are important health supplements for a growing mass</German>
+		<Italian>Iron and fiber are important health supplements for a growing mass</Italian>
+		<Spanish>Iron and fiber are important health supplements for a growing mass</Spanish>
+	</TEXT>
 	
 </Civ4GameText>
