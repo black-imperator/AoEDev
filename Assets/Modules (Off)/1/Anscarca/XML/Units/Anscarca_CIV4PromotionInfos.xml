@@ -143,7 +143,7 @@
 			<iExtraCombatStr>-2</iExtraCombatStr>
 			<iExtraCombatDefense>-2</iExtraCombatDefense>
 			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaImmortal4.dds</Button>
-			<bStackEffect>1</bStackEffect>
+			<bStackEffect>0</bStackEffect>
 			<PromotionDegradesTo>
 				<Promotion>PROMOTION_SPAWNING_ANSCARCA_2</Promotion>
 			</PromotionDegradesTo>
@@ -155,7 +155,7 @@
 			<iPromotionDuration>3</iPromotionDuration> <!-- Less duration than the initial so they fall off easier if you have multiple stacks -->
 			<iCombatPercent>-50</iCombatPercent>
 			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaImmortal3.dds</Button>
-			<bStackEffect>1</bStackEffect>
+			<bStackEffect>0</bStackEffect>
 			<PromotionDegradesTo>
 				<Promotion>PROMOTION_SPAWNING_ANSCARCA_3</Promotion>
 			</PromotionDegradesTo>
@@ -167,7 +167,7 @@
 			<iPromotionDuration>2</iPromotionDuration>
 			<iCombatPercent>-25</iCombatPercent>
 			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaImmortal2.dds</Button>
-			<bStackEffect>1</bStackEffect>
+			<bStackEffect>0</bStackEffect>
 		</PromotionInfo>
 		
 		<!--<PromotionInfo>		<!{1}** Lurker **{1}>

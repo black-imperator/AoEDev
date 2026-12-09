@@ -14119,6 +14119,7 @@
 			<PrereqTech>TECH_CRAFTING</PrereqTech>
 			<bCenterInCity>1</bCenterInCity>
 			<iCost>60</iCost>
+			<iAIWeight>-10</iAIWeight>
 			<iAIWeight>1</iAIWeight>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
@@ -14144,7 +14145,7 @@
 			<bRiver>1</bRiver>
 			<bBuildingOnlyHealthy>1</bBuildingOnlyHealthy>
 			<bCenterInCity>1</bCenterInCity>
-			<iAIWeight>10</iAIWeight>
+			<iAIWeight>-10</iAIWeight>
 			<iCost>180</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
