@@ -221,6 +221,10 @@
 					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
 			</UnitAIs>
 			<PrereqTech>TECH_ARCHERY</PrereqTech>
 			<iCost>90</iCost>
@@ -297,6 +301,10 @@
 				</UnitAI>
 				<UnitAI>
 					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -398,11 +406,11 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_ASSAULT_SEA</UnitAIType>
+					<UnitAIType>UNITAI_ESCORT_SEA</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_SETTLER_SEA</UnitAIType>
+					<UnitAIType>UNITAI_EXPLORE_SEA</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -667,7 +675,19 @@
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
+					<UnitAIType>UNITAI_MAGE</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_WARWIZARD</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_MANA_UPGRADE</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_TERRAFORMER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -827,7 +847,7 @@
 				<UnitClassUpgradeType>UNITCLASS_ARCHMAGETOAD</UnitClassUpgradeType>
 			</UnitClassUpgrades>
 			<UnitAIs>
-				           <UnitAI>
+				<UnitAI>
                     <UnitAIType>UNITAI_MAGE</UnitAIType>
                     <bUnitAI>1</bUnitAI>
                 </UnitAI>
@@ -843,7 +863,6 @@
                     <UnitAIType>UNITAI_TERRAFORMER</UnitAIType>
                     <bUnitAI>1</bUnitAI>
                 </UnitAI>
-
 			</UnitAIs>
 			<NotUnitAIs>
 				<UnitAI>
@@ -1002,7 +1021,7 @@
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<bPillage>1</bPillage>
 			<UnitAIs>
-				           <UnitAI>
+				<UnitAI>
                     <UnitAIType>UNITAI_MAGE</UnitAIType>
                     <bUnitAI>1</bUnitAI>
                 </UnitAI>
@@ -1018,7 +1037,6 @@
                     <UnitAIType>UNITAI_TERRAFORMER</UnitAIType>
                     <bUnitAI>1</bUnitAI>
                 </UnitAI>
-
 			</UnitAIs>
 			<NotUnitAIs>
 				<UnitAI>
@@ -1334,7 +1352,7 @@
 			<Class>UNITCLASS_SKAARAJ</Class>
 			<Type>UNIT_SKAA_RAJ</Type>
 			<Combat>UNITCOMBAT_RECON</Combat>
-			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_HERO</DefaultUnitAI>
 			<iExtraPerception>2</iExtraPerception>
 			<Description>TXT_KEY_UNIT_SKAA_RAJ</Description>
 			<Civilopedia>TXT_KEY_UNIT_SKAA_RAJ_PEDIA</Civilopedia>
@@ -1346,11 +1364,15 @@
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_EXPLORE_SEA</UnitAIType>
+					<UnitAIType>UNITAI_HERO</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
 					<UnitAIType>UNITAI_ATTACK</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -1541,19 +1563,6 @@
 					<PassableTech>TECH_FISHING</PassableTech>
 				</TerrainPassableTech>
 			</TerrainPassableTechs>
-		</UnitInfo>
-		<UnitInfo>        <!-- Malignant Flora Fort Commander -->
-			<Class>UNITCLASS_FORT_COMMANDER</Class>
-			<Type>UNIT_MALIGNANT_COMMANDER</Type>
-			<iCombat>2</iCombat>
-			<iAirCombat>5</iAirCombat>
-			<iAirCombatLimit>50</iAirCombatLimit>
-			<!--<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_LEASH_4</PromotionType>
-					<iNumApplied>1</iNumApplied>
-				</FreePromotion>
-			</FreePromotions>-->
 		</UnitInfo>
 		<UnitInfo>        <!-- Galley -->            
 			<Class>UNITCLASS_GALLEY</Class>
@@ -2135,9 +2144,9 @@
 					<bBuild>1</bBuild>
 				</Build>
 			</Builds>
-		     <AndDependencyTypes>
+		    <AndDependencyTypes>
 		        <DependencyType>MODULE_JOTNAR</DependencyType>
-		     </AndDependencyTypes>
+		    </AndDependencyTypes>
 		</UnitInfo>	
 		<UnitInfo>		<!-- Jotnar Citizens -->
 			<Class>UNITCLASS_WORKER</Class>
@@ -2237,9 +2246,9 @@
 					<bBuild>1</bBuild>
 				</Build>
 			</Builds>
-		     <AndDependencyTypes>
+		    <AndDependencyTypes>
 		        <DependencyType>MODULE_JOTNAR</DependencyType>
-		     </AndDependencyTypes>
+		    </AndDependencyTypes>
 		</UnitInfo>
 		<UnitInfo>		<!-- Jotnar Reavers -->
 			<Class>UNITCLASS_REAVER</Class>
@@ -2258,9 +2267,9 @@
 					<bBuild>1</bBuild>
 				</Build>
 			</Builds>
-		     <AndDependencyTypes>
+		    <AndDependencyTypes>
 		        <DependencyType>MODULE_JOTNAR</DependencyType>
-		     </AndDependencyTypes>
+		    </AndDependencyTypes>
 		</UnitInfo>
 		<UnitInfo>        <!-- Jotnar Fishing Longboat -->
 			<Class>UNITCLASS_WORKBOAT</Class>
@@ -2278,9 +2287,9 @@
 			<AllowPromotions>
 				<Promotion>PROMOTION_WORKBOAT_PREVENTION_HOTLINE</Promotion>
 			</AllowPromotions>
-		     <AndDependencyTypes>
+		    <AndDependencyTypes>
 		        <DependencyType>MODULE_JOTNAR</DependencyType>
-		     </AndDependencyTypes>
+		    </AndDependencyTypes>
 			<iCost>45</iCost>
 			<bFood>1</bFood>
 		</UnitInfo>
@@ -2456,7 +2465,7 @@
 			<Class>UNITCLASS_RANGER</Class>
 			<Type>UNIT_UNDINE</Type>
 			<Combat>UNITCOMBAT_RECON</Combat>
-			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<iExtraPerception>2</iExtraPerception>
 			<Description>TXT_KEY_UNIT_UNDINE</Description>
 			<Civilopedia>TXT_KEY_UNIT_UNDINE_PEDIA</Civilopedia>
@@ -2472,15 +2481,7 @@
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_ESCORT_SEA</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_EXPLORE_SEA</UnitAIType>
+					<UnitAIType>UNITAI_ATTACK</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
@@ -2561,10 +2562,6 @@
 					<UnitAIType>UNITAI_ATTACK</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_PILLAGE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
 			</UnitAIs>
 			<DamageTypeCombats>
 				<DamageTypeCombat>
@@ -2619,10 +2616,18 @@
 					<UnitAIType>UNITAI_ATTACK</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_MANA_UPGRADE</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
 			</UnitAIs>
 			<NotUnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_MAGE</UnitAIType>
+					<UnitAIType>UNITAI_WORKER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</NotUnitAIs>
@@ -2773,7 +2778,7 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
+					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
@@ -2781,7 +2786,7 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_CITY_DEFENSE</UnitAIType>
+					<UnitAIType>UNITAI_WARWIZARD</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
@@ -2876,10 +2881,6 @@
 			<bPillage>1</bPillage>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_PILLAGE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
 					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
@@ -2968,11 +2969,7 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_WORKER_SEA</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_WORKER</UnitAIType>
+					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -3036,7 +3033,7 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_PILLAGE</UnitAIType>
+					<UnitAIType>UNITAI_ATTACK_SEA</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
@@ -3084,24 +3081,6 @@
 			</DamageTypeCombats>
 			<iAlignmentModifier>-2</iAlignmentModifier>	
 			<iWorkRate>150</iWorkRate>
-			<UnitAIs>
-				<UnitAI>
-					<UnitAIType>UNITAI_ATTACK</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_ATTACK_SEA</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_WORKER_SEA</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_WORKER</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-			</UnitAIs>
 		</UnitInfo>
 		<UnitInfo>        <!-- Artisan -->
 			<Class>UNITCLASS_FABRICAFORMA_ARTISAN</Class>

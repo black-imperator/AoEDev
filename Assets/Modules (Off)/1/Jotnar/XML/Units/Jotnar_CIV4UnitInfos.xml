@@ -6,22 +6,34 @@
 			<Class>UNITCLASS_EGRASS</Class>
 			<Type>UNIT_EGRASS</Type>
 			<Combat>UNITCOMBAT_DISCIPLE</Combat>
-			<DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_HERO</DefaultUnitAI>
 			<Description>TXT_KEY_UNIT_JOT_EGRASS</Description>
 			<Civilopedia>TXT_KEY_UNIT_JOT_EGRASS_PEDIA</Civilopedia>
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<bMilitaryHappiness>1</bMilitaryHappiness>
 			<bPillage>1</bPillage>
 			<UnitClassUpgrades>
-					<UnitClassUpgradeType>UNITCLASS_IMMORTAL</UnitClassUpgradeType>
+				<UnitClassUpgradeType>UNITCLASS_IMMORTAL</UnitClassUpgradeType>
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_PILLAGE</UnitAIType>
+					<UnitAIType>UNITAI_ATTACK</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_CITY_DEFENSE</UnitAIType>
+					<UnitAIType>UNITAI_ATTACK_SEA</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_COLLATERAL</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -261,7 +273,7 @@
 			<Class>UNITCLASS_LONGBOWMAN</Class>
 			<Type>UNIT_DEADEYE</Type>
 			<Combat>UNITCOMBAT_ARCHER</Combat>
-			<DefaultUnitAI>UNITAI_RESERVE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_CITY_DEFENSE</DefaultUnitAI>
 			<iExtraPerception>3</iExtraPerception>
 			<Description>TXT_KEY_UNIT_DEADEYE</Description>
 			<Civilopedia>TXT_KEY_UNIT_MARKSMAN_PEDIA</Civilopedia>
@@ -272,15 +284,15 @@
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<bPillage>1</bPillage>
 			<UnitClassUpgrades>
-					<UnitClassUpgradeType>UNITCLASS_MARKSMAN</UnitClassUpgradeType>
+				<UnitClassUpgradeType>UNITCLASS_MARKSMAN</UnitClassUpgradeType>
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_ATTACK</UnitAIType>
+					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
@@ -349,11 +361,19 @@
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<bPillage>1</bPillage>
 			<UnitClassUpgrades>
-					<UnitClassUpgradeType>UNITCLASS_CHAMPION</UnitClassUpgradeType>
+				<UnitClassUpgradeType>UNITCLASS_CHAMPION</UnitClassUpgradeType>
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_PILLAGE</UnitAIType>
+					<UnitAIType>UNITAI_ATTACK</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_COLLATERAL</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -412,7 +432,7 @@
 			<Class>UNITCLASS_GOTHI</Class>
 			<Type>UNIT_GOTHI</Type>
 			<Combat>UNITCOMBAT_DISCIPLE</Combat>
-			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_MISSIONARY</DefaultUnitAI>
 			<iExtraPerception>2</iExtraPerception>
 			<Description>TXT_KEY_UNIT_GOTHI</Description>
 			<Civilopedia>TXT_KEY_UNIT_JOT_CYKLOP_PEDIA</Civilopedia>
@@ -422,11 +442,15 @@
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<bPillage>1</bPillage>
 			<UnitClassUpgrades>
-					<UnitClassUpgradeType>UNITCLASS_JOT_MOUTH_OF_THE_DIVINE</UnitClassUpgradeType>
+				<UnitClassUpgradeType>UNITCLASS_JOT_MOUTH_OF_THE_DIVINE</UnitClassUpgradeType>
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_ATTACK</UnitAIType>
+					<UnitAIType>UNITAI_MISSIONARY</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
@@ -498,7 +522,7 @@
 			<Class>UNITCLASS_FORT_COMMANDER</Class>
 			<Type>UNIT_JOT_FORT_COMMANDER</Type>
 			<Combat>UNITCOMBAT_ARCHER</Combat>
-			<DefaultUnitAI>UNITAI_COLLATERAL</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_FORT_COMMANDER</DefaultUnitAI>
 			<Description>TXT_KEY_UNIT_JOT_FORT_COMMANDER</Description>
 			<Civilopedia>TXT_KEY_UNIT_FORT_COMMANDER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_FORT_COMMANDER_STRATEGY</Strategy>
@@ -583,7 +607,7 @@
 			<Class>UNITCLASS_ARCHER</Class>
 			<Type>UNIT_HURLER</Type>
 			<Combat>UNITCOMBAT_ARCHER</Combat>
-			<DefaultUnitAI>UNITAI_RESERVE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_CITY_DEFENSE</DefaultUnitAI>
 			<iExtraPerception>3</iExtraPerception>
 			<Description>TXT_KEY_UNIT_HURLER</Description>
 			<Civilopedia>TXT_KEY_UNIT_MARKSMAN_PEDIA</Civilopedia>
@@ -594,15 +618,15 @@
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<bPillage>1</bPillage>
 			<UnitClassUpgrades>
-					<UnitClassUpgradeType>UNITCLASS_LONGBOWMAN</UnitClassUpgradeType>
+				<UnitClassUpgradeType>UNITCLASS_LONGBOWMAN</UnitClassUpgradeType>
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_ATTACK</UnitAIType>
+					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
@@ -678,6 +702,14 @@
 					<UnitAIType>UNITAI_CITY_DEFENSE</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
 			</UnitAIs>
 			<PrereqTech>TECH_CRAFTING</PrereqTech>
 			<iCost>120</iCost>
@@ -744,10 +776,6 @@
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_PILLAGE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
 					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
@@ -756,11 +784,7 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_COUNTER</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
+					<UnitAIType>UNITAI_ATTACK</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -833,6 +857,14 @@
 			<UnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_ATTACK</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_COLLATERAL</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -1015,7 +1047,7 @@
 			<Class>UNITCLASS_FREEBOOTER</Class>
 			<Type>UNIT_FREEBOOTER</Type>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
-			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_ASSAULT_SEA</DefaultUnitAI>
 			<Description>TXT_KEY_UNIT_FREEBOOTER</Description>
 			<Civilopedia>TXT_KEY_UNIT_SHOREPARTY</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_SHOREPARTY_STRATEGY</Strategy>
@@ -1026,10 +1058,6 @@
 			<bPillage>1</bPillage>
 			<bNoDefensiveBonus>1</bNoDefensiveBonus>
 			<UnitAIs>
-				<UnitAI>
-					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
 				<UnitAI>
 					<UnitAIType>UNITAI_ATTACK</UnitAIType>
 					<bUnitAI>1</bUnitAI>
@@ -1056,10 +1084,6 @@
 				</UnitAI>
 				<UnitAI>
 					<UnitAIType>UNITAI_EXPLORE_SEA</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_MISSIONARY_SEA</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -1132,7 +1156,7 @@
 			<Class>UNITCLASS_REAVER</Class>
 			<Type>UNIT_REAVER</Type>
 			<Combat>UNITCOMBAT_MOUNTED</Combat>
-			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_ASSAULT_SEA</DefaultUnitAI>
 			<Description>TXT_KEY_UNIT_REAVER</Description>
 			<Civilopedia>TXT_KEY_UNIT_SHOREPARTY</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_SHOREPARTY_STRATEGY</Strategy>
@@ -1146,10 +1170,6 @@
 					<UnitClassUpgradeType>UNITCLASS_FREEBOOTER</UnitClassUpgradeType>
 			</UnitClassUpgrades>
 			<UnitAIs>
-				<UnitAI>
-					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
 				<UnitAI>
 					<UnitAIType>UNITAI_ATTACK</UnitAIType>
 					<bUnitAI>1</bUnitAI>
@@ -1179,7 +1199,11 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_MISSIONARY_SEA</UnitAIType>
+					<UnitAIType>UNITAI_WORKER_SEA</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_WORKER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -1500,7 +1524,7 @@
 			<Class>UNITCLASS_JOT_MOUTH_OF_THE_DIVINE</Class>
 			<Type>UNIT_JOT_MOUTH_OF_THE_DIVINE</Type>
 			<Combat>UNITCOMBAT_DISCIPLE</Combat>
-			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI>
 			<iExtraPerception>3</iExtraPerception>
 			<Description>TXT_KEY_UNIT_JOT_MOUTH_OF_THE_DIVINE</Description>
 			<Civilopedia>TXT_KEY_UNIT_JOT_MOUTH_OF_THE_DIVINE_PEDIA</Civilopedia>
@@ -1511,15 +1535,15 @@
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<bPillage>1</bPillage>
 			<UnitClassUpgrades>
-					<UnitClassUpgradeType>UNITCLASS_VOICE_OF_THE_DIVINE</UnitClassUpgradeType>
+				<UnitClassUpgradeType>UNITCLASS_VOICE_OF_THE_DIVINE</UnitClassUpgradeType>
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_ATTACK</UnitAIType>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
+					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
@@ -1611,7 +1635,7 @@
 			<Type>UNIT_JOT_SPEAKER</Type>
 			<iMagicalPower>150</iMagicalPower>
 			<Combat>UNITCOMBAT_ADEPT</Combat>
-			<DefaultUnitAI>UNITAI_RESERVE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_MAGE</DefaultUnitAI>
 			<Description>TXT_KEY_UNIT_JOT_SPEAKER</Description>
 			<Civilopedia>TXT_KEY_UNIT_JOT_SPEAKER_PEDIA</Civilopedia>
 			<Advisor>ADVISOR_MILITARY</Advisor>
@@ -1620,11 +1644,23 @@
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<bPillage>1</bPillage>
 			<UnitClassUpgrades>
-			<UnitClassUpgradeType>UNITCLASS_ARCHMAGE</UnitClassUpgradeType>
+				<UnitClassUpgradeType>UNITCLASS_ARCHMAGE</UnitClassUpgradeType>
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
+					<UnitAIType>UNITAI_MAGE</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_WARWIZARD</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_MANA_UPGRADE</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_TERRAFORMER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -1790,7 +1826,7 @@
 			<iMagicalPower>50</iMagicalPower>
 			<PrereqBuildingClass>BUILDINGCLASS_MAGE_GUILD</PrereqBuildingClass>
 			<Combat>UNITCOMBAT_ADEPT</Combat>
-			<DefaultUnitAI>UNITAI_RESERVE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_MAGE</DefaultUnitAI>
 			<Description>TXT_KEY_UNIT_JOT_ADEPT</Description>
 			<Civilopedia>TXT_KEY_UNIT_JOT_SPEAKER_PEDIA</Civilopedia>
 			<Advisor>ADVISOR_MILITARY</Advisor>
@@ -1803,7 +1839,19 @@
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
+					<UnitAIType>UNITAI_MAGE</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_WARWIZARD</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_MANA_UPGRADE</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_TERRAFORMER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -2082,7 +2130,7 @@
 			<Class>UNITCLASS_BEASTMASTER</Class>
 			<Type>UNIT_JOT_BEASTMASTER</Type>
 			<Combat>UNITCOMBAT_RECON</Combat>
-			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<iExtraPerception>2</iExtraPerception>
 			<Description>TXT_KEY_UNIT_JOT_BEASTMASTER</Description>
 			<Civilopedia>TXT_KEY_UNIT_JOT_BEASTMASTER_PEDIA</Civilopedia>
@@ -2094,8 +2142,12 @@
 			<bPillage>1</bPillage>
 			<UnitAIs>
 				<UnitAI>
-				<UnitAIType>UNITAI_ATTACK</UnitAIType>
-				<bUnitAI>1</bUnitAI>
+					<UnitAIType>UNITAI_ATTACK</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
 			<PrereqBuildingClass>BUILDINGCLASS_GROVE</PrereqBuildingClass>
@@ -2172,7 +2224,7 @@
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<bPillage>1</bPillage>
 			<UnitClassUpgrades>
-					<UnitClassUpgradeType>UNITCLASS_RANGER</UnitClassUpgradeType>
+				<UnitClassUpgradeType>UNITCLASS_RANGER</UnitClassUpgradeType>
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>
@@ -2243,7 +2295,7 @@
 			<Class>UNITCLASS_RANGER</Class>
 			<Type>UNIT_TROLL_RANGER</Type>
 			<Combat>UNITCOMBAT_RECON</Combat>
-			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<iExtraPerception>2</iExtraPerception>
 			<Description>TXT_KEY_UNIT_TROLL_RANGER</Description>
 			<Civilopedia>TXT_KEY_UNIT_TROLL_HUNTER_PEDIA</Civilopedia>
@@ -2254,15 +2306,15 @@
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<bPillage>1</bPillage>
 			<UnitClassUpgrades>
-					<UnitClassUpgradeType>UNITCLASS_BEASTMASTER</UnitClassUpgradeType>
+				<UnitClassUpgradeType>UNITCLASS_BEASTMASTER</UnitClassUpgradeType>
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
+					<UnitAIType>UNITAI_ATTACK</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_ATTACK</UnitAIType>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -2325,7 +2377,7 @@
 			<Class>UNITCLASS_MARKSMAN</Class>
 			<Type>UNIT_TRYGGVI</Type>
 			<Combat>UNITCOMBAT_ARCHER</Combat>
-			<DefaultUnitAI>UNITAI_RESERVE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI>
 			<iExtraPerception>3</iExtraPerception>
 			<Description>TXT_KEY_UNIT_TRYGGVI</Description>
 			<Civilopedia>TXT_KEY_UNIT_MARKSMAN_PEDIA</Civilopedia>
@@ -2337,11 +2389,11 @@
 			<bPillage>1</bPillage>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_ATTACK</UnitAIType>
+					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
@@ -2405,7 +2457,7 @@
 			<Type>UNIT_JOT_HIGH_SPEAKER</Type>
 			<iMagicalPower>300</iMagicalPower>
 			<Combat>UNITCOMBAT_ADEPT</Combat>
-			<DefaultUnitAI>UNITAI_RESERVE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_MAGE</DefaultUnitAI>
 			<Description>TXT_KEY_UNIT_JOT_HIGH_SPEAKER</Description>
 			<Civilopedia>TXT_KEY_UNIT_JOT_HIGH_SPEAKER_PEDIA</Civilopedia>
 			<Advisor>ADVISOR_MILITARY</Advisor>
@@ -2415,8 +2467,20 @@
 			<bPillage>1</bPillage>
 			<UnitAIs>
 				<UnitAI>
-				<UnitAIType>UNITAI_RESERVE</UnitAIType>
-				<bUnitAI>1</bUnitAI>
+					<UnitAIType>UNITAI_MAGE</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_WARWIZARD</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_MANA_UPGRADE</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_TERRAFORMER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
 			<Builds>
@@ -2666,7 +2730,7 @@
 			<Class>UNITCLASS_VOICE_OF_THE_DIVINE</Class>
 			<Type>UNIT_VOICE_OF_THE_DIVINE</Type>
 			<Combat>UNITCOMBAT_DISCIPLE</Combat>
-			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI>
 			<iExtraPerception>3</iExtraPerception>
 			<Description>TXT_KEY_UNIT_VOICE</Description>
 			<Civilopedia>TXT_KEY_UNIT_JOT_MOUTH_OF_THE_DIVINE_PEDIA</Civilopedia>
@@ -2678,7 +2742,7 @@
 			<bPillage>1</bPillage>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_ATTACK</UnitAIType>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
@@ -2686,7 +2750,7 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_CITY_DEFENSE</UnitAIType>
+					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -3020,7 +3084,15 @@
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<UnitAIs>
 				<UnitAI>
+					<UnitAIType>UNITAI_TERRAFORMER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
 					<UnitAIType>UNITAI_RESERVE</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 		    </UnitAIs>

@@ -3152,7 +3152,7 @@
 			<Description>TXT_KEY_UNIT_HIGH_PRIESTESS_OF_BHALL</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<bUnique>1</bUnique>
 			<DefaultUnit>UNIT_HIGH_PRIESTESS_OF_BHALL</DefaultUnit>

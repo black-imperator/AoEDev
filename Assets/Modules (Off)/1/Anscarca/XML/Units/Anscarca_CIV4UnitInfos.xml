@@ -211,7 +211,7 @@
 			<iAdvancedStartCostIncrease>50</iAdvancedStartCostIncrease>
 			<iMoves>2</iMoves>
 			<iAsset>0</iAsset>
-            <iAIWeight>20</iAIWeight>
+            <iAIWeight>25</iAIWeight>
 			<TerrainImpassables>
 				<TerrainImpassable>
 					<TerrainType>TERRAIN_OCEAN_DEEP</TerrainType>
@@ -219,6 +219,10 @@
 				</TerrainImpassable>
 				<TerrainImpassable>
 					<TerrainType>TERRAIN_OCEAN</TerrainType>
+					<bTerrainImpassable>1</bTerrainImpassable>
+				</TerrainImpassable>
+				<TerrainImpassable>
+					<TerrainType>TERRAIN_COAST</TerrainType>
 					<bTerrainImpassable>1</bTerrainImpassable>
 				</TerrainImpassable>
 			</TerrainImpassables>
@@ -230,6 +234,10 @@
 				<TerrainPassableTech>
 					<TerrainType>TERRAIN_OCEAN</TerrainType>
 					<PassableTech>TECH_ASTRONOMY</PassableTech>
+				</TerrainPassableTech>
+				<TerrainPassableTech>
+					<TerrainType>TERRAIN_COAST</TerrainType>
+					<PassableTech>TECH_FISHING</PassableTech>
 				</TerrainPassableTech>
 			</TerrainPassableTechs>
 			<UnitMeshGroups>
@@ -255,7 +263,6 @@
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 			</FreePromotions>
-			
 			<iTier>1</iTier>
 		</UnitInfo>
 		<UnitInfo>		<!-- Whisper, Anscarca Hero -->
@@ -270,6 +277,10 @@
 			<UnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_ATTACK</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -341,7 +352,7 @@
 			<Class>UNITCLASS_SCOUT</Class>
 			<Type>UNIT_FEVER</Type>
 			<Combat>UNITCOMBAT_ROGUE</Combat>
-			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<Description>TXT_KEY_UNIT_FEVER</Description>
 			<Civilopedia>TXT_KEY_UNIT_PLAGUE_ANSCARCA_PEDIA</Civilopedia>
@@ -350,11 +361,11 @@
 			<PrereqTech>TECH_HUNTING</PrereqTech>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
+					<UnitAIType>UNITAI_ATTACK</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_ATTACK</UnitAIType>
+					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -434,8 +445,8 @@
 			<DenyPromotions>
 				<Promotion>PROMOTION_DISEASE_ANSCARCA_5</Promotion>
 			</DenyPromotions>
-			<iTier>1</iTier>
-			<iAIWeight>5</iAIWeight>
+			<iTier>3</iTier>
+			<iAIWeight>0</iAIWeight>
 		</UnitInfo>
 		<UnitInfo>        <!-- Plague -->
 			<Class>UNITCLASS_PLAGUE_ANSCARCA</Class>
@@ -454,11 +465,7 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_COUNTER</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
+					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -534,7 +541,7 @@
 				</FreePromotion>
 			</FreePromotions>
 			<bNeverObsolete>1</bNeverObsolete>
-			<iTier>3</iTier>
+			<iTier>4</iTier>
 			<BonusAffinities>
 				<BonusAffinity>
 					<BonusType>BONUS_MANA_LIFE</BonusType>
@@ -546,7 +553,7 @@
 			<Class>UNITCLASS_MONSTROSITY_ANSCARCA</Class>
 			<Type>UNIT_MONSTROSITY_ANSCARCA</Type>
 			<Combat>UNITCOMBAT_BEAST</Combat>
-			<DefaultUnitAI>UNITAI_ATTACK_CITY</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<Description>TXT_KEY_UNIT_MONSTROSITY_ANSCARCA</Description>
 			<Civilopedia>TXT_KEY_UNIT_MONSTROSITY_ANSCARCA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_MONSTROSITY_ANSCARCA_STRATEGY</Strategy>
@@ -566,10 +573,6 @@
 				</UnitAI>
 				<UnitAI>
 					<UnitAIType>UNITAI_COLLATERAL</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -643,7 +646,7 @@
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 			</FreePromotions>
-			<iTier>2</iTier>
+			<iTier>4</iTier>
 			<DenyPromotions>
 				<Promotion>PROMOTION_TAME</Promotion>
 			</DenyPromotions>
@@ -652,7 +655,7 @@
 			<Class>UNITCLASS_WARRIOR</Class>
 			<Type>UNIT_SWARMLINGS</Type>
 			<Combat>UNITCOMBAT_MELEE</Combat>
-			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_RESERVE</DefaultUnitAI>
 			<Description>TXT_KEY_UNIT_SWARMLINGS</Description>
 			<Civilopedia>TXT_KEY_UNIT_SWARMLINGS_PEDIA</Civilopedia>
 			<Advisor>ADVISOR_MILITARY</Advisor>
@@ -660,7 +663,7 @@
 			<iCollateralDamageLimit>0</iCollateralDamageLimit>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_CITY_DEFENSE</UnitAIType>
+					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
@@ -669,10 +672,6 @@
 				</UnitAI>
 				<UnitAI>
 					<UnitAIType>UNITAI_ATTACK</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_PILLAGE</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -738,13 +737,13 @@
 			<AllowPromotions>
 				<PromotionType>PROMOTION_MOBILITY2</PromotionType>
 			</AllowPromotions>
-			<iTier>1</iTier>
+			<iTier>3</iTier>
 		</UnitInfo>
 		<UnitInfo>        <!-- Lurker -->
 			<Class>UNITCLASS_LURKER</Class>
 			<Type>UNIT_LURKER</Type>
 			<Combat>UNITCOMBAT_MELEE</Combat>
-			<DefaultUnitAI>UNITAI_CITY_DEFENSE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_RESERVE</DefaultUnitAI>
 			<Description>TXT_KEY_UNIT_LURKER</Description>
 			<Civilopedia>TXT_KEY_UNIT_LURKER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_LURKER_STRATEGY</Strategy>
@@ -756,10 +755,6 @@
 			<PrereqTech>TECH_ANIMAL_HUSBANDRY</PrereqTech>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_CITY_DEFENSE</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
 					<UnitAIType>UNITAI_ATTACK</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
@@ -768,7 +763,7 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_PILLAGE</UnitAIType>
+					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -839,15 +834,11 @@
 		<UnitInfo>        <!-- Imprimature City -->
 			<Class>UNITCLASS_OVERSEER_ANSCARCA</Class>
 			<Type>UNIT_OVERSEER_ANSCARCA_CORE</Type>
-			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_FORT_COMMANDER</DefaultUnitAI>
 			<Description>TXT_KEY_UNIT_OVERSEER_ANSCARCA_CORE</Description>
 			<Civilopedia>TXT_KEY_UNIT_OVERSEER_ANSCARCA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_OVERSEER_ANSCARCA_STRATEGY</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
-				<UnitAI>
-					<UnitAIType>UNITAI_ATTACK</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
 			<iExtraPerception>2</iExtraPerception>
 			<bNukeImmune>1</bNukeImmune>
 			<iCost>-1</iCost>
@@ -912,7 +903,7 @@
 		<UnitInfo>        <!-- Imprimature Fort -->
 			<Class>UNITCLASS_FORT_COMMANDER</Class>
 			<Type>UNIT_OVERSEER_ANSCARCA</Type>
-			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_FORT_COMMANDER</DefaultUnitAI>
 			<Description>TXT_KEY_UNIT_OVERSEER_ANSCARCA</Description>
 			<Civilopedia>TXT_KEY_UNIT_OVERSEER_ANSCARCA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_OVERSEER_ANSCARCA_STRATEGY</Strategy>
@@ -988,7 +979,7 @@
 			<Class>UNITCLASS_DOOM_HERALD_ANSCARCA</Class>
 			<Type>UNIT_DOOM_HERALD_ANSCARCA</Type>
 			<Combat>UNITCOMBAT_ADEPT</Combat>
-			<DefaultUnitAI>UNITAI_MAGE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_COUNTER</DefaultUnitAI>
 			<Description>TXT_KEY_UNIT_DOOM_HERALD_ANSCARCA</Description>
 			<Civilopedia>TXT_KEY_UNIT_DOOM_HERALD_ANSCARCA_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_DOOM_HERALD_ANSCARCA_STRATEGY</Strategy>
@@ -1413,6 +1404,10 @@
 				</UnitAI>
 				<UnitAI>
 					<UnitAIType>UNITAI_COUNTER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_RESERVE</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>

@@ -25,11 +25,15 @@
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_ATTACK</UnitAIType>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_PILLAGE</UnitAIType>
+					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_CITY_DEFENSE</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -69,7 +73,7 @@
 			<Class>UNITCLASS_ARCHER</Class>
 			<Type>UNIT_ARCHER_LJOS</Type>
 			<Combat>UNITCOMBAT_ARCHER</Combat>
-			<DefaultUnitAI>UNITAI_CITY_COUNTER</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_CITY_DEFENSE</DefaultUnitAI>
 			<Description>TXT_KEY_UNIT_GUARDIAN_LJOS</Description>
 			<Civilopedia>TXT_KEY_UNIT_ARCHER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_ARCHER_STRATEGY</Strategy>
@@ -85,7 +89,11 @@
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_CITY_DEFENSE</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
@@ -136,7 +144,7 @@
 			<Class>UNITCLASS_LONGBOWMAN</Class>
 			<Type>UNIT_LONGBOWMAN_LJOS</Type>
 			<Combat>UNITCOMBAT_ARCHER</Combat>
-			<DefaultUnitAI>UNITAI_CITY_COUNTER</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_CITY_DEFENSE</DefaultUnitAI>
 			<Description>TXT_KEY_UNIT_WARDEN_LJOS</Description>
 			<Civilopedia>TXT_KEY_UNIT_LONGBOWMAN_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_LONGBOWMAN_STRATEGY</Strategy>
@@ -151,11 +159,15 @@
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
 					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_CITY_DEFENSE</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -190,8 +202,8 @@
 			<iWeaponTierMax>3</iWeaponTierMax>
 			<PrereqBuildingClass>BUILDINGCLASS_FLETCHER</PrereqBuildingClass>
 		</UnitInfo>
-		<UnitInfo>        <!-- Flurry -->                        <!--LJOSALFAR-->
-			<Class>UNITCLASS_ARQUEBUS</Class> <!-- Replacing Arquebus to get around unit limit -->
+		<UnitInfo>        <!-- Flurry -->         
+			<Class>UNITCLASS_ARQUEBUS</Class> <!-- Replacing Arquebus to get around unit limit --> <!-- Wait...what? -->
 			<Type>UNIT_FLURRY</Type>
 			<Combat>UNITCOMBAT_ARCHER</Combat>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
@@ -213,7 +225,11 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
+					<UnitAIType>UNITAI_CITY_ATTACK</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -256,7 +272,7 @@
 			<Class>UNITCLASS_MARKSMAN</Class>
 			<Type>UNIT_DUSKBOW_LJOS</Type>
 			<Combat>UNITCOMBAT_ARCHER</Combat>
-			<DefaultUnitAI>UNITAI_RESERVE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<iExtraPerception>3</iExtraPerception>
 			<iInvisibleLevel>2</iInvisibleLevel>
 			<Description>TXT_KEY_UNIT_DUSKBOW_LJOS</Description>
@@ -269,7 +285,19 @@
 			<bPillage>1</bPillage>
 			<UnitAIs>
 				<UnitAI>
+					<UnitAIType>UNITAI_ATTACK</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
 					<UnitAIType>UNITAI_RESERVE</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -317,11 +345,7 @@
 			<iMinLevel>6</iMinLevel>
 			<iWeaponTierMax>3</iWeaponTierMax>
 			<iTier>4</iTier>
-		</UnitInfo>
-
-		
-	
-	
+		</UnitInfo>	
 		<UnitInfo>        <!-- Hunter -->
 			<Class>UNITCLASS_HUNTER</Class>
 			<Type>UNIT_HUNTER_LJOS</Type>
@@ -401,7 +425,7 @@
 			<Class>UNITCLASS_RANGER</Class>
 			<Type>UNIT_RANGER_LJOS</Type>
 			<Combat>UNITCOMBAT_RECON</Combat>
-			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<iExtraPerception>2</iExtraPerception>
 			<Description>TXT_KEY_UNIT_RANGER</Description>
 			<Civilopedia>TXT_KEY_UNIT_RANGER_PEDIA</Civilopedia>
@@ -482,7 +506,7 @@
 			<Class>UNITCLASS_BEASTMASTER</Class>
 			<Type>UNIT_BEASTMASTER_LJOS</Type>
 			<Combat>UNITCOMBAT_RECON</Combat>
-			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<iExtraPerception>2</iExtraPerception>
 			<Description>TXT_KEY_UNIT_BEASTMASTER</Description>
 			<Civilopedia>TXT_KEY_UNIT_BEASTMASTER_PEDIA</Civilopedia>
@@ -495,6 +519,10 @@
 			<UnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_ATTACK</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -590,6 +618,10 @@
 					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
 			</UnitAIs>
 			<PrereqTech>TECH_STIRRUPS</PrereqTech>
 			<TechTypes>
@@ -675,6 +707,10 @@
 					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
 			</UnitAIs>
 			<PrereqBuilding>BUILDING_HIPPODROME</PrereqBuilding>
 			<PrereqTech>TECH_WARHORSES</PrereqTech>
@@ -733,13 +769,6 @@
 			<iWeaponTierMax>2</iWeaponTierMax>
 			<iPowerMult>4</iPowerMult>
 		</UnitInfo>
-
-
-
-
-		
-		
-		
 		<UnitInfo>        <!-- Gilden Silveric -->
 			<Class>UNITCLASS_GILDEN</Class>
 			<Type>UNIT_GILDEN</Type>
@@ -762,7 +791,7 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
@@ -815,6 +844,5 @@
 			<Quote>TXT_KEY_UNIT_GILDEN_STRATEGY</Quote>
 			<iWeaponTierMax>3</iWeaponTierMax>
 		</UnitInfo>
-
 	</UnitInfos>
 </Civ4UnitInfos>

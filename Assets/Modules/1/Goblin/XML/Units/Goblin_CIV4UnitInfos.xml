@@ -5,14 +5,14 @@
 <!-- -->
 <!-- Unit Infos -->
 <Civ4UnitInfos xmlns="x-schema:Goblin_CIV4UnitSchema.xml">
-<UnitInfos>
-	<UnitInfo>
+	<UnitInfos>
+		<UnitInfo>
 		<Type>UNIT_GOBLIN_NEITH_CLAN</Type>
 		<UnitClassUpgrades>
-				<UnitClassUpgradeType>UNITCLASS_ADEPT</UnitClassUpgradeType>
-			</UnitClassUpgrades>			
-	</UnitInfo>
-	<UnitInfo>        <!-- Mage -->
+			<UnitClassUpgradeType>UNITCLASS_ADEPT</UnitClassUpgradeType>
+		</UnitClassUpgrades>			
+		</UnitInfo>
+		<UnitInfo>        <!-- Mage -->
 			<Class>UNITCLASS_MAGE</Class>
 			<Type>UNIT_MAGE_NEITH_CLAN</Type>
 			<iMagicalPower>150</iMagicalPower>
@@ -29,10 +29,10 @@
 				<UnitClassUpgradeType>UNITCLASS_ARCHMAGE</UnitClassUpgradeType>
 			</UnitClassUpgrades>
 			<UnitAIs>
-				           <UnitAI>
-                    <UnitAIType>UNITAI_MAGE</UnitAIType>
-                    <bUnitAI>1</bUnitAI>
-                </UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_MAGE</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+					</UnitAI>
                 <UnitAI>
                     <UnitAIType>UNITAI_WARWIZARD</UnitAIType>
                     <bUnitAI>1</bUnitAI>
@@ -45,7 +45,6 @@
                     <UnitAIType>UNITAI_TERRAFORMER</UnitAIType>
                     <bUnitAI>1</bUnitAI>
                 </UnitAI>
-
 			</UnitAIs>
 			<NotUnitAIs>
 				<UnitAI>
@@ -190,7 +189,7 @@
 			<iMinLevel>4</iMinLevel>
 			<iTier>3</iTier>
 		</UnitInfo>
-	<UnitInfo>        <!-- Archmage -->
+		<UnitInfo>        <!-- Archmage -->
 			<Class>UNITCLASS_ARCHMAGE</Class>
 			<Type>UNIT_ARCHMAGE_NEITH_CLAN</Type>
 			<Combat>UNITCOMBAT_ADEPT</Combat>
@@ -204,7 +203,7 @@
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<bPillage>1</bPillage>
 			<UnitAIs>
-				           <UnitAI>
+				<UnitAI>
                     <UnitAIType>UNITAI_MAGE</UnitAIType>
                     <bUnitAI>1</bUnitAI>
                 </UnitAI>
@@ -220,7 +219,6 @@
                     <UnitAIType>UNITAI_TERRAFORMER</UnitAIType>
                     <bUnitAI>1</bUnitAI>
                 </UnitAI>
-
 			</UnitAIs>
 			<NotUnitAIs>
 				<UnitAI>
@@ -369,15 +367,14 @@
 			<iMinLevel>6</iMinLevel>
 			<iTier>4</iTier>
 		</UnitInfo>
-	<UnitInfo>			<!--muris goblin-->
-		<Type>UNIT_GOBLIN_MURIS_CLAN</Type>
-		<UnitClassUpgrades>
+		<UnitInfo>			<!--muris goblin-->
+			<Type>UNIT_GOBLIN_MURIS_CLAN</Type>
+			<UnitClassUpgrades>
 				<UnitClassUpgradeType>UNITCLASS_HUNTER</UnitClassUpgradeType>
 				<UnitClassUpgradeType>UNITCLASS_THIEF</UnitClassUpgradeType>
 			</UnitClassUpgrades>
-	</UnitInfo>
-	
-	<UnitInfo>        <!-- Hunter -->
+		</UnitInfo>
+		<UnitInfo>        <!-- Hunter -->
 			<Class>UNITCLASS_HUNTER</Class>
 			<Type>UNIT_HUNTER_MURIS_CLAN</Type>
 			<Combat>UNITCOMBAT_RECON</Combat>
@@ -434,7 +431,7 @@
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 			</FreePromotions>
-		<UnitMeshGroups>
+			<UnitMeshGroups>
 				<iGroupSize>2</iGroupSize>
 				<iMeleeWaveSize>2</iMeleeWaveSize>
 				<iRangedWaveSize>0</iRangedWaveSize>
@@ -450,7 +447,7 @@
 			<iTier>2</iTier>
 			<PrereqBuildingClass>BUILDINGCLASS_HUNTING_LODGE</PrereqBuildingClass>
 		</UnitInfo>
-	<UnitInfo>        <!-- Thief -->			<!--ROGUE UNITS-->
+		<UnitInfo>        <!-- Thief -->			<!--ROGUE UNITS-->
 			<Class>UNITCLASS_THIEF</Class>
 			<Type>UNIT_THIEF_MURIS_CLAN</Type>
 			<Combat>UNITCOMBAT_ROGUE</Combat>
@@ -473,10 +470,6 @@
 				</UnitAI>
 				<UnitAI>
 					<UnitAIType>UNITAI_ATTACK</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_PILLAGE</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -509,11 +502,11 @@
 				</FreePromotion>
 			</FreePromotions>
 		</UnitInfo>
-	<UnitInfo>        <!-- Assassin -->
+		<UnitInfo>        <!-- Assassin -->
 			<Class>UNITCLASS_ASSASSIN</Class>
 			<Type>UNIT_ASSASSIN_MURIS_CLAN</Type>
 			<Combat>UNITCOMBAT_ROGUE</Combat>
-			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<iInvisibleLevel>2</iInvisibleLevel>
 			<Description>TXT_KEY_UNIT_ASSASSIN_MURIS_CLAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_ASSASSIN_PEDIA</Civilopedia>
@@ -534,11 +527,7 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_COUNTER</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
+					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -589,11 +578,11 @@
 				</DamageTypeCombat>
 			</DamageTypeCombats>
 		</UnitInfo>
-	<UnitInfo>        <!-- Ranger -->
+		<UnitInfo>        <!-- Ranger -->
 			<Class>UNITCLASS_RANGER</Class>
 			<Type>UNIT_RANGER_MURIS_CLAN</Type>
 			<Combat>UNITCOMBAT_RECON</Combat>
-			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<iExtraPerception>2</iExtraPerception>
 			<Description>TXT_KEY_UNIT_RANGER_MURIS_CLAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_RANGER_PEDIA</Civilopedia>
@@ -623,7 +612,7 @@
 			<iWorkRate>200</iWorkRate>
 			<iCombat>7</iCombat>
 			<iCityAttack>-20</iCityAttack>
-					<FreePromotions>
+			<FreePromotions>
 				<FreePromotion>
 					<PromotionType>PROMOTION_GOBLIN</PromotionType>
 					<iNumApplied>1</iNumApplied>
@@ -632,7 +621,8 @@
 					<PromotionType>PROMOTION_MURIS_CLAN</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
-			</FreePromotions><UnitCombatMods>
+			</FreePromotions>
+			<UnitCombatMods>
 				<UnitCombatMod>
 					<UnitCombatType>UNITCOMBAT_ANIMAL</UnitCombatType>
 					<iUnitCombatMod>50</iUnitCombatMod>
@@ -663,11 +653,11 @@
 			<iTier>3</iTier>
 			<PrereqBuildingClass>BUILDINGCLASS_HUNTING_LODGE</PrereqBuildingClass>
 		</UnitInfo>
-	<UnitInfo>        <!-- Beastmaster -->
+		<UnitInfo>        <!-- Beastmaster -->
 			<Class>UNITCLASS_BEASTMASTER</Class>
 			<Type>UNIT_BEASTMASTER_MURIS_CLAN</Type>
 			<Combat>UNITCOMBAT_RECON</Combat>
-			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<iExtraPerception>2</iExtraPerception>
 			<Description>TXT_KEY_UNIT_BEASTMASTER_MURIS_CLAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_BEASTMASTER_PEDIA</Civilopedia>
@@ -682,6 +672,10 @@
 					<UnitAIType>UNITAI_ATTACK</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
 			</UnitAIs>
 			<PrereqBuildingClass>BUILDINGCLASS_GROVE</PrereqBuildingClass>
 			<PrereqTech>TECH_ANIMAL_MASTERY</PrereqTech>
@@ -690,7 +684,7 @@
 			<iWorkRate>100</iWorkRate>
 			<iCombat>14</iCombat>
 			<iCityAttack>-20</iCityAttack>
-					<FreePromotions>
+			<FreePromotions>
 				<FreePromotion>
 					<PromotionType>PROMOTION_GOBLIN</PromotionType>
 					<iNumApplied>1</iNumApplied>
@@ -699,7 +693,8 @@
 					<PromotionType>PROMOTION_MURIS_CLAN</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
-			</FreePromotions><UnitCombatMods>
+			</FreePromotions>
+			<UnitCombatMods>
 				<UnitCombatMod>
 					<UnitCombatType>UNITCOMBAT_ANIMAL</UnitCombatType>
 					<iUnitCombatMod>50</iUnitCombatMod>
@@ -740,22 +735,20 @@
 			</UnitMeshGroups>
 			<iTier>4</iTier>
 		</UnitInfo>
-	<UnitInfo>
-		<Type>UNIT_GOBLIN_SCORPION_CLAN</Type>
-		<UnitClassUpgrades>
+		<UnitInfo>
+			<Type>UNIT_GOBLIN_SCORPION_CLAN</Type>
+			<UnitClassUpgrades>
 				<UnitClassUpgradeType>UNITCLASS_ARCHER</UnitClassUpgradeType>
-		</UnitClassUpgrades>
-				
-	</UnitInfo>
-	<UnitInfo>
-		<Type>UNIT_ARCHER_SCORPION_CLAN</Type>
-		<UnitClassUpgrades>
-			<UnitClassUpgradeType>UNITCLASS_LONGBOWMAN</UnitClassUpgradeType>
-			<UnitClassUpgradeType>UNITCLASS_CROSSBOWMAN</UnitClassUpgradeType>
-		</UnitClassUpgrades>
-					
-	</UnitInfo>
-	<UnitInfo>        <!-- Longbowman -->
+			</UnitClassUpgrades>		
+		</UnitInfo>
+		<UnitInfo>
+			<Type>UNIT_ARCHER_SCORPION_CLAN</Type>
+			<UnitClassUpgrades>
+				<UnitClassUpgradeType>UNITCLASS_LONGBOWMAN</UnitClassUpgradeType>
+				<UnitClassUpgradeType>UNITCLASS_CROSSBOWMAN</UnitClassUpgradeType>
+			</UnitClassUpgrades>		
+		</UnitInfo>
+		<UnitInfo>        <!-- Longbowman -->
 			<Class>UNITCLASS_LONGBOWMAN</Class>
 			<Type>UNIT_LONGBOWMAN_SCORPION_CLAN</Type>
 			<Combat>UNITCOMBAT_ARCHER</Combat>
@@ -780,6 +773,10 @@
 				</UnitAI>
 				<UnitAI>
 					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -830,7 +827,7 @@
 			<Class>UNITCLASS_MARKSMAN</Class>
 			<Type>UNIT_MARKSMAN_SCORPION_CLAN</Type>
 			<Combat>UNITCOMBAT_ARCHER</Combat>
-			<DefaultUnitAI>UNITAI_RESERVE</DefaultUnitAI>
+			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
 			<iExtraPerception>3</iExtraPerception>
 			<Description>TXT_KEY_UNIT_MARKSMAN_SCORPION_CLAN</Description>
 			<Civilopedia>TXT_KEY_UNIT_MARKSMAN_PEDIA</Civilopedia>
@@ -842,7 +839,15 @@
 			<bPillage>1</bPillage>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
+					<UnitAIType>UNITAI_ATTACK</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -886,13 +891,12 @@
 			<iMinLevel>6</iMinLevel>
 			<iTier>4</iTier>
 			<iWeaponTierMax>3</iWeaponTierMax>
-		<DamageTypeCombats>
+			<DamageTypeCombats>
 				<DamageTypeCombat>
 					<DamageType>DAMAGE_POISON</DamageType>
 					<iCombat>1</iCombat>
 				</DamageTypeCombat>
 			</DamageTypeCombats>
-	
 		</UnitInfo>
 		<UnitInfo>        <!-- Arquebus -->
 			<Class>UNITCLASS_ARQUEBUS</Class>
@@ -918,7 +922,11 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
+					<UnitAIType>UNITAI_COUNTER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_CITY_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
@@ -951,19 +959,18 @@
 			<iDefensiveStrikeDamage>15</iDefensiveStrikeDamage>
 			<iWeaponTierMax>3</iWeaponTierMax>
 			<iTier>4</iTier>
-						<FreePromotions>
+			<FreePromotions>
 				<FreePromotion>
 					<PromotionType>PROMOTION_GOBLIN</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 			</FreePromotions>
-		<DamageTypeCombats>
+			<DamageTypeCombats>
 				<DamageTypeCombat>
 					<DamageType>DAMAGE_POISON</DamageType>
 					<iCombat>1</iCombat>
 				</DamageTypeCombat>
 			</DamageTypeCombats>
-	
 		</UnitInfo>
 		<UnitInfo>        <!-- Crossbowman -->
 			<Class>UNITCLASS_CROSSBOWMAN</Class>
@@ -979,11 +986,7 @@
 			<bPillage>1</bPillage>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_ATTACK</UnitAIType>
-					<bUnitAI>1</bUnitAI>
-				</UnitAI>
-				<UnitAI>
-					<UnitAIType>UNITAI_RESERVE</UnitAIType>
+					<UnitAIType>UNITAI_CITY_DEFENSE</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
@@ -1027,45 +1030,44 @@
 			<iTier>4</iTier>
 			<iWeaponTierMax>3</iWeaponTierMax>
 			<PrereqBuildingClass>BUILDINGCLASS_BOWYER</PrereqBuildingClass>
-						<FreePromotions>
+			<FreePromotions>
 				<FreePromotion>
 					<PromotionType>PROMOTION_GOBLIN</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 			</FreePromotions>
-		<DamageTypeCombats>
+			<DamageTypeCombats>
 				<DamageTypeCombat>
 					<DamageType>DAMAGE_POISON</DamageType>
 					<iCombat>1</iCombat>
 				</DamageTypeCombat>
 			</DamageTypeCombats>
-	
 		</UnitInfo>
-	<UnitInfo>
-		<Type>UNIT_GOBLIN_LUKOS_CLAN</Type>
-		<UnitClassUpgrades>
+		<UnitInfo>
+			<Type>UNIT_GOBLIN_LUKOS_CLAN</Type>
+			<UnitClassUpgrades>
 				<UnitClassUpgradeType>UNITCLASS_HORSEMAN</UnitClassUpgradeType>
-		</UnitClassUpgrades>
-	</UnitInfo>
-	<UnitInfo>
-		<Type>UNIT_WOLF_RIDER_LUKOS_CLAN</Type>
-		<UnitClassUpgrades>
+			</UnitClassUpgrades>
+		</UnitInfo>
+		<UnitInfo>
+			<Type>UNIT_WOLF_RIDER_LUKOS_CLAN</Type>
+			<UnitClassUpgrades>
 				<UnitClassUpgradeType>UNITCLASS_HORSE_ARCHER</UnitClassUpgradeType>
 				<UnitClassUpgradeType>UNITCLASS_CHARIOT</UnitClassUpgradeType>
-		</UnitClassUpgrades>
-	</UnitInfo>
-	<UnitInfo>
-		<Type>UNIT_LUKOS_CLAN_WOLF_ARCHER</Type>
-		<UnitClassUpgrades>
+			</UnitClassUpgrades>
+		</UnitInfo>
+		<UnitInfo>
+			<Type>UNIT_LUKOS_CLAN_WOLF_ARCHER</Type>
+			<UnitClassUpgrades>
 				<UnitClassUpgradeType>UNITCLASS_KNIGHT</UnitClassUpgradeType>
-		</UnitClassUpgrades>
-	</UnitInfo>
-	<UnitInfo>
-		<Type>UNIT_CHARIOT_LUKOS_CLAN</Type>
-		<UnitClassUpgrades>
+			</UnitClassUpgrades>
+		</UnitInfo>
+		<UnitInfo>
+			<Type>UNIT_CHARIOT_LUKOS_CLAN</Type>
+			<UnitClassUpgrades>
 				<UnitClassUpgradeType>UNITCLASS_WAR_CHARIOT</UnitClassUpgradeType>
-		</UnitClassUpgrades>
-	</UnitInfo>
+			</UnitClassUpgrades>
+		</UnitInfo>
 		<UnitInfo>        <!-- Knight -->
 			<Class>UNITCLASS_KNIGHT</Class>
 			<Type>UNIT_KNIGHT_LUKOS_CLAN</Type>
@@ -1083,6 +1085,10 @@
 			<UnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_ATTACK</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 				<UnitAI>
@@ -1143,6 +1149,10 @@
 				</UnitAI>
 				<UnitAI>
 					<UnitAIType>UNITAI_PILLAGE</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_ATTACK_CITY</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
