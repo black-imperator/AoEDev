@@ -21,6 +21,11 @@
 				<iCommerce>0</iCommerce>
 				<iCommerce>1</iCommerce>
 			</Commerces>
+			<Yields>
+				<iYield>0</iYield>
+				<iYield>1</iYield>
+				<iYield>0</iYield>
+			</Yields>
 			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Specialists/Mind.dds</Button>
 			<SpecialistClassCommerceChanges>
 				<SpecialistClassCommerceChange>

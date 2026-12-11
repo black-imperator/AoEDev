@@ -120,25 +120,25 @@ def onUnitBuilt(self, argsList):
 #			pCity.setPopulation(newPop)
 #			pCity.setOccupationTimer(unrestTime)
 		elif iUnitType == gc.getInfoTypeForString("UNIT_SWARMLINGS"): #Comes in triplets
-			iX = pCity.getX()
-			iY = pCity.getY()
+#			iX = pCity.getX()
+#			iY = pCity.getY()
 			lurkerPromos(pCity, pUnit)
 		
 			#Additional swarmlings. Infestation II removes weak, III allows them to get all the free promos
-			newUnit = pPlayer.initUnit(iUnitType, iX, iY, UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-			if not pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_INFESTATION2')):
-				newUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_WEAK"), True)
-				lurkerPromos(pCity, pUnit)
-			if pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_INFESTATION3')):
-				religiousPromos(pPlayer.getStateReligion(), newUnit, pCity)
-				lurkerPromos(pCity, pUnit)
-			newUnit = pPlayer.initUnit(iUnitType, iX, iY, UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-			if not pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_INFESTATION2')):
-				newUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_WEAK"), True)
-				lurkerPromos(pCity, pUnit)
-			if pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_INFESTATION3')):
-				religiousPromos(pPlayer.getStateReligion(), newUnit, pCity)
-				lurkerPromos(pCity, pUnit)
+#			newUnit = pPlayer.initUnit(iUnitType, iX, iY, UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+#			if not pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_INFESTATION2')):
+#				newUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_WEAK"), True)
+#				lurkerPromos(pCity, pUnit)
+#			if pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_INFESTATION3')):
+#				religiousPromos(pPlayer.getStateReligion(), newUnit, pCity)
+#				lurkerPromos(pCity, pUnit)
+#			newUnit = pPlayer.initUnit(iUnitType, iX, iY, UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+#			if not pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_INFESTATION2')):
+#				newUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_WEAK"), True)
+#				lurkerPromos(pCity, pUnit)
+#			if pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_INFESTATION3')):
+#				religiousPromos(pPlayer.getStateReligion(), newUnit, pCity)
+#				lurkerPromos(pCity, pUnit)
 		elif (iUnitType == gc.getInfoTypeForString("UNIT_FEVER") or iUnitType == gc.getInfoTypeForString("UNIT_PLAGUE")) and pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_PANDEMIC')):
 			pandemicPromos(PyHelpers.PyPlayer(pUnit.getOwner()), pUnit)
 		

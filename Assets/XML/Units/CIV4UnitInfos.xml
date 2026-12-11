@@ -30341,6 +30341,7 @@
 				<UnitClassUpgradeType>UNITCLASS_DISCIPLE_THE_ASHEN_VEIL</UnitClassUpgradeType>
 				<UnitClassUpgradeType>UNITCLASS_DISCIPLE_THE_ORDER</UnitClassUpgradeType>
 				<UnitClassUpgradeType>UNITCLASS_DISCIPLE_EMPYREAN</UnitClassUpgradeType>
+				<UnitClassUpgradeType>UNITCLASS_DISCIPLE_OF_WINTER</UnitClassUpgradeType>
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>

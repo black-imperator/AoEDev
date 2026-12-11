@@ -443,5 +443,127 @@
 			<Sound>AS3D_SPELL_DEFILE</Sound>
 			<Button>,Art/Interface/Buttons/Builds/BuildQuarry.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,2,9</Button>
 		</SpellInfo>-->
+		
+		
+		<SpellInfo>			<!-- Spread the Word - AV -->
+			<Type>SPELL_JOT_SPREAD_AV</Type>
+			<Description>TXT_KEY_SPELL_JOT_SPREAD_STATE</Description>
+			<Civilopedia>TXT_KEY_SPELL_JOT_SPREAD_STATE_PEDIA</Civilopedia>
+			<TechPrereq>TECH_CORRUPTION_OF_SPIRIT</TechPrereq>
+			<PromotionPrereq1>PROMOTION_RELIGION_LINK_PROMO</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<bInCityOnly>1</bInCityOnly>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>0</bDisplayWhenDisabled>
+			<SpreadReligion>RELIGION_THE_ASHEN_VEIL</SpreadReligion>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS2D_ASHEN_DINK</Sound>
+			<Button>Art/Interface/Buttons/Religions/Ashen.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Spread the Word - CoE -->
+			<Type>SPELL_JOT_SPREAD_COE</Type>
+			<Description>TXT_KEY_SPELL_JOT_SPREAD_STATE</Description>
+			<Civilopedia>TXT_KEY_SPELL_JOT_SPREAD_STATE_PEDIA</Civilopedia>
+			<PromotionPrereq1>PROMOTION_RELIGION_LINK_PROMO</PromotionPrereq1>
+			<TechPrereq>TECH_DECEPTION</TechPrereq>
+			<bAllowAI>1</bAllowAI>
+			<bInCityOnly>1</bInCityOnly>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>0</bDisplayWhenDisabled>
+			<SpreadReligion>RELIGION_COUNCIL_OF_ESUS</SpreadReligion>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS2D_COUNCIL_OF_ESUS_DINK</Sound>
+			<Button>Art/Interface/Buttons/Religions/CouncilOfEsus.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Spread the Word - Empyrean -->
+			<Type>SPELL_JOT_SPREAD_TE</Type>
+			<Description>TXT_KEY_SPELL_JOT_SPREAD_STATE</Description>
+			<Civilopedia>TXT_KEY_SPELL_JOT_SPREAD_STATE_PEDIA</Civilopedia>
+			<PromotionPrereq1>PROMOTION_RELIGION_LINK_PROMO</PromotionPrereq1>
+			<TechPrereq>TECH_HONOR</TechPrereq>
+			<bAllowAI>1</bAllowAI>
+			<bInCityOnly>1</bInCityOnly>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>0</bDisplayWhenDisabled>
+			<SpreadReligion>RELIGION_THE_EMPYREAN</SpreadReligion>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS2D_EMPYREAN_DINK</Sound>
+			<Button>Art/Interface/Buttons/Religions/Empyrean.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Spread the Word - FoL -->
+			<Type>SPELL_JOT_SPREAD_FOL</Type>
+			<Description>TXT_KEY_SPELL_JOT_SPREAD_STATE</Description>
+			<Civilopedia>TXT_KEY_SPELL_JOT_SPREAD_STATE_PEDIA</Civilopedia>
+			<PromotionPrereq1>PROMOTION_RELIGION_LINK_PROMO</PromotionPrereq1>
+			<TechPrereq>TECH_WAY_OF_THE_FORESTS</TechPrereq>
+			<bAllowAI>1</bAllowAI>
+			<bInCityOnly>1</bInCityOnly>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>0</bDisplayWhenDisabled>
+			<SpreadReligion>RELIGION_FELLOWSHIP_OF_LEAVES</SpreadReligion>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS2D_LEAVES_DINK</Sound>
+			<Button>Art/Interface/Buttons/Religions/Fellowship.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Spread the Word - OO -->
+			<Type>SPELL_JOT_SPREAD_OO</Type>
+			<Description>TXT_KEY_SPELL_JOT_SPREAD_STATE</Description>
+			<Civilopedia>TXT_KEY_SPELL_JOT_SPREAD_STATE_PEDIA</Civilopedia>
+			<PromotionPrereq1>PROMOTION_RELIGION_LINK_PROMO</PromotionPrereq1>
+			<TechPrereq>TECH_MESSAGE_FROM_THE_DEEP</TechPrereq>
+			<bAllowAI>1</bAllowAI>
+			<bInCityOnly>1</bInCityOnly>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>0</bDisplayWhenDisabled>
+			<SpreadReligion>RELIGION_OCTOPUS_OVERLORDS</SpreadReligion>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS2D_OVERLORDS_DINK</Sound>
+			<Button>Art/Interface/Buttons/Religions/Overlords.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Spread the Word - Order -->
+			<Type>SPELL_JOT_SPREAD_TO</Type>
+			<Description>TXT_KEY_SPELL_JOT_SPREAD_STATE</Description>
+			<Civilopedia>TXT_KEY_SPELL_JOT_SPREAD_STATE_PEDIA</Civilopedia>
+			<PromotionPrereq1>PROMOTION_RELIGION_LINK_PROMO</PromotionPrereq1>
+			<TechPrereq>TECH_ORDERS_FROM_HEAVEN</TechPrereq>
+			<bAllowAI>1</bAllowAI>
+			<bInCityOnly>1</bInCityOnly>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>0</bDisplayWhenDisabled>
+			<SpreadReligion>RELIGION_THE_ORDER</SpreadReligion>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS2D_ORDER_DINK</Sound>
+			<Button>Art/Interface/Buttons/Religions/Order.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Spread the Word - RoK -->
+			<Type>SPELL_JOT_SPREAD_ROK</Type>
+			<Description>TXT_KEY_SPELL_JOT_SPREAD_STATE</Description>
+			<Civilopedia>TXT_KEY_SPELL_JOT_SPREAD_STATE_PEDIA</Civilopedia>
+			<PromotionPrereq1>PROMOTION_RELIGION_LINK_PROMO</PromotionPrereq1>
+			<TechPrereq>TECH_WAY_OF_THE_EARTHMOTHER</TechPrereq>
+			<bAllowAI>1</bAllowAI>
+			<bInCityOnly>1</bInCityOnly>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>0</bDisplayWhenDisabled>
+			<SpreadReligion>RELIGION_RUNES_OF_KILMORPH</SpreadReligion>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS2D_RUNES_DINK</Sound>
+			<Button>Art/Interface/Buttons/Religions/Runes.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Spread the Word - White Hand -->
+			<Type>SPELL_JOT_SPREAD_HAND</Type>
+			<Description>TXT_KEY_SPELL_JOT_SPREAD_STATE</Description>
+			<Civilopedia>TXT_KEY_SPELL_JOT_SPREAD_STATE_PEDIA</Civilopedia>
+			<PromotionPrereq1>PROMOTION_RELIGION_LINK_PROMO</PromotionPrereq1>
+			<TechPrereq>TECH_WHITE_HAND</TechPrereq>
+			<bAllowAI>1</bAllowAI>
+			<bInCityOnly>1</bInCityOnly>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>0</bDisplayWhenDisabled>
+			<SpreadReligion>RELIGION_WHITE_HAND</SpreadReligion>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS2D_RUNES_DINK</Sound>
+			<Button>Art/Civs/WhiteHand/hand.dds</Button>
+		</SpellInfo>
 	</SpellInfos>
 </Civ4SpellInfos>

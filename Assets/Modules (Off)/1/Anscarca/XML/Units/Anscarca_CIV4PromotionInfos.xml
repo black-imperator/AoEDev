@@ -1316,8 +1316,53 @@
 			<Description>TXT_KEY_PROMOTION_DREAMER</Description>
 			<iPromotionRandomApplyChance>1</iPromotionRandomApplyChance>
 			<Button>Art/Interface/Buttons/Promotions/AeronsChosen.dds</Button>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ANIMAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_BEAST</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
 			<iMinLevel>-1</iMinLevel>
-			<bPrereqAlive>1</bPrereqAlive>
 			<PromotionRandomApply>PROMOTION_DREAMING_ANSCARCA</PromotionRandomApply>
 			<PromotionExcludes>
 				<Promotion>PROMOTION_CRAZED</Promotion>
@@ -3688,6 +3733,70 @@
 			<bImmuneToFear>1</bImmuneToFear>
 			<iPromotionDuration>2</iPromotionDuration>
 			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/OverlordAura.dds</Button>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Evolution into Angel for Betrayal -->
+			<Type>PROMOTION_WINGS_OF_BONE_AND_BLOOD</Type>
+			<Description>TXT_KEY_PROMOTION_WINGS_OF_BONE_AND_BLOOD</Description>
+			<Help>TXT_KEY_PROMOTION_WINGS_OF_BONE_AND_BLOOD_HELP</Help>
+			<PromotionDegradesTo>
+				<Promotion>PROMOTION_ANGEL</Promotion>
+			</PromotionDegradesTo>
+			<iPromotionDuration>2</iPromotionDuration>
+			<Button>Art/Interface/Buttons/Races/Race_Angel.dds</Button>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ANIMAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_BEAST</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<iMinLevel>-1</iMinLevel>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Promotion for Spread the Word spells on Jotnar and Anscarca -->
+			<Type>PROMOTION_RELIGION_LINK_PROMO</Type>
+			<Description>TXT_KEY_PROMOTION_RELIGION_LINK_PROMO</Description>
+			<Button></Button>
+			<bEffectProm>1</bEffectProm>
+			<iMinLevel>-1</iMinLevel>
 		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>

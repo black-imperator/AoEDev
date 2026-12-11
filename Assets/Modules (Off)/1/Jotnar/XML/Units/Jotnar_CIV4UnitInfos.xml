@@ -512,6 +512,10 @@
 					<PromotionType>PROMOTION_JOT_POTENTIAL</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_RELIGION_LINK_PROMO</PromotionType>
+					<iNumApplied>1</iNumApplied>
+				</FreePromotion>
 			</FreePromotions>
 			<iCombatDefense>4</iCombatDefense>
 			<iExtraGoldSupport>0</iExtraGoldSupport>
@@ -1622,6 +1626,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_JOT_POTENTIAL</PromotionType>
+					<iNumApplied>1</iNumApplied>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_RELIGION_LINK_PROMO</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 			</FreePromotions>
@@ -2844,6 +2852,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_JOT_POTENTIAL</PromotionType>
+					<iNumApplied>1</iNumApplied>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_RELIGION_LINK_PROMO</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 			</FreePromotions>

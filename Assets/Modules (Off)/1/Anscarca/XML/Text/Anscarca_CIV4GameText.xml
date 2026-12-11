@@ -2784,5 +2784,21 @@ These units are the only Naval units for the Anscarca and serve as both troop ai
 		<Italian>Iron and fiber are important health supplements for a growing mass</Italian>
 		<Spanish>Iron and fiber are important health supplements for a growing mass</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WINGS_OF_BONE_AND_BLOOD</Tag>
+		<English>Wings of Bone and Blood</English>
+		<French>Wings of Bone and Blood</French>
+		<German>Wings of Bone and Blood</German>
+		<Italian>Wings of Bone and Blood</Italian>
+		<Spanish>Wings of Bone and Blood</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WINGS_OF_BONE_AND_BLOOD_HELP</Tag>
+		<English>Becoming an Angel</English>
+		<French>Becoming an Angel</French>
+		<German>Becoming an Angel</German>
+		<Italian>Becoming an Angel</Italian>
+		<Spanish>Becoming an Angel</Spanish>
+	</TEXT>
 	
 </Civ4GameText>

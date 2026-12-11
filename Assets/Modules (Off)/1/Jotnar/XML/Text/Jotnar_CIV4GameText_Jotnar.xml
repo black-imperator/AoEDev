@@ -778,22 +778,6 @@ besitzt Uxol in der Tat beeindruckende magische Kr&#228;fte und es gelingt ihm, 
 		<Spanish>When a Triton unit reaches a certain age, the unit can by casting a spell - spend three turns on a sea/lake adjectant tile turn it into water terrain. Will cause war.</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_SPELL_JOT_SPREAD_STATE</Tag>
-		<English>Spread the word</English>
-		<French>Spread the word</French>
-		<German>Die Lehre verk&#252;nden</German>
-		<Italian>Spread the word</Italian>
-		<Spanish>Spread the word</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_SPELL_JOT_SPREAD_STATE_PEDIA</Tag>
-		<English>Allows the Mouth of the divine to pass on the message of the gods.</English>
-		<French>Allows the Mouth of the divine to pass on the message of the gods.</French>
-		<German>Erlaubt dem Sprachrohr der G&#246;tter, die Botschaft der G&#246;tter zu verbreiten.</German>
-		<Italian>Allows the Mouth of the divine to pass on the message of the gods.</Italian>
-		<Spanish>Allows the Mouth of the divine to pass on the message of the gods.</Spanish>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_EVENT_JOT_SEARCH_FOR_LOST_CHILDREN</Tag>
 		<English>Continue</English>
 		<French>Continue</French>

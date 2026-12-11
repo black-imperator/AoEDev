@@ -675,7 +675,7 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
-			<iCost>25</iCost> <!-- Note: These are built in triplets -->
+			<iCost>8</iCost>
 			<ProductionTraits>
 				<ProductionTrait>
 					<ProductionTraitType>TRAIT_INFESTATION2</ProductionTraitType>
@@ -684,7 +684,7 @@
 			</ProductionTraits>
 			<iMoves>3</iMoves>
 			<iCombat>2</iCombat>
-			<iCombatDefense>1</iCombatDefense>
+			<iCombatDefense>0</iCombatDefense>
 			<iCultureGarrison>3</iCultureGarrison>
 			<iAsset>1</iAsset>
 			<TerrainImpassables>
@@ -776,7 +776,7 @@
 			</ProductionTraits>
 			<iMoves>1</iMoves>
 			<iCombat>3</iCombat>
-			<iCombatDefense>2</iCombatDefense>
+			<iCombatDefense>1</iCombatDefense>
 			<iCultureGarrison>3</iCultureGarrison>
 			<iAsset>1</iAsset>
 			<TerrainImpassables>
@@ -871,6 +871,10 @@
 				</FreePromotion>
 				<FreePromotion>
 					<PromotionType>PROMOTION_SPAWNING_ANSCARCA_1</PromotionType>
+					<iNumApplied>1</iNumApplied>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_RELIGION_LINK_PROMO</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 			</FreePromotions>

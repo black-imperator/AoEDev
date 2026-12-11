@@ -1186,7 +1186,7 @@
 			<PrereqReligion>RELIGION_THE_ORDER</PrereqReligion>
 			<GreatPeopleUnitClass>UNITCLASS_PROPHET</GreatPeopleUnitClass>
 			<iGreatPeopleRateChange>2</iGreatPeopleRateChange>
-			<FreePromotion>PROMOTION_FALLEN_ANGEL</FreePromotion>
+			<FreePromotion>PROMOTION_WINGS_OF_BONE_AND_BLOOD</FreePromotion>
 			<iAIWeight>1000</iAIWeight>
 			<iCost>1200</iCost> <!-- Doubling the cost, need some extra resources to prepare the proper welcome -->
 			<iHurryCostModifier>100</iHurryCostModifier>

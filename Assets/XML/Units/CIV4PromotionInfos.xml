@@ -46947,5 +46947,12 @@
 			<Button>Art/Interface/Buttons/Equipment/Treasure.dds</Button>
 			<iMinLevel>-1</iMinLevel>
 		</PromotionInfo>
+		<PromotionInfo>		<!-- Promotion for Spread the Word spells on Jotnar and Anscarca -->
+			<Type>PROMOTION_RELIGION_LINK_PROMO</Type>
+			<Description>TXT_KEY_PROMOTION_RELIGION_LINK_PROMO</Description>
+			<Button></Button>
+			<bEffectProm>1</bEffectProm>
+			<iMinLevel>-1</iMinLevel>
+		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>
