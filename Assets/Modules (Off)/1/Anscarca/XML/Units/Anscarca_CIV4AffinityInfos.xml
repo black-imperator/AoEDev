@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Alex Mantzaris (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Basic Infos -->
+<Civ4AffinityInfos xmlns="x-schema:Anscarca_CIV4UnitSchema.xml">
+	<AffinityInfos>
+		<AffinityInfo><!-- Anscarca weapon bonus Affinity-->
+			<Type>AFFINITY_ANSCARCA</Type>
+			<Description>TXT_KEY_AFFINITY_ANSCARCA</Description>
+			<Civilopedia>TXT_KEY_AFFINITY_ANSCARCA_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_AFFINITY_ANSCARCA_STRATEGY</Strategy>
+			<BonusTypes>
+				<BonusType>BONUS_COPPER</BonusType>
+				<BonusType>BONUS_IRON</BonusType>
+				<BonusType>BONUS_MITHRIL</BonusType>
+				<BonusType>BONUS_OAK</BonusType>
+				<BonusType>BONUS_YEW</BonusType>
+				<BonusType>BONUS_DUSKWOOD</BonusType>
+			</BonusTypes>
+			<fStrengthMod>10</fStrengthMod>
+		</AffinityInfo>
+	</AffinityInfos>
+</Civ4AffinityInfos>

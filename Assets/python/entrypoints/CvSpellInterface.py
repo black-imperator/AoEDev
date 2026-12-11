@@ -2538,6 +2538,8 @@ def reqLichdom(caster):
 		return False
 	if isWorldUnitClass(caster.getUnitClassType()):
 		return False
+	if gc.getInfoTypeForString("MODULE_ANSCARCA")==1 and eCiv == gc.getInfoTypeForString("CIVILIZATION_ANSCARCA"):
+		return False
 	#pyPlayer = PyPlayer(caster.getOwner()) TODO REMOVE
 	pPlayer = gc.getPlayer(caster.getOwner())
 	return not pPlayer.isUnitClassMaxedOut(getInfoType('UNITCLASS_LICH'),0)
@@ -13626,11 +13628,12 @@ def  exploreLairFreeCiv(pUnit, pPlot, sCiv, sLeader):
 	pNewPlayer		= gc.getPlayer(iNewPlayer)
 	iNewTeam		= pNewPlayer.getTeam()
 	pNewTeam		= gc.getTeam(iNewTeam)
+	pBhallTeam		= gc.getTeam(gc.getBARBARIAN_PLAYER())
 
 	# Set the same techs
 	iTechCount = 0
 	for iTech in xrange(gc.getNumTechInfos()):
-		if pFounderTeam.isHasTech(iTech):
+		if pBhallTeam.isHasTech(iTech):
 			pNewTeam.setHasTech(iTech, True, iNewPlayer, True, False)
 			iTechCount += 1
 
@@ -13728,6 +13731,8 @@ def  exploreLairFreeCiv(pUnit, pPlot, sCiv, sLeader):
 	iUCWorker		= gc.getInfoTypeForString("UNITCLASS_WORKER")
 	if iCiv == gc.getInfoTypeForString("CIVILIZATION_LANUN"):
 		iUCWorker	= gc.getInfoTypeForString("UNITCLASS_WORKBOAT")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_DTESH"):
+		iUCWorker	= gc.getInfoTypeForString("UNITCLASS_SLAVE")
 	iUCSettler		= gc.getInfoTypeForString("UNITCLASS_SETTLER")
 	if iCiv == gc.getInfoTypeForString("CIVILIZATION_DTESH"):
 		iUCSettler	= gc.getInfoTypeForString("UNITCLASS_VESSEL_DTESH")

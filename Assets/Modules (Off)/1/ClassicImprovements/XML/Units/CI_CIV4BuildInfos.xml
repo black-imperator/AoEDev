@@ -2329,7 +2329,6 @@
 		     <AndDependencyTypes>
 		        <DependencyType>MODULE_VICIOUSSEAS</DependencyType>
 		     </AndDependencyTypes>
-			 <bForceOverwrite>1</bForceOverwrite>
 		</BuildInfo>
 		<BuildInfo> <!-- Fishing Boats Wyrmfisher -->
 			<Type>BUILD_FISHING_BOATS_WYRMFISHER</Type>
@@ -2352,7 +2351,6 @@
 		     <AndDependencyTypes>
 		        <DependencyType>MODULE_VICIOUSSEAS</DependencyType>
 		     </AndDependencyTypes>
-			 <bForceOverwrite>1</bForceOverwrite>
 		</BuildInfo>
 		<BuildInfo> <!-- Pirate Cove -->
 			<Type>BUILD_PIRATE_COVE</Type>

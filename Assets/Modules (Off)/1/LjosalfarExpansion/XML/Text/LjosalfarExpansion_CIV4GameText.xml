@@ -126,7 +126,14 @@
 		<Italian>Masters of the Bow</Italian>
 		<Spanish>Masters of the Bow</Spanish>
 	</TEXT>
-	
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_HUNTERS_HALL_LJOS</Tag>
+		<English>Elven Hunters Hall</English>
+		<French>Elven Hunters Hall</French>
+		<German>Elven Hunters Hall</German>
+		<Italian>Elven Hunters Hall</Italian>
+		<Spanish>Elven Hunters Hall</Spanish>
+	</TEXT>
 	
 	
 </Civ4GameText>

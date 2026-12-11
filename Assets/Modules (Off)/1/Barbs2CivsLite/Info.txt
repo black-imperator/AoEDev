@@ -1,0 +1,101 @@
+;THIS IS A TEMPLATE, PLEASE USE IT
+;comments start with a semicolon and are ignored, and here for your convenience
+
+;User-readable name of the module, please keep the folder name and module name
+;starting with the same letter(s) to help avoid load sequencing issues.
+[name]
+Barbs2CivsLite
+
+;This is you!
+[author]
+Wonderblundr
+
+;Use this for versions of your own module. 1.0, 1.1, A, etc.
+[version]
+1.0
+
+;What version of AoE this module was last updated for. This template was introduced v387.
+;Refer to the SVN ver, or version.txt in the mod folder (assuming Black Imperator updated it...)
+[aoeversion]
+387
+
+;Use this to allow the user to sort by tags. Comma separated. Valid tags are:
+;Civ(N)      | Entirely new civs
+;Civ(E)      | When your module heavily edits a civ
+;Art         | Graphical packs and the like
+;Joke        | Meme and joke packs
+;Mech        | Mechanical system introduced or overhaul to one
+;Lead        | New leaders or content specifically tied to leaders
+;Bal         | Balance adjustments
+;Event       | Adds new or adjusts events
+[tags]
+Mech, Event
+
+;List any modules you support as a soft optional dependency that you want to be loaded after.
+;This isn't needed if you're ADDING something based on the other mod, but only if you want to overwrite with higher priority than the other mod.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-soft]
+
+;List any modules you require as a HARD dependency here.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-hard]
+
+;If this module should NOT be run alongside another (e.g. you both overhaul the same leader)
+;As dependency, use the exact folder name of that module, NOT the [name] field!
+[incompatible]
+Barbs2Civs
+
+;This shows up as a tooltip when the user mouses over it in the launcher.
+;Please keep it as short as possible, ideally even shorter than this line here.
+[shortdesc]
+Gives civilizations a small chance to emerge from barbarian cities, but only for civs that could be aligned to Bhall lore-wise
+
+;Longer description to tell how awesome your stuff is.
+[desc]
+Gives civilizations a small chance to emerge from barbarian cities depending on if they meet certain requirements. This is an alternate version that only allows for civs that could be Bhall aligned to spawn
+
+--==| Global Requirements |==--
+
+	- The barbarian city cannot have the Dragon's Horde
+	- The barbarian city must have a population of at least 3
+	- There is a cooldown between civs emerging that scales based on gamespeed. On standard speed it's 20 turns before the game starts rolling for a chance to spawn another civ.
+	- There is a cap on the amount of civs that can emerge from barbarian cities per game that scales based on map-size. On standard maps, it's 3.
+
+--==| Current Civs and their Emergent Requirements |==--
+
+CLAN OF EMBERS 
+ 	- Requires a Barbarian city with at least 5 population
+	- Requires that the barbarians have access to the Masonry or Writing technology
+	- The Clan of Embers will no longer be able to emerge if barbarians have researched Taxation
+
+DOVIELLO
+ 	- Requires a Barbarian city that is near forests
+	- Requires that the barbarians have access to the Hunting or Horseback Riding technology
+	- The Doviello will no longer be able to emerge if barbarians have researched Iron Working
+
+CUALLI
+ 	- Requires a Barbarian city that is near rainforests
+	- Requires that the barbarians have access to the Bronze Working or Tracking technology
+	- The Cualli will no longer be able to emerge if barbarians have researched Taxation
+
+ARCHOS
+ 	- Requires a Barbarian city that is near forests
+	- Requires that the barbarians have access to the Hunting or Horseback Riding technology
+	- The Archos will no longer be able to emerge if barbarians have researched Iron Working
+
+--==| Module-Specific Civs |==-
+
+BEZERI (REQUIRES VICIOUS SEAS MODULE)
+ 	- Requires a Barbarian city that is on the coast and near Jungle
+	- Requires that the barbarians have access to the Bronze Working or Sailing technology
+	- Bezeri will no longer be able to emerge if barbarians have researched Guilds
+
+JOTNAR (REQUIRES JOTNAR MODULE)
+ 	- Requires a Barbarian city that is near hills
+	- Requires that the barbarians have access to the Bronze Working or Education technology
+	- Jotnar will no longer be able to emerge if barbarians have researched Guilds
+
+CHIMAR CONFEDERATION (REQUIRES GOBLIN MODULE)
+ 	- Requires a Barbarian city that is on flat land
+	- Requires that the barbarians have access to the Archery or Trade technology
+	- Chimar will no longer be able to emerge if barbarians have researched Iron Working

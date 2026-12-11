@@ -1415,6 +1415,7 @@
 		    <bWaterWalking>1</bWaterWalking>
 			<bMustMaintain>1</bMustMaintain>
 			<bDispellable>1</bDispellable>
+			<bEffectProm>1</bEffectProm>
 			<PrereqPlotEffects>
 				<PrereqPlotEffect>PLOT_EFFECT_DREAMWORLD</PrereqPlotEffect>
 			</PrereqPlotEffects>
@@ -1484,6 +1485,7 @@
 			<bDispellable>1</bDispellable>
 			<PrereqInCity>1</PrereqInCity>
 			<PrereqInBorderSelf>1</PrereqInBorderSelf>
+			<bEffectProm>1</bEffectProm>
 			<PrereqCivilizations>
 				<PrereqCivilization>CIVILIZATION_DREAM_AIFONS</PrereqCivilization>
 			</PrereqCivilizations>
