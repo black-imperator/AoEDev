@@ -13731,6 +13731,8 @@ def  exploreLairFreeCiv(pUnit, pPlot, sCiv, sLeader):
 	iUCWorker		= gc.getInfoTypeForString("UNITCLASS_WORKER")
 	if iCiv == gc.getInfoTypeForString("CIVILIZATION_LANUN"):
 		iUCWorker	= gc.getInfoTypeForString("UNITCLASS_WORKBOAT")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_DTESH"):
+		iUCWorker	= gc.getInfoTypeForString("UNITCLASS_SLAVE")
 	iUCSettler		= gc.getInfoTypeForString("UNITCLASS_SETTLER")
 	if iCiv == gc.getInfoTypeForString("CIVILIZATION_DTESH"):
 		iUCSettler	= gc.getInfoTypeForString("UNITCLASS_VESSEL_DTESH")
