@@ -519,4 +519,13 @@ Jungle Paradise.
 		<Italian>Viverna</Italian>
 		<Spanish>Wyvern</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PANTHEON_MAZATL</Tag>
+		<English>Wyvern Shrine</English>
+		<French>Wyvern Shrine</French>
+		<German>Wyvern Shrine</German>
+		<Italian>Wyvern Shrine</Italian>
+		<Spanish>Wyvern Shrine</Spanish>
+	</TEXT>
+	
 </Civ4GameText>

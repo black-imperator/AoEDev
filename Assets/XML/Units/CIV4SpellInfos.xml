@@ -6417,7 +6417,6 @@
 			<Type>SPELL_DEFILE_CRYPT</Type>
 			<Description>TXT_KEY_SPELL_DEFILE_CRYPT</Description>
 			<Civilopedia>TXT_KEY_SPELL_DEFILE_CRYPT_PEDIA</Civilopedia>
-			<Help>TXT_KEY_SPELL_DEFILE_CRYPT_HELP</Help>
 			<PromotionPrereq1>PROMOTION_DTESH_AFFINITY_ENABLER</PromotionPrereq1>
 			<TechPrereq>TECH_KNOWLEDGE_OF_THE_ETHER</TechPrereq>
 			<CivilizationPrereq>CIVILIZATION_DTESH</CivilizationPrereq>

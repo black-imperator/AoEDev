@@ -183,11 +183,11 @@ Elijah interrupted his servant, "Enough, it seems clear that Alexis is again beh
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BREEDING_PIT_HELP</Tag>
-		<English>[ICON_BULLET]Increases food prduction of the city, but lower its health by one</English>
-		<French>[ICON_BULLET]Augmente la production de nourriture de la ville, mais diminue la santé de un</French>
-		<German>[ICON_BULLET]Increases food prduction of the city, but lower its health by one</German>
-		<Italian>[ICON_BULLET]Aumenta il cibo prodotto dalla città, ma ne abbassa la sanità di 1</Italian>
-		<Spanish>[ICON_BULLET]Increases food prduction of the city, but lower its health by one</Spanish>
+		<English>[ICON_BULLET]Increases food prduction of the city, but lower its health</English>
+		<French>[ICON_BULLET]Augmente la production de nourriture de la ville, mais diminue la santé</French>
+		<German>[ICON_BULLET]Increases food prduction of the city, but lower its health</German>
+		<Italian>[ICON_BULLET]Aumenta il cibo prodotto dalla città, ma ne abbassa la sanità</Italian>
+		<Spanish>[ICON_BULLET]Increases food prduction of the city, but lower its health</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_BREEDING_PIT_STRATEGY</Tag>
