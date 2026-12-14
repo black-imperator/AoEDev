@@ -78,8 +78,8 @@ def onProjectBuilt(self, argsList):
 			
 			for k, v in optimizationMapping.items():
 				for i in range(anscaracaUnit.countHasPromotion(gc.getInfoTypeForString(k))):
-					newUnit.setHasPromotion(gc.getInfoTypeForString(v), True)
-					newUnit.setHasPromotion(gc.getInfoTypeForString(k), False)
+					anscaracaUnit.setHasPromotion(gc.getInfoTypeForString(v), True)
+					anscaracaUnit.setHasPromotion(gc.getInfoTypeForString(k), False)
 
 
 def onUnitBuilt(self, argsList):
@@ -111,6 +111,7 @@ def onUnitBuilt(self, argsList):
 #			pCity.setOccupationTimer(unrest)
 		if iUnitType == gc.getInfoTypeForString("UNIT_LURKER"):
 			lurkerPromos(pCity, pUnit)
+			pandemicPromos(PyHelpers.PyPlayer(pUnit.getOwner()), pUnit)
 #		elif iUnitType == gc.getInfoTypeForString("UNIT_SETTLER_ANSCARCA"):
 #			newPop = pCity.getPopulation() - unrest
 #			unrestTime = 1
@@ -123,6 +124,7 @@ def onUnitBuilt(self, argsList):
 #			iX = pCity.getX()
 #			iY = pCity.getY()
 			lurkerPromos(pCity, pUnit)
+			pandemicPromos(PyHelpers.PyPlayer(pUnit.getOwner()), pUnit)
 		
 			#Additional swarmlings. Infestation II removes weak, III allows them to get all the free promos
 #			newUnit = pPlayer.initUnit(iUnitType, iX, iY, UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
@@ -139,7 +141,9 @@ def onUnitBuilt(self, argsList):
 #			if pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_INFESTATION3')):
 #				religiousPromos(pPlayer.getStateReligion(), newUnit, pCity)
 #				lurkerPromos(pCity, pUnit)
-		elif (iUnitType == gc.getInfoTypeForString("UNIT_FEVER") or iUnitType == gc.getInfoTypeForString("UNIT_PLAGUE")) and pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_PANDEMIC')):
+		elif (iUnitType == gc.getInfoTypeForString("UNIT_FEVER") or iUnitType == gc.getInfoTypeForString("UNIT_PLAGUE")) and pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_CIV_ANSCARCA')):
+			pandemicPromos(PyHelpers.PyPlayer(pUnit.getOwner()), pUnit)
+		elif iUnitType == pUnit.isHasPromotion(gc.getInfoTypeForString('PROMOTION_PANDEMIC_ANSCARCA')):
 			pandemicPromos(PyHelpers.PyPlayer(pUnit.getOwner()), pUnit)
 		
 		religiousPromos(pPlayer.getStateReligion(), pUnit, pCity)
@@ -353,11 +357,16 @@ def onUnitKilled(self, argsList):
 		
 		if iUnit == gc.getInfoTypeForString("UNIT_MONSTROSITY_ANSCARCA"):
 			brutePromos(pCapital, newUnit)
+			pandemicPromos(pyLoser, newUnit)
 		elif iUnit == gc.getInfoTypeForString("UNIT_LURKER"):
 			lurkerPromos(pCapital, newUnit)
+			pandemicPromos(pyLoser, newUnit)
 		elif iUnit == gc.getInfoTypeForString("UNIT_SWARMLINGS"):
 			lurkerPromos(pCapital, newUnit)
+			pandemicPromos(pyLoser, newUnit)
 		elif pLoser.hasTrait(gc.getInfoTypeForString('TRAIT_PANDEMIC')) and (iUnit == gc.getInfoTypeForString("UNIT_FEVER") or iUnit == gc.getInfoTypeForString("UNIT_PLAGUE")):
+			pandemicPromos(pyLoser, newUnit)
+		elif iUnit == pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_PANDEMIC_ANSCARCA")):
 			pandemicPromos(pyLoser, newUnit)
 			
 		religiousPromos(pLoser.getStateReligion(), newUnit, pCapital)
@@ -368,7 +377,7 @@ def onUnitKilled(self, argsList):
 		pWinner.setCivCounterMod(pWinner.getCivCounterMod() + 1) #All wins increase the global experience counter used for free upgrades
 		
 		#Pandemic gets a special stacking buff. Adds to Whisper which is then transferred to new units.
-		if pWinner.hasTrait(gc.getInfoTypeForString('TRAIT_PANDEMIC')):
+		if pWinner.hasTrait(gc.getInfoTypeForString('TRAIT_CIV_ANSCARCA')):
 			#Determine if adaptation triggered. Trait levels increase the chance.
 			rngNum = CyGame().getSorenRandNum(1000, "Pandemic Adaptation")
 			threashold = 333 #Pandemic I 1/3
@@ -433,12 +442,12 @@ def lurkerPromos(pCity, pUnit):
 		
 def pandemicPromos(pPlayer, newUnit):
 	#newUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_PANDEMIC_ANSCARCA"), True) #Display promotion that summarizes all the hidden effect promos below.
-	#Find whisper and add promotions to new unit at a 1/5 rate
+	#Find whisper and add promotions to new unit at a 1/2 rate
 	for anscaracaUnit in pPlayer.getUnitList():
 		if anscaracaUnit.getUnitType() == gc.getInfoTypeForString("UNIT_WHISPER"):
 			#Found whisper, now transfer promos.
 			for v in set(pandemicMapping.values()):
-				for i in range(anscaracaUnit.countHasPromotion(gc.getInfoTypeForString(v)) // 5):
+				for i in range(anscaracaUnit.countHasPromotion(gc.getInfoTypeForString(v)) // 2):
 					newUnit.setHasPromotion(gc.getInfoTypeForString(v), True)
 			break
 

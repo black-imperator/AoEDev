@@ -577,7 +577,7 @@
 			<ReligionWeightModifiers>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_ASHEN_VEIL</ReligionType>
-					<iWeightModifier>-80</iWeightModifier>
+					<iWeightModifier>-100</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_OCTOPUS_OVERLORDS</ReligionType>
@@ -1172,7 +1172,7 @@
 			<ReligionWeightModifiers>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_ASHEN_VEIL</ReligionType>
-					<iWeightModifier>0</iWeightModifier>
+					<iWeightModifier>-100</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_OCTOPUS_OVERLORDS</ReligionType>
@@ -1773,7 +1773,7 @@
 			<ReligionWeightModifiers>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_ASHEN_VEIL</ReligionType>
-					<iWeightModifier>-80</iWeightModifier>
+					<iWeightModifier>-100</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_OCTOPUS_OVERLORDS</ReligionType>
@@ -2373,7 +2373,7 @@
 			<ReligionWeightModifiers>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_ASHEN_VEIL</ReligionType>
-					<iWeightModifier>-80</iWeightModifier>
+					<iWeightModifier>-100</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_OCTOPUS_OVERLORDS</ReligionType>
@@ -2974,7 +2974,7 @@
 			<ReligionWeightModifiers>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_ASHEN_VEIL</ReligionType>
-					<iWeightModifier>-80</iWeightModifier>
+					<iWeightModifier>-100</iWeightModifier>
 				</ReligionWeightModifier>
 				<ReligionWeightModifier>
 					<ReligionType>RELIGION_OCTOPUS_OVERLORDS</ReligionType>

@@ -31,6 +31,10 @@
 			</UnitAIs>
 			<Builds>
 				<Build>
+					<BuildType>BUILD_ROAD</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+				<Build>
 					<BuildType>BUILD_FARM_ANSCARCA</BuildType>
 					<bBuild>1</bBuild>
 				</Build>
@@ -111,6 +115,7 @@
 			<DenyPromotions>
 				<Promotion>PROMOTION_APTITUDE1</Promotion>
 				<Promotion>PROMOTION_SKILLED1</Promotion>
+				<Promotion>PROMOTION_EMPYREAN_PATH</Promotion>
 			</DenyPromotions>
 			<iTier>1</iTier>
 		</UnitInfo>
@@ -471,7 +476,7 @@
 			</UnitAIs>
 			<PrereqTech>TECH_MEDICINE</PrereqTech>
 			<iCityAttack>20</iCityAttack>
-			<iCost>3000</iCost>
+			<iCost>500</iCost>
 			<iMoves>4</iMoves>
 			<iPopCost>5</iPopCost>
 			<bIgnoreTerrainCost>1</bIgnoreTerrainCost>
@@ -586,7 +591,7 @@
 					<iProductionTrait>150</iProductionTrait>
 				</ProductionTrait>
 			</ProductionTraits>
-			<iCost>3000</iCost>
+			<iCost>500</iCost>
 			<iPopCost>5</iPopCost>
 			<iMoves>1</iMoves>
 			<iCityAttack>20</iCityAttack>
@@ -675,14 +680,14 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
-			<iCost>8</iCost>
+			<iCost>25</iCost>
 			<ProductionTraits>
 				<ProductionTrait>
 					<ProductionTraitType>TRAIT_INFESTATION2</ProductionTraitType>
 					<iProductionTrait>50</iProductionTrait>
 				</ProductionTrait>
 			</ProductionTraits>
-			<iMoves>3</iMoves>
+			<iMoves>1</iMoves>
 			<iCombat>2</iCombat>
 			<iCombatDefense>0</iCombatDefense>
 			<iCultureGarrison>3</iCultureGarrison>
@@ -1070,7 +1075,7 @@
 					<iProductionTrait>150</iProductionTrait>
 				</ProductionTrait>
 			</ProductionTraits>
-			<iCost>3000</iCost>
+			<iCost>500</iCost>
 			<iCityAttack>20</iCityAttack>
 			<iMoves>1</iMoves>
 			<iWorkRate>300</iWorkRate>

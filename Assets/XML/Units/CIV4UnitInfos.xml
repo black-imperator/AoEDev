@@ -22921,7 +22921,7 @@
 			</UnitAIs>
 			<NotUnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_EXPLORE_SEA</UnitAIType>
+					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</NotUnitAIs>
@@ -23624,7 +23624,7 @@
 			</UnitAIs>
 			<NotUnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_EXPLORE_SEA</UnitAIType>
+					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</NotUnitAIs>
@@ -36434,7 +36434,7 @@
 			</UnitAIs>
 			<NotUnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_EXPLORE_SEA</UnitAIType>
+					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</NotUnitAIs>
@@ -45506,16 +45506,16 @@
 			<iCombat>5</iCombat>
 			<DomainCargo>DOMAIN_LAND</DomainCargo>
 			<iCargo>3</iCargo>
-			<TerrainPassableTechs>
-				<TerrainPassableTech>
+			<TerrainImpassables>
+				<TerrainImpassable>
 					<TerrainType>TERRAIN_OCEAN</TerrainType>
-					<PassableTech>TECH_OPTICS</PassableTech>
-				</TerrainPassableTech>
-				<TerrainPassableTech>
+					<bTerrainImpassable>1</bTerrainImpassable>
+				</TerrainImpassable>
+				<TerrainImpassable>
 					<TerrainType>TERRAIN_OCEAN_DEEP</TerrainType>
-					<PassableTech>TECH_ENGINEERING</PassableTech>
-				</TerrainPassableTech>
-			</TerrainPassableTechs>
+					<bTerrainImpassable>1</bTerrainImpassable>
+				</TerrainImpassable>
+			</TerrainImpassables>
 			<TerrainPassableTechs>
 				<TerrainPassableTech>
 					<TerrainType>TERRAIN_OCEAN</TerrainType>
@@ -46669,7 +46669,7 @@
 			</UnitAIs>
 			<NotUnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_EXPLORE_SEA</UnitAIType>
+					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</NotUnitAIs>

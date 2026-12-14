@@ -152,6 +152,14 @@ Vast, damp chambers are filled to the brim with these foodstuffs and cultivated 
 		<Spanish>Hivemind</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_STATE_NAME_HIVEMIND</Tag>
+		<English>Hivemind</English>
+		<French>Hivemind</French>
+		<German>Hivemind</German>
+		<Italian>Hivemind</Italian>
+		<Spanish>Hivemind</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CIVIC_HIVEMIND_STRATEGY</Tag>
 		<English>TEXT_MUST_BE_WRITTEN</English>
 		<French>TEXT_MUST_BE_WRITTEN</French>
@@ -201,11 +209,11 @@ Vast, damp chambers are filled to the brim with these foodstuffs and cultivated 
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CIV_ANSCARCA</Tag>
-		<English>Living Structures</English>
-		<French>Living Structures</French>
-		<German>Living Structures</German>
-		<Italian>Living Structures</Italian>
-		<Spanish>Living Structures</Spanish>
+		<English>Flesh Harvest</English>
+		<French>Flesh Harvest</French>
+		<German>Flesh Harvest</German>
+		<Italian>Flesh Harvest</Italian>
+		<Spanish>Flesh Harvest</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_CIV_ANSCARCA_PEDIA</Tag>
@@ -1016,6 +1024,14 @@ When a surrogate finds joy in seeing their former lives engulfed by the Anscarca
 		<German>Collective Delirium</German>
 		<Italian>Collective Delirium</Italian>
 		<Spanish>Collective Delirium</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TOWER_OF_DREAMS_PEDIA</Tag>
+		<English>As the boundless roiling psych of the hivemind prods and protrudes into every cavity of the fabric of Erebus, it one day found a murmuring hole, a tear in the fabric of is.[NEWLINE][NEWLINE]It calls itself the Dream, and every day our hooks of flesh and bone draw it up from the depths, closer and closer to our embrace.</English>
+		<French>As the boundless roiling psych of the hivemind prods and protrudes into every cavity of the fabric of Erebus, it one day found a murmuring hole, a tear in the fabric of is.[NEWLINE][NEWLINE]It calls itself the Dream, and every day our hooks of flesh and bone draw it up from the depths, closer and closer to our embrace.</French>
+		<German>As the boundless roiling psych of the hivemind prods and protrudes into every cavity of the fabric of Erebus, it one day found a murmuring hole, a tear in the fabric of is.[NEWLINE][NEWLINE]It calls itself the Dream, and every day our hooks of flesh and bone draw it up from the depths, closer and closer to our embrace.</German>
+		<Italian>As the boundless roiling psych of the hivemind prods and protrudes into every cavity of the fabric of Erebus, it one day found a murmuring hole, a tear in the fabric of is.[NEWLINE][NEWLINE]It calls itself the Dream, and every day our hooks of flesh and bone draw it up from the depths, closer and closer to our embrace.</Italian>
+		<Spanish>As the boundless roiling psych of the hivemind prods and protrudes into every cavity of the fabric of Erebus, it one day found a murmuring hole, a tear in the fabric of is.[NEWLINE][NEWLINE]It calls itself the Dream, and every day our hooks of flesh and bone draw it up from the depths, closer and closer to our embrace.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_UNHOLY_POWER</Tag>
@@ -2113,11 +2129,11 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PANDEMIC_HELP</Tag>
-		<English>[NEWLINE][ICON_BULLET]Allows access to Disease IV/V promotions at pandemic 2/3</English>
-		<French>[NEWLINE][ICON_BULLET]Allows access to Disease IV/V promotions at pandemic 2/3</French>
-		<German>[NEWLINE][ICON_BULLET]Allows access to Disease IV/V promotions at pandemic 2/3</German>
-		<Italian>[NEWLINE][ICON_BULLET]Allows access to Disease IV/V promotions at pandemic 2/3</Italian>
-		<Spanish>[NEWLINE][ICON_BULLET]Allows access to Disease IV/V promotions at pandemic 2/3</Spanish>
+		<English>[NEWLINE][ICON_BULLET]Rank II increases the chance for Dissection to grant extra stats to 50/50, and rank III makes it a guarentee.[NEWLINE][ICON_BULLET]Allows access to Disease IV/V promotions at pandemic 2/3</English>
+		<French>[NEWLINE][ICON_BULLET]Rank II increases the chance for Dissection to grant extra stats to 50/50, and rank III makes it a guarentee.[NEWLINE][ICON_BULLET]Allows access to Disease IV/V promotions at pandemic 2/3</French>
+		<German>[NEWLINE][ICON_BULLET]Rank II increases the chance for Dissection to grant extra stats to 50/50, and rank III makes it a guarentee.[NEWLINE][ICON_BULLET]Allows access to Disease IV/V promotions at pandemic 2/3</German>
+		<Italian>[NEWLINE][ICON_BULLET]Rank II increases the chance for Dissection to grant extra stats to 50/50, and rank III makes it a guarentee.[NEWLINE][ICON_BULLET]Allows access to Disease IV/V promotions at pandemic 2/3</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Rank II increases the chance for Dissection to grant extra stats to 50/50, and rank III makes it a guarentee.[NEWLINE][ICON_BULLET]Allows access to Disease IV/V promotions at pandemic 2/3</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_LINK_EXTENSION_ANSCARCA</Tag>
@@ -2328,6 +2344,14 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 		<German>Dissection</German>
 		<Italian>Dissection</Italian>
 		<Spanish>Dissection</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PANDEMIC_ANSCARCA_HELP</Tag>
+		<English>Anscarca killing or dying to units has a chance (1 in 3, and a higher chance with Infestation Emergent Trait) of the hivemind adapting, giving future units a %strength increase against that race of unit or a generic %strength increase if the unit lacked a race. [NEWLINE]This stacks infinitely.[NEWLINE]Whispers bonuses are doubled and applied immediately.</English>
+		<French>Anscarca killing or dying to units has a chance (1 in 3, and a higher chance with Infestation Emergent Trait) of the hivemind adapting, giving future units a %strength increase against that race of unit or a generic %strength increase if the unit lacked a race. [NEWLINE]This stacks infinitely.[NEWLINE]Whispers bonuses are doubled and applied immediately.</French>
+		<German>Anscarca killing or dying to units has a chance (1 in 3, and a higher chance with Infestation Emergent Trait) of the hivemind adapting, giving future units a %strength increase against that race of unit or a generic %strength increase if the unit lacked a race. [NEWLINE]This stacks infinitely.[NEWLINE]Whispers bonuses are doubled and applied immediately.</German>
+		<Italian>Anscarca killing or dying to units has a chance (1 in 3, and a higher chance with Infestation Emergent Trait) of the hivemind adapting, giving future units a %strength increase against that race of unit or a generic %strength increase if the unit lacked a race. [NEWLINE]This stacks infinitely.[NEWLINE]Whispers bonuses are doubled and applied immediately.</Italian>
+		<Spanish>Anscarca killing or dying to units has a chance (1 in 3, and a higher chance with Infestation Emergent Trait) of the hivemind adapting, giving future units a %strength increase against that race of unit or a generic %strength increase if the unit lacked a race. [NEWLINE]This stacks infinitely.[NEWLINE]Whispers bonuses are doubled and applied immediately.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_GENERAL_ADAPTATION_ANSCARCA</Tag>

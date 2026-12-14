@@ -13,9 +13,6 @@
 			<bNoSupply>1</bNoSupply>
 			<bNoSupport>1</bNoSupport>
 			<bAlwaysHeal>1</bAlwaysHeal>
-			<Affinities>
-				<Affinity>AFFINITY_ANSCARCA</Affinity>
-			</Affinities>
 			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/ViralLink.dds</Button>
 			<iExtraSupport>-1</iExtraSupport>
 			<PrereqCivilizations>
@@ -604,22 +601,22 @@
 		
 		<PromotionInfo>		<!-- Infection -->
 			<Type>PROMOTION_INFECTION_ANSCARCA_1</Type>
-			<Description>TXT_KEY_PROMOTION_INFECTION_ANSCARCA</Description>
-			<iCombatPercent>-5</iCombatPercent>
+			<Description>TXT_KEY_PROMOTION_INFECTION_ANSCARCA2</Description>
+			<iCombatPercent>-2</iCombatPercent>
 			<iPromotionDuration>1</iPromotionDuration>
 			<bStackEffect>1</bStackEffect>
-			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaInfect2.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaInfect.dds</Button>
 			<PromotionDegradesTo>
 				<Promotion>PROMOTION_INFECTION_ANSCARCA_2</Promotion>
 			</PromotionDegradesTo>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Infection -->
 			<Type>PROMOTION_INFECTION_ANSCARCA_2</Type>
-			<Description>TXT_KEY_PROMOTION_INFECTION_ANSCARCA2</Description>
-			<iCombatPercent>-2</iCombatPercent>
-			<iPromotionDuration>4</iPromotionDuration>
+			<Description>TXT_KEY_PROMOTION_INFECTION_ANSCARCA</Description>
+			<iCombatPercent>-5</iCombatPercent>
+			<iPromotionDuration>2</iPromotionDuration>
 			<bStackEffect>1</bStackEffect>
-			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaInfect.dds</Button>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaInfect2.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Flesh Fever -->
 			<Type>PROMOTION_SOUL_FEVER_ANSCARCA</Type>
@@ -1380,7 +1377,6 @@
 			<iPromotionDuration>5</iPromotionDuration>
 			<iFreeXPPerTurn>1</iFreeXPPerTurn>
 			<iCombatHealPercent>100</iCombatHealPercent>
-			<iCombatLimit>90</iCombatLimit>
 			<iMovesChange>1</iMovesChange>
 			<iCombatPercent>25</iCombatPercent>
 			<PromotionDegradesTo>
@@ -2948,7 +2944,7 @@
 		<PromotionInfo>		
 			<Type>PROMOTION_PANDEMIC_ANSCARCA</Type>
 			<Description>TXT_KEY_PROMOTION_PANDEMIC_ANSCARCA</Description>
-			<Help>TXT_KEY_PROMOTION_PANDEMIC_ANSCARCA_PEDIA</Help>
+			<Help>TXT_KEY_PROMOTION_PANDEMIC_ANSCARCA_HELP</Help>
 			<PyHelp>getHelpAnscarcaPandemic</PyHelp>
 			<Button>Art/Interface/Buttons/Spells/beckon.dds</Button>
 			<iMinLevel>-1</iMinLevel>
@@ -3472,7 +3468,6 @@
 			<iMinLevel>-1</iMinLevel>
 			<iCombatPercent>5</iCombatPercent>
 			<bStackEffect>1</bStackEffect>
-			<bEffectProm>1</bEffectProm>
 			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaUnity.dds</Button>
 		</PromotionInfo>
 		
