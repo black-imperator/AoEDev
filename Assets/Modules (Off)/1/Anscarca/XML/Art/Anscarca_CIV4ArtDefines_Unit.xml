@@ -20,14 +20,15 @@
 				<ShadowAttachNode>LionBip Spine1</ShadowAttachNode>
 				<fShadowScale>0.03</fShadowScale>
 			</ShadowDef>
-				<fBattleDistance>0.35</fBattleDistance>
-				<fRangedDeathTime>0.28</fRangedDeathTime>
-				<bActAsRanged>0</bActAsRanged>
-				<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.28</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
 			<AudioRunSounds>
 				<AudioRunTypeLoop/>
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
+            <SelectionSound>AS3D_UNDEAD_SELECT</SelectionSound>
 		</UnitArtInfo>
 		<UnitArtInfo>  <!-- Fever -->
 			<Type>ART_DEF_UNIT_FEVER</Type>
@@ -43,10 +44,10 @@
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
 				<fShadowScale>0.75</fShadowScale>
 			</ShadowDef>
-				<fBattleDistance>0.35</fBattleDistance>
-				<fRangedDeathTime>0.31</fRangedDeathTime>
-				<bActAsRanged>0</bActAsRanged>
-				<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
 			<AudioRunSounds>
 				<AudioRunTypeLoop/>
 				<AudioRunTypeEnd/>
@@ -67,10 +68,10 @@
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
 				<fShadowScale>1</fShadowScale>
 			</ShadowDef>
-				<fBattleDistance>0.35</fBattleDistance>
-				<fRangedDeathTime>0.31</fRangedDeathTime>
-				<bActAsRanged>1</bActAsRanged>
-				<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
 			<AudioRunSounds>
 				<AudioRunTypeLoop/>
 				<AudioRunTypeEnd/>
@@ -91,10 +92,10 @@
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
 				<fShadowScale>1</fShadowScale>
 			</ShadowDef>
-				<fBattleDistance>0.35</fBattleDistance>
-				<fRangedDeathTime>0.31</fRangedDeathTime>
-				<bActAsRanged>1</bActAsRanged>
-				<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
 			<AudioRunSounds>
 				<AudioRunTypeLoop/>
 				<AudioRunTypeEnd/>
@@ -114,10 +115,10 @@
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
 				<fShadowScale>1</fShadowScale>
 			</ShadowDef>
-				<fBattleDistance>0.35</fBattleDistance>
-				<fRangedDeathTime>0.31</fRangedDeathTime>
-				<bActAsRanged>0</bActAsRanged>
-				<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
 			<AudioRunSounds>
 				<AudioRunTypeLoop/>
 				<AudioRunTypeEnd/>
@@ -137,10 +138,10 @@
                 <ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
                 <fShadowScale>1</fShadowScale>
             </ShadowDef>
-                <fBattleDistance>0.35</fBattleDistance>
-                <fRangedDeathTime>0.31</fRangedDeathTime>
-                <bActAsRanged>0</bActAsRanged>
-                <TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+            <fBattleDistance>0.35</fBattleDistance>
+            <fRangedDeathTime>0.31</fRangedDeathTime>
+            <bActAsRanged>0</bActAsRanged>
+            <TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
             <AudioRunSounds>
                 <AudioRunTypeLoop/>
                 <AudioRunTypeEnd/>
@@ -160,10 +161,10 @@
                 <ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
                 <fShadowScale>1</fShadowScale>
             </ShadowDef>
-                <fBattleDistance>0.35</fBattleDistance>
-                <fRangedDeathTime>0.31</fRangedDeathTime>
-                <bActAsRanged>0</bActAsRanged>
-                <TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+            <fBattleDistance>0.35</fBattleDistance>
+            <fRangedDeathTime>0.31</fRangedDeathTime>
+            <bActAsRanged>0</bActAsRanged>
+            <TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
             <AudioRunSounds>
                 <AudioRunTypeLoop/>
                 <AudioRunTypeEnd/>
@@ -225,7 +226,7 @@
 			<bActAsAir>1</bActAsAir>
 			<NIF>Modules/1/Anscarca/Art/Units/Civs/Anscarca/Commander/Bat.nif</NIF>
 			<KFM>Art/Units/Animal/HornedOwl/owl.kfm</KFM>
-		<ShadowDef>
+			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/FighterShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
 				<fShadowScale>0.15</fShadowScale>
@@ -234,7 +235,7 @@
 			<fRangedDeathTime>0.35</fRangedDeathTime>
 			<bActAsRanged>0</bActAsRanged>
 			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
-		<AudioRunSounds>
+			<AudioRunSounds>
 				<AudioRunTypeLoop/>
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>

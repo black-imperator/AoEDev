@@ -105,11 +105,11 @@ def onUnitBuilt(self, argsList):
 	
 		iUnitType = pUnit.getUnitType()
 	
-#		if iUnitType == gc.getInfoTypeForString("UNIT_MONSTROSITY_ANSCARCA"):
-#			newPop = brutePromos(pCity, pUnit)
+		if iUnitType == gc.getInfoTypeForString("UNIT_MONSTROSITY_ANSCARCA"):
+			newPop = brutePromos(pCity, pUnit)
 #			pCity.setPopulation(newPop)
 #			pCity.setOccupationTimer(unrest)
-		if iUnitType == gc.getInfoTypeForString("UNIT_LURKER"):
+		if iUnitType == gc.getInfoTypeForString("UNIT_LURKER") or iUnitType == gc.getInfoTypeForString("UNIT_SWARMLINGS") or iUnitType == gc.getInfoTypeForString("UNIT_FEVER") or iUnitType == gc.getInfoTypeForString("UNIT_PLAGUE") or iUnitType == gc.getInfoTypeForString("UNIT_COMMANDER_ANSCARCA") or iUnitType == gc.getInfoTypeForString("UNIT_DOOM_HERALD_ANSCARCA"):
 			lurkerPromos(pCity, pUnit)
 			pandemicPromos(PyHelpers.PyPlayer(pUnit.getOwner()), pUnit)
 #		elif iUnitType == gc.getInfoTypeForString("UNIT_SETTLER_ANSCARCA"):
@@ -120,12 +120,12 @@ def onUnitBuilt(self, argsList):
 #				newPop = 1
 #			pCity.setPopulation(newPop)
 #			pCity.setOccupationTimer(unrestTime)
-		elif iUnitType == gc.getInfoTypeForString("UNIT_SWARMLINGS"): #Comes in triplets
+#		elif iUnitType == gc.getInfoTypeForString("UNIT_SWARMLINGS"): #Comes in triplets
 #			iX = pCity.getX()
 #			iY = pCity.getY()
-			lurkerPromos(pCity, pUnit)
-			pandemicPromos(PyHelpers.PyPlayer(pUnit.getOwner()), pUnit)
-		
+#			lurkerPromos(pCity, pUnit)
+#			pandemicPromos(PyHelpers.PyPlayer(pUnit.getOwner()), pUnit)
+#		
 			#Additional swarmlings. Infestation II removes weak, III allows them to get all the free promos
 #			newUnit = pPlayer.initUnit(iUnitType, iX, iY, UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 #			if not pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_INFESTATION2')):
@@ -141,10 +141,10 @@ def onUnitBuilt(self, argsList):
 #			if pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_INFESTATION3')):
 #				religiousPromos(pPlayer.getStateReligion(), newUnit, pCity)
 #				lurkerPromos(pCity, pUnit)
-		elif (iUnitType == gc.getInfoTypeForString("UNIT_FEVER") or iUnitType == gc.getInfoTypeForString("UNIT_PLAGUE")) and pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_CIV_ANSCARCA')):
-			pandemicPromos(PyHelpers.PyPlayer(pUnit.getOwner()), pUnit)
-		elif iUnitType == pUnit.isHasPromotion(gc.getInfoTypeForString('PROMOTION_PANDEMIC_ANSCARCA')):
-			pandemicPromos(PyHelpers.PyPlayer(pUnit.getOwner()), pUnit)
+#		elif (iUnitType == gc.getInfoTypeForString("UNIT_FEVER") or iUnitType == gc.getInfoTypeForString("UNIT_PLAGUE")) and pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_CIV_ANSCARCA')):
+#			pandemicPromos(PyHelpers.PyPlayer(pUnit.getOwner()), pUnit)
+#		elif iUnitType == pUnit.isHasPromotion(gc.getInfoTypeForString('PROMOTION_PANDEMIC_ANSCARCA')):
+#			pandemicPromos(PyHelpers.PyPlayer(pUnit.getOwner()), pUnit)
 		
 		religiousPromos(pPlayer.getStateReligion(), pUnit, pCity)
 		
@@ -214,7 +214,12 @@ def onBeginPlayerTurn(self, argsList):
 		fortCount = 0
 		for pUnit in PyHelpers.PyPlayer(iPlayer).getUnitList():
 			if pUnit.isHasPromotion(gc.getInfoTypeForString('PROMOTION_OVERSEER_ANSCARCA')):
-				if (pUnit.getX(),pUnit.getY()) in overseerMap.keys(): #Set aside since there there could be an extra overseer in the city
+				pPlot = pUnit.plot()
+				pCity = pPlot.getPlotCity()
+				iCity = gc.getPlayer(pCity.getOwner())
+				if iCity.getCivilizationType() != gc.getInfoTypeForString('CIVILIZATION_ANSCARCA'):
+					pUnit.kill(True,0)
+				elif (pUnit.getX(),pUnit.getY()) in overseerMap.keys(): #Set aside since there there could be an extra overseer in the city
 					overseerMap[fortCount] = pUnit
 					fortCount = fortCount + 1
 				else:
@@ -271,6 +276,7 @@ def onBeginPlayerTurn(self, argsList):
 					iUnit = gc.getInfoTypeForString("UNIT_LURKER")
 					newUnit = pPlayer.initUnit(iUnit, iX, iY, iNoAI, iSouth)
 					lurkerPromos(pCity, newUnit)
+					pandemicPromos(PyHelpers.PyPlayer(iPlayer), newUnit)
 					religiousPromos(pPlayer.getStateReligion(), newUnit, pCity)
 					rngNum = rngNum + 1000
 				
@@ -358,16 +364,16 @@ def onUnitKilled(self, argsList):
 		if iUnit == gc.getInfoTypeForString("UNIT_MONSTROSITY_ANSCARCA"):
 			brutePromos(pCapital, newUnit)
 			pandemicPromos(pyLoser, newUnit)
-		elif iUnit == gc.getInfoTypeForString("UNIT_LURKER"):
+		elif iUnit == gc.getInfoTypeForString("UNIT_LURKER") or iUnit == gc.getInfoTypeForString("UNIT_FEVER") or iUnit == gc.getInfoTypeForString("UNIT_PLAGUE") or iUnit == gc.getInfoTypeForString("UNIT_DOOM_HERALD_ANSCARCA") or iUnit == gc.getInfoTypeForString("UNIT_COMMANDER_ANSCARCA") or iUnit == gc.getInfoTypeForString("UNIT_SWARMLINGS"):
 			lurkerPromos(pCapital, newUnit)
 			pandemicPromos(pyLoser, newUnit)
-		elif iUnit == gc.getInfoTypeForString("UNIT_SWARMLINGS"):
-			lurkerPromos(pCapital, newUnit)
-			pandemicPromos(pyLoser, newUnit)
-		elif pLoser.hasTrait(gc.getInfoTypeForString('TRAIT_PANDEMIC')) and (iUnit == gc.getInfoTypeForString("UNIT_FEVER") or iUnit == gc.getInfoTypeForString("UNIT_PLAGUE")):
-			pandemicPromos(pyLoser, newUnit)
-		elif iUnit == pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_PANDEMIC_ANSCARCA")):
-			pandemicPromos(pyLoser, newUnit)
+#		elif iUnit == gc.getInfoTypeForString("UNIT_SWARMLINGS"):
+#			lurkerPromos(pCapital, newUnit)
+#			pandemicPromos(pyLoser, newUnit)
+#		elif pLoser.hasTrait(gc.getInfoTypeForString('TRAIT_PANDEMIC')) and (iUnit == gc.getInfoTypeForString("UNIT_FEVER") or iUnit == gc.getInfoTypeForString("UNIT_PLAGUE")):
+#			pandemicPromos(pyLoser, newUnit)
+#		elif iUnit == pUnit.isHasPromotion(gc.getInfoTypeForString("PROMOTION_PANDEMIC_ANSCARCA")):
+#			pandemicPromos(pyLoser, newUnit)
 			
 		religiousPromos(pLoser.getStateReligion(), newUnit, pCapital)
 		

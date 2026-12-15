@@ -926,7 +926,7 @@
 				</FreeUnitClass>
 				<FreeUnitClass>
 					<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
-					<iFreeUnits>2</iFreeUnits>
+					<iFreeUnits>4</iFreeUnits>
 				</FreeUnitClass>
 				<FreeUnitClass>
 					<UnitClassType>UNITCLASS_WHISPER</UnitClassType>

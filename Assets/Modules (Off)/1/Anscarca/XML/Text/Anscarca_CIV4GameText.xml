@@ -153,11 +153,11 @@ Vast, damp chambers are filled to the brim with these foodstuffs and cultivated 
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_STATE_NAME_HIVEMIND</Tag>
-		<English>Hivemind</English>
-		<French>Hivemind</French>
-		<German>Hivemind</German>
-		<Italian>Hivemind</Italian>
-		<Spanish>Hivemind</Spanish>
+		<English>Hivemind Anscarca</English>
+		<French>Anscarca Hivemind</French>
+		<German>Hivemind Anscarca</German>
+		<Italian>Hivemind Anscarca</Italian>
+		<Spanish>Hivemind Anscarca</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_HIVEMIND_STRATEGY</Tag>

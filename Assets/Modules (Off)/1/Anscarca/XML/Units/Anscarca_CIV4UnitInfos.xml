@@ -119,73 +119,6 @@
 			</DenyPromotions>
 			<iTier>1</iTier>
 		</UnitInfo>
-<!--		<UnitInfo>        <!{1}** Slave **{1}>
-			<Class>UNITCLASS_SLAVE</Class>
-			<Type>UNIT_SLAVE_ANSCARCA</Type>
-			<Capture>UNITCLASS_SLAVE</Capture>
-			<Combat>UNITCOMBAT_WORKER</Combat>
-			<DefaultUnitAI>UNITAI_WORKER</DefaultUnitAI>
-			<Description>TXT_KEY_UNIT_SLAVE</Description>
-			<Civilopedia>TXT_KEY_UNIT_SLAVE_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SLAVE_STRATEGY</Strategy>
-			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<bFood>1</bFood>
-			<bOnlyDefensive>1</bOnlyDefensive>
-			<PrereqTech>TECH_NEVER</PrereqTech>
-			<iCost>60</iCost>
-			<iMoves>2</iMoves>
-			<iBaseHurry>10</iBaseHurry>
-			<iAsset>0</iAsset>
-			<UnitMeshGroups>
-				<iGroupSize>1</iGroupSize>
-				<iMeleeWaveSize>1</iMeleeWaveSize>
-				<iRangedWaveSize>0</iRangedWaveSize>
-				<UnitMeshGroup>
-					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_SLAVE</EarlyArtDefineTag>
-				</UnitMeshGroup>
-			</UnitMeshGroups>
-			<FreePromotions>
-				<FreePromotion>
-					<PromotionType>PROMOTION_VIRAL_LINK_ANSCARCA</PromotionType>
-					<iNumApplied>1</iNumApplied>
-				</FreePromotion>
-			</FreePromotions>
-			<TerrainImpassables>
-				<TerrainImpassable>
-					<TerrainType>TERRAIN_OCEAN_DEEP</TerrainType>
-					<bTerrainImpassable>1</bTerrainImpassable>
-				</TerrainImpassable>
-				<TerrainImpassable>
-					<TerrainType>TERRAIN_OCEAN</TerrainType>
-					<bTerrainImpassable>1</bTerrainImpassable>
-				</TerrainImpassable>
-				<TerrainImpassable>
-					<TerrainType>TERRAIN_COAST</TerrainType>
-					<bTerrainImpassable>1</bTerrainImpassable>
-				</TerrainImpassable>
-			</TerrainImpassables>
-			<TerrainPassableTechs>
-				<TerrainPassableTech>
-					<TerrainType>TERRAIN_OCEAN_DEEP</TerrainType>
-					<PassableTech>TECH_ASTRONOMY</PassableTech>
-				</TerrainPassableTech>
-				<TerrainPassableTech>
-					<TerrainType>TERRAIN_OCEAN</TerrainType>
-					<PassableTech>TECH_ASTRONOMY</PassableTech>
-				</TerrainPassableTech>
-				<TerrainPassableTech>
-					<TerrainType>TERRAIN_COAST</TerrainType>
-					<PassableTech>TECH_FISHING</PassableTech>
-				</TerrainPassableTech>
-			</TerrainPassableTechs>
-			<bFreeXP>1</bFreeXP>
-			<DenyPromotions>
-				<Promotion>PROMOTION_APTITUDE1</Promotion>
-				<Promotion>PROMOTION_SKILLED1</Promotion>
-			</DenyPromotions>
-			<iTier>1</iTier>
-		</UnitInfo>-->
 		<UnitInfo>        <!-- Settler -->
 			<Class>UNITCLASS_SETTLER</Class>
 			<Type>UNIT_SETTLER_ANSCARCA</Type>
@@ -442,7 +375,7 @@
 					<PromotionType>PROMOTION_DISEASE_ANSCARCA</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
-				<FreePromotion> <!-- Will be auto-acquired but makes it easier to see what the unit has -->
+				<FreePromotion>
 					<PromotionType>PROMOTION_HIDDEN_ANSCARCA</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
@@ -536,7 +469,7 @@
 					<PromotionType>PROMOTION_DISEASE_ANSCARCA</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
-				<FreePromotion> <!-- Will be auto-acquired but makes it easier to see what the unit has -->
+				<FreePromotion>
 					<PromotionType>PROMOTION_HIDDEN_ANSCARCA</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
@@ -847,7 +780,7 @@
 			<iExtraPerception>2</iExtraPerception>
 			<bNukeImmune>1</bNukeImmune>
 			<iCost>-1</iCost>
-			<iMoves>1</iMoves> <!-- No need for moves until getting ranged stacks -->
+			<iMoves>1</iMoves>
 			<iCombat>4</iCombat>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
@@ -883,7 +816,6 @@
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 			</FreePromotions>
-			<!-- To give some protection against low level "snipes" from invisible/fast units, also, giving a clear weakness... -->
 			<UnitCombatMods> 
 				<UnitCombatMod>
 					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
@@ -899,7 +831,7 @@
 				</UnitCombatMod>
 				<UnitCombatMod>
 					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-					<iUnitCombatMod>-100</iUnitCombatMod>
+					<iUnitCombatMod>-50</iUnitCombatMod>
 				</UnitCombatMod>
 			</UnitCombatMods>
 			<DenyPromotions>
@@ -920,7 +852,7 @@
 			<iExtraPerception>2</iExtraPerception>
 			<bNukeImmune>1</bNukeImmune>
 			<iCost>-1</iCost>
-			<iMoves>1</iMoves> <!-- No need for moves until getting ranged stacks -->
+			<iMoves>1</iMoves>
 			<iCombat>4</iCombat>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
@@ -952,7 +884,6 @@
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 			</FreePromotions>
-			<!-- To give some protection against low level "snipes" from invisible/fast units, also, giving a clear weakness... -->
 			<UnitCombatMods> 
 				<UnitCombatMod>
 					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
@@ -978,12 +909,6 @@
 				<Promotion>PROMOTION_DREAMER_ANSCARCA</Promotion>
 			</DenyPromotions>
 		</UnitInfo>
-		
-		
-		
-		
-		
-		
 		<UnitInfo>        <!-- Fleshweaver -->
 			<Class>UNITCLASS_DOOM_HERALD_ANSCARCA</Class>
 			<Type>UNIT_DOOM_HERALD_ANSCARCA</Type>
@@ -1064,7 +989,6 @@
 					<PassableTech>TECH_SAILING</PassableTech>
 				</TerrainPassableTech>
 			</TerrainPassableTechs>
-			<!--<iAIWeight>0</iAIWeight>-->
 			<ProductionTraits>
 				<ProductionTrait>
 					<ProductionTraitType>TRAIT_DOOMSDAY2</ProductionTraitType>
@@ -1124,7 +1048,6 @@
 			</BonusAffinities>
 			<iTier>4</iTier>
 		</UnitInfo>
-		
 		<UnitInfo>        <!-- Great Prophet -->
 			<Class>UNITCLASS_PROPHET</Class>
 			<Type>UNIT_PROPHET_ANSCARCA</Type>
