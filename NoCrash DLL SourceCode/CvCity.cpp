@@ -13306,17 +13306,23 @@ void CvCity::setCultureTimes100(PlayerTypes eIndex, int iNewValue, bool bPlots, 
 		{
 			int iOverflow = -m_aiCulture[eOwner];
 			m_aiCulture[eOwner] = -1;
-			for (int iI = 0; iI < MAX_PLAYERS; iI++)
+			// Proximity culture is usually 0 for every player; dividing by a zero total
+			// gives NaN, which casts to INT_MIN and wrecks every player's culture here.
+			const float fTotalProximityCulture = getProximityCulture();
+			if (fTotalProximityCulture > 0.0f)
 			{
-				if (GET_PLAYER((PlayerTypes)iI).isAlive())
+				for (int iI = 0; iI < MAX_PLAYERS; iI++)
 				{
-					if ((PlayerTypes)iI != getOwner())
+					if (GET_PLAYER((PlayerTypes)iI).isAlive())
 					{
-						changeCultureTimes100((PlayerTypes)iI, int(iOverflow * getProximityCulture((PlayerTypes)iI) / getProximityCulture()), true, true);
-					}
-					else
-					{
-						changeCultureTimes100((PlayerTypes)ORC_PLAYER, int(iOverflow * getProximityCulture((PlayerTypes)iI) / getProximityCulture()), true, true);
+						if ((PlayerTypes)iI != getOwner())
+						{
+							changeCultureTimes100((PlayerTypes)iI, int(iOverflow * getProximityCulture((PlayerTypes)iI) / fTotalProximityCulture), true, true);
+						}
+						else
+						{
+							changeCultureTimes100((PlayerTypes)ORC_PLAYER, int(iOverflow * getProximityCulture((PlayerTypes)iI) / fTotalProximityCulture), true, true);
+						}
 					}
 				}
 			}
