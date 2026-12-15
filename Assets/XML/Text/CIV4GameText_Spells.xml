@@ -2671,6 +2671,14 @@
 		<Spanish>[ICON_BULLET]Sacrifices the unit to gain research</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_SPELL_SACRIFICE_YIELDS_HELP</Tag>
+		<English>[ICON_BULLET]Sacrifices the unit to provide the food, research, culture or gold listed on the unit</English>
+		<French>[ICON_BULLET]Sacrifices the unit to provide the food, research, culture or gold listed on the unit</French>
+		<German>[ICON_BULLET]Sacrifices the unit to provide the food, research, culture or gold listed on the unit</German>
+		<Italian>[ICON_BULLET]Sacrifices the unit to provide the food, research, culture or gold listed on the unit</Italian>
+		<Spanish>[ICON_BULLET]Sacrifices the unit to provide the food, research, culture or gold listed on the unit</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_SPELL_SANCTIFY</Tag>
 		<English>Sanctify</English>
 		<French>Sanctification</French>
