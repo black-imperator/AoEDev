@@ -569,7 +569,7 @@
             <bStateReligion>1</bStateReligion>
             <PrereqReligion>RELIGION_THE_EMPYREAN</PrereqReligion>
             <PrereqTech>TECH_FANATICISM</PrereqTech>
-            <iGreatPeopleRateModifier>100</iGreatPeopleRateModifier>
+            <iGreatPeopleRateModifier>25</iGreatPeopleRateModifier>
 			<iGlobalGreatPeopleRateModifier>0</iGlobalGreatPeopleRateModifier>
             <bCenterInCity>0</bCenterInCity>
             <iAIWeight>0</iAIWeight>
@@ -595,9 +595,15 @@
             <SpecialistClassCounts>
                 <SpecialistClassCount>
                     <SpecialistClass>SPECIALISTCLASS_PRIEST</SpecialistClass>
-                    <iSpecialistClassCount>4</iSpecialistClassCount>
+                    <iSpecialistClassCount>3</iSpecialistClassCount>
                 </SpecialistClassCount>
             </SpecialistClassCounts>
+            <FreeSpecialistClassCounts>
+				<FreeSpecialistClassCount>
+					<SpecialistClass>SPECIALISTCLASS_PRIEST</SpecialistClass>
+					<iFreeSpecialistClassCount>2</iFreeSpecialistClassCount>
+				</FreeSpecialistClassCount>
+			</FreeSpecialistClassCounts>
             <CommerceChanges>
                 <iCommerce>0</iCommerce> <!--Gold-->
                 <iCommerce>0</iCommerce> <!--Research-->

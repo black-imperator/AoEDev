@@ -25,7 +25,6 @@
             <iCitiesPrereq>4</iCitiesPrereq>
             <iMaxLatitude>90</iMaxLatitude>
             <iCrime>-10</iCrime>
-            <iHappiness>1</iHappiness>
             <iAsset>1</iAsset>
             <iPower>2</iPower>
             <fVisibilityPriority>10000</fVisibilityPriority>
@@ -34,18 +33,14 @@
                 <iYield>1</iYield>
                 <iYield>12</iYield>
             </YieldChanges>
-            <CommerceChanges>
-                <iCommerce>0</iCommerce>
-                <iCommerce>0</iCommerce>
-                <iCommerce>0</iCommerce>
-            </CommerceChanges>
-            <ObsoleteSafeCommerceChanges>
-                <iCommerce>0</iCommerce>
-                <iCommerce>0</iCommerce>
-                <iCommerce>2</iCommerce>
-            </ObsoleteSafeCommerceChanges>
             <iNumFreeBonuses>1</iNumFreeBonuses>
             <FreeBonus>BONUS_MANA_MIND</FreeBonus>
+			<FreeSpecialistClassCounts>
+				<FreeSpecialistClassCount>
+					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
+					<iFreeSpecialistClassCount>1</iFreeSpecialistClassCount>
+				</FreeSpecialistClassCount>
+			</FreeSpecialistClassCounts>
         </BuildingInfo>
         <BuildingInfo>		<!-- Pagan Temple UB YINARA Garden -->
 			<BuildingClass>BUILDINGCLASS_PAGAN_TEMPLE</BuildingClass>
@@ -71,20 +66,22 @@
 			<iHealth>2</iHealth>
 			<fVisibilityPriority>1</fVisibilityPriority>
 			<YieldChanges>
-                <iYield>2</iYield>
+                <iYield>-1</iYield>
                 <iYield>0</iYield>
                 <iYield>0</iYield>
             </YieldChanges>
 			<SpecialistClassCounts>
 				<SpecialistClassCount>
 					<SpecialistClass>SPECIALISTCLASS_PRIEST</SpecialistClass>
-					<iSpecialistClassCount>1</iSpecialistClassCount>
-				</SpecialistClassCount>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
-					<iSpecialistClassCount>1</iSpecialistClassCount>
+					<iSpecialistClassCount>2</iSpecialistClassCount>
 				</SpecialistClassCount>
 			</SpecialistClassCounts>
+			<FreeSpecialistClassCounts>
+				<FreeSpecialistClassCount>
+					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
+					<iFreeSpecialistClassCount>1</iFreeSpecialistClassCount>
+				</FreeSpecialistClassCount>
+			</FreeSpecialistClassCounts>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_RELIGION</FlavorType>
@@ -111,22 +108,40 @@
 			<iCost>120</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
-			<iHappiness>1</iHappiness>
 			<iAsset>3</iAsset>
 			<fVisibilityPriority>10</fVisibilityPriority>
+			<YieldChanges>
+                <iYield>-1</iYield>
+                <iYield>0</iYield>
+                <iYield>0</iYield>
+            </YieldChanges>
 			<SpecialistClassCounts>
 				<SpecialistClassCount>
 					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
-					<iSpecialistClassCount>2</iSpecialistClassCount>
+					<iSpecialistClassCount>1</iSpecialistClassCount>
 				</SpecialistClassCount>
 			</SpecialistClassCounts>
+			<FreeSpecialistClassCounts>
+				<FreeSpecialistClassCount>
+					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
+					<iFreeSpecialistClassCount>1</iFreeSpecialistClassCount>
+				</FreeSpecialistClassCount>
+			</FreeSpecialistClassCounts>
 			<LocalSpecialistClassCommerceChanges>
 				<LocalSpecialistClassCommerceChange>
 					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
 					<CommerceChanges>
 						<iCommerce>0</iCommerce>
 						<iCommerce>0</iCommerce>
-						<iCommerce>2</iCommerce>
+						<iCommerce>1</iCommerce>
+					</CommerceChanges>
+				</LocalSpecialistClassCommerceChange>
+				<LocalSpecialistClassCommerceChange>
+					<SpecialistClass>SPECIALISTCLASS_PRIEST</SpecialistClass>
+					<CommerceChanges>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>1</iCommerce>
 					</CommerceChanges>
 				</LocalSpecialistClassCommerceChange>
 			</LocalSpecialistClassCommerceChanges>
@@ -159,21 +174,23 @@
 			<iConquestProb>25</iConquestProb>
 			<iAsset>4</iAsset>
 			<fVisibilityPriority>10</fVisibilityPriority>
-			<CommerceChanges>
-                <iCommerce>0</iCommerce>
-                <iCommerce>4</iCommerce>
-                <iCommerce>0</iCommerce>
-            </CommerceChanges>
+			<YieldChanges>
+                <iYield>-1</iYield>
+                <iYield>0</iYield>
+                <iYield>0</iYield>
+            </YieldChanges>
 			<SpecialistClassCounts>
 				<SpecialistClassCount>
 					<SpecialistClass>SPECIALISTCLASS_SCIENTIST</SpecialistClass>
 					<iSpecialistClassCount>2</iSpecialistClassCount>
 				</SpecialistClassCount>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
-					<iSpecialistClassCount>1</iSpecialistClassCount>
-				</SpecialistClassCount>
 			</SpecialistClassCounts>
+			<FreeSpecialistClassCounts>
+				<FreeSpecialistClassCount>
+					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
+					<iFreeSpecialistClassCount>1</iFreeSpecialistClassCount>
+				</FreeSpecialistClassCount>
+			</FreeSpecialistClassCounts>
 			<LocalSpecialistClassCommerceChanges>
 				<LocalSpecialistClassCommerceChange>
 					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
@@ -213,25 +230,40 @@
 			<iAsset>4</iAsset>
 			<fVisibilityPriority>1</fVisibilityPriority>
 			<CommerceChanges>
-                <iCommerce>2</iCommerce>
+                <iCommerce>-1</iCommerce>
                 <iCommerce>0</iCommerce>
                 <iCommerce>0</iCommerce>
             </CommerceChanges>
+			<YieldChanges>
+                <iYield>-1</iYield>
+                <iYield>0</iYield>
+                <iYield>0</iYield>
+            </YieldChanges>
 			<SpecialistClassCounts>
 				<SpecialistClassCount>
 					<SpecialistClass>SPECIALISTCLASS_MERCHANT</SpecialistClass>
 					<iSpecialistClassCount>2</iSpecialistClassCount>
 				</SpecialistClassCount>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
-					<iSpecialistClassCount>1</iSpecialistClassCount>
-				</SpecialistClassCount>
 			</SpecialistClassCounts>
+			<FreeSpecialistClassCounts>
+				<FreeSpecialistClassCount>
+					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
+					<iFreeSpecialistClassCount>1</iFreeSpecialistClassCount>
+				</FreeSpecialistClassCount>
+			</FreeSpecialistClassCounts>
 			<LocalSpecialistClassCommerceChanges>
 				<LocalSpecialistClassCommerceChange>
 					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
 					<CommerceChanges>
-						<iCommerce>4</iCommerce>
+						<iCommerce>2</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+					</CommerceChanges>
+				</LocalSpecialistClassCommerceChange>
+				<LocalSpecialistClassCommerceChange>
+					<SpecialistClass>SPECIALISTCLASS_MERCHANT</SpecialistClass>
+					<CommerceChanges>
+						<iCommerce>1</iCommerce>
 						<iCommerce>0</iCommerce>
 						<iCommerce>0</iCommerce>
 					</CommerceChanges>
@@ -257,20 +289,25 @@
 			<iCost>180</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
-			<iHappiness>2</iHappiness>
 			<iAsset>3</iAsset>
 			<fVisibilityPriority>10</fVisibilityPriority>
-			<CommerceChanges>
-                <iCommerce>0</iCommerce>
-                <iCommerce>0</iCommerce>
-                <iCommerce>2</iCommerce>
-            </CommerceChanges>
+			<YieldChanges>
+                <iYield>-2</iYield>
+                <iYield>0</iYield>
+                <iYield>0</iYield>
+            </YieldChanges>
 			<SpecialistClassCounts>
 				<SpecialistClassCount>
 					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
-					<iSpecialistClassCount>3</iSpecialistClassCount>
+					<iSpecialistClassCount>2</iSpecialistClassCount>
 				</SpecialistClassCount>
 			</SpecialistClassCounts>
+			<FreeSpecialistClassCounts>
+				<FreeSpecialistClassCount>
+					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
+					<iFreeSpecialistClassCount>2</iFreeSpecialistClassCount>
+				</FreeSpecialistClassCount>
+			</FreeSpecialistClassCounts>
 			<LocalSpecialistClassCommerceChanges>
 				<LocalSpecialistClassCommerceChange>
 					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
@@ -311,8 +348,8 @@
 			<iHealth>2</iHealth>
 			<fVisibilityPriority>10</fVisibilityPriority>
 			<YieldChanges>
-				<iYield>1</iYield>
-				<iYield>1</iYield>
+				<iYield>-1</iYield>
+				<iYield>0</iYield>
 				<iYield>0</iYield>
 			</YieldChanges>
 			<SpecialistClassCounts>
@@ -320,17 +357,19 @@
 					<SpecialistClass>SPECIALISTCLASS_ENGINEER</SpecialistClass>
 					<iSpecialistClassCount>2</iSpecialistClassCount>
 				</SpecialistClassCount>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
-					<iSpecialistClassCount>1</iSpecialistClassCount>
-				</SpecialistClassCount>
 			</SpecialistClassCounts>
+			<FreeSpecialistClassCounts>
+				<FreeSpecialistClassCount>
+					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
+					<iFreeSpecialistClassCount>1</iFreeSpecialistClassCount>
+				</FreeSpecialistClassCount>
+			</FreeSpecialistClassCounts>
 			<LocalSpecialistClassYieldChanges>
 				<LocalSpecialistClassYieldChange>
 					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
 					<YieldChanges>
 						<iYield>0</iYield>
-						<iYield>2</iYield>
+						<iYield>1</iYield>
 						<iYield>0</iYield>
 					</YieldChanges>
 				</LocalSpecialistClassYieldChange>
@@ -364,16 +403,23 @@
 			<iAsset>4</iAsset>
 			<iPower>2</iPower>
 			<fVisibilityPriority>10</fVisibilityPriority>
+			<YieldChanges>
+				<iYield>-1</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+			</YieldChanges>
 			<SpecialistClassCounts>
 				<SpecialistClassCount>
 					<SpecialistClass>SPECIALISTCLASS_ENGINEER</SpecialistClass>
 					<iSpecialistClassCount>2</iSpecialistClassCount>
 				</SpecialistClassCount>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
-					<iSpecialistClassCount>1</iSpecialistClassCount>
-				</SpecialistClassCount>
 			</SpecialistClassCounts>
+			<FreeSpecialistClassCounts>
+				<FreeSpecialistClassCount>
+					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
+					<iFreeSpecialistClassCount>1</iFreeSpecialistClassCount>
+				</FreeSpecialistClassCount>
+			</FreeSpecialistClassCounts>
 			<LocalSpecialistClassYieldChanges>
 				<LocalSpecialistClassYieldChange>
 					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
@@ -411,19 +457,26 @@
 			</BuildingExcludes>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
-			<iHappiness>2</iHappiness>
+			<iHappiness>1</iHappiness>
 			<iAsset>4</iAsset>
 			<fVisibilityPriority>1</fVisibilityPriority>
+			<YieldChanges>
+				<iYield>-1</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+			</YieldChanges>
 			<SpecialistClassCounts>
 				<SpecialistClassCount>
 					<SpecialistClass>SPECIALISTCLASS_MERCHANT</SpecialistClass>
 					<iSpecialistClassCount>1</iSpecialistClassCount>
 				</SpecialistClassCount>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
-					<iSpecialistClassCount>1</iSpecialistClassCount>
-				</SpecialistClassCount>
 			</SpecialistClassCounts>
+			<FreeSpecialistClassCounts>
+				<FreeSpecialistClassCount>
+					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
+					<iFreeSpecialistClassCount>1</iFreeSpecialistClassCount>
+				</FreeSpecialistClassCount>
+			</FreeSpecialistClassCounts>
 			<LocalSpecialistClassCommerceChanges>
 				<LocalSpecialistClassCommerceChange>
 					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
@@ -526,7 +579,7 @@
 			<iAsset>4</iAsset>
 			<fVisibilityPriority>10</fVisibilityPriority>
 			<YieldChanges>
-				<iYield>0</iYield>
+				<iYield>-1</iYield>
 				<iYield>2</iYield>
 				<iYield>0</iYield>
 			</YieldChanges>
@@ -541,11 +594,13 @@
 					<SpecialistClass>SPECIALISTCLASS_MERCHANT</SpecialistClass>
 					<iSpecialistClassCount>1</iSpecialistClassCount>
 				</SpecialistClassCount>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
-					<iSpecialistClassCount>1</iSpecialistClassCount>
-				</SpecialistClassCount>
 			</SpecialistClassCounts>
+			<FreeSpecialistClassCounts>
+				<FreeSpecialistClassCount>
+					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
+					<iFreeSpecialistClassCount>1</iFreeSpecialistClassCount>
+				</FreeSpecialistClassCount>
+			</FreeSpecialistClassCounts>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_GOLD</FlavorType>
@@ -577,12 +632,23 @@
 				<iCommerce>1</iCommerce>
 				<iCommerce>0</iCommerce>
 			</PerCrimeEffectCommerceChanges>
+			<YieldChanges>
+				<iYield>-1</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+			</YieldChanges>
 			<SpecialistClassCounts>
 				<SpecialistClassCount>
 					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
-					<iSpecialistClassCount>2</iSpecialistClassCount>
+					<iSpecialistClassCount>1</iSpecialistClassCount>
 				</SpecialistClassCount>
 			</SpecialistClassCounts>
+			<FreeSpecialistClassCounts>
+				<FreeSpecialistClassCount>
+					<SpecialistClass>SPECIALISTCLASS_ARTIST</SpecialistClass>
+					<iFreeSpecialistClassCount>1</iFreeSpecialistClassCount>
+				</FreeSpecialistClassCount>
+			</FreeSpecialistClassCounts>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_GROWTH</FlavorType>

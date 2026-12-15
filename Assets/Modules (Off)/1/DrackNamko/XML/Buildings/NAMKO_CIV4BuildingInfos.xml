@@ -12,6 +12,7 @@
             <Description>TXT_KEY_BUILDING_NAMKO_PALACE_NAME</Description>
             <Civilopedia>TXT_KEY_BUILDING_PALACE_PEDIA</Civilopedia>
             <Strategy>TXT_KEY_BUILDING_NAMKO_PALACE_PEDIA</Strategy>
+            <Help>TXT_KEY_BUILDING_NAMKO_PALACE_HELP</Help>
             <bCapital>1</bCapital>
 			<bGovernmentCenter>1</bGovernmentCenter>
             <Advisor>ADVISOR_ECONOMY</Advisor>
@@ -28,6 +29,8 @@
             <iAsset>1</iAsset>
             <iPower>2</iPower>
             <fVisibilityPriority>10000</fVisibilityPriority>
+            <iPlotRadius>3</iPlotRadius>
+            <FreePromotion>PROMOTION_GCF_ZEALOUS1</FreePromotion>
             <YieldChanges>
 				<iYield>0</iYield>
 				<iYield>1</iYield>
@@ -42,6 +45,12 @@
             <FreeBonus>BONUS_MANA_LAW</FreeBonus>
             <FreeBonus2>BONUS_MANA_FIRE</FreeBonus2>
 			<FreeBonus3>BONUS_MANA_DEATH</FreeBonus3>
+            <BuildingExcludes>
+                <BuildingExclude>
+                    <BuildingClassType>BUILDINGCLASS_RECREATION_FURNACE</BuildingClassType>
+                    <bExclude>1</bExclude>
+                </BuildingExclude>
+            </BuildingExcludes>
         </BuildingInfo>
         <BuildingInfo>  <!-- Arisen Housings -->
             <BuildingClass>BUILDINGCLASS_NAMKO_ARISEN_HOUSINGS</BuildingClass>
@@ -314,6 +323,12 @@
 					<iFlavor>10</iFlavor>
 				</Flavor>
 			</Flavors>
+            <BuildingExcludes>
+                <BuildingExclude>
+                    <BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+                    <bExclude>1</bExclude>
+                </BuildingExclude>
+            </BuildingExcludes>
         </BuildingInfo>
         <BuildingInfo>	<!-- Moneychanger UB - Soul Exchange -->
 			<BuildingClass>BUILDINGCLASS_MONEYCHANGER</BuildingClass>
