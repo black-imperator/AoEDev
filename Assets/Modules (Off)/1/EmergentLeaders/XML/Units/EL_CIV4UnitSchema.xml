@@ -337,6 +337,7 @@
 	<ElementType name="iNumCityCostModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iPlayerPopCostModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iPopCost" content="textOnly" dt:type="int"/>
+	<ElementType name="iPrereqPopulation" content="textOnly" dt:type="int"/>
 	<ElementType name="iHurryCostModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iAdvancedStartCost" content="textOnly" dt:type="int"/>
 	<ElementType name="iAdvancedStartCostIncrease" content="textOnly" dt:type="int"/>
@@ -754,6 +755,8 @@
 	<ElementType name="PyHelp" content="textOnly"/>
 	<ElementType name="bMayResurrect" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNeverResurrect" content="textOnly" dt:type="boolean"/>
+	<ElementType name="DeathList" content="textOnly"/>
+	<ElementType name="DeathListCombat" content="textOnly"/>
 	<ElementType name="DamageType" content="textOnly"/>
 	<ElementType name="DamageTypeCombat" content="eltOnly">
 		<element type="DamageType"/>
@@ -805,6 +808,15 @@
 	</ElementType>
 	<ElementType name="AppearanceTechs" content="eltOnly">
 		<element type="AppearanceTech" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="StrBoostTechType" content="textOnly"/>
+	<ElementType name="iStrBoost" content="textOnly" dt:type="int"/>
+	<ElementType name="StrBoostTech" content="eltOnly">
+		<element type="StrBoostTechType"/>
+		<element type="iStrBoost"/>
+	</ElementType>
+	<ElementType name="StrBoostTechs" content="eltOnly">
+		<element type="StrBoostTech" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="Quote" content="textOnly"/>
 	<ElementType name="Quotes" content="eltOnly">
@@ -914,6 +926,7 @@
 		<element type="iPlayerPopCostModifier"/>
 		<element type="iHurryCostModifier"/>
 		<element type="iPopCost"/>
+		<element type="iPrereqPopulation"/>
 		<element type="iAdvancedStartCost"/>
 		<element type="iAdvancedStartCostIncrease"/>
 		<element type="iMinAreaSize"/>
@@ -1074,6 +1087,7 @@
 		<element type="iPillageInfluenceModifier"/>
 		<element type="iAppearanceProb"/>
 		<element type="AppearanceTechs"/>
+		<element type="StrBoostTechs"/>
 		<element type="iCommandLimit"/>
 		<element type="iCommandRange"/>
 		<element type="iPrereqBroadAlignment"/>
@@ -1304,6 +1318,7 @@
 	<ElementType name="bApplyTeam" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bFullMap" content="textOnly" dt:type="boolean"/>
 	<ElementType name="fCulture" content="textOnly" dt:type="float"/>
+	<ElementType name="fScience" content="textOnly" dt:type="float"/>
 	<ElementType name="fCrime" content="textOnly" dt:type="float"/>
 	<ElementType name="fDefense" content="textOnly" dt:type="float"/>
 	<ElementType name="fDiplo" content="textOnly" dt:type="float"/>
@@ -1330,6 +1345,7 @@
 		<element type="bApplyTeam"/>
 		<element type="bFullMap"/>
 		<element type="fCulture"/>
+		<element type="fScience"/>
 		<element type="fCrime"/>
 		<element type="fDefense"/>
 		<element type="fDiplo"/>
@@ -2018,6 +2034,8 @@
 		<element type="bInquisition"/>
 		<element type="bMayResurrect"/>
 		<element type="bNeverResurrect"/>
+		<element type="DeathList"/>
+		<element type="DeathListCombat"/>
 		<element type="DamageTypeCombats"/>
 		<element type="BonusAffinities"/>
 		<element type="SpellClassExtraPowers"/>

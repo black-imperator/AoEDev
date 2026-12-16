@@ -777,6 +777,10 @@
 		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
 	<Define>
+		<DefineName>DEBUG_TW</DefineName>
+		<iDefineIntVal>0</iDefineIntVal>
+	</Define>
+	<Define>
 		<DefineName>DEFAULT_SPECIALISTCLASS</DefineName>
 		<!-- Used instead of DEFAULT_SPECIALIST -->
 		<DefineTextVal>SPECIALISTCLASS_CITIZEN</DefineTextVal>

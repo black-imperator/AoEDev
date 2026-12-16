@@ -12445,6 +12445,7 @@ void CvGame::changeGlobalFlagValue(FlagTypes eFlag, int eChange)
 }
 bool CvGame::isTikuCurse()
 {
+	return false;
 	if (isHasTrophy("TROPHY_TIKU_CURSE"))
 	{
 		return true;
@@ -12471,6 +12472,10 @@ bool CvGame::isUniDay() {
 	time_t rawtime;
 	tm* ptm;
 //	return false;
+	if (GC.getDefineINT("DEBUG_TW") > 0)
+	{
+		return false;
+	}
 	if (isTikuCurse())
 	{
 		return true;

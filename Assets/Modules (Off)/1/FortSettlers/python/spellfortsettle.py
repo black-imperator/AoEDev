@@ -30,8 +30,7 @@ def spellFortSettle(caster):
 	pPlot = caster.plot()
 	pPlayer = gc.getPlayer(caster.getOwner())
 
-	pCity = pPlayer.initCity(pPlot.getX(),pPlot.getY())
-	CvEventInterface.getEventManager().onCityBuilt([pCity])
+	pCity = pPlayer.found(pPlot.getX(),pPlot.getY())
 
 def reqFortSettle(pCaster):
 	pPlot = pCaster.plot()

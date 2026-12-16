@@ -22,16 +22,24 @@
 	<ElementType name="bTargeted" content="textOnly" dt:type="boolean"/>
 	<ElementType name="SpellClassType" content="textOnly"/>
 	<ElementType name="bSpellClass" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iMagicalPowerPrereq" content="textOnly" dt:type="int"/>
+	<ElementType name="iSpellClassMagicalPowerPrereq" content="textOnly" dt:type="int"/>
 	<ElementType name="SpellClass" content="eltOnly">
 		<element type="SpellClassType"/>
 		<element type="bSpellClass"/>
+	</ElementType>	
+	<ElementType name="PrereqSpellClassMagicalPower" content="eltOnly">
+		<element type="SpellClassType"/>
+		<element type="iSpellClassMagicalPowerPrereq"/>
 	</ElementType>
 	<ElementType name="SpellClasses" content="eltOnly">
 		<element type="SpellClass" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="PrereqSpellClassMagicalPowers" content="eltOnly">
+		<element type="PrereqSpellClassMagicalPower" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	
 	
-	<ElementType name="iMagicalPowerPrereq" content="textOnly" dt:type="int"/>
 	<ElementType name="iPrereqExtraPower" content="textOnly" dt:type="int"/>
 	<ElementType name="iExtraDamage" content="textOnly" dt:type="int"/>
 	<ElementType name="iExtraMaxDamage" content="textOnly" dt:type="int"/>
@@ -213,6 +221,13 @@
 	<ElementType name="bCtrlDownAlt" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iHotKeyPriorityAlt" content="textOnly" dt:type="int"/>
 	<ElementType name="iOrderPriority" content="textOnly" dt:type="int"/>
+	<ElementType name="iTerraformingRange" content="textOnly" dt:type="int"/>
+	<ElementType name="iHumidityMin" content="textOnly" dt:type="int"/>
+	<ElementType name="iHumidityMax" content="textOnly" dt:type="int"/>
+	<ElementType name="iTemperatureMin" content="textOnly" dt:type="int"/>
+	<ElementType name="iTemperatureMax" content="textOnly" dt:type="int"/>
+	<ElementType name="fHumidityChange" content="textOnly" dt:type="float"/>
+	<ElementType name="fTemperatureChange" content="textOnly" dt:type="float"/>
 	<ElementType name="Button" content="textOnly"/>
 	<ElementType name="SpellInfo" content="eltOnly" order="many">
 		<element type="Type"/>
@@ -227,6 +242,7 @@
 		<element type="bCityAction"/>
 		<element type="bTargeted"/>
 		<element type="SpellClasses"/>
+		<element type="PrereqSpellClassMagicalPowers"/>
 		<element type="iMagicalPowerPrereq"/>
 		<element type="iCrimePrereq"/>
 		<element type="PromotionPrereq1"/>
@@ -309,6 +325,13 @@
 		<element type="Flag"/>
 		<element type="iFlagChange"/>
 		<element type="bGlobalFlagChange"/>
+		<element type="iTerraformingRange"/>
+		<element type="iTemperatureMax"/>
+		<element type="iTemperatureMin"/>
+		<element type="iHumidityMax"/>
+		<element type="iHumidityMin"/>
+		<element type="fHumidityChange"/>
+		<element type="fTemperatureChange"/>
 		<element type="bImmuneTeam"/>
 		<element type="bImmuneNeutral"/>
 		<element type="bImmuneEnemy"/>

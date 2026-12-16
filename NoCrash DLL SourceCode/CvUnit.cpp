@@ -1702,11 +1702,12 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer, bool bPostConvert)
 	{
 		if (GC.getDeathListInfo(getDeathListTarget()).isRequiresLivingCiv())
 		{
+			bValidDeathlist = false;
 			for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
 			{
-				if (GET_PLAYER((PlayerTypes)iPlayer).getCivilizationType() != GC.getDeathListInfo(getDeathListTarget()).getCivReceiver())
+				if (GET_PLAYER((PlayerTypes)iPlayer).getCivilizationType() == GC.getDeathListInfo(getDeathListTarget()).getCivReceiver())
 				{
-					bValidDeathlist = false;
+					bValidDeathlist = true;
 				}
 			}
 		}
@@ -1725,6 +1726,11 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer, bool bPostConvert)
 			{
 				eActiveDeathList = getDeathListTarget();
 			}
+		}
+		else if (bValidDeathlist)
+		{
+			eActiveDeathList = getDeathListTarget();
+
 		}
 	}
 	// DeathPython - Xienwolf - 12/07/08 - Relocated Immortal Rebirth to pre-empt announcement of death
@@ -25972,7 +25978,6 @@ void CvUnit::cast(int spell,CvPlot* pTargetPlot)
 	}
 	if (GC.getSpellInfo((SpellTypes)spell).getCreateUnitType() != -1)
 	{
-		int iUnitNum = GC.getSpellInfo((SpellTypes)spell).getCreateUnitNum();
 /*************************************************************************************************/
 /**	Xienwolf Tweak							10/07/08											**/
 /**																								**/
@@ -25987,10 +25992,8 @@ void CvUnit::cast(int spell,CvPlot* pTargetPlot)
 /*************************************************************************************************/
 /**	Tweak									END													**/
 /*************************************************************************************************/
-		for (int i=0; i < iUnitNum; ++i)
-		{
+		
 			castCreateUnit(spell,pTargetPlot);
-		}
 	}
 /*************************************************************************************************/
 /**	Xienwolf Tweak							09/27/08											**/
@@ -34054,6 +34057,11 @@ void CvUnit::setDeathListTarget(DeathListTypes eDeathList)
 				{
 					m_eDeathListTarget = eDeathList;
 				}
+			}
+			else
+			{
+				m_eDeathListTarget = eDeathList;
+
 			}
 		}
 		else if (eDeathList == NO_DEATHLIST)

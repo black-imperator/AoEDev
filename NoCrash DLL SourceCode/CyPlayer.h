@@ -564,6 +564,7 @@ public:
 /**								Defines Function for Use in .cpp								**/
 /*************************************************************************************************/
 	bool isIgnoreFood() const;
+	bool isIgnoreGold() const;
 	bool isIgnoreHealth() const;
 	int getModReligionSpreadChance();
 	void changeModReligionSpreadChance(int iChange);

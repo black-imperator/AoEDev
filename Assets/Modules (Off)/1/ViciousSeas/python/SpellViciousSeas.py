@@ -69,9 +69,8 @@ def spellSunkenCity(caster):
     pPlot = caster.plot()
     pPlayer = gc.getPlayer(caster.getOwner())
 
-    pCity = pPlayer.initCity(pPlot.getX(), pPlot.getY())
+    pCity = pPlayer.found(pPlot.getX(), pPlot.getY())
     pCity.setNumRealBuilding(CyGlobalContext().getInfoTypeForString('BUILDING_BEZERI_OCEAN_CITY'), 1)
-    CvEventInterface.getEventManager().onCityBuilt([pCity])
 
 def reqDrowningWaves(caster):
 	pPlayer = gc.getPlayer(caster.getOwner())

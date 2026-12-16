@@ -38963,10 +38963,10 @@ bool CvLeaderHeadInfo::read(CvXMLLoadUtility* pXML)
 	pXML->SetVariableListTagPair(&m_piNoWarAttitudeProb, "NoWarAttitudeProbs", sizeof(GC.getAttitudeInfo((AttitudeTypes)0)), NUM_ATTITUDE_TYPES);
 	pXML->SetVariableListTagPair(&m_piUnitAIWeightModifier, "UnitAIWeightModifiers", sizeof(GC.getUnitAIInfo((UnitAITypes)0)), NUM_UNITAI_TYPES);
 	pXML->SetVariableListTagPair(&m_piImprovementWeightModifier, "ImprovementWeightModifiers", sizeof(GC.getImprovementInfo((ImprovementTypes)0)), GC.getNumImprovementInfos());
-	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploPeaceIntroMusicScriptIds, "DiplomacyIntroMusicPeace", sizeof(GC.getEraInfo((EraTypes)0)), GC.getNumEraInfos());
-	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploPeaceMusicScriptIds, "DiplomacyMusicPeace", sizeof(GC.getEraInfo((EraTypes)0)), GC.getNumEraInfos());
-	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploWarIntroMusicScriptIds, "DiplomacyIntroMusicWar", sizeof(GC.getEraInfo((EraTypes)0)), GC.getNumEraInfos());
-	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploWarMusicScriptIds, "DiplomacyMusicWar", sizeof(GC.getEraInfo((EraTypes)0)), GC.getNumEraInfos());
+	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploPeaceIntroMusicScriptIds, "DiplomacyIntroMusicPeace", sizeof(GC.getEraInfo((EraTypes)0)));
+	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploPeaceMusicScriptIds, "DiplomacyMusicPeace", sizeof(GC.getEraInfo((EraTypes)0)));
+	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploWarIntroMusicScriptIds, "DiplomacyIntroMusicWar", sizeof(GC.getEraInfo((EraTypes)0)));
+	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploWarMusicScriptIds, "DiplomacyMusicWar", sizeof(GC.getEraInfo((EraTypes)0)));
 
 /*************************************************************************************************/
 /**	New Tag Defs	(LeaderInfos)			05/15/08								Xienwolf	**/
@@ -42177,6 +42177,7 @@ m_bAmphibian(false),
 m_bAssimilation(false),
 m_bBarbarianAlly(false),
 m_bIgnoreFood(false),
+m_bIgnoreGold(false),
 m_bIgnoreProduction(false),
 m_bIgnoreHealth(false),
 m_bIgnoreHappy(false),
@@ -42576,6 +42577,11 @@ bool CvTraitInfo::isBarbarianAlly() const
 bool CvTraitInfo::isIgnoreFood() const
 {
 	return m_bIgnoreFood;
+}
+
+bool CvTraitInfo::isIgnoreGold() const
+{
+	return m_bIgnoreGold;
 }
 
 bool CvTraitInfo::isIgnoreProduction() const
@@ -43044,6 +43050,7 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bAssimilation, "bAssimilation");
 	pXML->GetChildXmlValByName(&m_bBarbarianAlly, "bBarbarianAlly");
 	pXML->GetChildXmlValByName(&m_bIgnoreFood, "bIgnoreFood");
+	pXML->GetChildXmlValByName(&m_bIgnoreGold, "bIgnoreGold");
 	pXML->GetChildXmlValByName(&m_bIgnoreProduction, "bIgnoreProduction");
 	pXML->GetChildXmlValByName(&m_bIgnoreHealth, "bIgnoreHealth");
 	pXML->GetChildXmlValByName(&m_bIgnoreHappy, "bIgnoreHappy");
@@ -43589,6 +43596,7 @@ void CvTraitInfo::copyNonDefaults(CvTraitInfo* pClassInfo, CvXMLLoadUtility* pXM
 	if (isAssimilation() == false)		m_bAssimilation = pClassInfo->isAssimilation();
 	if (isBarbarianAlly() == false)		m_bBarbarianAlly = pClassInfo->isBarbarianAlly();
 	if (isIgnoreFood() == false)		m_bIgnoreFood = pClassInfo->isIgnoreFood();
+	if (isIgnoreGold() == false)		m_bIgnoreGold = pClassInfo->isIgnoreGold();
 	if (isIgnoreProduction() == false)		m_bIgnoreProduction = pClassInfo->isIgnoreProduction();
 	if (isIgnoreHealth() == false)		m_bIgnoreHealth = pClassInfo->isIgnoreHealth();
 	if (isIgnoreHappy() == false)		m_bIgnoreHappy = pClassInfo->isIgnoreHappy();

@@ -1036,6 +1036,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 /**	Tweak									END													**/
 /*************************************************************************************************/
 	m_bIgnoreFood = false;
+	m_bIgnoreGold = false;
 	m_bIgnoreProduction = false;
 	m_bIgnoreHealth = false;
 	m_bIgnoreHappy = false;
@@ -3537,6 +3538,10 @@ void CvPlayer::setHasTrait(TraitTypes eTrait, bool bNewValue)
 	if (GC.getTraitInfo(eTrait).isIgnoreFood())
 	{
 		setIgnoreFood(bNewValue);
+	}
+	if (GC.getTraitInfo(eTrait).isIgnoreGold())
+	{
+		setIgnoreGold(bNewValue);
 	}
 	if (GC.getTraitInfo(eTrait).isIgnoreProduction())
 	{
@@ -9750,7 +9755,10 @@ int CvPlayer::calculateTotalCityUnhealthiness() const
 int CvPlayer::calculateUnitCost(int& iFreeUnits, int& iFreeMilitaryUnits, int& iPaidUnits, int& iPaidMilitaryUnits, int& iBaseUnitCost, int& iMilitaryCost, int& iExtraCost) const
 {
 	int iSupport;
-
+	if (isIgnoreGold())
+	{
+		return 0;
+	}
 	iFreeUnits = GC.getHandicapInfo(getHandicapType()).getFreeUnits();
 
 	iFreeUnits += getBaseFreeUnits();
@@ -9890,7 +9898,10 @@ int CvPlayer::calculateUnitCost() const
 	{
 		return 0;
 	}
-
+	if (isIgnoreGold())
+	{
+		return 0;
+	}
 //FfH: Added by Kael 10/03/2008
 	if (getDisableProduction() > 0 || GC.getGameINLINE().isOption(GAMEOPTION_NO_MAINTENANCE))
 	{
@@ -11722,6 +11733,10 @@ void CvPlayer::changeTotalLandScored(int iChange)
 
 int CvPlayer::getGold() const
 {
+	if (isIgnoreGold())
+	{
+		return 0;
+	}
 	return m_iGold;
 }
 
@@ -12071,6 +12086,10 @@ void CvPlayer::recycleUnits()
 /*************************************************************************************************/
 int CvPlayer::getGoldPerTurn() const
 {
+	if (isIgnoreGold())
+	{
+		return 0;
+	}
 	return m_iGoldPerTurn;
 }
 
@@ -12690,6 +12709,10 @@ void CvPlayer::changeFreeMilitaryUnitsPopulationPercent(int iChange)
 
 int CvPlayer::getGoldPerUnit() const
 {
+	if (isIgnoreGold())
+	{
+		return 0;
+	}
 	return m_iGoldPerUnit;
 }
 
@@ -12710,6 +12733,10 @@ void CvPlayer::changeGoldPerUnit(int iChange)
 
 int CvPlayer::getGoldPerMilitaryUnit() const
 {
+	if (isIgnoreGold())
+	{
+		return 0;
+	}
 	return m_iGoldPerMilitaryUnit;
 }
 
@@ -21392,6 +21419,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 /**	Tweak									END													**/
 /*************************************************************************************************/
 	pStream->Read(&m_bIgnoreFood);
+	pStream->Read(&m_bIgnoreGold);
 	pStream->Read(&m_bIgnoreProduction);
 	pStream->Read(&m_bIgnoreHealth);
 	pStream->Read(&m_bIgnoreHappy);
@@ -22212,6 +22240,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 /**	Tweak									END													**/
 /*************************************************************************************************/
 	pStream->Write(m_bIgnoreFood);
+	pStream->Write(m_bIgnoreGold);
 	pStream->Write(m_bIgnoreProduction);
 	pStream->Write(m_bIgnoreHealth);
 	pStream->Write(m_bIgnoreHappy);
@@ -28491,6 +28520,15 @@ bool CvPlayer::isIgnoreFood() const
 void CvPlayer::setIgnoreFood(bool bNewValue)
 {
 	m_bIgnoreFood = bNewValue;
+}
+bool CvPlayer::isIgnoreGold() const
+{
+	return m_bIgnoreGold;
+}
+
+void CvPlayer::setIgnoreGold(bool bNewValue)
+{
+	m_bIgnoreGold = bNewValue;
 }
 bool CvPlayer::isIgnoreProduction() const
 {

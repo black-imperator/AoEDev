@@ -177,7 +177,7 @@ def exploreLairBreakWiddershinsCurse(pUnit, pPlot):
 				eInfernalTeam.setHasTech(iTech, True, iInfernalPlayer, True, False)
 		pInfernalPlayer = gc.getPlayer(iInfernalPlayer)
 		pInfernalPlayer.AI_changeAttitudeExtra(iPlayer,4)
-		pInfernalPlayer.initCity(iX,iY)
+		pInfernalPlayer.found(iX,iY)
 		initUnit = pInfernalPlayer.initUnit
 		newUnit1  = initUnit(getInfoType("UNIT_WALDRUN"), iX, iY, UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 		newUnit1.setExperienceTimes100(2500, -1)

@@ -9479,6 +9479,7 @@ public:
 	bool isAssimilation() const;
 	bool isBarbarianAlly() const;
 	bool isIgnoreFood() const;
+	bool isIgnoreGold() const;
 	bool isIgnoreProduction() const;
 	bool isIgnoreHealth() const;
 	bool isIgnoreHappy() const;
@@ -9685,6 +9686,7 @@ protected:
 	bool m_bAssimilation;
 	bool m_bBarbarianAlly;
 	bool m_bIgnoreFood;
+	bool m_bIgnoreGold;
 	bool m_bIgnoreProduction;
 	bool m_bIgnoreHealth;
 	bool m_bIgnoreHappy;

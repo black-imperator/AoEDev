@@ -1338,6 +1338,8 @@ public:
 	bool getDisableHuman() const;
 	bool isIgnoreFood() const;
 	void setIgnoreFood(bool bNewValue);
+	bool isIgnoreGold() const;
+	void setIgnoreGold(bool bNewValue);
 	bool isIgnoreProduction() const;
 	void setIgnoreProduction(bool bNewValue);
 	bool isIgnoreHealth() const;
@@ -1926,6 +1928,7 @@ protected:
 /**	Tweak									END													**/
 /*************************************************************************************************/
 	bool m_bIgnoreFood;
+	bool m_bIgnoreGold;
 	bool m_bIgnoreProduction;
 	bool m_bIgnoreHealth;
 	bool m_bIgnoreHappy;

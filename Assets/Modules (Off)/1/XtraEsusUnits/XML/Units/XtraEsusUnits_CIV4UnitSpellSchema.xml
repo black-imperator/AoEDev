@@ -22,16 +22,24 @@
 	<ElementType name="bTargeted" content="textOnly" dt:type="boolean"/>
 	<ElementType name="SpellClassType" content="textOnly"/>
 	<ElementType name="bSpellClass" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iMagicalPowerPrereq" content="textOnly" dt:type="int"/>
+	<ElementType name="iSpellClassMagicalPowerPrereq" content="textOnly" dt:type="int"/>
 	<ElementType name="SpellClass" content="eltOnly">
 		<element type="SpellClassType"/>
 		<element type="bSpellClass"/>
+	</ElementType>	
+	<ElementType name="PrereqSpellClassMagicalPower" content="eltOnly">
+		<element type="SpellClassType"/>
+		<element type="iSpellClassMagicalPowerPrereq"/>
 	</ElementType>
 	<ElementType name="SpellClasses" content="eltOnly">
 		<element type="SpellClass" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="PrereqSpellClassMagicalPowers" content="eltOnly">
+		<element type="PrereqSpellClassMagicalPower" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	
 	
-	<ElementType name="iMagicalPowerPrereq" content="textOnly" dt:type="int"/>
 	<ElementType name="iPrereqExtraPower" content="textOnly" dt:type="int"/>
 	<ElementType name="iExtraDamage" content="textOnly" dt:type="int"/>
 	<ElementType name="iExtraMaxDamage" content="textOnly" dt:type="int"/>
@@ -41,11 +49,16 @@
 	<ElementType name="iExtraImmobileTurns" content="textOnly" dt:type="int"/>
 	<ElementType name="iExtraFortifyTurns" content="textOnly" dt:type="int"/>
 	<ElementType name="iExtraPromotionApply" content="textOnly" dt:type="int"/>
+	<ElementType name="iExtraSummonDuration" content="textOnly" dt:type="int"/>
+	<ElementType name="iExtraSummonNumber" content="textOnly" dt:type="int"/>
+	<ElementType name="ExtraSummonPromotion" content="textOnly"/>
+	<ElementType name="iExtraSummonPromotionApply" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxApplications" content="textOnly" dt:type="int"/>
 	<ElementType name="bExtraImmuneTeam" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bExtraImmuneNeutral" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bExtraImmuneEnemy" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bExtraPermanent" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bExtraSummonPermanent" content="textOnly" dt:type="boolean"/>
 	
 	<ElementType name="SpellBonus" content="eltOnly" order="many">
 		<element type="iPrereqExtraPower"/>
@@ -57,11 +70,16 @@
 		<element type="iExtraImmobileTurns"/>
 		<element type="iExtraFortifyTurns"/>
 		<element type="iExtraPromotionApply"/>
+		<element type="iExtraSummonDuration"/>
+		<element type="iExtraSummonNumber"/>
+		<element type="ExtraSummonPromotion"/>
+		<element type="iExtraSummonPromotionApply"/>
 		<element type="iMaxApplications"/>
 		<element type="bExtraImmuneTeam"/>
 		<element type="bExtraImmuneNeutral"/>
 		<element type="bExtraImmuneEnemy"/>
 		<element type="bExtraPermanent"/>
+		<element type="bExtraSummonPermanent"/>
 	</ElementType>
 	<ElementType name="SpellBonuses" content="eltOnly">
 		<element type="SpellBonus" minOccurs="0"/>
@@ -157,9 +175,15 @@
 	<ElementType name="SpreadReligion" content="textOnly"/>
 	<ElementType name="CreateUnitType" content="textOnly"/>
 	<ElementType name="iCreateUnitNum" content="textOnly" dt:type="int"/>
+	<ElementType name="iCreateUnitDuration" content="textOnly" dt:type="int"/>
 	<ElementType name="bCopyCastersPromotions" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bPermanentUnitCreate" content="textOnly" dt:type="boolean"/>
 	<ElementType name="CreateUnitPromotion" content="textOnly"/>
+	<ElementType name="AdditionalCostFlag" content="textOnly"/>
+	<ElementType name="iAdditionalCostFlagChange" content="textOnly" dt:type="int"/>
+	<ElementType name="Flag" content="textOnly"/>
+	<ElementType name="iFlagChange" content="textOnly" dt:type="int"/>
+	<ElementType name="bGlobalFlagChange" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bImmuneTeam" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bImmuneNeutral" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bImmuneEnemy" content="textOnly" dt:type="boolean"/>
@@ -197,6 +221,13 @@
 	<ElementType name="bCtrlDownAlt" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iHotKeyPriorityAlt" content="textOnly" dt:type="int"/>
 	<ElementType name="iOrderPriority" content="textOnly" dt:type="int"/>
+	<ElementType name="iTerraformingRange" content="textOnly" dt:type="int"/>
+	<ElementType name="iHumidityMin" content="textOnly" dt:type="int"/>
+	<ElementType name="iHumidityMax" content="textOnly" dt:type="int"/>
+	<ElementType name="iTemperatureMin" content="textOnly" dt:type="int"/>
+	<ElementType name="iTemperatureMax" content="textOnly" dt:type="int"/>
+	<ElementType name="fHumidityChange" content="textOnly" dt:type="float"/>
+	<ElementType name="fTemperatureChange" content="textOnly" dt:type="float"/>
 	<ElementType name="Button" content="textOnly"/>
 	<ElementType name="SpellInfo" content="eltOnly" order="many">
 		<element type="Type"/>
@@ -211,6 +242,7 @@
 		<element type="bCityAction"/>
 		<element type="bTargeted"/>
 		<element type="SpellClasses"/>
+		<element type="PrereqSpellClassMagicalPowers"/>
 		<element type="iMagicalPowerPrereq"/>
 		<element type="iCrimePrereq"/>
 		<element type="PromotionPrereq1"/>
@@ -284,9 +316,22 @@
 		<element type="SpreadReligion"/>
 		<element type="CreateUnitType"/>
 		<element type="iCreateUnitNum"/>
+		<element type="iCreateUnitDuration"/>
 		<element type="bCopyCastersPromotions"/>
 		<element type="bPermanentUnitCreate"/>
 		<element type="CreateUnitPromotion"/>
+		<element type="AdditionalCostFlag"/>
+		<element type="iAdditionalCostFlagChange"/>
+		<element type="Flag"/>
+		<element type="iFlagChange"/>
+		<element type="bGlobalFlagChange"/>
+		<element type="iTerraformingRange"/>
+		<element type="iTemperatureMax"/>
+		<element type="iTemperatureMin"/>
+		<element type="iHumidityMax"/>
+		<element type="iHumidityMin"/>
+		<element type="fHumidityChange"/>
+		<element type="fTemperatureChange"/>
 		<element type="bImmuneTeam"/>
 		<element type="bImmuneNeutral"/>
 		<element type="bImmuneEnemy"/>

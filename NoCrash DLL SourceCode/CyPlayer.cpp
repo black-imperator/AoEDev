@@ -2391,6 +2391,10 @@ bool CyPlayer::isIgnoreFood() const
 {
 	return m_pPlayer ? m_pPlayer->isIgnoreFood() : false;
 }
+bool CyPlayer::isIgnoreGold() const
+{
+	return m_pPlayer ? m_pPlayer->isIgnoreGold() : false;
+}
 bool CyPlayer::isIgnoreHealth() const
 {
 	return m_pPlayer ? m_pPlayer->isIgnoreHealth() : false;

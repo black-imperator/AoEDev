@@ -6944,7 +6944,27 @@ void CvPlot::setTerrainType(TerrainTypes eNewValue, bool bRecalculate, bool bReb
 		bUpdateSight = true;
 		updateSeeFromSight(false, true);
 	}
+	if (isOwned())
+	{
+		TraitTriggeredData kTrigger;
+		kTrigger.m_iImprovement = getImprovementType();
+		kTrigger.m_iTerrain = getTerrainType();
+		kTrigger.m_iFeature = getFeatureType();
+		kTrigger.m_bHill = isHills();
+		kTrigger.m_bPeak = isPeak();
+		GET_PLAYER(getOwnerINLINE()).doTraitTriggers(TRAITHOOK_LOSE_PLOT_OWNERSHIP, &kTrigger);
+	}
 	m_eTerrainType = eNewValue;
+	if (isOwned())
+	{
+		TraitTriggeredData kTrigger;
+		kTrigger.m_iImprovement = getImprovementType();
+		kTrigger.m_iTerrain = getTerrainType();
+		kTrigger.m_iFeature = getFeatureType();
+		kTrigger.m_bHill = isHills();
+		kTrigger.m_bPeak = isPeak();
+		GET_PLAYER(getOwnerINLINE()).doTraitTriggers(TRAITHOOK_GAIN_PLOT_OWNERSHIP, &kTrigger);
+	}
 	if (bUpdateSight)
 	{
 		updateSeeFromSight(true, true);

@@ -515,7 +515,7 @@ def canTriggerCitySplit(argsList):
 	
 	if pPlayer.getCivilizationType() in [iDtesh, iInfernal, iScions]:
 		return False
-	if gc.getInfoTypeForString("MODULE_ANSCARCA")==1 and pPlayer.getCivilizationType() == gc.getInfoTypeForString("CIVILIZATION_ANSCARCA"):
+	if gc.getInfoTypeForString("MODULE_ANSCARCA")!=-1 and pPlayer.getCivilizationType() == gc.getInfoTypeForString("CIVILIZATION_ANSCARCA"):
 		return False
 	if pCity.isCapital():
 		return False

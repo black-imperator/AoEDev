@@ -8172,6 +8172,10 @@ void CvGameTextMgr::parseTraits(CvWStringBuffer &szHelpString, TraitTypes eTrait
 		{
 			szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_IGNORE_FOOD_HELP"));
 		}
+		if (GC.getTraitInfo(eTrait).isIgnoreGold())
+		{
+			szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_IGNORE_GOLD_HELP"));
+		}
 		if (GC.getTraitInfo(eTrait).isIgnoreProduction())
 		{
 			szHelpString.append(gDLL->getText("TXT_KEY_TRAIT_IGNORE_PRODUCTION_HELP"));
@@ -18935,11 +18939,11 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 		if (pCity == NULL)
 		{
 			szBuffer.append(NEWLINE);
-			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_NATIONAL_UNIT_ALLOWED", GC.getUnitClassInfo(eUnitClass).getMaxPlayerInstances()));
+			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_NATIONAL_UNIT_ALLOWED", GC.getUnitClassInfo(eUnitClass).getMaxPlayerInstances()+ (ePlayer != NO_PLAYER ? GET_PLAYER(ePlayer).getUnitClassPlayerInstancesChanges(eUnitClass) : 0)));
 		}
 		else
 		{
-			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_NATIONAL_UNIT_LEFT", (GC.getUnitClassInfo(eUnitClass).getMaxPlayerInstances() - (ePlayer != NO_PLAYER ? GET_PLAYER(ePlayer).getUnitClassCountPlusMaking(eUnitClass) : 0))));
+			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_NATIONAL_UNIT_LEFT", (GC.getUnitClassInfo(eUnitClass).getMaxPlayerInstances()+ (ePlayer != NO_PLAYER ? GET_PLAYER(ePlayer).getUnitClassPlayerInstancesChanges(eUnitClass) : 0) - (ePlayer != NO_PLAYER ? GET_PLAYER(ePlayer).getUnitClassCountPlusMaking(eUnitClass) : 0))));
 		}
 	
 /*************************************************************************************************/
