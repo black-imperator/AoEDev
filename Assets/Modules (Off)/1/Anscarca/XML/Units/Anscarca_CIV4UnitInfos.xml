@@ -222,7 +222,7 @@
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
-			<iInvisibleLevel>1</iInvisibleLevel>
+			<iInvisibleLevel>2</iInvisibleLevel>
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<iAIWeight>200</iAIWeight>
 			<iCost>-1</iCost>

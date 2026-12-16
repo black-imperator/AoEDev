@@ -269,8 +269,8 @@ def onBeginPlayerTurn(self, argsList):
 					#Pandemic gets fevers instead of lurkers.
 					if pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_PANDEMIC')):
 						iUnit = gc.getInfoTypeForString("UNIT_FEVER")
-						lurkerPromos(pCity, newUnit)
 						newUnit = pPlayer.initUnit(iUnit, iX, iY, iNoAI, iSouth)
+						lurkerPromos(pCity, newUnit)
 						pandemicPromos(PyHelpers.PyPlayer(iPlayer), newUnit) #Note: Duplicate callout to PyHelpers in same function
 						religiousPromos(pPlayer.getStateReligion(), newUnit, pCity)
 					else:

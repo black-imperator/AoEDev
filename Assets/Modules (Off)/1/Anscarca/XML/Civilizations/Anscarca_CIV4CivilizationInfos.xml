@@ -94,15 +94,15 @@
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
+					<BuildingType>BUILDING_BARRACKS</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_TRAINING_YARD</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
+					<BuildingType>BUILDING_TRAINING_YARD</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_WEAPONSMITH</BuildingClassType>
-					<BuildingType>NONE</BuildingType>
+					<BuildingType>BUILDING_WEAPONSMITH</BuildingType>
 				</Building>
 				<Building>
 					<BuildingClassType>BUILDINGCLASS_JOUSTING_TILT</BuildingClassType>
