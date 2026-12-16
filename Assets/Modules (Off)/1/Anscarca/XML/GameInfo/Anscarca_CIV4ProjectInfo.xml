@@ -17,7 +17,7 @@
 				<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>
 			</PrereqCivilizations>
 			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/EvolLeap.dds</Button>
-			<iModifyGlobalCounter>10</iModifyGlobalCounter>
+			<iModifyGlobalCounter>5</iModifyGlobalCounter>
 		</ProjectInfo>
 	</ProjectInfos>
 </Civ4ProjectInfo>
