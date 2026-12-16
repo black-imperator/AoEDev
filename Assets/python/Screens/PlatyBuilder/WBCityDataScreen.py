@@ -97,13 +97,18 @@ class WBCityDataScreen:
 		lGreatPeople = []
 		for i in xrange(gc.getNumSpecialistInfos()):
 			ItemInfo = gc.getSpecialistInfo(i)
-			lSpecialist.append((ItemInfo.getDescription(), i))
 			iGPClass = ItemInfo.getGreatPeopleUnitClass()
 			if iGPClass == -1: continue
 			iGP = gc.getCivilizationInfo(pCity.getCivilizationType()).getCivilizationUnits(iGPClass)
 			if iGP == -1: continue
 			if not iGP in lGreatPeople:
 				lGreatPeople.append(iGP)
+
+		# Free specialists are stored per class, so list the type this city uses for each class
+		for iClass in xrange(gc.getNumSpecialistClassInfos()):
+			iSpecialist = pCity.getSpecialistTypeFromClass(iClass)
+			if iSpecialist == -1: continue
+			lSpecialist.append((gc.getSpecialistInfo(iSpecialist).getDescription(), iSpecialist, iClass))
 
 		for i in xrange(gc.getNumBuildingInfos()):
 			ItemInfo = gc.getBuildingInfo(i)
@@ -255,7 +260,7 @@ class WBCityDataScreen:
 			iRow = screen.appendTableRow("WBSpecialist")
 			sItem = item[0]
 			ItemInfo = gc.getSpecialistInfo(item[1])
-			iNum = pCity.getFreeSpecialistCount(item[1])
+			iNum = pCity.getFreeSpecialistClassCount(item[2])
 			sColor = CyTranslator().getText("[COLOR_WARNING_TEXT]", ())
 			if iNum > 0:
 				sColor = CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ())
@@ -385,12 +390,15 @@ class WBCityDataScreen:
 			self.sortCities()
 
 		elif inputClass.getFunctionName() == "SpecialistAll":
-			for item in xrange(gc.getNumSpecialistInfos()):
-				self.editFreeSpecialist(item)
+			for item in lSpecialist:
+				self.editFreeSpecialist(item[2])
 			self.placeSpecialist()
 
 		elif inputClass.getFunctionName() == "WBSpecialist":
-			self.editFreeSpecialist(inputClass.getData2())
+			for item in lSpecialist:
+				if item[1] == inputClass.getData2():
+					self.editFreeSpecialist(item[2])
+					break
 			self.placeSpecialist()
 
 		elif inputClass.getFunctionName() == "GreatPeopleProgressAll":
@@ -497,12 +505,12 @@ class WBCityDataScreen:
 		pCity.changeGreatPeopleUnitProgress(item, min(iCount, gc.getPlayer(iPlayer).greatPeopleThreshold(False) - pCity.getGreatPeopleUnitProgress(item)))
 		self.editGreatPeopleFlat(iCount)
 
-	def editFreeSpecialist(self, item):
+	def editFreeSpecialist(self, iClass):
 		iCount = iChange
 		if bRemove:
 			iCount = - iChange
-			iCount = max(iCount, - pCity.getFreeSpecialistCount(item))
-		pCity.changeFreeSpecialistCount(item, iCount)
+			iCount = max(iCount, - pCity.getFreeSpecialistClassCount(iClass))
+		pCity.changeFreeSpecialistClassCount(iClass, iCount)
 
 	def update(self, fDelta):
 		return 1
