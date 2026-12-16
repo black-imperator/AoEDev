@@ -8703,6 +8703,8 @@ def reqCorruptFort(pCaster):
 	iMaus3 = getInfoType('IMPROVEMENT_DTESH_MAUSOLEUM_GREATER')
 	if iPlayer != -1:
 		if iImprovement != -1:
+			if iImprovement in (iMaus1, iMaus2, iMaus3):
+				return False
 			pImprovement = gc.getImprovementInfo(iImprovement)
 			if pImprovement.isFort() and not pImprovement.isUnique():
 				if not pCaster.isHasPromotion(getInfoType('PROMOTION_MAUSOLEUM')):
