@@ -20,7 +20,7 @@ lEarlyGameCivs = ["CIVILIZATION_CLAN_OF_EMBERS", "CIVILIZATION_DOVIELLO", "CIVIL
 
 lMidGameCivs = ["CIVILIZATION_BALSERAPHS", "CIVILIZATION_SHEAIM", "CIVILIZATION_CUALLI", "CIVILIZATION_MAZATL", "CIVILIZATION_SVARTALFAR", "CIVILIZATION_LANUN", "CIVILIZATION_MEKARA_V2", "CIVILIZATION_CHISLEV"]
 
-lLateGameCivs =["CIVILIZATION_CALABIM", "CIVILIZATION_DTESH", "CIVILIZATION_ILLIANS", "CIVILIZATION_GRIGORI"]
+lLateGameCivs =["CIVILIZATION_CALABIM", "CIVILIZATION_DTESH", "CIVILIZATION_ILLIANS", "CIVILIZATION_GRIGORI", "CIVILIZATION_SCIONS"]
 
 def onBeginGameTurn(self, argsList):
 	'Called at the beginning of the end of each turn'
@@ -82,6 +82,14 @@ def onBeginGameTurn(self, argsList):
 	if gc.getInfoTypeForString("MODULE_GOBLIN") != -1:
 		if "CIVILIZATION_GOBLIN" not in lEarlyGameCivs:
 			lEarlyGameCivs.append("CIVILIZATION_GOBLIN")
+
+	if gc.getInfoTypeForString("MODULE_HAMSTALFAR") != -1:
+		if "CIVILIZATION_HAMSTALFAR" not in lMidGameCivs:
+			lMidGameCivs.append("CIVILIZATION_HAMSTALFAR")
+
+	if gc.getInfoTypeForString("MODULE_KCZ_WOODS") != -1:
+		if "CIVILIZATION_EERT" not in lLateGameCivs:
+			lLateGameCivs.append("CIVILIZATION_EERT")
 
 	#if barb cities do exist, go through the existing candidate pool to see if any are eligible to spawn in general or if they are already in the game
 	if lBarbCities:
@@ -151,6 +159,8 @@ def onBeginGameTurn(self, argsList):
 				canTriggerBarbSheaimEmerge(lBarbCities)
 			if sCivChosen == "CIVILIZATION_SVARTALFAR":
 				canTriggerBarbSvartEmerge(lBarbCities)
+			if sCivChosen == "CIVILIZATION_SCIONS":
+				canTriggerBarbScionEmerge(lBarbCities)
 			if sCivChosen == "CIVILIZATION_BEZERI":
 				canTriggerBarbBezeriEmerge(lBarbCities)
 			if sCivChosen == "CIVILIZATION_DREAM_AIFONS":
@@ -165,6 +175,10 @@ def onBeginGameTurn(self, argsList):
 				canTriggerBarbChimarEmerge(lBarbCities)
 			if sCivChosen == "CIVILIZATION_GRIGORI":
 				canTriggerBarbGrigoriEmerge(lBarbCities)
+			if sCivChosen == "CIVILIZATION_HAMSTALFAR":
+				canTriggerBarbHamsterEmerge(lBarbCities)
+			if sCivChosen == "CIVILIZATION_EERT":
+				canTriggerBarbEertEmerge(lBarbCities)
 
 
 #Checks if limit has already been reached
@@ -745,6 +759,32 @@ def doBarbBalseraphEmerge(lBarbCities):
 
 	doCityBarbConvert(sCiv, sLeader, lBarbCities)
 
+##Scions- requires Deception or Necromancy, before Strength of Will
+def canTriggerBarbScionEmerge(lBarbCities):
+	if lBarbCities:
+		pBarbPlayer = gc.getPlayer(gc.getBARBARIAN_PLAYER())
+
+		if not pBarbPlayer.isHasTech(gc.getInfoTypeForString('TECH_DECEPTION')) and not pBarbPlayer.isHasTech(gc.getInfoTypeForString('TECH_NECROMANCY')):
+			return False
+
+		if pBarbPlayer.isHasTech(gc.getInfoTypeForString('TECH_STRENGTH_OF_WILL')):
+			return False
+
+		lEligibleCandidateCities = []
+		for pCity in lBarbCities:
+			if not pCity.isNone():
+				lEligibleCandidateCities.append(pCity)
+
+		if lEligibleCandidateCities:
+			doBarbScionEmerge(lEligibleCandidateCities)
+	return False
+
+def doBarbScionEmerge(lBarbCities):
+	sCiv = 'CIVILIZATION_SCIONS'
+	sLeader = 'LEADER_RISEN_EMPEROR'
+
+	doCityBarbConvert(sCiv, sLeader, lBarbCities)
+
 	##CHISLEV - requires Tracking or Bronze Working, and before Guilds 
 def canTriggerBarbChislevEmerge(lBarbCities):
 	if lBarbCities:
@@ -909,7 +949,7 @@ def canTriggerBarbJotnarEmerge(lBarbCities):
 
 		lEligibleCandidateCities = []
 		for pCity in lBarbCities:
-			if not pCity.isNone():
+			if not pCity.isNone() and pCity.getPopulation() < 5:
 				pPlot = pCity.plot()
 				for iiX, iiY in plotsInRange(pPlot.getX(), pPlot.getY(), 2):
 					pLoopPlot = CyMap().plot(iiX, iiY)
@@ -924,9 +964,9 @@ def canTriggerBarbJotnarEmerge(lBarbCities):
 
 def doBarbJotnarEmerge(lBarbCities):
 	sCiv = 'CIVILIZATION_JOTNAR'
-	sLeader = 'LEADER_TUNDOSS_FAITHFUL_PROTECTOR'
+	sLeader = 'LEADER_MOTHER_ENNINGAS'
 
-	if CyGame().getGlobalCounter() > 10 and CyGame.getGlobalCounter() < 20:
+	if CyGame().getGlobalCounter() > 10 and CyGame().getGlobalCounter() < 20:
 		sLeader = 'LEADER_FATHER_KASHGENAL'
 
 	if CyGame().getGlobalCounter() >= 20:
@@ -934,7 +974,7 @@ def doBarbJotnarEmerge(lBarbCities):
 
 	doCityBarbConvert(sCiv, sLeader, lBarbCities)
 
-#CHIMAR MODULE - requires Archery or Trade, and before Iron Working
+#CHIMAR MODULE - requires Archery or Trade and flatlands, and before Iron Working
 def canTriggerBarbChimarEmerge(lBarbCities):
 	if gc.getInfoTypeForString("MODULE_GOBLIN") ==-1:
 		return False
@@ -972,6 +1012,84 @@ def canTriggerBarbChimarEmerge(lBarbCities):
 def doBarbChimarEmerge(lBarbCities):
 	sCiv = 'CIVILIZATION_GOBLIN'
 	sLeader = 'LEADER_GOBLIN'
+
+	doCityBarbConvert(sCiv, sLeader, lBarbCities)
+
+#HAMSTER MODULE - requires Trade or Construction, a city with at least 5 population and that is near forest, and before Guilds
+def canTriggerBarbHamsterEmerge(lBarbCities):
+	if gc.getInfoTypeForString("MODULE_HAMSTALFAR") ==-1:
+		return False
+
+	if lBarbCities:
+		pBarbPlayer = gc.getPlayer(gc.getBARBARIAN_PLAYER())
+
+		if not pBarbPlayer.isHasTech(gc.getInfoTypeForString('TECH_TRADE')) and not pBarbPlayer.isHasTech(gc.getInfoTypeForString('TECH_CONSTRUCTION')):
+			return False
+
+		if pBarbPlayer.isHasTech(gc.getInfoTypeForString('TECH_GUILDS')):
+			return False
+
+		lEligibleCandidateCities = []
+		iForest = gc.getInfoTypeForString("FEATURE_FOREST")
+		for pCity in lBarbCities:
+			if not pCity.isNone() and pCity.getPopulation() >= 5:
+				pPlot = pCity.plot()
+				for iiX, iiY in plotsInRange(pPlot.getX(), pPlot.getY(), 2):
+					pLoopPlot = CyMap().plot(iiX, iiY)
+					if pLoopPlot.getFeatureType() == iForest:
+						lEligibleCandidateCities.append(pCity)
+						break
+
+		if lEligibleCandidateCities:
+			doBarbHamsterEmerge(lEligibleCandidateCities)
+			return True
+	return False
+
+def doBarbHamsterEmerge(lBarbCities):
+	sCiv = 'CIVILIZATION_HAMSTALFAR'
+	sLeader = 'LEADER_VALK'
+
+	if CyGame().getGlobalCounter() >= 20:
+		sLeader = 'LEADER_HAMSTERBANDIT'
+
+	doCityBarbConvert(sCiv, sLeader, lBarbCities)
+
+##Eert - requires knowledge of the ether and Fellowship of Leaves to have been founded, and a city near forest, before Iron Working
+def canTriggerBarbEertEmerge(lBarbCities):
+	if gc.getInfoTypeForString("MODULE_KCZ_WOODS") ==-1:
+		return False
+
+	if lBarbCities:
+		pBarbPlayer = gc.getPlayer(gc.getBARBARIAN_PLAYER())
+
+		if not pBarbPlayer.isHasTech(gc.getInfoTypeForString('TECH_KNOWLEDGE_OF_THE_ETHER')):
+			return False
+
+		if pBarbPlayer.isHasTech(gc.getInfoTypeForString('TECH_IRON_WORKING')):
+			return False
+
+		iReligion = gc.getInfoTypeForString("RELIGION_FELLOWSHIP_OF_LEAVES")
+		if not CyGame().isReligionFounded(iReligion):
+			return False
+
+		lEligibleCandidateCities = []
+		iForest = gc.getInfoTypeForString("FEATURE_FOREST")
+		for pCity in lBarbCities:
+			if not pCity.isNone() and pCity.getPopulation() < 5:
+				pPlot = pCity.plot()
+				for iiX, iiY in plotsInRange(pPlot.getX(), pPlot.getY(), 2):
+					pLoopPlot = CyMap().plot(iiX, iiY)
+					if pLoopPlot.getFeatureType() == iForest:
+						lEligibleCandidateCities.append(pCity)
+						break
+
+		if lEligibleCandidateCities:
+			doBarbEertEmerge(lEligibleCandidateCities)
+	return False
+
+def doBarbEertEmerge(lBarbCities):
+	sCiv = 'CIVILIZATION_EERT'
+	sLeader = 'LEADER_TREANT'
 
 	doCityBarbConvert(sCiv, sLeader, lBarbCities)
 
@@ -1048,6 +1166,8 @@ def doCityBarbConvert(sCiv, sLeader, barbCities):
 	#Create flavor text for world announcement
 
 	szCustomKey = "TXT_KEY_EVENT_BARB_EMERGE_" + sCiv
+	if sCiv == "CIVILIZATION_HAMSTALFAR" and gc.getInfoTypeForString("MODULE_HAMSTERLESSHAMSTERS") != -1:
+		szCustomKey = "TXT_KEY_EVENT_BARB_EMERGE_CIVILIZATION_HAMSTALFAR_NO_HAMSTERS"
 	szMessage = CyTranslator().getText(szCustomKey, ())
 	szAlertIcon = "Art/Interface/Buttons/General/warning_popup.dds"
 	eColor = gc.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT")
@@ -1173,6 +1293,12 @@ def doCityBarbConvert(sCiv, sLeader, barbCities):
 		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
 	if iCiv == gc.getInfoTypeForString("CIVILIZATION_ELOHIM"):
 		iHeroClass = gc.getInfoTypeForString("UNITCLASS_CORLINDALE")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_HAMSTALFAR"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_JOTNAR"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_GOBLIN"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
 	if iHeroClass != -1:
 		# we can check for duplicates right here
 		if CyGame().isUnitClassMaxedOut(iHeroClass, 0) == False:

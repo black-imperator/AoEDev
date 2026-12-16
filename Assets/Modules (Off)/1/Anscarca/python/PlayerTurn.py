@@ -217,7 +217,7 @@ def onBeginPlayerTurn(self, argsList):
 				pPlot = pUnit.plot()
 				pCity = pPlot.getPlotCity()
 				iCity = gc.getPlayer(pCity.getOwner())
-				if iCity.getCivilizationType() != gc.getInfoTypeForString('CIVILIZATION_ANSCARCA'):
+				if pPlot.isCity() and iCity.getCivilizationType() != gc.getInfoTypeForString('CIVILIZATION_ANSCARCA'):
 					pUnit.kill(True,0)
 				elif (pUnit.getX(),pUnit.getY()) in overseerMap.keys(): #Set aside since there there could be an extra overseer in the city
 					overseerMap[fortCount] = pUnit

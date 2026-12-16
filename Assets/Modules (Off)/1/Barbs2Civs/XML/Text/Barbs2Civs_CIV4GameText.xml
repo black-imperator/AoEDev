@@ -138,6 +138,14 @@
 		<Spanish>Rumors say that the savage tribes of the wildlands have become enraptured by a traveling circus. Warlords and chieftans kneel before a mad jester king, omly to be betrayed and killed by their laughing tribesmen.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_EVENT_BARB_EMERGE_CIVILIZATION_SCIONS</Tag>
+		<English>Rumors say that the savages of a distant land have been crushed by undying men wearing the insignia of ancient Patria. A great city has risen over their former wildlands, housing a supposed emperor.</English>
+		<French>Rumors say that the savages of a distant land have been crushed by undying men wearing the insignia of ancient Patria. A great city has risen over their former wildlands, housing a supposed emperor.</French>
+		<German>Rumors say that the savages of a distant land have been crushed by undying men wearing the insignia of ancient Patria. A great city has risen over their former wildlands, housing a supposed emperor.</German>
+		<Italian>Rumors say that the savages of a distant land have been crushed by undying men wearing the insignia of ancient Patria. A great city has risen over their former wildlands, housing a supposed emperor.</Italian>
+		<Spanish>Rumors say that the savages of a distant land have been crushed by undying men wearing the insignia of ancient Patria. A great city has risen over their former wildlands, housing a supposed emperor.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_EVENT_BARB_EMERGE_CIVILIZATION_DREAM_AIFONS</Tag>
 		<English>Rumors say that a strange curse has been cast upon the orcs and goblins of a distant land. Their villages have vanished, replaced by a dazzling city that seems untethered to this reality.</English>
 		<French>Rumors say that a strange curse has been cast upon the orcs and goblins of a distant land. Their villages have vanished, replaced by a dazzling city that seems untethered to this reality.</French>
@@ -176,6 +184,30 @@
 		<German>Rumors say that the lowly goblin clans of a distant land have organized into their own confederation. This uneasy alliance of a once-fragmented people has proven powerful, driving out orcs and lizardfolk alike in their newly claimed territories.</German>
 		<Italian>Rumors say that the lowly goblin clans of a distant land have organized into their own confederation. This uneasy alliance of a once-fragmented people has proven powerful, driving out orcs and lizardfolk alike in their newly claimed territories.</Italian>
 		<Spanish>Rumors say that the lowly goblin clans of a distant land have organized into their own confederation. This uneasy alliance of a once-fragmented people has proven powerful, driving out orcs and lizardfolk alike in their newly claimed territories.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_BARB_EMERGE_CIVILIZATION_HAMSTALFAR</Tag>
+		<English>Rumors say that a group of elves have taken control of the wilds of a distant land. Hamsters seem to accompany them wherever they go. Some accounts claim the elves bizarrely treat the hamsters not as pets are pests, but as equals. These are dismissed as outlandish.</English>
+		<French>Rumors say that a group of elves have taken control of the wilds of a distant land. Hamsters seem to accompany them wherever they go. Some accounts claim the elves bizarrely treat the hamsters not as pets are pests, but as equals. These are dismissed as outlandish.</French>
+		<German>Rumors say that a group of elves have taken control of the wilds of a distant land. Hamsters seem to accompany them wherever they go. Some accounts claim the elves bizarrely treat the hamsters not as pets are pests, but as equals. These are dismissed as outlandish.</German>
+		<Italian>Rumors say that a group of elves have taken control of the wilds of a distant land. Hamsters seem to accompany them wherever they go. Some accounts claim the elves bizarrely treat the hamsters not as pets are pests, but as equals. These are dismissed as outlandish.</Italian>
+		<Spanish>Rumors say that a group of elves have taken control of the wilds of a distant land. Hamsters seem to accompany them wherever they go. Some accounts claim the elves bizarrely treat the hamsters not as pets are pests, but as equals. These are dismissed as outlandish.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_BARB_EMERGE_CIVILIZATION_HAMSTALFAR_NO_HAMSTERS</Tag>
+		<English>Rumors say that a band of elven merchants and warlords have weaved their way into controlling the savages of a distant land. Through trade and raid they cement their power.</English>
+		<French>Rumors say that a band of elven merchants and warlords have weaved their way into controlling the savages of a distant land. Through trade and raid they cement their power.</French>
+		<German>Rumors say that a band of elven merchants and warlords have weaved their way into controlling the savages of a distant land. Through trade and raid they cement their power.</German>
+		<Italian>Rumors say that a band of elven merchants and warlords have weaved their way into controlling the savages of a distant land. Through trade and raid they cement their power.</Italian>
+		<Spanish>Rumors say that a band of elven merchants and warlords have weaved their way into controlling the savages of a distant land. Through trade and raid they cement their power.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_BARB_EMERGE_CIVILIZATION_EERT</Tag>
+		<English>Rumors say that the savages of a distant land have enraged the forests around them. Entire tribes vanish in a flurry of leaves and branches.</English>
+		<French>Rumors say that the savages of a distant land have enraged the forests around them. Entire tribes vanish in a flurry of leaves and branches.</French>
+		<German>Rumors say that the savages of a distant land have enraged the forests around them. Entire tribes vanish in a flurry of leaves and branches.</German>
+		<Italian>Rumors say that the savages of a distant land have enraged the forests around them. Entire tribes vanish in a flurry of leaves and branches.</Italian>
+		<Spanish>Rumors say that the savages of a distant land have enraged the forests around them. Entire tribes vanish in a flurry of leaves and branches.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MODULE_BARBS2CIVS</Tag>

@@ -12,7 +12,7 @@ Wonderblundr
 
 ;Use this for versions of your own module. 1.0, 1.1, A, etc.
 [version]
-1.4
+1.42
 
 ;What version of AoE this module was last updated for. This template was introduced v387.
 ;Refer to the SVN ver, or version.txt in the mod folder (assuming Black Imperator updated it...)
@@ -147,6 +147,10 @@ GRIGORI
 	- Requires that at least one religion has been founded
 	- The Grigori will no longer be able to emerge if barbarians have researched Fanaticism
 
+SCIONS OF PATRIA
+	- Requires that the barbarians have access to the Necromancy or Deception technology
+	- The Scions will no longer be able to emerge if barbarians have researched Strength of Will
+
 --==| Module-Specific Civs |==-
 
 BEZERI (REQUIRES VICIOUS SEAS MODULE)
@@ -175,3 +179,14 @@ CHIMAR CONFEDERATION (REQUIRES GOBLIN MODULE)
  	- Requires a Barbarian city that is on flat land
 	- Requires that the barbarians have access to the Archery or Trade technology
 	- Chimar will no longer be able to emerge if barbarians have researched Iron Working
+
+HAMSTALFAR (REQUIRES HAMSTALFAR MODULE)
+ 	- Requires a Barbarian city with at least 5 population and is near forests
+	- Requires that the barbarians have access to the Trade or Construction technology
+	- Hamstalfar will no longer be able to emerge if barbarians have researched Guilds
+
+EERT (REQUIRES KCZ_WOODSs MODULE)
+ 	- Requires a Barbarian city with less than 5 population and is near forests
+	- Requires that the Fellowship of Leaves religion has been founded
+	- Requires that the barbarians have access to the Knowledge of the Ether technology
+	- Eert will no longer be able to emerge if barbarians have researched Iron Working
