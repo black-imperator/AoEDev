@@ -274,12 +274,12 @@ def onBeginPlayerTurn(self, argsList):
 						pandemicPromos(PyHelpers.PyPlayer(iPlayer), newUnit) #Note: Duplicate callout to PyHelpers in same function
 						religiousPromos(pPlayer.getStateReligion(), newUnit, pCity)
 					else:
-					iUnit = gc.getInfoTypeForString("UNIT_LURKER")
-					newUnit = pPlayer.initUnit(iUnit, iX, iY, iNoAI, iSouth)
-					lurkerPromos(pCity, newUnit)
-					pandemicPromos(PyHelpers.PyPlayer(iPlayer), newUnit)
-					religiousPromos(pPlayer.getStateReligion(), newUnit, pCity)
-					rngNum = rngNum + 1000
+						iUnit = gc.getInfoTypeForString("UNIT_LURKER")
+						newUnit = pPlayer.initUnit(iUnit, iX, iY, iNoAI, iSouth)
+						lurkerPromos(pCity, newUnit)
+						pandemicPromos(PyHelpers.PyPlayer(iPlayer), newUnit)
+						religiousPromos(pPlayer.getStateReligion(), newUnit, pCity)
+						rngNum = rngNum + 1000
 				
 		#Update any remaining overseers (should be treated as "fort commanders"). They benefit from the total population instead of an individual city
 		fortStrength = 1
