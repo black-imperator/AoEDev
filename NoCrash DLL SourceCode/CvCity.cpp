@@ -14211,7 +14211,7 @@ void CvCity::setSpecialistClassBlocked(SpecialistClassTypes eIndex, bool bValue)
 
 bool CvCity::isSpecialistClassValid(SpecialistClassTypes eIndex, int iExtra) const
 {
-	return (!getSpecialistTypeFromClass(eIndex) != NO_SPECIALIST && !isSpecialistClassBlocked(eIndex) && (((getSpecialistClassCount(eIndex) + iExtra) <= getMaxSpecialistClassCount(eIndex)) || GET_PLAYER(getOwnerINLINE()).isSpecialistClassValid(eIndex) || (eIndex == GC.getDefineINT("DEFAULT_SPECIALISTCLASS"))));
+	return (getSpecialistTypeFromClass(eIndex) != NO_SPECIALIST && !isSpecialistClassBlocked(eIndex) && (((getSpecialistClassCount(eIndex) + iExtra) <= getMaxSpecialistClassCount(eIndex)) || GET_PLAYER(getOwnerINLINE()).isSpecialistClassValid(eIndex) || (eIndex == GC.getDefineINT("DEFAULT_SPECIALISTCLASS"))));
 }
 
 
