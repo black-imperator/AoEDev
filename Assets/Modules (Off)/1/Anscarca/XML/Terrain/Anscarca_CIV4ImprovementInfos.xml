@@ -140,16 +140,6 @@
 					</TechYields>
 				</TechYieldChange>
 			</TechYieldChanges>
-			<RouteYieldChanges>
-				<RouteYieldChange>
-					<RouteType>ROUTE_PATH_OF_LUGUS</RouteType>
-					<RouteYields>
-						<iYield>1</iYield>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-					</RouteYields>
-				</RouteYieldChange>
-			</RouteYieldChanges>
 		</ImprovementInfo>
 		<ImprovementInfo><!-- Ocean Farm-->
 			<Type>IMPROVEMENT_FARM_ANSCARCA_OCEAN</Type>
@@ -276,7 +266,7 @@
 			</BonusTypeStructs>
 			<TechYieldChanges>
 				<TechYieldChange>
-					<PrereqTech>TECH_ANIMAL_MASTERY</PrereqTech>
+					<PrereqTech>TECH_OPTICS</PrereqTech>
 					<TechYields>
 						<iYield>1</iYield>
 						<iYield>0</iYield>
@@ -284,16 +274,6 @@
 					</TechYields>
 				</TechYieldChange>
 			</TechYieldChanges>
-			<RouteYieldChanges>
-				<RouteYieldChange>
-					<RouteType>ROUTE_PATH_OF_LUGUS</RouteType>
-					<RouteYields>
-						<iYield>1</iYield>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-					</RouteYields>
-				</RouteYieldChange>
-			</RouteYieldChanges>
 		</ImprovementInfo>
 		<ImprovementInfo><!-- Ocean Harvester -->
 			<Type>IMPROVEMENT_HARVESTER_ANSCARCA_OCEAN</Type>
@@ -428,16 +408,6 @@
 					</TechYields>
 				</TechYieldChange>
 			</TechYieldChanges>
-			<RouteYieldChanges>
-				<RouteYieldChange>
-					<RouteType>ROUTE_PATH_OF_LUGUS</RouteType>
-					<RouteYields>
-						<iYield>1</iYield>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-					</RouteYields>
-				</RouteYieldChange>
-			</RouteYieldChanges>
 		</ImprovementInfo>
 		<ImprovementInfo><!-- Ocean Reaper -->
 			<Type>IMPROVEMENT_REAPER_ANSCARCA_OCEAN</Type>
@@ -570,16 +540,6 @@
 					</TechYields>
 				</TechYieldChange>
 			</TechYieldChanges>
-			<RouteYieldChanges>
-				<RouteYieldChange>
-					<RouteType>ROUTE_PATH_OF_LUGUS</RouteType>
-					<RouteYields>
-						<iYield>1</iYield>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-					</RouteYields>
-				</RouteYieldChange>
-			</RouteYieldChanges>
 		</ImprovementInfo>
 		<ImprovementInfo><!-- Farm-->
 			<Type>IMPROVEMENT_CAMP_ANSCARCA</Type>
@@ -1151,6 +1111,54 @@
 					</YieldChanges>
 				</BonusTypeStruct>
 				<BonusTypeStruct>
+					<BonusType>BONUS_NIGHTMARE</BonusType>
+					<bBonusMakesValid>1</bBonusMakesValid>
+					<bBonusTrade>1</bBonusTrade>
+					<iDiscoverRand>0</iDiscoverRand>
+					<iSpreadRand>3000</iSpreadRand>
+					<YieldChanges>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</BonusTypeStruct>
+				<BonusTypeStruct>
+					<BonusType>BONUS_HYAPON</BonusType>
+					<bBonusMakesValid>1</bBonusMakesValid>
+					<bBonusTrade>1</bBonusTrade>
+					<iDiscoverRand>0</iDiscoverRand>
+					<iSpreadRand>3000</iSpreadRand>
+					<YieldChanges>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</BonusTypeStruct>
+				<BonusTypeStruct>
+					<BonusType>BONUS_NIGHTMARE</BonusType>
+					<bBonusMakesValid>1</bBonusMakesValid>
+					<bBonusTrade>1</bBonusTrade>
+					<iDiscoverRand>0</iDiscoverRand>
+					<iSpreadRand>3000</iSpreadRand>
+					<YieldChanges>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</BonusTypeStruct>
+				<BonusTypeStruct>
+					<BonusType>BONUS_HYAPON</BonusType>
+					<bBonusMakesValid>1</bBonusMakesValid>
+					<bBonusTrade>1</bBonusTrade>
+					<iDiscoverRand>0</iDiscoverRand>
+					<iSpreadRand>3000</iSpreadRand>
+					<YieldChanges>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</BonusTypeStruct>
+				<BonusTypeStruct>
 					<BonusType>BONUS_PIG</BonusType>
 					<bBonusMakesValid>1</bBonusMakesValid>
 					<bBonusTrade>1</bBonusTrade>
@@ -1197,16 +1205,6 @@
 					</TechYields>
 				</TechYieldChange>
 			</TechYieldChanges>
-			<RouteYieldChanges>
-				<RouteYieldChange>
-					<RouteType>ROUTE_PATH_OF_LUGUS</RouteType>
-					<RouteYields>
-						<iYield>1</iYield>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-					</RouteYields>
-				</RouteYieldChange>
-			</RouteYieldChanges>
 		</ImprovementInfo>
 		<ImprovementInfo><!-- Farm-->
 			<Type>IMPROVEMENT_FARM_ANSCARCA</Type>
@@ -1778,6 +1776,30 @@
 					</YieldChanges>
 				</BonusTypeStruct>
 				<BonusTypeStruct>
+					<BonusType>BONUS_NIGHTMARE</BonusType>
+					<bBonusMakesValid>1</bBonusMakesValid>
+					<bBonusTrade>1</bBonusTrade>
+					<iDiscoverRand>0</iDiscoverRand>
+					<iSpreadRand>3000</iSpreadRand>
+					<YieldChanges>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</BonusTypeStruct>
+				<BonusTypeStruct>
+					<BonusType>BONUS_HYAPON</BonusType>
+					<bBonusMakesValid>1</bBonusMakesValid>
+					<bBonusTrade>1</bBonusTrade>
+					<iDiscoverRand>0</iDiscoverRand>
+					<iSpreadRand>3000</iSpreadRand>
+					<YieldChanges>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</BonusTypeStruct>
+				<BonusTypeStruct>
 					<BonusType>BONUS_PIG</BonusType>
 					<bBonusMakesValid>1</bBonusMakesValid>
 					<bBonusTrade>1</bBonusTrade>
@@ -1824,16 +1846,6 @@
 					</TechYields>
 				</TechYieldChange>
 			</TechYieldChanges>
-			<RouteYieldChanges>
-				<RouteYieldChange>
-					<RouteType>ROUTE_PATH_OF_LUGUS</RouteType>
-					<RouteYields>
-						<iYield>1</iYield>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-					</RouteYields>
-				</RouteYieldChange>
-			</RouteYieldChanges>
 		</ImprovementInfo>
 		<ImprovementInfo><!-- Harvester -->
 			<Type>IMPROVEMENT_HARVESTER_ANSCARCA</Type>
@@ -2405,6 +2417,30 @@
 					</YieldChanges>
 				</BonusTypeStruct>
 				<BonusTypeStruct>
+					<BonusType>BONUS_NIGHTMARE</BonusType>
+					<bBonusMakesValid>1</bBonusMakesValid>
+					<bBonusTrade>1</bBonusTrade>
+					<iDiscoverRand>0</iDiscoverRand>
+					<iSpreadRand>3000</iSpreadRand>
+					<YieldChanges>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</BonusTypeStruct>
+				<BonusTypeStruct>
+					<BonusType>BONUS_HYAPON</BonusType>
+					<bBonusMakesValid>1</bBonusMakesValid>
+					<bBonusTrade>1</bBonusTrade>
+					<iDiscoverRand>0</iDiscoverRand>
+					<iSpreadRand>3000</iSpreadRand>
+					<YieldChanges>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</BonusTypeStruct>
+				<BonusTypeStruct>
 					<BonusType>BONUS_PIG</BonusType>
 					<bBonusMakesValid>1</bBonusMakesValid>
 					<bBonusTrade>1</bBonusTrade>
@@ -2451,16 +2487,6 @@
 					</TechYields>
 				</TechYieldChange>
 			</TechYieldChanges>
-			<RouteYieldChanges>
-				<RouteYieldChange>
-					<RouteType>ROUTE_PATH_OF_LUGUS</RouteType>
-					<RouteYields>
-						<iYield>1</iYield>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-					</RouteYields>
-				</RouteYieldChange>
-			</RouteYieldChanges>
 		</ImprovementInfo>
 		<ImprovementInfo><!-- Reaper -->
 			<Type>IMPROVEMENT_REAPER_ANSCARCA</Type>
@@ -3034,6 +3060,30 @@
 					</YieldChanges>
 				</BonusTypeStruct>
 				<BonusTypeStruct>
+					<BonusType>BONUS_NIGHTMARE</BonusType>
+					<bBonusMakesValid>1</bBonusMakesValid>
+					<bBonusTrade>1</bBonusTrade>
+					<iDiscoverRand>0</iDiscoverRand>
+					<iSpreadRand>3000</iSpreadRand>
+					<YieldChanges>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</BonusTypeStruct>
+				<BonusTypeStruct>
+					<BonusType>BONUS_HYAPON</BonusType>
+					<bBonusMakesValid>1</bBonusMakesValid>
+					<bBonusTrade>1</bBonusTrade>
+					<iDiscoverRand>0</iDiscoverRand>
+					<iSpreadRand>3000</iSpreadRand>
+					<YieldChanges>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>1</iYieldChange>
+						<iYieldChange>0</iYieldChange>
+					</YieldChanges>
+				</BonusTypeStruct>
+				<BonusTypeStruct>
 					<BonusType>BONUS_PIG</BonusType>
 					<bBonusMakesValid>1</bBonusMakesValid>
 					<bBonusTrade>1</bBonusTrade>
@@ -3080,16 +3130,6 @@
 					</TechYields>
 				</TechYieldChange>
 			</TechYieldChanges>
-			<RouteYieldChanges>
-				<RouteYieldChange>
-					<RouteType>ROUTE_PATH_OF_LUGUS</RouteType>
-					<RouteYields>
-						<iYield>1</iYield>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-					</RouteYields>
-				</RouteYieldChange>
-			</RouteYieldChanges>
 		</ImprovementInfo>
 		
 		
@@ -3669,7 +3709,7 @@
 			<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>
 			<iUpgradeTime>10</iUpgradeTime>
 			<ImprovementUpgrade>IMPROVEMENTCLASS_CASTLE</ImprovementUpgrade>
-			<iDefenseModifier>-80</iDefenseModifier> <!-- Have to prevent enemy from reaching -->
+			<iDefenseModifier>10</iDefenseModifier>
 			<iHealRateChange>5</iHealRateChange>
 			<iCultureControlStrength>1</iCultureControlStrength>
 			<iCultureCenterBonus>1</iCultureCenterBonus>
@@ -3746,7 +3786,7 @@
 			<iUpgradeTime>40</iUpgradeTime>
 			<ImprovementPillage>IMPROVEMENTCLASS_FORT</ImprovementPillage>
 			<ImprovementUpgrade>IMPROVEMENTCLASS_CITADEL</ImprovementUpgrade>
-			<iDefenseModifier>-80</iDefenseModifier> <!-- Have to prevent enemy from reaching -->
+			<iDefenseModifier>30</iDefenseModifier>
 			<iVisibilityChange>1</iVisibilityChange>
 			<iHealRateChange>10</iHealRateChange>
 			<iRange>2</iRange>
@@ -3824,10 +3864,10 @@
 			<Civilopedia>TXT_KEY_IMPROVEMENT_NODE_ANSCARCA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FLESHTENDRIL</ArtDefineTag>
 			<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>
-			<iUpgradeTime>100</iUpgradeTime>
+			<iUpgradeTime>60</iUpgradeTime>
 			<ImprovementPillage>IMPROVEMENTCLASS_CASTLE</ImprovementPillage>
 			<ImprovementUpgrade>IMPROVEMENTCLASS_GREATER_SPIRE_ANSCARCA</ImprovementUpgrade>
-			<iDefenseModifier>-80</iDefenseModifier> <!-- Have to prevent enemy from reaching -->
+			<iDefenseModifier>40</iDefenseModifier>
 			<iHealRateChange>15</iHealRateChange>
 			<iRange>3</iRange>
 			<iRangeDefenseModifier>10</iRangeDefenseModifier>
@@ -3906,7 +3946,7 @@
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_FLESHTENDRIL</ArtDefineTag>
 			<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>
 			<ImprovementPillage>IMPROVEMENTCLASS_CITADEL</ImprovementPillage>
-			<iDefenseModifier>-40</iDefenseModifier> <!-- Have to prevent enemy from reaching -->
+			<iDefenseModifier>60</iDefenseModifier>
 			<iHealRateChange>25</iHealRateChange>
 			<iRange>5</iRange>
 			<iRangeDefenseModifier>20</iRangeDefenseModifier>
@@ -3983,6 +4023,11 @@
 			<Description>TXT_KEY_IMPROVEMENT_MANA_LIFE_ANSCARCA</Description>
 			<Civilopedia>TXT_KEY_IMPROVEMENT_MANA_LIFE_ANSCARCA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_IMPROVEMENT_MANA_LIFE</ArtDefineTag>
+			<YieldChanges>
+				<iYieldChange>4</iYieldChange>
+				<iYieldChange>0</iYieldChange>
+				<iYieldChange>-5</iYieldChange>
+			</YieldChanges>
 			<BonusTypeStructs>
 				<BonusTypeStruct>
 					<BonusType>BONUS_MANA</BonusType>
@@ -4003,7 +4048,7 @@
 					<iDiscoverRand>0</iDiscoverRand>
 					<iSpreadRand>0</iSpreadRand>
 					<YieldChanges>
-						<iYieldChange>2</iYieldChange>
+						<iYieldChange>0</iYieldChange>
 						<iYieldChange>0</iYieldChange>
 						<iYieldChange>0</iYieldChange>
 					</YieldChanges>

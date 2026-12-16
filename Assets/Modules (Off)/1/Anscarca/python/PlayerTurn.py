@@ -48,15 +48,15 @@ def onProjectBuilt(self, argsList):
 	if iProjectType == gc.getInfoTypeForString("PROJECT_GENE_OPTIMIZATION_ANSCARCA"):
 		anscarcaCounterIncrease = 300
 		if pCity.getNumBuilding(gc.getInfoTypeForString("BUILDING_THE_GRAND_SIMULATION")) > 0:
-			anscarcaCounterIncrease = anscarcaCounterIncrease * 10
+			anscarcaCounterIncrease = anscarcaCounterIncrease * 2
 		
 		pPlayer = gc.getPlayer(pCity.getOwner())
 		if pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_DOOMSDAY')):
-			anscarcaCounterIncrease = anscarcaCounterIncrease * 4
+			anscarcaCounterIncrease = anscarcaCounterIncrease * 2
 		elif pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_DOOMSDAY2')):
-			anscarcaCounterIncrease = anscarcaCounterIncrease * 16
+			anscarcaCounterIncrease = anscarcaCounterIncrease * 4
 		elif pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_DOOMSDAY3')):
-			anscarcaCounterIncrease = anscarcaCounterIncrease * 64
+			anscarcaCounterIncrease = anscarcaCounterIncrease * 8
 		pPlayer.setCivCounterMod(pPlayer.getCivCounterMod() + anscarcaCounterIncrease)
 		
 		
@@ -192,13 +192,13 @@ def onBeginPlayerTurn(self, argsList):
 		
 		#Note 10 = 1%
 		baseChanceForLurkerSpawn = 50
-		doomSpawn = 300
+		doomSpawn = 120
 		if eSpeed == Speed["Quick"]:
 			baseChanceForLurkerSpawn = baseChanceForLurkerSpawn * 1.5
-			doomSpawn = 200
+			doomSpawn = 100
 		elif eSpeed == Speed["Epic"]:
 			baseChanceForLurkerSpawn = baseChanceForLurkerSpawn * .75
-			doomSpawn = 400
+			doomSpawn = 200
 		elif eSpeed == Speed["Marathon"]:
 			baseChanceForLurkerSpawn = baseChanceForLurkerSpawn * .6
 			doomSpawn = 500
@@ -267,12 +267,13 @@ def onBeginPlayerTurn(self, argsList):
 				rngNum = randNum(1000, "Lurker")
 				while rngNum < baseChanceForLurkerSpawn * (40 + math.pow(cityPop-4,1.3)) / 40: #City Pop also increases spawn chance
 					#Pandemic gets fevers instead of lurkers.
-	#				if pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_PANDEMIC')):
-	#					iUnit = gc.getInfoTypeForString("UNIT_FEVER")
-	#					newUnit = pPlayer.initUnit(iUnit, iX, iY, iNoAI, iSouth)
-	#					pandemicPromos(PyHelpers.PyPlayer(iPlayer), newUnit) #Note: Duplicate callout to PyHelpers in same function
-	#					religiousPromos(pPlayer.getStateReligion(), newUnit, pCity)
-	#				else:
+					if pPlayer.hasTrait(gc.getInfoTypeForString('TRAIT_PANDEMIC')):
+						iUnit = gc.getInfoTypeForString("UNIT_FEVER")
+						lurkerPromos(pCity, newUnit)
+						newUnit = pPlayer.initUnit(iUnit, iX, iY, iNoAI, iSouth)
+						pandemicPromos(PyHelpers.PyPlayer(iPlayer), newUnit) #Note: Duplicate callout to PyHelpers in same function
+						religiousPromos(pPlayer.getStateReligion(), newUnit, pCity)
+					else:
 					iUnit = gc.getInfoTypeForString("UNIT_LURKER")
 					newUnit = pPlayer.initUnit(iUnit, iX, iY, iNoAI, iSouth)
 					lurkerPromos(pCity, newUnit)
@@ -296,6 +297,7 @@ def onBeginPlayerTurn(self, argsList):
 			iUnit = gc.getInfoTypeForString("UNIT_MONSTROSITY_ANSCARCA")
 			newUnit = pPlayer.initUnit(iUnit, largestCity.getX(), largestCity.getY(), iNoAI, iSouth)
 			brutePromos(largestCity, newUnit)
+			pandemicPromos(PyHelpers.PyPlayer(iPlayer), newUnit)
 			religiousPromos(pPlayer.getStateReligion(), newUnit, largestCity)
 
 

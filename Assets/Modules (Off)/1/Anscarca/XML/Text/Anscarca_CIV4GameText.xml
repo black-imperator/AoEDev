@@ -642,19 +642,19 @@ When a surrogate finds joy in seeing their former lives engulfed by the Anscarca
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_INFESTATION_HELP</Tag>
-		<English>[NEWLINE][ICON_BULLET]Get an additional settler on creation of capital.[NEWLINE][ICON_BULLET]Each level of this trait strongly increases Lurker spawn rate.</English>
-		<French>[NEWLINE][ICON_BULLET]Get an additional settler on creation of capital.[NEWLINE][ICON_BULLET]Each level of this trait strongly increases Lurker spawn rate.</French>
-		<German>[NEWLINE][ICON_BULLET]Get an additional settler on creation of capital.[NEWLINE][ICON_BULLET]Each level of this trait strongly increases Lurker spawn rate.</German>
-		<Italian>[NEWLINE][ICON_BULLET]Get an additional settler on creation of capital.[NEWLINE][ICON_BULLET]Each level of this trait strongly increases Lurker spawn rate.</Italian>
-		<Spanish>[NEWLINE][ICON_BULLET]Get an additional settler on creation of capital.[NEWLINE][ICON_BULLET]Each level of this trait strongly increases Lurker spawn rate.</Spanish>
+		<English>[NEWLINE][ICON_BULLET]Each level of this trait strongly increases Lurker spawn rate.</English>
+		<French>[NEWLINE][ICON_BULLET]Each level of this trait strongly increases Lurker spawn rate.</French>
+		<German>[NEWLINE][ICON_BULLET]Each level of this trait strongly increases Lurker spawn rate.</German>
+		<Italian>[NEWLINE][ICON_BULLET]Each level of this trait strongly increases Lurker spawn rate.</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Each level of this trait strongly increases Lurker spawn rate.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_DOOMSDAY_HELP</Tag>
-		<English>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Flesh optimization Ritual by 4/16/64 per trait level.</English>
-		<French>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Flesh optimization Ritual by 4/16/64 per trait level.</French>
-		<German>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Flesh optimization Ritual by 4/16/64 per trait level.</German>
-		<Italian>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Flesh optimization Ritual by 4/16/64 per trait level.</Italian>
-		<Spanish>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 200/300/400/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Flesh optimization Ritual by 4/16/64 per trait level.</Spanish>
+		<English>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 100/120/200/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Metamorphosis Ritual point gain by X2/X4/X8 per trait level.</English>
+		<French>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 100/120/200/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Metamorphosis Ritual point gain by X2/X4/X8 per trait level.</French>
+		<German>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 100/120/200/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Metamorphosis Ritual point gain by X2/X4/X8 per trait level.</German>
+		<Italian>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 100/120/200/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Metamorphosis Ritual point gain by X2/X4/X8 per trait level.</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Spawns free Monstrosity(s) every 100/120/200/500 turns depending on game speed.[NEWLINE][ICON_BULLET]Boosts Metamorphosis Ritual point gain by X2/X4/X8 per trait level.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_CALAMITY_GRADE_ANSCARCA</Tag>
@@ -1048,6 +1048,14 @@ When a surrogate finds joy in seeing their former lives engulfed by the Anscarca
 		<German>Truth of Creation</German>
 		<Italian>Truth of Creation</Italian>
 		<Spanish>Truth of Creation</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_THE_GRAND_SIMULATION_HELP</Tag>
+		<English>Multiplies the points gained by Metamorphosis by X2</English>
+		<French>Multiplies the points gained by Metamorphosis by X2</French>
+		<German>Multiplies the points gained by Metamorphosis by X2</German>
+		<Italian>Multiplies the points gained by Metamorphosis by X2</Italian>
+		<Spanish>Multiplies the points gained by Metamorphosis by X2</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_THE_GRAND_SIMULATION_PEDIA</Tag>
@@ -1878,11 +1886,11 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_NODE_ANSCARCA_PEDIA</Tag>
-		<English>Spreads culture influence allowing the Hivemind to dominate the region and strengthens nearby Anscarca units, but is extremely vulnerable and must be protected.</English>
-		<French>Spreads culture influence allowing the Hivemind to dominate the region and strengthens nearby Anscarca units, but is extremely vulnerable and must be protected.</French>
-		<German>Spreads culture influence allowing the Hivemind to dominate the region and strengthens nearby Anscarca units, but is extremely vulnerable and must be protected.</German>
-		<Italian>Spreads culture influence allowing the Hivemind to dominate the region and strengthens nearby Anscarca units, but is extremely vulnerable and must be protected.</Italian>
-		<Spanish>Spreads culture influence allowing the Hivemind to dominate the region and strengthens nearby Anscarca units, but is extremely vulnerable and must be protected.</Spanish>
+		<English>Spreads culture influence allowing the Hivemind to dominate the region and strengthens nearby Anscarca units, but the Imprimatur Tendril guarding it takes time to grow to full strength and is extremely vulnerable until it matures.</English>
+		<French>Spreads culture influence allowing the Hivemind to dominate the region and strengthens nearby Anscarca units, but the Imprimatur Tendril guarding it takes time to grow to full strength and is extremely vulnerable until it matures.</French>
+		<German>Spreads culture influence allowing the Hivemind to dominate the region and strengthens nearby Anscarca units, but the Imprimatur Tendril guarding it takes time to grow to full strength and is extremely vulnerable until it matures.</German>
+		<Italian>Spreads culture influence allowing the Hivemind to dominate the region and strengthens nearby Anscarca units, but the Imprimatur Tendril guarding it takes time to grow to full strength and is extremely vulnerable until it matures.</Italian>
+		<Spanish>Spreads culture influence allowing the Hivemind to dominate the region and strengthens nearby Anscarca units, but the Imprimatur Tendril guarding it takes time to grow to full strength and is extremely vulnerable until it matures.</Spanish>
 	</TEXT>
 	
 	<TEXT>
@@ -2081,19 +2089,19 @@ Units have been mostly replaced by promotions/buildings/improvements. Here are s
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROJECT_GENE_OPTIMIZATION_ANSCARCA_STRATEGY</Tag>
-		<English>Evolutionary Leap removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</English>
-		<French>Evolutionary Leap removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</French>
-		<German>Evolutionary Leap removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</German>
-		<Italian>Evolutionary Leap removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</Italian>
-		<Spanish>Evolutionary Leap removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</Spanish>
+		<English>Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further multiplies the counter increase. WARNING: Your units will be weakened for 5 turns after Metamorphosis so make sure to complete when not at risk.</English>
+		<French>Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further multiplies the counter increase. WARNING: Your units will be weakened for 5 turns after Metamorphosis so make sure to complete when not at risk.</French>
+		<German>Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further multiplies the counter increase. WARNING: Your units will be weakened for 5 turns after Metamorphosis so make sure to complete when not at risk.</German>
+		<Italian>Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further multiplies the counter increase. WARNING: Your units will be weakened for 5 turns after Metamorphosis so make sure to complete when not at risk.</Italian>
+		<Spanish>Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further multiplies the counter increase. WARNING: Your units will be weakened for 5 turns after Metamorphosis so make sure to complete when not at risk.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROJECT_GENE_OPTIMIZATION_ANSCARCA_HELP</Tag>
-		<English>[NEWLINE][ICON_BULLET]Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</English>
-		<French>[NEWLINE][ICON_BULLET]Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</French>
-		<German>[NEWLINE][ICON_BULLET]Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</German>
-		<Italian>[NEWLINE][ICON_BULLET]Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</Italian>
-		<Spanish>[NEWLINE][ICON_BULLET]Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further boost the counter increase. WARNING: Your units will be weakened for 5 turns per optimization stack so make sure to complete when not at risk.</Spanish>
+		<English>[NEWLINE][ICON_BULLET]Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further multiplies the counter increase. WARNING: Your units will be weakened for 5 turns after Metamorphosis so make sure to complete when not at risk.</English>
+		<French>[NEWLINE][ICON_BULLET]Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further multiplies the counter increase. WARNING: Your units will be weakened for 5 turns after Metamorphosis so make sure to complete when not at risk.</French>
+		<German>[NEWLINE][ICON_BULLET]Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further multiplies the counter increase. WARNING: Your units will be weakened for 5 turns after Metamorphosis so make sure to complete when not at risk.</German>
+		<Italian>[NEWLINE][ICON_BULLET]Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further multiplies the counter increase. WARNING: Your units will be weakened for 5 turns after Metamorphosis so make sure to complete when not at risk.</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Metamorphosis removes negative affects on units, upgrades any endless promos, gives a small stackable (5% str) increase, and boosts the Anscarca counter by 300 (free promotions). Doomsday Trait and Grand Simulation further multiplies the counter increase. WARNING: Your units will be weakened for 5 turns after Metamorphosis so make sure to complete when not at risk.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_PLANETEXTRACTION_ANSCARCA</Tag>
