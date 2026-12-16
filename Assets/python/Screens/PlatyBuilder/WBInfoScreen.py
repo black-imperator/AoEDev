@@ -353,8 +353,10 @@ class WBInfoScreen:
 				if pPlayerX.isAlive():
 					(loopCity, i) = pPlayerX.firstCity(False)
 					while(loopCity):
-						for iItemX in xrange(gc.getNumSpecialistInfos()):
-							iCount = loopCity.getSpecialistCount(iItemX) + loopCity.getFreeSpecialistCount(iItemX)
+						for iClass in xrange(gc.getNumSpecialistClassInfos()):
+							iItemX = loopCity.getSpecialistTypeFromClass(iClass)
+							if iItemX == -1: continue
+							iCount = loopCity.getSpecialistClassCount(iClass) + loopCity.getFreeSpecialistClassCount(iClass)
 							if iCount > 0:
 								if iPlayerX == iSelectedPlayer:
 									lItems[iItemX][1] += iCount

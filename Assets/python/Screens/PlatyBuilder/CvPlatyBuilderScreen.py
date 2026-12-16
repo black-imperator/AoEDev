@@ -1853,9 +1853,9 @@ class CvWorldBuilderScreen:
 				CyGame().setHeadquarters(iCorporation, pNewCity, False)
 		for iImprovement in xrange(gc.getNumImprovementInfos()):
 			pNewCity.changeImprovementFreeSpecialists(iImprovement, pOldCity.getImprovementFreeSpecialists(iImprovement) - pNewCity.getImprovementFreeSpecialists(iImprovement))
-		for iSpecialist in xrange(gc.getNumSpecialistInfos()):
-			pNewCity.setFreeSpecialistCount(iSpecialist, pOldCity.getFreeSpecialistCount(iSpecialist))
-			pNewCity.setForceSpecialistCount(iSpecialist, pOldCity.getForceSpecialistCount(iSpecialist))
+		for iSpecialistClass in xrange(gc.getNumSpecialistClassInfos()):
+			pNewCity.setFreeSpecialistClassCount(iSpecialistClass, pOldCity.getFreeSpecialistClassCount(iSpecialistClass))
+			pNewCity.setForceSpecialistCount(iSpecialistClass, pOldCity.getForceSpecialistClassCount(iSpecialistClass))
 		for iUnit in xrange(gc.getNumUnitInfos()):
 			pNewCity.setUnitProduction(iUnit, pOldCity.getUnitProduction(iUnit))
 			pNewCity.setGreatPeopleUnitProgress(iUnit, pOldCity.getGreatPeopleUnitProgress(iUnit))
