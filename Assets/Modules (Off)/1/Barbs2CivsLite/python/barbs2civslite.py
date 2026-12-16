@@ -409,7 +409,7 @@ def canTriggerBarbJotnarEmerge(lBarbCities):
 
 def doBarbJotnarEmerge(lBarbCities):
 	sCiv = 'CIVILIZATION_JOTNAR'
-	sLeader = 'LEADER_TUNDOSS_FAITHFUL_PROTECTOR'
+	sLeader = 'LEADER_MOTHER_ENNINGAS'
 
 	if CyGame().getGlobalCounter() > 10 and CyGame.getGlobalCounter() < 20:
 		sLeader = 'LEADER_FATHER_KASHGENAL'
