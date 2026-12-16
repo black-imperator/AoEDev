@@ -175,7 +175,7 @@ class WBUnitScreen:
 					if UnitInfo.getCorporationSpreads(j) > 0:
 						lData1.append(j)
 			elif sType == "MISSION_JOIN":
-				for j in xrange(gc.getNumSpecialistInfos()):
+				for j in xrange(gc.getNumSpecialistClassInfos()):
 					if UnitInfo.getGreatPeoples(j):
 						lData1.append(j)
 			elif sType == "MISSION_CONSTRUCT":
@@ -220,7 +220,11 @@ class WBUnitScreen:
 				if iMissionData1 not in lMissionData:
 					iMissionData1 = iData1
 				if pUnit.getGroup().canStartMission(iMissionType, iData1, -1, pPlot, True):
-					ItemInfo = self.lSelectableMissions[sMissionType][0](iData1)
+					iItem = iData1
+					if sMissionType == "MISSION_JOIN":
+						# The mission takes a specialist class; show the type this city uses for it
+						iItem = pPlot.getPlotCity().getSpecialistTypeFromClass(iData1)
+					ItemInfo = self.lSelectableMissions[sMissionType][0](iItem)
 					sDescription = ItemInfo.getDescription()
 					if sMissionType == "MISSION_BUILD":
 						sText = ItemInfo.getType()
@@ -239,7 +243,7 @@ class WBUnitScreen:
 					sColor = CyTranslator().getText("[COLOR_WARNING_TEXT]", ())
 					if iData1 == iMissionData1:
 						sColor = CyTranslator().getText("[COLOR_POSITIVE_TEXT]", ())
-					screen.setTableText("MissionInput", 0, iRow, "<font=3>" + sColor + sDescription + "</font></color>", ItemInfo.getButton(), WidgetTypes.WIDGET_PYTHON, self.lSelectableMissions[sMissionType][1], iData1, CvUtil.FONT_LEFT_JUSTIFY)
+					screen.setTableText("MissionInput", 0, iRow, "<font=3>" + sColor + sDescription + "</font></color>", ItemInfo.getButton(), WidgetTypes.WIDGET_PYTHON, self.lSelectableMissions[sMissionType][1], iItem, CvUtil.FONT_LEFT_JUSTIFY)
 
 		elif sMissionType == "MISSION_DISCOVER":
 			screen.show("MissionInput")
@@ -865,6 +869,12 @@ class WBUnitScreen:
 
 		elif sName == "MissionInput":
 			iMissionData1 = inputClass.getData2()
+			if gc.getMissionInfo(iMissionType).getType() == "MISSION_JOIN" and pPlot.isCity():
+				# The list holds specialist types, but the mission takes a specialist class
+				for iClass in xrange(gc.getNumSpecialistClassInfos()):
+					if pPlot.getPlotCity().getSpecialistTypeFromClass(iClass) == inputClass.getData2():
+						iMissionData1 = iClass
+						break
 			self.placeMissions()
 
 		elif sName == "PushMission":
