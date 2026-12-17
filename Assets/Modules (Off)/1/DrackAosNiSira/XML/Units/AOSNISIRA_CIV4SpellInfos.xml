@@ -223,5 +223,55 @@
 			<Sound>AS3D_SPELL_BLOOM</Sound>
 			<Button>, ,Art/Erebus_Atlas.dds,1,3</Button>
 		</SpellInfo>
+		<SpellInfo>			<!-- Create Eternal Woods Magic 2-->
+			<Type>SPELL_AOS_CREATE_ETERNAL_WOODS</Type>
+			<Description>TXT_KEY_SPELL_AOS_CREATE_ETERNAL_WOODS</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<SpellClasses>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_CREATION</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_TERRAFORMING</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+			</SpellClasses>
+			<PromotionPrereq1>PROMOTION_CREATION2</PromotionPrereq1>
+			<PromotionPrereq2>PROMOTION_CHANNELING2</PromotionPrereq2>
+			<bAllowAI>1</bAllowAI>
+			<bIsAutoCastable>1</bIsAutoCastable>
+			<bInBordersOnly>1</bInBordersOnly>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bHasCasted>1</bHasCasted>
+			<CreateFeatureType>FEATURE_ETERNAL_WOODS</CreateFeatureType>
+			<iDelay>2</iDelay>
+			<Effect>EFFECT_BLOOM</Effect>
+			<Sound>AS3D_SPELL_BLOOM</Sound>
+			<Button>Art/Interface/Buttons/Spells/Bloom.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Create Eternal Woods Worker-->
+			<Type>SPELL_AOS_CREATE_WORKER_ETERNAL_WOODS</Type>
+			<Description>TXT_KEY_SPELL_AOS_CREATE_ETERNAL_WOODS</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<UnitClassPrereq>UNITCLASS_WORKER</UnitClassPrereq>
+			<SpellClasses>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_TERRAFORMING</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+			</SpellClasses>
+			<PromotionPrereq1>PROMOTION_RACE_FAIRY</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<bIsAutoCastable>1</bIsAutoCastable>
+			<bInBordersOnly>1</bInBordersOnly>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bHasCasted>1</bHasCasted>
+			<CreateFeatureType>FEATURE_ETERNAL_WOODS</CreateFeatureType>
+			<iDelay>6</iDelay>
+			<Effect>EFFECT_BLOOM</Effect>
+			<Sound>AS3D_SPELL_BLOOM</Sound>
+			<Button>Art/Interface/Buttons/Spells/Bloom.dds</Button>
+		</SpellInfo>
 	</SpellInfos>
 </Civ4SpellInfos>
