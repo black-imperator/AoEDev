@@ -38,7 +38,7 @@
 			<iExperiencePercent>-80</iExperiencePercent>
 			<iFreeXPPerTurn>0.05</iFreeXPPerTurn>
 			<bImmuneToCapture>1</bImmuneToCapture>
-			<iVisibilityChange>-2</iVisibilityChange>
+			<iVisibilityChange>-1</iVisibilityChange>
 			<fFreeXPCap>10000</fFreeXPCap> <!-- Basically unlimited growth -->
 			 <!-- Wasteland is cost 2 by default so want to reduce it down to 1 for Anscarca units -->
 			<TerrainDoubleMoves>

@@ -9,7 +9,7 @@
 		<RouteInfo>
 			<Type>ROUTE_MOLEMAN_TUNNELS</Type>
 			<Description>TXT_KEY_MOLEMAN_TUNNELS</Description>
-			<iValue>1</iValue>
+			<iValue>3</iValue>
 			<iAdvancedStartCost>12</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iMovement>60</iMovement>
