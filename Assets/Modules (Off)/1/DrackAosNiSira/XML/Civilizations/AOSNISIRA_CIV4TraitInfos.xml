@@ -139,24 +139,6 @@
 				<iYield>0</iYield>
 				<iYield>-25</iYield>
 			</TradeYieldModifiers>
-			<FeatureYieldChanges>
-				<FeatureYieldChange>
-					<FeatureType>FEATURE_FOREST</FeatureType>
-					<FeatureYields>
-						<iYield>0</iYield>
-						<iYield>-1</iYield>
-						<iYield>0</iYield>
-					</FeatureYields>
-				</FeatureYieldChange>
-				<FeatureYieldChange>
-					<FeatureType>FEATURE_FOREST_ANCIENT</FeatureType>
-					<FeatureYields>
-						<iYield>0</iYield>
-						<iYield>-1</iYield>
-						<iYield>0</iYield>
-					</FeatureYields>
-				</FeatureYieldChange>
-			</FeatureYieldChanges>
         </TraitInfo>
 		<TraitInfo> <!-- Sira Trickery II -->
             <Type>TRAIT_SIRA_TRICKERY2</Type>
@@ -170,15 +152,7 @@
 			<bSelectable>0</bSelectable>
 			<FeatureYieldChanges>
 				<FeatureYieldChange>
-					<FeatureType>FEATURE_FOREST</FeatureType>
-					<FeatureYields>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-					</FeatureYields>
-				</FeatureYieldChange>
-				<FeatureYieldChange>
-					<FeatureType>FEATURE_FOREST_ANCIENT</FeatureType>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
 					<FeatureYields>
 						<iYield>1</iYield>
 						<iYield>0</iYield>
@@ -198,19 +172,11 @@
 			<bSelectable>0</bSelectable>
 			<FeatureYieldChanges>
 				<FeatureYieldChange>
-					<FeatureType>FEATURE_FOREST</FeatureType>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
 					<FeatureYields>
+						<iYield>1</iYield>
 						<iYield>0</iYield>
-						<iYield>1</iYield>
-						<iYield>1</iYield>
-					</FeatureYields>
-				</FeatureYieldChange>
-				<FeatureYieldChange>
-					<FeatureType>FEATURE_FOREST_ANCIENT</FeatureType>
-					<FeatureYields>
 						<iYield>0</iYield>
-						<iYield>1</iYield>
-						<iYield>1</iYield>
 					</FeatureYields>
 				</FeatureYieldChange>
 			</FeatureYieldChanges>

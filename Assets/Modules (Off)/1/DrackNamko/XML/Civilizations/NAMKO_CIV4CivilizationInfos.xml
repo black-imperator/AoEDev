@@ -155,6 +155,10 @@
                     <UnitType>UNIT_NAMKO_THANATOGUARD</UnitType>
                 </Unit>
 				<Unit>
+					<UnitClassType>UNITCLASS_HEALER</UnitClassType>
+					<UnitType>UNIT_GREAT_NECROMANCER</UnitType>
+				</Unit>
+				<Unit>
                     <UnitClassType>UNITCLASS_IMMORTAL</UnitClassType>
                     <UnitType>UNIT_NAMKO_MYRMIPHAGE</UnitType>
                 </Unit>

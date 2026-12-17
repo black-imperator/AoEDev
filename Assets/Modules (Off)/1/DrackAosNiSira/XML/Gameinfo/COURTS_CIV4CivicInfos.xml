@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!-- Created with the FfH editor by Kael -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Civic Infos -->
+<Civ4CivicInfos xmlns="x-schema:AOSNISIRA_CIV4GameInfoSchema.xml">
+	<CivicInfos>
+        <CivicInfo>		<!-- Eternal Court -->
+			<CivicOptionType>CIVICOPTION_MEMBERSHIP</CivicOptionType>
+			<Type>CIVIC_COURTS_ETERNAL_COURT</Type>
+			<Description>Eternal Court</Description>
+			<Button>Art/Interface/Buttons/Civics/Guardianofnature.dds</Button>
+            <iAnarchyLength>1</iAnarchyLength>
+			<Upkeep>UPKEEP_HIGH</Upkeep>
+            <TechPrereq>TECH_ARCANE_LORE</TechPrereq>
+            <PrereqCivilizations>
+                <PrereqCivilization>CIVILIZATION_AOSNISIRA</PrereqCivilization>
+                <PrereqCivilization>CIVILIZATION_COURTOFFALYN</PrereqCivilization>
+                <PrereqCivilization>CIVILIZATION_COURTOFBEY</PrereqCivilization>
+                <PrereqCivilization>CIVILIZATION_COURTOFMISRAK</PrereqCivilization>
+            </PrereqCivilizations>
+            <FeatureHappinessChanges>
+				<FeatureHappinessChange>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
+					<iHappinessChange>50</iHappinessChange>
+				</FeatureHappinessChange>
+            </FeatureHappinessChanges>
+		</CivicInfo>
+    </CivicInfos>
+</Civ4CivicInfos>

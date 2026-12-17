@@ -180,7 +180,7 @@
 				<ImprovementYieldChange>
 					<ImprovementType>IMPROVEMENT_FORT</ImprovementType>
 					<ImprovementYields>
-						<iYield>0</iYield>
+						<iYield>1</iYield>
 						<iYield>0</iYield>
 						<iYield>1</iYield>
 					</ImprovementYields>
@@ -188,7 +188,7 @@
 				<ImprovementYieldChange>
 					<ImprovementType>IMPROVEMENT_CASTLE</ImprovementType>
 					<ImprovementYields>
-						<iYield>0</iYield>
+						<iYield>2</iYield>
 						<iYield>0</iYield>
 						<iYield>1</iYield>
 					</ImprovementYields>
@@ -196,9 +196,41 @@
 				<ImprovementYieldChange>
 					<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
 					<ImprovementYields>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
 						<iYield>2</iYield>
+						<iYield>1</iYield>
+						<iYield>2</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_COTTAGE</ImprovementType>
+					<ImprovementYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>-1</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_HAMLET</ImprovementType>
+					<ImprovementYields>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>-1</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_VILLAGE</ImprovementType>
+					<ImprovementYields>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>-2</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_TOWN</ImprovementType>
+					<ImprovementYields>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>-2</iYield>
 					</ImprovementYields>
 				</ImprovementYieldChange>
 			</ImprovementYieldChanges>
@@ -261,11 +293,6 @@
 			<Civilopedia>TXT_KEY_TRAIT_TEUHALI_ORDER_CIVILIZATION_PEDIA</Civilopedia>
 			<ShortDescription>TXT_KEY_TRAIT_TEUHALI_ORDER_CIVILIZATION</ShortDescription>
 			<bSelectable>0</bSelectable>
-			<TradeYieldModifiers>
-				<iYield>15</iYield>
-				<iYield>15</iYield>
-				<iYield>15</iYield>
-			</TradeYieldModifiers>
 			<ImprovementYieldChanges>
 				<ImprovementYieldChange>
 					<ImprovementType>IMPROVEMENT_FORT</ImprovementType>

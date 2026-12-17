@@ -52,5 +52,34 @@
 			<iHotKeyPriority>1</iHotKeyPriority>
 			<Button>,Art/Interface/Buttons/Builds/BuildFishingBoats.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,7</Button>
 		</BuildInfo>
+        <BuildInfo> <!-- Remove Eternal Woods -->
+			<Type>BUILD_REMOVE_ETERNAL_WOODS</Type>
+			<Description>TXT_KEY_BUILD_REMOVE_FOREST</Description>
+			<Help/>
+			<PrereqTech>TECH_ARCHERY</PrereqTech>
+			<iTime>0</iTime>
+			<iCost>0</iCost>
+			<bKill>0</bKill>
+			<ImprovementType>NONE</ImprovementType>
+			<RouteType>NONE</RouteType>
+			<EntityEvent>ENTITY_EVENT_CHOP</EntityEvent>
+			<FeatureStructs>
+				<FeatureStruct>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
+					<PrereqTech>NONE</PrereqTech>
+					<iTime>1000</iTime>
+					<iProduction>45</iProduction>
+					<bRemove>1</bRemove>
+				</FeatureStruct>
+			</FeatureStructs>
+			<HotKey>KB_C</HotKey>
+			<bAltDown>1</bAltDown>
+			<bShiftDown>0</bShiftDown>
+			<bCtrlDown>0</bCtrlDown>
+			<iHotKeyPriority>0</iHotKeyPriority>
+			<Button>,Art/Interface/Buttons/Builds/BuildChopDown.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,7,8</Button>
+			<TechBuildDiscounts>
+			</TechBuildDiscounts>
+		</BuildInfo>
     </BuildInfos>
 </Civ4BuildInfos>

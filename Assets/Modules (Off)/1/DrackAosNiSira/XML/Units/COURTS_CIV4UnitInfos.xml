@@ -656,7 +656,7 @@
 			<Type>UNIT_MOONFAE</Type>
 			<Combat>UNITCOMBAT_ROGUE</Combat>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
-			<iInvisibleLevel>2</iInvisibleLevel>
+			<iInvisibleLevel>1</iInvisibleLevel>
 			<Description>TXT_KEY_UNIT_MOONFAE</Description>
 			<Civilopedia>TXT_KEY_UNIT_MOONFAE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_MOONFAE_STRATEGY</Strategy>
@@ -714,7 +714,7 @@
 			<Type>UNIT_STARFAE</Type>
 			<Combat>UNITCOMBAT_ROGUE</Combat>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
-			<iInvisibleLevel>3</iInvisibleLevel>
+			<iInvisibleLevel>2</iInvisibleLevel>
 			<Description>TXT_KEY_UNIT_STARFAE</Description>
 			<Civilopedia>TXT_KEY_UNIT_STARFAE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_ASSASSIN_STRATEGY</Strategy>
@@ -846,7 +846,7 @@
 			<Combat>UNITCOMBAT_RECON</Combat>
 			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
 			<iExtraPerception>2</iExtraPerception>
-			<iInvisibleLevel>2</iInvisibleLevel>
+			<iInvisibleLevel>1</iInvisibleLevel>
 			<Description>TXT_KEY_UNIT_FAIRY_CANDYFAE</Description>
 			<Civilopedia>TXT_KEY_UNIT_FAIRY_CANDYFAE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_FAIRY_CANDYFAE_STRATEGY</Strategy>
@@ -933,7 +933,7 @@
 			<bFirstStrikeImmune>1</bFirstStrikeImmune>
 			<bPillage>1</bPillage>
 			<iCityAttack>-25</iCityAttack>
-			<iInvisibleLevel>3</iInvisibleLevel>
+			<iInvisibleLevel>2</iInvisibleLevel>
 			<UnitAIs>
 				<UnitAI>
 					<UnitAIType>UNITAI_RESERVE</UnitAIType>

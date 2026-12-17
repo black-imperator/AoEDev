@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text - Risna -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+    <TEXT>
+        <Tag>TXT_KEY_TRAIT_DRACKA_AGRONOMIST</Tag>
+        <English>Agronomist</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_TRAIT_DRACKA_AGRONOMIST_PEDIA</Tag>
+        <English>A filled belly leads to a happy life. Farms are the backbone of every empire.</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_TRAIT_DRACKA_AGRONOMIST_SHORT</Tag>
+        <English>Ar</English>
+    </TEXT>
+    
+</Civ4GameText>

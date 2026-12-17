@@ -33,14 +33,12 @@ def onBeginGameTurn(self, argsList):
 
 	map 			= CyMap()
  
-	featureForest 	= git("FEATURE_FOREST")
-	featureForestNew = git("FEATURE_FOREST_NEW")
-	featureForestAncient = git("FEATURE_FOREST_ANCIENT")
-	featureVulcano 	= git("FEATURE_VOLCANO")
-	featureOasis 	= git("FEATURE_OASIS")
-	featureFlames 	= git("FEATURE_FLAMES")
+	featureEternalWoods 	= git("FEATURE_ETERNAL_WOODS")
+	featureVulcano 			= git("FEATURE_VOLCANO")
+	featureOasis 			= git("FEATURE_OASIS")
+	featureFlames 			= git("FEATURE_FLAMES")
 	
-	terrainToNotOverrideWithForest = [featureForest, featureForestNew, featureForestAncient, featureVulcano, featureOasis, featureFlames]
+	terrainToNotOverrideWithForest = [featureEternalWoods, featureVulcano, featureOasis, featureFlames]
  
 	terrainOcean 	= git("TERRAIN_OCEAN")
 	terrainCoast	= git("TERRAIN_COAST")
@@ -136,14 +134,14 @@ def onBeginGameTurn(self, argsList):
 		# If Field is not a Forest heart, Ignore
 		if iRange == 0: continue
   
-		# Terrain directly under Forest Heart becomes Grassland and Ancient Forest
+		# Terrain directly under Forest Heart becomes Grassland and Eternal Woods
 		forestHeartFeature = pPlot.getFeatureType()
 		forestHeartTerrain = pPlot.getTerrainType()
 		if not (forestHeartTerrain == terrainGrass):
 			pPlot.setTerrainType( terrainGrass, True, True )
    
-		if not (forestHeartFeature == featureForestAncient):
-			pPlot.setFeatureType(featureForestAncient, 0)
+		if not (forestHeartFeature == featureEternalWoods):
+			pPlot.setFeatureType(featureEternalWoods, 0)
   
 		# Search for all Plots around the Forest Heart
 		for x, y in plotsInRange(pPlot.getX(), pPlot.getY(), iRange):
@@ -183,7 +181,7 @@ def onBeginGameTurn(self, argsList):
 			if iTerrain in forestTerrain:
 				if iFeature == -1 or iFeature not in terrainToNotOverrideWithForest:
 					if getRandNum(100, "AosSiNira Forest Grow") < 25:				
-						iPlot.setFeatureType(featureForestNew, 0)
+						iPlot.setFeatureType(featureEternalWoods, 0)
    
 			if bCity: continue
    
