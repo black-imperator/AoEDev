@@ -9,7 +9,7 @@
 		<BuildingInfo>		<!-- Hunters Hall -->
 			<BuildingClass>BUILDINGCLASS_HUNTERS_HALL</BuildingClass>
 			<Type>BUILDING_HUNTERS_HALL_LJOS</Type>
-			<Description>TXT_KEY_BUILDING_HUNTERS_HALL</Description>
+			<Description>TXT_KEY_BUILDING_HUNTERS_HALL_LJOS</Description>
 			<Civilopedia>TXT_KEY_BUILDING_HUNTERS_HALL_PEDIA</Civilopedia>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_HUNTING_LODGE</ArtDefineTag>

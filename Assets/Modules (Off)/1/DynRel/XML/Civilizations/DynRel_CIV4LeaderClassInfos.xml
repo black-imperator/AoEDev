@@ -301,6 +301,31 @@
 			</TraitClassEvolve>
 			</EvolveTraitClasses>
 		</LeaderClassInfo>
+		<LeaderClassInfo>  <!-- Anscarca Emergent-->
+			<Type>LEADERCLASS_EMERGENT_PUNISHING</Type>
+			<Description>TXT_KEY_LEADERCLASS_EMERGENT_PUNISHING</Description>
+			<LeaderStatus>EMERGENT_STATUS</LeaderStatus>
+			<MaxTraitsPerClass>
+			<TraitClassMax>
+				<TraitClass>TRAITCLASS_RELIGION</TraitClass>
+				<iMax>8</iMax>
+			</TraitClassMax>
+			<TraitClassMax>
+				<TraitClass>TRAITCLASS_EMERGENT_PUNISHING</TraitClass>
+				<iMax>1</iMax>
+			</TraitClassMax>
+			</MaxTraitsPerClass>
+			<EvolveTraitClasses>
+			<TraitClassEvolve>
+				<TraitClass>TRAITCLASS_RELIGION</TraitClass>
+				<bChange>1</bChange>
+			</TraitClassEvolve>
+			<TraitClassEvolve>
+				<TraitClass>TRAITCLASS_EMERGENT_PUNISHING</TraitClass>
+				<bChange>1</bChange>
+			</TraitClassEvolve>
+			</EvolveTraitClasses>
+		</LeaderClassInfo>
 	
 	</LeaderClassInfos>
 </Civ4LeaderClassInfos>

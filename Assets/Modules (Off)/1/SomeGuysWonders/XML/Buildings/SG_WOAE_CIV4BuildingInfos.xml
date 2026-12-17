@@ -158,7 +158,7 @@
             <Advisor>ADVISOR_MILITARY</Advisor>
             <ArtDefineTag>ART_DEF_BUILDING_WM_ARROW_TOWER</ArtDefineTag>
             <PrereqTech>TECH_ARCHERY</PrereqTech>
-			<FreeBuilding>BUILDINGCLASS_ARCHERY_RANGE</FreeBuilding>						
+			<FreeBuilding>BUILDINGCLASS_FLETCHER</FreeBuilding>						
             <GreatPeopleUnitClass>UNITCLASS_COMMANDER</GreatPeopleUnitClass>
             <iGreatPeopleRateChange>1</iGreatPeopleRateChange>
             <iCost>300</iCost>
@@ -447,7 +447,7 @@
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_TEMPLE_OF_DAGDA</ArtDefineTag>
 			<iConquestProb>100</iConquestProb>
-			<PrereqTech>TECH_CARTOGRAPHY</PrereqTech>
+			<PrereqTech>TECH_TRADE</PrereqTech>
 			<GreatPeopleUnitClass>UNITCLASS_MERCHANT</GreatPeopleUnitClass>
 			<iGreatPeopleRateChange>2</iGreatPeopleRateChange>
 			<iAIWeight>100</iAIWeight>
@@ -710,7 +710,7 @@
 			<Advisor>ADVISOR_GROWTH</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_THREEFIELD_ORDER</ArtDefineTag>
 			<iConquestProb>100</iConquestProb>
-			<PrereqTech>TECH_FESTIVALS</PrereqTech>
+			<PrereqTech>TECH_CALENDAR</PrereqTech>
 			<FreeBuilding>BUILDINGCLASS_GRANARY</FreeBuilding>
 			<GreatPeopleUnitClass>UNITCLASS_MERCHANT</GreatPeopleUnitClass>
 			<iGreatPeopleRateChange>2</iGreatPeopleRateChange>
@@ -740,6 +740,12 @@
 					<iHealthChange>1</iHealthChange>
 				</BonusHealthChange>
 			</BonusHealthChanges>
+			<PrereqBuildingClasses>
+				<PrereqBuildingClass>
+					<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType>
+					<iNumBuildingNeeded>3</iNumBuildingNeeded>
+				</PrereqBuildingClass>
+			</PrereqBuildingClasses>
 			<BuildingClassNeededs>
 				<BuildingClassNeeded>
 					<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType>

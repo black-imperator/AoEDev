@@ -11073,7 +11073,8 @@
 					<iFlavor>10</iFlavor>
 				</Flavor>
 			</Flavors>
-		</BuildingInfo><BuildingInfo>		<!-- Temple to Agruonn											Cualli UB -->
+		</BuildingInfo>
+		<BuildingInfo>		<!-- Temple to Agruonn											Cualli UB -->
 			<BuildingClass>BUILDINGCLASS_PAGAN_TEMPLE</BuildingClass>
 			<Type>BUILDING_TEMPLE_OF_AGRUONN</Type>
 			<SpecialBuildingType>SPECIALBUILDING_TEMPLE</SpecialBuildingType>
@@ -11295,7 +11296,7 @@
 			<BuildingClass>BUILDINGCLASS_PAGAN_TEMPLE</BuildingClass>
 			<Type>BUILDING_PANTHEON</Type>
 			<SpecialBuildingType>SPECIALBUILDING_TEMPLE</SpecialBuildingType>
-			<Description>TXT_KEY_BUILDING_PANTHEON</Description>
+			<Description>TXT_KEY_BUILDING_PANTHEON_MAZATL</Description>
 			<Civilopedia>TXT_KEY_BUILDING_PANTHEON_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_PANTHEON_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
@@ -14119,6 +14120,7 @@
 			<PrereqTech>TECH_CRAFTING</PrereqTech>
 			<bCenterInCity>1</bCenterInCity>
 			<iCost>60</iCost>
+			<iAIWeight>-10</iAIWeight>
 			<iAIWeight>1</iAIWeight>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
@@ -14144,7 +14146,7 @@
 			<bRiver>1</bRiver>
 			<bBuildingOnlyHealthy>1</bBuildingOnlyHealthy>
 			<bCenterInCity>1</bCenterInCity>
-			<iAIWeight>10</iAIWeight>
+			<iAIWeight>-10</iAIWeight>
 			<iCost>180</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>

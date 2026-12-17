@@ -1056,4 +1056,12 @@
 		<Italian>[ICON_BULLET]Deals physical damage to all non-Kusekh land units within Kusekh territory</Italian>
 		<Spanish>[ICON_BULLET]Deals physical damage to all non-Kusekh land units within Kusekh territory</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MODULE_MOLEMANCIV</Tag>
+		<English>Moleman Civ</English>
+		<French>Moleman Civ</French>
+		<German>Moleman Civ</German>
+		<Italian>Moleman Civ</Italian>
+		<Spanish>Moleman Civ</Spanish>
+	</TEXT>
 </Civ4GameText>

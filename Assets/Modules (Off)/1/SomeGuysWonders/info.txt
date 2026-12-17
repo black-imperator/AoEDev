@@ -12,7 +12,7 @@ SomeGuy
 
 ;Use this for versions of your own module. 1.0, 1.1, A, etc.
 [version]
-1.0
+1.1
 
 ;What version of AoE this module was last updated for. This template was introduced v387.
 ;Refer to the SVN ver, or version.txt in the mod folder (assuming Black Imperator updated it...)

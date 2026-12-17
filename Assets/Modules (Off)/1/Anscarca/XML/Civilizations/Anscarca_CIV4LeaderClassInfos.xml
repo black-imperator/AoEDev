@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Alex Mantzaris (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Basic Infos -->
+
+<Civ4LeaderClassInfos xmlns="x-schema:Anscarca_CIV4CivilizationsSchema.xml">
+	<LeaderClassInfos>
+		<LeaderClassInfo> <!-- Emergent Punishment -->
+			<Type>LEADERCLASS_EMERGENT_PUNISHING</Type>
+			<Description>TXT_KEY_LEADERCLASS_EMERGENT_PUNISHING</Description>
+			<LeaderStatus>EMERGENT_STATUS</LeaderStatus>
+			<MaxTraitsPerClass>
+			<TraitClassMax>
+				<TraitClass>TRAITCLASS_EMERGENT_PUNISHING</TraitClass>
+				<iMax>1</iMax>
+			</TraitClassMax>
+			</MaxTraitsPerClass>
+			<EvolveTraitClasses>
+			<TraitClassEvolve>
+				<TraitClass>TRAITCLASS_EMERGENT_PUNISHING</TraitClass>
+				<bChange>1</bChange>
+			</TraitClassEvolve>
+			</EvolveTraitClasses>
+		</LeaderClassInfo>
+	</LeaderClassInfos>
+</Civ4LeaderClassInfos>

@@ -12,7 +12,7 @@ Wonderblunder
 
 ;Use this for versions of your own module. 1.0, 1.1, A, etc.
 [version]
-0.3
+0.31
 
 ;What version of AoE this module was last updated for. This template was introduced v387.
 ;Refer to the SVN ver, or version.txt in the mod folder (assuming Black Imperator updated it...)
@@ -56,6 +56,10 @@ Adds the molemen, chimeric experiments from the Age of Magic that escaped their 
 Theme music is Amber Banneret (with Skeleton Mage) by Spellseer (used with their permission)
 
 See ArtCredits.txt for art sources/credits.
+
+V0.31
+- Added XML code for the module ID
+- Removed molemen workers from granting military happiness or using the military advisor
 
 V0.3
 - Added XML code for theme music (Amber Banneret (with Skeleton Mage) by Spellseer). A huge thank you to Spellseer and Skeleton Mage for giving me permission to use their music for this mod!

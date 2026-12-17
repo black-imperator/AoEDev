@@ -955,11 +955,11 @@ The Council is further built out from the Lodge, a network of structures and emb
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BRAVE_PEDIA</Tag>
-		<English>Upon coming of age or adoption into the clans, those that have not proven themselves must do so on the field of battle.</English>
-		<French>Upon coming of age or adoption into the clans, those that have not proven themselves must do so on the field of battle.</French>
-		<German>Upon coming of age or adoption into the clans, those that have not proven themselves must do so on the field of battle.</German>
-		<Italian>Upon coming of age or adoption into the clans, those that have not proven themselves must do so on the field of battle.</Italian>
-		<Spanish>Upon coming of age or adoption into the clans, those that have not proven themselves must do so on the field of battle.</Spanish>
+		<English>Upon coming of age or adoption into the clans, those that have not proven themselves must do so on the field of battle.[NEWLINE][ICON_BULLET]Unit is produced with food.</English>
+		<French>Upon coming of age or adoption into the clans, those that have not proven themselves must do so on the field of battle.[NEWLINE][ICON_BULLET]Unit is produced with food.</French>
+		<German>Upon coming of age or adoption into the clans, those that have not proven themselves must do so on the field of battle.[NEWLINE][ICON_BULLET]Unit is produced with food.</German>
+		<Italian>Upon coming of age or adoption into the clans, those that have not proven themselves must do so on the field of battle.[NEWLINE][ICON_BULLET]Unit is produced with food.</Italian>
+		<Spanish>Upon coming of age or adoption into the clans, those that have not proven themselves must do so on the field of battle.[NEWLINE][ICON_BULLET]Unit is produced with food.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CHISLEV_RANGER</Tag>
