@@ -130,11 +130,8 @@
 			<Description>TXT_KEY_UNIT_MOLEMAN_WORKER</Description>
 			<Civilopedia>TXT_KEY_UNIT_MOLEMAN_WORKER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_MOLEMAN_WORKER_STRATEGY</Strategy>
-			<Advisor>ADVISOR_MILITARY</Advisor>
-			<bMilitaryHappiness>1</bMilitaryHappiness>
-			<bMilitarySupport>1</bMilitarySupport>
-			<bMilitaryProduction>1</bMilitaryProduction>
-			<bPillage>1</bPillage>
+			<Advisor>ADVISOR_ECONOMY</Advisor>
+			<bOnlyDefensive>1</bOnlyDefensive>
 			<bFood>1</bFood>
 			<UnitAIs>
 				<UnitAI>
@@ -278,7 +275,7 @@
 				<UnitAI>
 					<UnitAIType>UNITAI_COUNTER</UnitAIType>
 					<bUnitAI>1</bUnitAI>
-				</UnitAI>
+				</UnitAI>		
 			</UnitAIs>
 			<Flavors>
 				<Flavor>
@@ -408,6 +405,10 @@
 				</UnitAI>
 				<UnitAI>
 					<UnitAIType>UNITAI_COUNTER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_ASSAULT_SEA</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
@@ -547,6 +548,10 @@
 				</UnitAI>
 				<UnitAI>
 					<UnitAIType>UNITAI_WORKER</UnitAIType>
+					<bUnitAI>1</bUnitAI>
+				</UnitAI>
+				<UnitAI>
+					<UnitAIType>UNITAI_ASSAULT_SEA</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
