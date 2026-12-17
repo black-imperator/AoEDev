@@ -481,29 +481,13 @@
 			</TerrainCultureDistanceChanges>
 			<FeatureCultureDistanceChanges>
 				<FeatureCultureDistanceChange>
-					<FeatureType>FEATURE_FOREST</FeatureType>
-					<iCultureDistanceChange>-1</iCultureDistanceChange>
-				</FeatureCultureDistanceChange>
-				<FeatureCultureDistanceChange>
-					<FeatureType>FEATURE_FOREST_ANCIENT</FeatureType>
-					<iCultureDistanceChange>-1</iCultureDistanceChange>
-				</FeatureCultureDistanceChange>
-				<FeatureCultureDistanceChange>
-					<FeatureType>FEATURE_FOREST_NEW</FeatureType>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
 					<iCultureDistanceChange>-1</iCultureDistanceChange>
 				</FeatureCultureDistanceChange>
 			</FeatureCultureDistanceChanges>
 			<MaintainFeatures>
 				<MaintainFeature>
-					<FeatureType>FEATURE_FOREST</FeatureType>
-					<bMaintain>1</bMaintain>
-				</MaintainFeature>
-				<MaintainFeature>
-					<FeatureType>FEATURE_FOREST_ANCIENT</FeatureType>
-					<bMaintain>1</bMaintain>
-				</MaintainFeature>
-				<MaintainFeature>
-					<FeatureType>FEATURE_FOREST_NEW</FeatureType>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
 					<bMaintain>1</bMaintain>
 				</MaintainFeature>
 			</MaintainFeatures>
@@ -786,6 +770,10 @@
 				</MaintainFeature>
 				<MaintainFeature>
 					<FeatureType>FEATURE_FOREST_NEW</FeatureType>
+					<bMaintain>1</bMaintain>
+				</MaintainFeature>
+				<MaintainFeature>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
 					<bMaintain>1</bMaintain>
 				</MaintainFeature>
 			</MaintainFeatures>
@@ -1078,6 +1066,10 @@
 			<MaintainFeatures>
 				<MaintainFeature>
 					<FeatureType>FEATURE_SCRUB</FeatureType>
+					<bMaintain>1</bMaintain>
+				</MaintainFeature>
+				<MaintainFeature>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
 					<bMaintain>1</bMaintain>
 				</MaintainFeature>
 			</MaintainFeatures>
@@ -1414,6 +1406,12 @@
 					<bLeaderAvailability>1</bLeaderAvailability>
 				</Leader>
 			</Leaders>
+			<MaintainFeatures>
+				<MaintainFeature>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
+					<bMaintain>1</bMaintain>
+				</MaintainFeature>
+			</MaintainFeatures>
 			<DerivativeCiv>NONE</DerivativeCiv>
 			<CivilizationSelectionSound>AS3D_ARABIA_SELECT</CivilizationSelectionSound>
 			<CivilizationActionSound>AS3D_ARABIA_ORDER</CivilizationActionSound>

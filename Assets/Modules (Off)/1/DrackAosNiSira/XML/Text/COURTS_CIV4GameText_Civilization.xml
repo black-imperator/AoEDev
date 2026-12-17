@@ -5,6 +5,10 @@
 <!-- Game Text - Risna -->
 <Civ4GameText xmlns="http://www.firaxis.com">
     <TEXT>
+        <Tag>TXT_KEY_SPELL_AOS_CREATE_ETERNAL_WOODS</Tag>
+        <English>Create Eternal Woods</English>
+    </TEXT>
+    <TEXT>
         <Tag>TXT_KEY_CIV_COURTOFFALYN_DESC</Tag>
         <English>Court of Falyn</English>
     </TEXT>

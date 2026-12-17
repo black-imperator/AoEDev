@@ -29,6 +29,10 @@
 					<FeatureType>FEATURE_FOREST_ANCIENT</FeatureType>
 					<iFeatureAttack>20</iFeatureAttack>
 				</FeatureAttack>
+				<FeatureAttack>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
+					<iFeatureAttack>25</iFeatureAttack>
+				</FeatureAttack>
 			</FeatureAttacks>
 			<FeatureDefenses>
 				<FeatureDefense>
@@ -39,6 +43,10 @@
 					<FeatureType>FEATURE_FOREST_ANCIENT</FeatureType>
 					<iFeatureDefense>30</iFeatureDefense>
 				</FeatureDefense>
+				<FeatureDefense>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
+					<iFeatureDefense>30</iFeatureDefense>
+				</FeatureDefense>
 			</FeatureDefenses>
 			<FeatureMoveCosts>
 				<FeatureMoveCost>
@@ -47,6 +55,10 @@
 				</FeatureMoveCost>
 				<FeatureMoveCost>
 					<FeatureType>FEATURE_FOREST_ANCIENT</FeatureType>
+					<iFeatureMoveCost>-1</iFeatureMoveCost>
+				</FeatureMoveCost>
+				<FeatureMoveCost>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
 					<iFeatureMoveCost>-1</iFeatureMoveCost>
 				</FeatureMoveCost>
 			</FeatureMoveCosts>
@@ -88,6 +100,7 @@
 			<PrereqFeatures>
 				<PrereqFeature>FEATURE_FOREST</PrereqFeature>
 				<PrereqFeature>FEATURE_FOREST_ANCIENT</PrereqFeature>
+				<PrereqFeature>FEATURE_ETERNAL_WOODS</PrereqFeature>
 			</PrereqFeatures>
 			<UnitCombats>
 				<UnitCombat>
@@ -157,6 +170,9 @@
 					<iMaxApplications>0</iMaxApplications>
 				</UnitCombat>
 			</UnitCombats>
+			<PrereqFeatures>
+				<PrereqFeature>FEATURE_ETERNAL_WOODS</PrereqFeature>
+			</PrereqFeatures>
 		</PromotionInfo> 
 		<PromotionInfo> <!-- Fairy Species Promotion -->
 			<Type>PROMOTION_RACE_FAIRY</Type>
@@ -291,6 +307,10 @@
 					<FeatureType>FEATURE_FOREST_ANCIENT</FeatureType>
 					<iFeatureAttack>25</iFeatureAttack>
 				</FeatureAttack>
+				<FeatureAttack>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
+					<iFeatureAttack>25</iFeatureAttack>
+				</FeatureAttack>
 			</FeatureAttacks>
 			<FeatureDefenses>
 				<FeatureDefense>
@@ -301,6 +321,10 @@
 					<FeatureType>FEATURE_FOREST_ANCIENT</FeatureType>
 					<iFeatureDefense>25</iFeatureDefense>
 				</FeatureDefense>
+				<FeatureDefense>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
+					<iFeatureDefense>25</iFeatureDefense>
+				</FeatureDefense>
 			</FeatureDefenses>
 			<FeatureDoubleMoves>
 				<FeatureDoubleMove>
@@ -309,6 +333,10 @@
 				</FeatureDoubleMove>
 				<FeatureDoubleMove>
 					<FeatureType>FEATURE_FOREST_ANCIENT</FeatureType>
+					<bFeatureDoubleMove>1</bFeatureDoubleMove>
+				</FeatureDoubleMove>
+				<FeatureDoubleMove>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
 					<bFeatureDoubleMove>1</bFeatureDoubleMove>
 				</FeatureDoubleMove>
 			</FeatureDoubleMoves>
@@ -379,6 +407,42 @@
 					<iCombat>1</iCombat>
 				</DamageTypeCombat>
 			</DamageTypeCombats>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Woodsman I -->   <!-- Extension for Eternal Woods -->
+			<Type>PROMOTION_WOODSMAN1</Type>
+			<FeatureAttacks>
+				<FeatureAttack>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
+					<iFeatureAttack>30</iFeatureAttack>
+				</FeatureAttack>
+			</FeatureAttacks>
+			<FeatureDefenses>
+				<FeatureDefense>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
+					<iFeatureDefense>30</iFeatureDefense>
+				</FeatureDefense>
+			</FeatureDefenses>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Woodsman II -->   <!-- Extension for Eternal Woods -->
+			<Type>PROMOTION_WOODSMAN2</Type>
+			<FeatureAttacks>
+				<FeatureAttack>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
+					<iFeatureAttack>30</iFeatureAttack>
+				</FeatureAttack>
+			</FeatureAttacks>
+			<FeatureDefenses>
+				<FeatureDefense>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
+					<iFeatureDefense>30</iFeatureDefense>
+				</FeatureDefense>
+			</FeatureDefenses>
+			<FeatureDoubleMoves>
+				<FeatureDoubleMove>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
+					<bFeatureDoubleMove>1</bFeatureDoubleMove>
+				</FeatureDoubleMove>
+			</FeatureDoubleMoves>
 		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>

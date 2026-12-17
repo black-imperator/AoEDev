@@ -2837,5 +2837,41 @@
 				</RouteYieldChange>
             </RouteYieldChanges>
 		</ImprovementInfo>
+		<ImprovementInfo><!-- Lumbermill --> <!-- Eternal Woods Extension -->
+			<Type>IMPROVEMENT_LUMBERMILL</Type>
+			<FeatureMakesValids>
+				<FeatureMakesValid>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
+					<bMakesValid>1</bMakesValid>
+				</FeatureMakesValid>
+			</FeatureMakesValids>
+		</ImprovementInfo>
+		<ImprovementInfo><!-- Camp  --> 	<!-- Eternal Woods Extension -->
+			<Type>IMPROVEMENT_CAMP</Type>
+			<FeatureMakesValids>
+				<FeatureMakesValid>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
+					<bMakesValid>1</bMakesValid>
+				</FeatureMakesValid>
+			</FeatureMakesValids>
+		</ImprovementInfo>
+		<ImprovementInfo><!-- Farm  --> 	<!-- Eternal Woods Extension -->
+			<Type>IMPROVEMENT_FARM</Type>
+			<FeatureMakesValids>
+				<FeatureMakesValid>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
+					<bMakesValid>1</bMakesValid>
+				</FeatureMakesValid>
+			</FeatureMakesValids>
+		</ImprovementInfo>
+		<ImprovementInfo><!-- Yaranga  --> 	<!-- Eternal Woods Extension -->
+			<Type>IMPROVEMENT_YARANGA</Type>
+			<FeatureMakesValids>
+				<FeatureMakesValid>
+					<FeatureType>FEATURE_ETERNAL_WOODS</FeatureType>
+					<bMakesValid>1</bMakesValid>
+				</FeatureMakesValid>
+			</FeatureMakesValids>
+		</ImprovementInfo>
     </ImprovementInfos>
 </Civ4ImprovementInfos> 

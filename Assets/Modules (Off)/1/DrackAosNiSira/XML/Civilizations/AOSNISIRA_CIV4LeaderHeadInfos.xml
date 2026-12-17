@@ -109,7 +109,7 @@
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_FELLOWSHIP_OF_LEAVES</ReligionType>
-					<iWeightModifier>100</iWeightModifier>
+					<iWeightModifier>20</iWeightModifier>
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_RUNES_OF_KILMORPH</ReligionType>
@@ -117,11 +117,11 @@
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_EMPYREAN</ReligionType>
-					<iWeightModifier>0</iWeightModifier>
+					<iWeightModifier>40</iWeightModifier>
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_ORDER</ReligionType>
-					<iWeightModifier>0</iWeightModifier>
+					<iWeightModifier>80</iWeightModifier>
 				 </ReligionWeightModifier>
 			</ReligionWeightModifiers>
 			<Flavors>
@@ -533,7 +533,7 @@
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_COUNCIL_OF_ESUS</ReligionType>
-					<iWeightModifier>0</iWeightModifier>
+					<iWeightModifier>30</iWeightModifier>
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_WHITE_HAND</ReligionType>
@@ -545,7 +545,7 @@
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_FELLOWSHIP_OF_LEAVES</ReligionType>
-					<iWeightModifier>100</iWeightModifier>
+					<iWeightModifier>20</iWeightModifier>
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_RUNES_OF_KILMORPH</ReligionType>
@@ -985,19 +985,19 @@
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_FELLOWSHIP_OF_LEAVES</ReligionType>
-					<iWeightModifier>100</iWeightModifier>
+					<iWeightModifier>20</iWeightModifier>
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_RUNES_OF_KILMORPH</ReligionType>
-					<iWeightModifier>0</iWeightModifier>
+					<iWeightModifier>40</iWeightModifier>
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_EMPYREAN</ReligionType>
-					<iWeightModifier>0</iWeightModifier>
+					<iWeightModifier>40</iWeightModifier>
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_ORDER</ReligionType>
-					<iWeightModifier>0</iWeightModifier>
+					<iWeightModifier>30</iWeightModifier>
 				 </ReligionWeightModifier>
 			</ReligionWeightModifiers>
 			<Flavors>
@@ -1857,15 +1857,15 @@
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_FELLOWSHIP_OF_LEAVES</ReligionType>
-					<iWeightModifier>100</iWeightModifier>
+					<iWeightModifier>20</iWeightModifier>
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_RUNES_OF_KILMORPH</ReligionType>
-					<iWeightModifier>0</iWeightModifier>
+					<iWeightModifier>20</iWeightModifier>
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_EMPYREAN</ReligionType>
-					<iWeightModifier>0</iWeightModifier>
+					<iWeightModifier>90</iWeightModifier>
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_THE_ORDER</ReligionType>
@@ -2230,7 +2230,7 @@
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_FELLOWSHIP_OF_LEAVES</ReligionType>
-					<iWeightModifier>99</iWeightModifier>
+					<iWeightModifier>25</iWeightModifier>
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_RUNES_OF_KILMORPH</ReligionType>
@@ -2605,7 +2605,7 @@
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_FELLOWSHIP_OF_LEAVES</ReligionType>
-					<iWeightModifier>50</iWeightModifier>
+					<iWeightModifier>30</iWeightModifier>
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_RUNES_OF_KILMORPH</ReligionType>
@@ -3738,7 +3738,7 @@
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_FELLOWSHIP_OF_LEAVES</ReligionType>
-					<iWeightModifier>50</iWeightModifier>
+					<iWeightModifier>30</iWeightModifier>
 				 </ReligionWeightModifier>
 				 <ReligionWeightModifier>
 					<ReligionType>RELIGION_RUNES_OF_KILMORPH</ReligionType>
