@@ -1672,6 +1672,8 @@ def canTriggerPenguins(argsList):
 		return False
 	if pPlot.isPeak():
 		return False
+	if pPlot.getBonusType(-1) != -1:
+		return False
 	if pPlayer.getCivilizationType() == iDtesh:
 		return False
 	if pPlayer.getCivilizationType() == iInfernal:
