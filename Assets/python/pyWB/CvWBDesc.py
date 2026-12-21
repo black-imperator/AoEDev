@@ -907,16 +907,11 @@ class CvCityDesc:
 			gc.getGame().setHeadquarters(corporationTypeNum, self.city, false)
 
 		for szSpecialist in self.freeSpecialists:
-			iTypeNum = CvUtil.findInfoTypeNum(gc.getSpecialistClassInfo, gc.getNumSpecialistClassInfos(), szSpecialist)
-			if iTypeNum == -1: continue
-			if szSpecialist.startswith("SPECIALISTCLASS_"):
-				self.city.changeFreeSpecialistClassCount(iTypeNum, 1)
-			else:
-				# Files written before specialist classes existed hold specialist types
-				for iClass in range(gc.getNumSpecialistClassInfos()):
-					if self.city.getSpecialistTypeFromClass(iClass) == iTypeNum:
-						self.city.changeFreeSpecialistClassCount(iClass, 1)
-						break
+			iClassNum = CvUtil.findInfoTypeNum(gc.getSpecialistClassInfo, gc.getNumSpecialistClassInfos(), szSpecialist)
+			if iClassNum == -1 or not szSpecialist.startswith("SPECIALISTCLASS_"):
+				print("WARNING: WBSave city %s: FreeSpecialistType=%s is not a specialist class, skipped. Update it to SPECIALISTCLASS_*." %(self.name, szSpecialist))
+				continue
+			self.city.changeFreeSpecialistClassCount(iClassNum, 1)
 
 		for iPlayerLoop in range(gc.getMAX_CIV_PLAYERS()):
 			iPlayerCulture = self.aiPlayerCulture[iPlayerLoop]
