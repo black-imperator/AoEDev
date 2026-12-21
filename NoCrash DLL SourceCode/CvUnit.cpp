@@ -25329,7 +25329,7 @@ bool CvUnit::canCreateFeaturePlot(int spell, CvPlot* pTargetPlot) const
 	{
 		return false;
 	}
-	if (!pTargetPlot->canHaveFeature((FeatureTypes)GC.getSpellInfo((SpellTypes)spell).getCreateFeatureType()))
+	if (!GC.getSpellInfo((SpellTypes)spell).isBypassFeaturePrereq() && !pTargetPlot->canHaveFeature((FeatureTypes)GC.getSpellInfo((SpellTypes)spell).getCreateFeatureType()))
 	{
 		return false;
 	}
@@ -26076,9 +26076,18 @@ void CvUnit::cast(int spell,CvPlot* pTargetPlot)
 	}
 	if (GC.getSpellInfo((SpellTypes)spell).getCreateFeatureType() != NO_FEATURE)
 	{
-		if (canCreateFeature(spell,pTargetPlot))
+		if (canCreateFeature(spell,pTargetPlot) || GC.getSpellInfo((SpellTypes)spell).isBypassFeaturePrereq())
 		{
-			pTargetPlot->setFeatureType((FeatureTypes)GC.getSpellInfo((SpellTypes)spell).getCreateFeatureType(), -1);
+			int iRange = (GC.getSpellInfo((SpellTypes)spell).getRange());
+			iRange += getSpellExtraRange();
+			for (int i = -iRange; i <= iRange; ++i)
+			{
+				for (int j = -iRange; j <= iRange; ++j)
+				{
+					CvPlot* pLoopPlot = ::plotXY(pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE(), i, j);
+					pLoopPlot->setFeatureType((FeatureTypes)GC.getSpellInfo((SpellTypes)spell).getCreateFeatureType(), -1);
+				}
+			}
 		}
 	}
 	if (GC.getSpellInfo((SpellTypes)spell).getCreatePlotEffectType() != NO_PLOT_EFFECT)

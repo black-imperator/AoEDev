@@ -150,6 +150,10 @@
 					<TraitType>TRAIT_HEMAPYROSYNCRETISTIC</TraitType>
 					<iModifier>50</iModifier>
 				</CounterChange>
+				<CounterChange>
+					<TraitType>TRAIT_SHINING</TraitType>
+					<iModifier>50</iModifier>
+				</CounterChange>
 			</CounterChanges>
 			<TraitClassType>TRAITCLASS_EMERGENT</TraitClassType>		
 			<TraitHookType>TRAITHOOK_BUILD_IMPROVEMENT</TraitHookType>
@@ -201,6 +205,18 @@
 				</CounterChange>
 			</CounterChanges>
 			<TraitClassType>TRAITCLASS_PERSONALITY</TraitClassType>			
+			<TraitHookType>TRAITHOOK_BUILD_IMPROVEMENT</TraitHookType>
+			<PrereqImprovementType>IMPROVEMENT_FORT</PrereqImprovementType>
+		</TraitTriggerInfo>
+		<TraitTriggerInfo> <!-- Build               Fort                                        Defender -->
+			<Type>TRAITTRIGGER_BUILD_FORT_EMERGENT</Type>
+			<CounterChanges>
+				<CounterChange>
+					<TraitType>TRAIT_SHINING</TraitType>
+					<iModifier>20</iModifier>
+				</CounterChange>
+			</CounterChanges>
+			<TraitClassType>TRAITCLASS_EMERGENT</TraitClassType>			
 			<TraitHookType>TRAITHOOK_BUILD_IMPROVEMENT</TraitHookType>
 			<PrereqImprovementType>IMPROVEMENT_FORT</PrereqImprovementType>
 		</TraitTriggerInfo>
@@ -1735,6 +1751,10 @@
 					<TraitType>TRAIT_HEMAPYROSYNCRETISTIC</TraitType>
 					<iModifier>50</iModifier>
 				</CounterChange>
+				<CounterChange>
+					<TraitType>TRAIT_BLANK_BANNER</TraitType>
+					<iModifier>20</iModifier>
+				</CounterChange>
 			</CounterChanges>
 			<TraitClassType>TRAITCLASS_EMERGENT</TraitClassType>
 			<TraitHookType>TRAITHOOK_CONSTRUCT_BUILDING</TraitHookType>
@@ -1972,6 +1992,25 @@
 			<CounterChanges>
 				<CounterChange>
 					<TraitType>TRAIT_VIRTUOUS_PIRATE</TraitType>
+					<iModifier>5</iModifier>
+				</CounterChange>
+			</CounterChanges>
+			<TraitClassType>TRAITCLASS_EMERGENT</TraitClassType>						
+			<TraitHookType>TRAITHOOK_GAIN_ALIGNMENT_POINTS</TraitHookType>
+		</TraitTriggerInfo>
+		<TraitTriggerInfo> <!-- Gain Alignment                                                  Virtuous Pirate -->
+			<Type>TRAITTRIGGER_GAIN_ALIGNMENT</Type>
+			<CounterChanges>
+				<CounterChange>
+					<TraitType>TRAIT_VIRTUOUS_PIRATE</TraitType>
+					<iModifier>5</iModifier>
+				</CounterChange>
+				<CounterChange>
+					<TraitType>TRAIT_BLANK_BANNER</TraitType>
+					<iModifier>5</iModifier>
+				</CounterChange>
+				<CounterChange>
+					<TraitType>TRAIT_SHINING</TraitType>
 					<iModifier>5</iModifier>
 				</CounterChange>
 			</CounterChanges>
@@ -2304,6 +2343,18 @@
 			<TraitHookType>TRAITHOOK_GAIN_PLOT_OWNERSHIP</TraitHookType>
 			<PrereqImprovementType>IMPROVEMENT_PYRE_OF_THE_SERAPHIC</PrereqImprovementType>
 		</TraitTriggerInfo>
+		<TraitTriggerInfo> <!-- Gain plot           Pyre of the Seraphic						Horde -->
+			<Type>TRAITTRIGGER_GAIN_PLOT_PYRE_OF_THE_SERAPHIC_EMERGENT</Type>
+			<CounterChanges>
+				<CounterChange>
+					<TraitType>TRAIT_SHINING</TraitType>
+					<iModifier>50</iModifier>
+				</CounterChange>
+			</CounterChanges>
+			<TraitClassType>TRAITCLASS_EMERGENT</TraitClassType>
+			<TraitHookType>TRAITHOOK_GAIN_PLOT_OWNERSHIP</TraitHookType>
+			<PrereqImprovementType>IMPROVEMENT_PYRE_OF_THE_SERAPHIC</PrereqImprovementType>
+		</TraitTriggerInfo>
 		<TraitTriggerInfo> <!-- Gain plot           Remnants of Patria							Keepers -->
 			<Type>TRAITTRIGGER_GAIN_PLOT_PATRIA</Type>
 			<CounterChanges>
@@ -2387,6 +2438,18 @@
 				</CounterChange>
 			</CounterChanges>
 			<TraitClassType>TRAITCLASS_KEEPERS</TraitClassType>
+			<TraitHookType>TRAITHOOK_GAIN_PLOT_OWNERSHIP</TraitHookType>
+			<PrereqImprovementType>IMPROVEMENT_SIRONAS_BEACON</PrereqImprovementType>
+		</TraitTriggerInfo>
+		<TraitTriggerInfo> <!-- Gain plot           Sirona's Beacon								Keepers -->
+			<Type>TRAITTRIGGER_GAIN_PLOT_SIRONAS_BEACON_EMERGENT</Type>
+			<CounterChanges>
+				<CounterChange>
+					<TraitType>TRAIT_BLANK_BANNER</TraitType>
+					<iModifier>50</iModifier>
+				</CounterChange>
+			</CounterChanges>
+			<TraitClassType>TRAITCLASS_EMERGENT</TraitClassType>
 			<TraitHookType>TRAITHOOK_GAIN_PLOT_OWNERSHIP</TraitHookType>
 			<PrereqImprovementType>IMPROVEMENT_SIRONAS_BEACON</PrereqImprovementType>
 		</TraitTriggerInfo>
@@ -3182,6 +3245,14 @@
 			<CounterChanges>
 				<CounterChange>
 					<TraitType>TRAIT_VIRTUOUS_PIRATE</TraitType>
+					<iModifier>3</iModifier>
+				</CounterChange>
+				<CounterChange>
+					<TraitType>TRAIT_SHINING</TraitType>
+					<iModifier>3</iModifier>
+				</CounterChange>
+				<CounterChange>
+					<TraitType>TRAIT_BLANK_BANNER</TraitType>
 					<iModifier>3</iModifier>
 				</CounterChange>
 			</CounterChanges>
@@ -4536,6 +4607,23 @@
 			<TraitClassType>TRAITCLASS_EMERGENT</TraitClassType>
 			<TraitHookType>TRAITHOOK_UNIT_SPREAD_RELIGION</TraitHookType>
 			<bStateReligion>1</bStateReligion>
+		</TraitTriggerInfo>
+		<TraitTriggerInfo> <!-- Raze City           Evil                                    Scorched Earth -->
+			<Type>TRAITTRIGGER_RAZE_CITY_EVIL</Type>
+			<CounterChanges>
+				<CounterChange>
+					<TraitType>TRAIT_SHINING</TraitType>
+					<iModifier>100</iModifier>
+				</CounterChange>
+				<CounterChange>
+					<TraitType>TRAIT_BLANK_BANNER</TraitType>
+					<iModifier>200</iModifier>
+				</CounterChange>
+			</CounterChanges>
+			<TraitClassType>TRAITCLASS_EMERGENT</TraitClassType>
+			<TraitHookType>TRAITHOOK_CITY_RAZE</TraitHookType>
+			<iPrereqKilledMaxAlignment>-250</iPrereqKilledMaxAlignment>
+			<iPrereqKilledAlignment>ALIGNMENT_EVIL</iPrereqKilledAlignment>
 		</TraitTriggerInfo>
 		<TraitTriggerInfo> <!-- Raze City           Anything                                    Scorched Earth -->
 			<Type>TRAITTRIGGER_RAZE_CITY</Type>

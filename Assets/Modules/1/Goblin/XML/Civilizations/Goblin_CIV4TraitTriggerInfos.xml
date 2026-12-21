@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Alex Mantzaris (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Basic Infos -->
+
+<Civ4TraitTriggerInfos xmlns="x-schema:Goblin_CIV4CivilizationsSchema.xml">
+	<TraitTriggerInfos>
+		<TraitTriggerInfo> <!-- Build               Death Mana                                  Necromancer, Graveleech -->
+			<Type>TRAITTRIGGER_BUILD_MANA_DEATH_GOBLIN</Type>
+			<CounterChanges>
+				<CounterChange>
+					<TraitType>TRAIT_ICE_BLOODED</TraitType>
+					<iModifier>50</iModifier>
+				</CounterChange>
+			</CounterChanges>
+			<TraitClassType>TRAITCLASS_EMERGENT</TraitClassType>			
+			<TraitHookType>TRAITHOOK_BUILD_IMPROVEMENT</TraitHookType>
+			<PrereqImprovementType>IMPROVEMENT_MANA_ICE</PrereqImprovementType>
+			<bOncePerPlayer>1</bOncePerPlayer>
+		</TraitTriggerInfo>
+			<TraitTriggerInfo> <!-- Construct           Barracks	                       			Horde -->
+			<Type>TRAITTRIGGER_CONSTRUCT_BARRACKS_GOBLIN</Type>
+			<CounterChanges>
+				<CounterChange>
+					<TraitType>TRAIT_ICE_BLOODED</TraitType>
+					<iModifier>-5</iModifier>
+				</CounterChange>
+			</CounterChanges>
+			<TraitClassType>TRAITCLASS_EMERGENT</TraitClassType>
+			<TraitHookType>TRAITHOOK_CONSTRUCT_BUILDING</TraitHookType>
+			<PrereqBuildingClassType>BUILDINGCLASS_BARRACKS</PrereqBuildingClassType>
+		</TraitTriggerInfo>
+	
+		<TraitTriggerInfo> <!-- Construct           Temple of the Hand      StateRel            Theocratic -->
+			<Type>TRAITTRIGGER_CONSTRUCT_TEMPLE_OF_THE_HAND_STATE_RELIGION_GOBLIN</Type>
+			<CounterChanges>
+				<CounterChange>
+					<TraitType>TRAIT_ICE_BLOODED</TraitType>
+					<iModifier>25</iModifier>
+				</CounterChange>
+			</CounterChanges>
+			<TraitClassType>TRAITCLASS_EMERGENT</TraitClassType>						
+			<TraitHookType>TRAITHOOK_CONSTRUCT_BUILDING</TraitHookType>
+			<PrereqReligion>RELIGION_WHITE_HAND</PrereqReligion>
+			<PrereqBuildingClassType>BUILDINGCLASS_TEMPLE_OF_THE_HAND</PrereqBuildingClassType>
+		</TraitTriggerInfo>
+	<TraitTriggerInfo> <!-- Change Religion     To White Hand                                 Veinhunter -->
+			<Type>TRAITTRIGGER_CONVERT_WHITE_HAND_GOBLIN</Type>
+			<CounterChanges>
+				<CounterChange>
+					<TraitType>TRAIT_ICE_BLOODED</TraitType>
+					<iModifier>150</iModifier>
+				</CounterChange>
+			</CounterChanges>
+			<TraitClassType>TRAITCLASS_EMERGENT</TraitClassType>						
+			<TraitHookType>TRAITHOOK_CHANGE_RELIGION</TraitHookType>
+			<PrereqReligion>RELIGION_WHITE_HAND</PrereqReligion>
+			<bOncePerPlayer>1</bOncePerPlayer>
+		</TraitTriggerInfo>
+			<TraitTriggerInfo> <!-- Gain plot           Letum Frigus            					Keepers -->
+			<Type>TRAITTRIGGER_GAIN_PLOT_LETUM_FRIGUS_GOBLIN</Type>
+			<CounterChanges>
+				<CounterChange>
+					<TraitType>TRAIT_ICE_BLOODED</TraitType>
+					<iModifier>200</iModifier>
+				</CounterChange>
+			</CounterChanges>
+			<TraitClassType>TRAITCLASS_EMERGENT</TraitClassType>
+			<TraitHookType>TRAITHOOK_GAIN_PLOT_OWNERSHIP</TraitHookType>
+			<PrereqImprovementType>IMPROVEMENT_LETUM_FRIGUS</PrereqImprovementType>
+		</TraitTriggerInfo>
+		<TraitTriggerInfo> <!-- Gain promo          Anything        gains Ice Blood          Lycanthropic  -->
+			<Type>TRAITTRIGGER_GAIN_ICE_BLOOD_GOBLIN</Type>
+			<CounterChanges>
+				<CounterChange>
+					<TraitType>TRAIT_ICE_BLOODED</TraitType>
+					<iModifier>5</iModifier>
+				</CounterChange>
+			</CounterChanges>
+			<TraitClassType>TRAITCLASS_EMERGENT</TraitClassType>
+			<TraitHookType>TRAITHOOK_UNIT_GAIN_PROMOTION</TraitHookType>
+			<PrereqPromotionType>PROMOTION_ICE_BLOOD</PrereqPromotionType>
+		</TraitTriggerInfo>
+		<TraitTriggerInfo> <!-- Kill                Melee        kills Anything                 Swashbuckler -->
+			<Type>TRAITTRIGGER_KILL_MELEE_VS_ANY_GOBLIN</Type>
+			<CounterChanges>
+				<CounterChange>
+					<TraitType>TRAIT_ICE_BLOODED</TraitType>
+					<iModifier>10</iModifier>
+				</CounterChange>
+			</CounterChanges>
+			<TraitClassType>TRAITCLASS_EMERGENT</TraitClassType>
+			<TraitHookType>TRAITHOOK_KILL_UNIT</TraitHookType>
+			<PrereqUnitCombatType>UNITCOMBAT_MELEE</PrereqUnitCombatType>
+		</TraitTriggerInfo>
+	
+	</TraitTriggerInfos>
+</Civ4TraitTriggerInfos>

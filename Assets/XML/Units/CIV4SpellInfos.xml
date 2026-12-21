@@ -13344,5 +13344,75 @@
 			<Sound>AS3D_SPELL_SPRING</Sound>
 			<Button>Art/Interface/Buttons/Units/Toad.dds</Button>
 		</SpellInfo>
+		<SpellInfo>			<!-- Brigit 3 Purifying Fire -->
+			<Type>SPELL_PURIFYING_FIRE</Type>
+			<Description>TXT_KEY_SPELL_PURIFYING_FIRE</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<bBypassFeaturePrereq>1</bBypassFeaturePrereq>
+			<PrereqTraits>
+				<PrereqTrait>TRAIT_SHINING3</PrereqTrait>
+			</PrereqTraits>
+			<SpellClasses>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_FIRE</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_BUFF</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_DEBUFF</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_TERRAFORMING</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+			</SpellClasses>
+			<PromotionPrereq1>PROMOTION_DIVINE</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<bIsAutoCastable>1</bIsAutoCastable>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bHasCasted>1</bHasCasted>
+			<iRange>1</iRange>
+			<bDispel>1</bDispel>
+			<CreateFeatureType>FEATURE_FLAMES</CreateFeatureType>
+			<PyResult>spellDispelMagic(pCaster)</PyResult>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS3D_SPELL_DISPEL_MAGIC</Sound>
+			<Button>Art/Interface/Buttons/Spells/Dispel Magic.dds</Button>
+		</SpellInfo>
+			<SpellInfo>			<!-- Brigit 2 Righteous Defence -->
+			<Type>SPELL_RIGHTEOUS_DEFENCE</Type>
+			<Description>TXT_KEY_SPELL_RIGHTEOUS_DEFENCE</Description>
+			<Civilopedia>TXT_KEY_SPELL_RIGHTEOUS_DEFENCE_PEDIA</Civilopedia>
+			<PrereqTraits>
+				<PrereqTrait>TRAIT_SHINING2</PrereqTrait>
+			</PrereqTraits>
+			<SpellClasses>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_FIRE</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_BUFF</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+			</SpellClasses>
+			<PromotionPrereq1>PROMOTION_DIVINE</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bHasCasted>1</bHasCasted>
+			<AddPromotions>
+				<AddPromotion>PROMOTION_RIGHTEOUS_DEFENCE</AddPromotion>
+			</AddPromotions>
+			<iNumTargets>3</iNumTargets>
+		
+			<Effect>EFFECT_ENCHANTED_BLADE</Effect>
+			<Sound>AS3D_SWORD_CHECK</Sound>
+			<Button>Art/Interface/Buttons/Promotions/Enchantedblade.dds</Button>
+		</SpellInfo>
+	
 	</SpellInfos>
 </Civ4SpellInfos>

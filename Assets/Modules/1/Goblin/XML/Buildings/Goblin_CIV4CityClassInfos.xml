@@ -571,6 +571,7 @@
 	<CityClassInfo><!--Neith-->
 	<Type>CITYCLASS_NEITH</Type>
 	<Description>TXT_KEY_CITYCLASS_NEITH</Description>
+	<Civilopedia>TXT_KEY_CITYCLASS_NEITH_PEDIA</Civilopedia>
 	<Buildings>
 	<Building>
 		<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>

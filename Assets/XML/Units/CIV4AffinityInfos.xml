@@ -228,5 +228,25 @@
 			</BonusTypes>
 			<fStrengthMod>15</fStrengthMod>
 		</AffinityInfo>
+		<AffinityInfo><!-- Brigit Affinity -->
+			<Type>AFFINITY_BRIGIT</Type>
+			<Description>TXT_KEY_AFFINITY_BRIGIT</Description>
+			<Civilopedia>TXT_KEY_AFFINITY_BRIGIT_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_AFFINITY_BRIGIT_STRATEGY</Strategy>
+			<BonusTypes>
+				<BonusType>BONUS_MANA_FIRE</BonusType>
+			</BonusTypes>
+			<AffinityDamageTypes>
+				<AffinityDamageType>
+					<DamageType>DAMAGE_HOLY</DamageType>
+					<fCombat>0.5</fCombat>
+				</AffinityDamageType>
+				<AffinityDamageType>
+					<DamageType>DAMAGE_FIRE</DamageType>
+					<fCombat>0.5</fCombat>
+				</AffinityDamageType>
+			</AffinityDamageTypes>
+			<fFirstStrikes>0.5</fFirstStrikes>
+		</AffinityInfo>
 	</AffinityInfos>
 </Civ4AffinityInfos>

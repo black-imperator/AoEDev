@@ -1281,6 +1281,7 @@ public:
 //FfH: Added by Kael 07/30/2007
 	bool isEnraged() const;
 	bool isBoarding() const;
+	bool isBypassFeaturePrereq() const;
 	bool isOnlyDefensive() const;
 	bool isDispellable() const;
 	int getPrereqDispelPower() const;
@@ -2263,6 +2264,7 @@ public:
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 	bool isSummonMaster() const;
+	bool isBypassFeaturePrereq() const;
 	int getPromotionDuration() const;
 	const TCHAR* getQuote() const;
 	void copyNonDefaults(CvSpellInfo* pClassInfo, CvXMLLoadUtility* pXML);
@@ -2471,6 +2473,7 @@ protected:
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 	int m_bSummonMaster;
+	int m_bBypassFeaturePrereq;
 	int m_iPromotionDuration;
 	CvString m_szQuote;
 /*************************************************************************************************/
@@ -8268,6 +8271,7 @@ public:
 	float getProximityMemoryDecaySpeed() const;
 	const TCHAR* getDefeatQuote() const;
 	const TCHAR* getImage() const;
+	const TCHAR* getFlag() const;
 /*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
@@ -8458,6 +8462,7 @@ protected:
 	float m_fProximityMemoryDecaySpeed;
 	CvString m_szDefeatQuote;
 	CvString m_szImage;
+	CvString m_szFlag;
 /*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/

@@ -9,7 +9,7 @@
 	<ModuleIdInfos>
 		<ModuleIdInfo>
 			<Type>MODULE_MOLEMANCIV</Type>
-			<Description>Moleman Civ</Description>
+			<Description>TXT_KEY_MODULE_MOLEMANCIV</Description>
 		</ModuleIdInfo>
 	</ModuleIdInfos>
 </Civ4ModuleIdInfos>

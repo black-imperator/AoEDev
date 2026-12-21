@@ -30,8 +30,7 @@
                 <City>Gloomhaven</City>
                 <City>Thornburrow</City>
                 <City>Shadowglen</City>
-                <City>Scurrow</City>
-               
+                <City>Scurrow</City>      
             </Cities>
 			<Buildings>
 				<Building>
@@ -245,7 +244,10 @@
                     <LeaderName>LEADER_GOBLIN</LeaderName>
                     <bLeaderAvailability>1</bLeaderAvailability>
                 </Leader>
-               
+                <Leader>
+                    <LeaderName>LEADER_GOBLIN_BLUE</LeaderName>
+                    <bLeaderAvailability>1</bLeaderAvailability>
+                </Leader>       
             </Leaders>
             <DerivativeCiv>NONE</DerivativeCiv>
            <CivilizationSelectionSound>AS3D_GOBLIN_SELECT</CivilizationSelectionSound>

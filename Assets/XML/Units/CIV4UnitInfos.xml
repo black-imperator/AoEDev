@@ -10102,6 +10102,7 @@
 				<UniqueName>TXT_KEY_UNIT_ARTIST_GREATESTPEOPLE_1</UniqueName>
 				<UniqueName>TXT_KEY_UNIT_ARTIST_GREATESTPEOPLE_2</UniqueName>
 				<UniqueName>TXT_KEY_UNIT_ARTIST_GREATESTPEOPLE_3</UniqueName>
+				<UniqueName>TXT_KEY_UNIT_ARTIST_GREATESTPEOPLE_4</UniqueName>
 			</UniqueNames>
 			<Quotes>
 				<Quote>TXT_KEY_QUOTE_ARTIST_1</Quote>
@@ -10127,6 +10128,7 @@
 				<Quote>TXT_KEY_QUOTE_ARTIST_GREATESTPEOPLE_1</Quote>
 				<Quote>TXT_KEY_QUOTE_ARTIST_GREATESTPEOPLE_2</Quote>
 				<Quote>TXT_KEY_QUOTE_ARTIST_GREATESTPEOPLE_3</Quote>
+				<Quote>TXT_KEY_QUOTE_ARTIST_GREATESTPEOPLE_4</Quote>
 			</Quotes>
 			<Images>
 				<Image>art\interface\popups\greatpeople\Dain the Cytherean.dds</Image>
@@ -10152,6 +10154,7 @@
 				<Image>art\interface\popups\greatpeople\Kirill Pokrovsky.dds</Image>
 				<Image>art\interface\popups\greatpeople\Robin Williams.dds</Image>
 				<Image>art\interface\popups\greatpeople\Bernard Cribbins.dds</Image>
+				<Image>art\interface\popups\greatpeople\Patrick_Stewart.dds</Image>
 			</Images>
 			<Special>SPECIALUNIT_PEOPLE</Special>
 			<DefaultUnitAI>UNITAI_ARTIST</DefaultUnitAI>

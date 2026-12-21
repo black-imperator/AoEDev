@@ -4081,6 +4081,11 @@ const wchar* CvPlayer::getCivilizationAdjectiveKey() const
 
 CvWString CvPlayer::getFlagDecal() const
 {
+	CvString cDefault = CvString::format("").GetCString();
+	if ((GC.getLeaderHeadInfo(getLeaderType()).getFlag()!= cDefault))
+	{
+		return GC.getLeaderHeadInfo(getLeaderType()).getFlag();
+	}
 	if (GC.getInitCore().getFlagDecal(getID()).empty())
 	{
 		return GC.getCivilizationInfo(getCivilizationType()).getFlagTexture();
@@ -6831,6 +6836,10 @@ void CvPlayer::raze(CvCity* pCity)
 	TraitTriggeredData kTrigger;
 //	kTrigger.m_iCityPopulation = pCity->getPopulation();
 	kTrigger.m_iRace = (PromotionTypes)GC.getCivilizationInfo(GET_PLAYER(pCity->getOriginalOwner()).getCivilizationType()).getDefaultRace();
+	kTrigger.m_iKilledAlignmentStatus = GET_PLAYER(pCity->getOwner()).getAlignment();
+	kTrigger.m_iKilledAlignment = GET_PLAYER(pCity->getOwner()).getBroadAlignment();
+	kTrigger.m_iKilledEthicalAlignmentStatus = GET_PLAYER(pCity->getOwner()).getEthicalAlignment();
+	kTrigger.m_iKilledEthicalAlignment = GET_PLAYER(pCity->getOwner()).getBroadEthicalAlignment();
 	if (getStateReligion() != NO_RELIGION)
 	{
 		kTrigger.m_bOwnHolyCity = pCity->isHolyCity(getStateReligion());

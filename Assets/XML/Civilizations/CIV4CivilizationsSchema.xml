@@ -8,6 +8,7 @@
 	<ElementType name="Civilopedia" content="textOnly"/>
 	<ElementType name="DefeatQuote" content="textOnly"/>
 	<ElementType name="Image" content="textOnly"/>
+	<ElementType name="Flag" content="textOnly"/>
 	<ElementType name="Strategy" content="textOnly"/>
 	<ElementType name="ArtDefineTag" content="textOnly"/>
 	<ElementType name="iWonderConstructRand" content="textOnly" dt:type="int"/>
@@ -321,6 +322,7 @@
 		<element type="Civilopedia"/>
 		<element type="DefeatQuote"/>
 		<element type="Image"/>
+		<element type="Flag"/>
 		<element type="ArtDefineTag"/>
 		<element type="iWonderConstructRand"/>
 		<element type="iBaseAttitude"/>

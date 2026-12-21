@@ -11334,6 +11334,7 @@ m_iEthicalAlignmentModifier(0),
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 m_bSummonMaster(false),
+m_bBypassFeaturePrereq(false),
 m_iPromotionDuration(-1),
 m_szQuote(NULL),
 /*************************************************************************************************/
@@ -11656,6 +11657,7 @@ int CvSpellInfo::getEthicalAlignmentModifier() const	{return m_iEthicalAlignment
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 bool CvSpellInfo::isSummonMaster() const				{return m_bSummonMaster;}
+bool CvSpellInfo::isBypassFeaturePrereq() const { return m_bBypassFeaturePrereq; }
 int CvSpellInfo::getPromotionDuration() const			{return m_iPromotionDuration;}
 const TCHAR *CvSpellInfo::getQuote() const				{return m_szQuote;}
 /*************************************************************************************************/
@@ -12220,6 +12222,7 @@ void CvSpellInfo::read(FDataStreamBase* stream)
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 	stream->Read(&m_bSummonMaster);
+	stream->Read(&m_bBypassFeaturePrereq);
 	stream->Read(&m_iPromotionDuration);
 	stream->ReadString(m_szQuote);
 	stream->ReadString(m_szPyHelp);
@@ -12431,6 +12434,7 @@ void CvSpellInfo::write(FDataStreamBase* stream)
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 	stream->Write(m_bSummonMaster);
+	stream->Write(m_bBypassFeaturePrereq);
 	stream->Write(m_iPromotionDuration);
 	stream->WriteString(m_szQuote);
 	stream->WriteString(m_szPyHelp);
@@ -12676,6 +12680,7 @@ bool CvSpellInfo::read(CvXMLLoadUtility* pXML)
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 	pXML->GetChildXmlValByName(&m_bSummonMaster, "bSummonMaster");
+	pXML->GetChildXmlValByName(&m_bBypassFeaturePrereq, "bBypassFeaturePrereq");
 	pXML->GetChildXmlValByName(&m_iPromotionDuration, "iPromotionDuration", -1);
 	pXML->GetChildXmlValByName(m_szQuote, "Quote");
 	pXML->GetChildXmlValByName(m_szPyHelp, "PyHelp");
@@ -12882,7 +12887,8 @@ void CvSpellInfo::copyNonDefaults(CvSpellInfo* pClassInfo, CvXMLLoadUtility* pXM
 	if (isRemoveHasCasted()				== false)				m_bRemoveHasCasted				= pClassInfo->isRemoveHasCasted();
 	if (isSacrificeCaster()				== false)				m_bSacrificeCaster				= pClassInfo->isSacrificeCaster();
 	if (isResurrect() == false)				m_bResurrect = pClassInfo->isResurrect();
-	if (isSummonMaster()				== false)				m_bSummonMaster					= pClassInfo->isSummonMaster();
+	if (isBypassFeaturePrereq()				== false)				m_bBypassFeaturePrereq					= pClassInfo->isBypassFeaturePrereq();
+	if (isSummonMaster() == false)				m_bSummonMaster = pClassInfo->isSummonMaster();
 	if (isAllowAI()						== false)				m_bAllowAI						= pClassInfo->isAllowAI();
 	if (isAdjacentToWaterOnly()			== false)				m_bAdjacentToWaterOnly			= pClassInfo->isAdjacentToWaterOnly();
 	if (isTargetAdjacentToWaterOnly() == false)				m_bTargetAdjacentToWaterOnly = pClassInfo->isTargetAdjacentToWaterOnly();
@@ -37365,6 +37371,7 @@ m_iProximityMemoryLimit(0),
 m_fProximityMemoryDecaySpeed(0.0f),
 m_szDefeatQuote(NULL),
 m_szImage(NULL),
+m_szFlag(NULL),
 /*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
@@ -37943,6 +37950,7 @@ int CvLeaderHeadInfo::getProximityMemoryLimit() const           {return m_iProxi
 float CvLeaderHeadInfo::getProximityMemoryDecaySpeed() const    {return m_fProximityMemoryDecaySpeed;}
 const TCHAR *CvLeaderHeadInfo::getDefeatQuote() const           {return m_szDefeatQuote;}
 const TCHAR* CvLeaderHeadInfo::getImage() const                 {return m_szImage;}
+const TCHAR* CvLeaderHeadInfo::getFlag() const { return m_szFlag; }
 
 /*************************************************************************************************/
 /** Alignment (good/bad) Kael 08/07/2007                                                        **/
@@ -38410,6 +38418,7 @@ void CvLeaderHeadInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_fProximityMemoryDecaySpeed);
 	stream->ReadString(m_szDefeatQuote);
 	stream->ReadString(m_szImage);
+	stream->ReadString(m_szFlag);
 /*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
@@ -38693,6 +38702,7 @@ void CvLeaderHeadInfo::write(FDataStreamBase* stream)
 	stream->Write(&m_fProximityMemoryDecaySpeed);
 	stream->WriteString(m_szDefeatQuote);
 	stream->WriteString(m_szImage);
+	stream->WriteString(m_szFlag);
 /*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
@@ -38989,6 +38999,7 @@ bool CvLeaderHeadInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_fProximityMemoryDecaySpeed, "fProximityMemoryDecaySpeed");
 	pXML->GetChildXmlValByName(m_szDefeatQuote, "DefeatQuote");
 	pXML->GetChildXmlValByName(m_szImage, "Image");
+	pXML->GetChildXmlValByName(m_szFlag, "Flag");
 /*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
@@ -39218,6 +39229,7 @@ void CvLeaderHeadInfo::copyNonDefaults(CvLeaderHeadInfo* pClassInfo, CvXMLLoadUt
 	if (getProximityMemoryDecaySpeed()					== 0.0f)			m_fProximityMemoryDecaySpeed					= pClassInfo->getProximityMemoryDecaySpeed();
 	if (getDefeatQuote()								== cDefault)		m_szDefeatQuote									= pClassInfo->getDefeatQuote();
 	if (getImage()										== cDefault)		m_szImage										= pClassInfo->getImage();
+	if (getFlag() == cDefault)		m_szFlag = pClassInfo->getFlag();
 	if (getPermanentTrait()								== NO_TRAIT)		m_iPermanentTrait								= pClassInfo->getPermanentTrait();
 	if (getLeaderClass() == NO_LEADERCLASS) m_iLeaderClass = pClassInfo->getLeaderClass();
 /*************************************************************************************************/
