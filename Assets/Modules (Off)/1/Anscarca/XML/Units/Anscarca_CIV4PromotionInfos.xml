@@ -85,6 +85,9 @@
 				</PrereqPromotionAND>
 			</PrereqPromotionANDs>
 			<iMinLevel>21</iMinLevel>
+			<Affinities>
+				<Affinity>AFFINITY_WHISPER</Affinity>
+			</Affinities>
 			<bAutoAcquire>1</bAutoAcquire>
 			<bNoXP>1</bNoXP>
 			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaImmortal.dds</Button>
@@ -1454,16 +1457,10 @@
 			<bPrereqAlive>1</bPrereqAlive>
 			<iPromotionDuration>5</iPromotionDuration>
 			<iFreeXPPerTurn>1</iFreeXPPerTurn>
-			<iCombatHealPercent>100</iCombatHealPercent>
-			<iMovesChange>1</iMovesChange>
-			<iCombatPercent>25</iCombatPercent>
-			<PromotionDegradesTo>
-				<Promotion>PROMOTION_ENRAGED</Promotion>
-			</PromotionDegradesTo>
 			<DamageTypeCombats>
 				<DamageTypeCombat>
 					<DamageType>DAMAGE_UNHOLY</DamageType>
-					<iCombat>2</iCombat>
+					<iCombat>1</iCombat>
 				</DamageTypeCombat>
 			</DamageTypeCombats>
 		</PromotionInfo>
@@ -3036,7 +3033,7 @@
 			<bStackEffect>1</bStackEffect>
 			<bEffectProm>1</bEffectProm>
 		</PromotionInfo>
-		<PromotionInfo>
+		<!--<PromotionInfo>
 			<Type>PROMOTION_ANGEL_ADAPTATION_ANSCARCA</Type>
 			<Description>TXT_KEY_PROMOTION_PANDEMIC_ADAPTATION_ANSCARCA</Description>
 			<iMinLevel>-1</iMinLevel>
@@ -3357,8 +3354,203 @@
 			</PromotionCombatMods>
 			<bStackEffect>1</bStackEffect>
 			<bEffectProm>1</bEffectProm>
+		</PromotionInfo>-->
+		<PromotionInfo>
+			<Type>PROMOTION_ANIMAL_ADAPTATION_ANSCARCA</Type>
+			<Description>TXT_KEY_PROMOTION_PANDEMIC_ADAPTATION_ANSCARCA</Description>
+			<UnitCombatMods>
+				<UnitCombatMod>
+					<UnitCombatType>UNITCOMBAT_ANIMAL</UnitCombatType>
+					<iUnitCombatMod>1</iUnitCombatMod>
+				</UnitCombatMod>
+			</UnitCombatMods>
+			<iMinLevel>-1</iMinLevel>
+			<Button>Art/Interface/Buttons/Promotions/Animalhusbandry.dds</Button>
+			<bStackEffect>1</bStackEffect>
+			<bEffectProm>1</bEffectProm>
 		</PromotionInfo>
-		
+		<PromotionInfo>
+			<Type>PROMOTION_ARCANE_ADAPTATION_ANSCARCA</Type>
+			<Description>TXT_KEY_PROMOTION_PANDEMIC_ADAPTATION_ANSCARCA</Description>
+			<UnitCombatMods>
+				<UnitCombatMod>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iUnitCombatMod>1</iUnitCombatMod>
+				</UnitCombatMod>
+			</UnitCombatMods>
+			<iMinLevel>-1</iMinLevel>
+			<Button>Art/Interface/Buttons/Promotions/Animalhusbandry.dds</Button>
+			<bStackEffect>1</bStackEffect>
+			<bEffectProm>1</bEffectProm>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_ARCHERY_ADAPTATION_ANSCARCA</Type>
+			<Description>TXT_KEY_PROMOTION_PANDEMIC_ADAPTATION_ANSCARCA</Description>
+			<UnitCombatMods>
+				<UnitCombatMod>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iUnitCombatMod>1</iUnitCombatMod>
+				</UnitCombatMod>
+			</UnitCombatMods>
+			<iMinLevel>-1</iMinLevel>
+			<Button>Art/Interface/Buttons/Races/Race_Dwarf.dds</Button>
+			<bStackEffect>1</bStackEffect>
+			<bEffectProm>1</bEffectProm>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_BEAST_ADAPTATION_ANSCARCA</Type>
+			<Description>TXT_KEY_PROMOTION_PANDEMIC_ADAPTATION_ANSCARCA</Description>
+			<UnitCombatMods>
+				<UnitCombatMod>
+					<UnitCombatType>UNITCOMBAT_BEAST</UnitCombatType>
+					<iUnitCombatMod>1</iUnitCombatMod>
+				</UnitCombatMod>
+			</UnitCombatMods>
+			<iMinLevel>-1</iMinLevel>
+			<Button>Art/Interface/Buttons/Promotions/SubdueBeasts.dds</Button>
+			<bStackEffect>1</bStackEffect>
+			<bEffectProm>1</bEffectProm>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_COMMANDER_ADAPTATION_ANSCARCA</Type>
+			<Description>TXT_KEY_PROMOTION_PANDEMIC_ADAPTATION_ANSCARCA</Description>
+			<UnitCombatMods>
+				<UnitCombatMod>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iUnitCombatMod>1</iUnitCombatMod>
+				</UnitCombatMod>
+			</UnitCombatMods>
+			<iMinLevel>-1</iMinLevel>
+			<Button>Art/Interface/Buttons/Races/Race_Dwarf.dds</Button>
+			<bStackEffect>1</bStackEffect>
+			<bEffectProm>1</bEffectProm>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_DEFENSIVE_MELEE_ADAPTATION_ANSCARCA</Type>
+			<Description>TXT_KEY_PROMOTION_PANDEMIC_ADAPTATION_ANSCARCA</Description>
+			<UnitCombatMods>
+				<UnitCombatMod>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iUnitCombatMod>1</iUnitCombatMod>
+				</UnitCombatMod>
+			</UnitCombatMods>
+			<iMinLevel>-1</iMinLevel>
+			<Button>Art/Interface/Buttons/Races/Race_Dwarf.dds</Button>
+			<bStackEffect>1</bStackEffect>
+			<bEffectProm>1</bEffectProm>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_DISCIPLE_ADAPTATION_ANSCARCA</Type>
+			<Description>TXT_KEY_PROMOTION_PANDEMIC_ADAPTATION_ANSCARCA</Description>
+			<UnitCombatMods>
+				<UnitCombatMod>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iUnitCombatMod>1</iUnitCombatMod>
+				</UnitCombatMod>
+			</UnitCombatMods>
+			<iMinLevel>-1</iMinLevel>
+			<Button>Art/Interface/Buttons/Races/Race_Dwarf.dds</Button>
+			<bStackEffect>1</bStackEffect>
+			<bEffectProm>1</bEffectProm>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_MELEE_ADAPTATION_ANSCARCA</Type>
+			<Description>TXT_KEY_PROMOTION_PANDEMIC_ADAPTATION_ANSCARCA</Description>
+			<UnitCombatMods>
+				<UnitCombatMod>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iUnitCombatMod>1</iUnitCombatMod>
+				</UnitCombatMod>
+			</UnitCombatMods>
+			<iMinLevel>-1</iMinLevel>
+			<Button>Art/Interface/Buttons/Races/Race_Dwarf.dds</Button>
+			<bStackEffect>1</bStackEffect>
+			<bEffectProm>1</bEffectProm>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_MOUNTED_ADAPTATION_ANSCARCA</Type>
+			<Description>TXT_KEY_PROMOTION_PANDEMIC_ADAPTATION_ANSCARCA</Description>
+			<UnitCombatMods>
+				<UnitCombatMod>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iUnitCombatMod>1</iUnitCombatMod>
+				</UnitCombatMod>
+			</UnitCombatMods>
+			<iMinLevel>-1</iMinLevel>
+			<Button>Art/Interface/Buttons/Races/Race_Dwarf.dds</Button>
+			<bStackEffect>1</bStackEffect>
+			<bEffectProm>1</bEffectProm>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_NAVAL_ADAPTATION_ANSCARCA</Type>
+			<Description>TXT_KEY_PROMOTION_PANDEMIC_ADAPTATION_ANSCARCA</Description>
+			<UnitCombatMods>
+				<UnitCombatMod>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<iUnitCombatMod>1</iUnitCombatMod>
+				</UnitCombatMod>
+			</UnitCombatMods>
+			<iMinLevel>-1</iMinLevel>
+			<Button>Art/Interface/Buttons/Races/Race_Dwarf.dds</Button>
+			<bStackEffect>1</bStackEffect>
+			<bEffectProm>1</bEffectProm>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_RECON_ADAPTATION_ANSCARCA</Type>
+			<Description>TXT_KEY_PROMOTION_PANDEMIC_ADAPTATION_ANSCARCA</Description>
+			<UnitCombatMods>
+				<UnitCombatMod>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iUnitCombatMod>1</iUnitCombatMod>
+				</UnitCombatMod>
+			</UnitCombatMods>
+			<iMinLevel>-1</iMinLevel>
+			<Button>Art/Interface/Buttons/Races/Race_Dwarf.dds</Button>
+			<bStackEffect>1</bStackEffect>
+			<bEffectProm>1</bEffectProm>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_ROGUE_ADAPTATION_ANSCARCA</Type>
+			<Description>TXT_KEY_PROMOTION_PANDEMIC_ADAPTATION_ANSCARCA</Description>
+			<UnitCombatMods>
+				<UnitCombatMod>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iUnitCombatMod>1</iUnitCombatMod>
+				</UnitCombatMod>
+			</UnitCombatMods>
+			<iMinLevel>-1</iMinLevel>
+			<Button>Art/Interface/Buttons/Races/Race_Dwarf.dds</Button>
+			<bStackEffect>1</bStackEffect>
+			<bEffectProm>1</bEffectProm>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_SIEGE_ADAPTATION_ANSCARCA</Type>
+			<Description>TXT_KEY_PROMOTION_PANDEMIC_ADAPTATION_ANSCARCA</Description>
+			<UnitCombatMods>
+				<UnitCombatMod>
+					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+					<iUnitCombatMod>1</iUnitCombatMod>
+				</UnitCombatMod>
+			</UnitCombatMods>
+			<iMinLevel>-1</iMinLevel>
+			<Button>Art/Interface/Buttons/Races/Race_Dwarf.dds</Button>
+			<bStackEffect>1</bStackEffect>
+			<bEffectProm>1</bEffectProm>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_WORKER_ADAPTATION_ANSCARCA</Type>
+			<Description>TXT_KEY_PROMOTION_PANDEMIC_ADAPTATION_ANSCARCA</Description>
+			<UnitCombatMods>
+				<UnitCombatMod>
+					<UnitCombatType>UNITCOMBAT_WORKER</UnitCombatType>
+					<iUnitCombatMod>1</iUnitCombatMod>
+				</UnitCombatMod>
+			</UnitCombatMods>
+			<iMinLevel>-1</iMinLevel>
+			<Button>Art/Interface/Buttons/Races/Race_Dwarf.dds</Button>
+			<bStackEffect>1</bStackEffect>
+			<bEffectProm>1</bEffectProm>
+		</PromotionInfo>
 		<PromotionInfo>
 			<Type>PROMOTION_GENE_OPTIMIZATION_ANSCARCA</Type>
 			<Description>TXT_KEY_PROMOTION_GENE_OPTIMIZATION_ANSCARCA</Description>

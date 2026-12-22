@@ -7,19 +7,15 @@
 <Civ4AffinityInfos xmlns="x-schema:Anscarca_CIV4UnitSchema.xml">
 	<AffinityInfos>
 		<AffinityInfo><!-- Anscarca weapon bonus Affinity-->
-			<Type>AFFINITY_ANSCARCA</Type>
-			<Description>TXT_KEY_AFFINITY_ANSCARCA</Description>
-			<Civilopedia>TXT_KEY_AFFINITY_ANSCARCA_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_AFFINITY_ANSCARCA_STRATEGY</Strategy>
+			<Type>AFFINITY_WHISPER</Type>
+			<Description>TXT_KEY_AFFINITY_WHISPER</Description>
+			<Civilopedia>TXT_KEY_AFFINITY_WHISPER_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_AFFINITY_WHISPER_STRATEGY</Strategy>
 			<BonusTypes>
-				<BonusType>BONUS_COPPER</BonusType>
-				<BonusType>BONUS_IRON</BonusType>
-				<BonusType>BONUS_MITHRIL</BonusType>
-				<BonusType>BONUS_OAK</BonusType>
-				<BonusType>BONUS_YEW</BonusType>
-				<BonusType>BONUS_DUSKWOOD</BonusType>
+				<BonusType>BONUS_MANA_LIFE</BonusType>
 			</BonusTypes>
-			<fStrengthMod>10</fStrengthMod>
+			<fAttackStrength>0.5</fAttackStrength>
+			<fDefenseStrength>0.5</fDefenseStrength>
 		</AffinityInfo>
 	</AffinityInfos>
 </Civ4AffinityInfos>

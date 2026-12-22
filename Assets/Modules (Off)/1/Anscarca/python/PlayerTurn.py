@@ -41,6 +41,24 @@ pandemicMapping = {
 	'PROMOTION_DEFAULT_ADAPTATION_ANSCARCA':'PROMOTION_GENERAL_ADAPTATION_ANSCARCA'
 }
 
+combatMapping = {
+	'UNITCOMBAT_ANIMAL':'PROMOTION_ANIMAL_ADAPTATION_ANSCARCA',
+	'UNITCOMBAT_ADEPT':'PROMOTION_ARCANE_ADAPTATION_ANSCARCA',
+	'UNITCOMBAT_ARCHER':'PROMOTION_ARCHERY_ADAPTATION_ANSCARCA',
+	'UNITCOMBAT_BEAST':'PROMOTION_BEAST_ADAPTATION_ANSCARCA',
+	'UNITCOMBAT_COMMANDER':'PROMOTION_COMMANDER_ADAPTATION_ANSCARCA',
+	'UNITCOMBAT_DEFENSIVE_MELEE':'PROMOTION_DEFENSIVE_MELEE_ADAPTATION_ANSCARCA',
+	'UNITCOMBAT_DISCIPLE':'PROMOTION_DISCIPLE_ADAPTATION_ANSCARCA',
+	'UNITCOMBAT_MELEE':'PROMOTION_MELEE_ADAPTATION_ANSCARCA',
+	'UNITCOMBAT_MOUNTED':'PROMOTION_MOUNTED_ADAPTATION_ANSCARCA',
+	'UNITCOMBAT_NAVAL':'PROMOTION_NAVAL_ADAPTATION_ANSCARCA',
+	'UNITCOMBAT_RECON':'PROMOTION_RECON_ADAPTATION_ANSCARCA',
+	'UNITCOMBAT_ROGUE':'PROMOTION_ROGUE_ADAPTATION_ANSCARCA',
+	'UNITCOMBAT_SIEGE':'PROMOTION_SIEGE_ADAPTATION_ANSCARCA',
+	'UNITCOMBAT_WORKER' : 'PROMOTION_WORKER_ADAPTATION_ANSCARCA',
+	'PROMOTION_DEFAULT_ADAPTATION_ANSCARCA':'PROMOTION_GENERAL_ADAPTATION_ANSCARCA'
+}
+
 def onProjectBuilt(self, argsList):
 	'Project Completed'
 	pCity, iProjectType = argsList
@@ -389,7 +407,7 @@ def onUnitKilled(self, argsList):
 		if pWinner.hasTrait(gc.getInfoTypeForString('TRAIT_CIV_ANSCARCA')):
 			#Determine if adaptation triggered. Trait levels increase the chance.
 			rngNum = CyGame().getSorenRandNum(1000, "Pandemic Adaptation")
-			threashold = 333 #Pandemic I 1/3
+			threashold = 333 #For everyone, 1/3
 			if pWinner.hasTrait(gc.getInfoTypeForString('TRAIT_PANDEMIC3')):
 				threashold = 1000 #Always
 			elif pWinner.hasTrait(gc.getInfoTypeForString('TRAIT_PANDEMIC2')):
@@ -398,8 +416,10 @@ def onUnitKilled(self, argsList):
 			if rngNum < threashold:
 				#Figure out the right promo to add
 				adaptationPromo = 'PROMOTION_GENERAL_ADAPTATION_ANSCARCA'
-				for k, v in pandemicMapping.items():
-					if pUnit.isHasPromotion(gc.getInfoTypeForString(k)):
+				#for k, v in pandemicMapping.items():
+				for k, v in combatMapping.items():
+					#if pUnit.isHasPromotion(gc.getInfoTypeForString(k)):
+					if pUnit.getUnitCombatType() == gc.getInfoTypeForString(k):
 						adaptationPromo = v
 						break
 				
