@@ -14,7 +14,7 @@
 			<bNoSupport>1</bNoSupport>
 			<bAlwaysHeal>1</bAlwaysHeal>
 			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/ViralLink.dds</Button>
-			<iExtraSupport>-1</iExtraSupport>
+			<!--<iExtraSupport>-1</iExtraSupport>-->
 			<PrereqCivilizations>
 				<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>
 			</PrereqCivilizations>

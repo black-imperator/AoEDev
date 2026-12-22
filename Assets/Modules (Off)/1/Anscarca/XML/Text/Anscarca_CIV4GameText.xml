@@ -2307,6 +2307,120 @@ Core Civilization Changes[\H2]
 		<Italian>[ICON_BULLET]%d1% vs Undead</Italian>
 		<Spanish>[ICON_BULLET]%d1% vs Undead</Spanish>
 	</TEXT>
+	
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ANIMAL_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Animal Units</English>
+		<French>[ICON_BULLET]%d1% vs Animal Units</French>
+		<German>[ICON_BULLET]%d1% vs Animal Units</German>
+		<Italian>[ICON_BULLET]%d1% vs Animal Units</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Animal Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ARCANE_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Arcane Units</English>
+		<French>[ICON_BULLET]%d1% vs Arcane Units</French>
+		<German>[ICON_BULLET]%d1% vs Arcane Units</German>
+		<Italian>[ICON_BULLET]%d1% vs Arcane Units</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Arcane Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ARCHERY_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Archery Units</English>
+		<French>[ICON_BULLET]%d1% vs Archery Units</French>
+		<German>[ICON_BULLET]%d1% vs Archery Units</German>
+		<Italian>[ICON_BULLET]%d1% vs Archery Units</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Archery Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_BEAST_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Beast Units</English>
+		<French>[ICON_BULLET]%d1% vs Beast Units</French>
+		<German>[ICON_BULLET]%d1% vs Beast Units</German>
+		<Italian>[ICON_BULLET]%d1% vs Beast Units</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Beast Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_COMMANDER_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Commander Units</English>
+		<French>[ICON_BULLET]%d1% vs Commander Units</French>
+		<German>[ICON_BULLET]%d1% vs Commander Units</German>
+		<Italian>[ICON_BULLET]%d1% vs Commander Units</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Commander Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DEFENSIVE_MELEE_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Defensive Melee Units</English>
+		<French>[ICON_BULLET]%d1% vs Defensive Melee Units</French>
+		<German>[ICON_BULLET]%d1% vs Defensive Melee Units</German>
+		<Italian>[ICON_BULLET]%d1% vs Defensive Melee Units</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Defensive Melee Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DISCIPLE_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Disciple Units</English>
+		<French>[ICON_BULLET]%d1% vs Disciple Units</French>
+		<German>[ICON_BULLET]%d1% vs Disciple Units</German>
+		<Italian>[ICON_BULLET]%d1% vs Disciple Units</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Disciple Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_MELEE_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Melee Units</English>
+		<French>[ICON_BULLET]%d1% vs Melee Units</French>
+		<German>[ICON_BULLET]%d1% vs Melee Units</German>
+		<Italian>[ICON_BULLET]%d1% vs Melee Units</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Melee Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_MOUNTED_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Mounted Units</English>
+		<French>[ICON_BULLET]%d1% vs Mounted Units</French>
+		<German>[ICON_BULLET]%d1% vs Mounted Units</German>
+		<Italian>[ICON_BULLET]%d1% vs Mounted Units</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Mounted Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_NAVAL_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Naval Units</English>
+		<French>[ICON_BULLET]%d1% vs Naval Units</French>
+		<German>[ICON_BULLET]%d1% vs Naval Units</German>
+		<Italian>[ICON_BULLET]%d1% vs Naval Units</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Naval Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_RECON_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Recon Units</English>
+		<French>[ICON_BULLET]%d1% vs Recon Units</French>
+		<German>[ICON_BULLET]%d1% vs Recon Units</German>
+		<Italian>[ICON_BULLET]%d1% vs Recon Units</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Recon Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_ROGUE_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Rogue Units</English>
+		<French>[ICON_BULLET]%d1% vs Rogue Units</French>
+		<German>[ICON_BULLET]%d1% vs Rogue Units</German>
+		<Italian>[ICON_BULLET]%d1% vs Rogue Units</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Rogue Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SIEGE_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Siege Units</English>
+		<French>[ICON_BULLET]%d1% vs Siege Units</French>
+		<German>[ICON_BULLET]%d1% vs Siege Units</German>
+		<Italian>[ICON_BULLET]%d1% vs Siege Units</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Siege Units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_WORKER_ADAPTATION_ANSCARCA</Tag>
+		<English>[ICON_BULLET]%d1% vs Worker Units</English>
+		<French>[ICON_BULLET]%d1% vs Worker Units</French>
+		<German>[ICON_BULLET]%d1% vs Worker Units</German>
+		<Italian>[ICON_BULLET]%d1% vs Worker Units</Italian>
+		<Spanish>[ICON_BULLET]%d1% vs Worker Units</Spanish>
+	</TEXT>
+	
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_PANDEMIC_ANSCARCA_PEDIA</Tag>
 		<English>Kills have chance of adding stats to Whisper and the next generation of units</English>

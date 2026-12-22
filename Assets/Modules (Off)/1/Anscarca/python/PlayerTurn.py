@@ -55,7 +55,7 @@ combatMapping = {
 	'UNITCOMBAT_RECON':'PROMOTION_RECON_ADAPTATION_ANSCARCA',
 	'UNITCOMBAT_ROGUE':'PROMOTION_ROGUE_ADAPTATION_ANSCARCA',
 	'UNITCOMBAT_SIEGE':'PROMOTION_SIEGE_ADAPTATION_ANSCARCA',
-	'UNITCOMBAT_WORKER' : 'PROMOTION_WORKER_ADAPTATION_ANSCARCA',
+	'UNITCOMBAT_WORKER':'PROMOTION_WORKER_ADAPTATION_ANSCARCA',
 	'PROMOTION_DEFAULT_ADAPTATION_ANSCARCA':'PROMOTION_GENERAL_ADAPTATION_ANSCARCA'
 }
 
@@ -372,7 +372,7 @@ def onUnitKilled(self, argsList):
 		
 		if iUnit == gc.getInfoTypeForString("UNIT_WHISPER"): #Special case, whisper keeps adeptation promos and can reset the regular anscarca promos.
 			#Transfer over the adaptationPromos
-			for v in set(pandemicMapping.values()):
+			for v in set(combatMapping.values()):
 				for i in range(pUnit.countHasPromotion(gc.getInfoTypeForString(v))):
 					newUnit.setHasPromotion(gc.getInfoTypeForString(v), True)
 		else:
@@ -475,8 +475,8 @@ def pandemicPromos(pPlayer, newUnit):
 	for anscaracaUnit in pPlayer.getUnitList():
 		if anscaracaUnit.getUnitType() == gc.getInfoTypeForString("UNIT_WHISPER"):
 			#Found whisper, now transfer promos.
-			for v in set(pandemicMapping.values()):
-				for i in range(anscaracaUnit.countHasPromotion(gc.getInfoTypeForString(v)) // 5):
+			for v in set(combatMapping.values()):
+				for i in range(anscaracaUnit.countHasPromotion(gc.getInfoTypeForString(v)) / 2):
 					newUnit.setHasPromotion(gc.getInfoTypeForString(v), True)
 			break
 
