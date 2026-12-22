@@ -4093,6 +4093,8 @@ public:
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 	int getPrereqCivilization() const;
+	int getPrereqCivilizations(int i) const;
+	int getNumPrereqCivilizations() const;
 	int getPrereqReligion() const;
 
 /*************************************************************************************************/
@@ -4309,6 +4311,8 @@ protected:
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 	int m_iPrereqCivilization;
+	int m_iNumPrereqCivilizations;
+	int* m_piPrereqCivilizations;
 	int m_iPrereqReligion;
 //FfH: End Add
 

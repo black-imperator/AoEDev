@@ -55,7 +55,6 @@
 			<ParentTrait>TRAIT_ICE_BLOODED</ParentTrait>
 			<NextTrait>TRAIT_ICE_BLOODED3</NextTrait>
 			<iLevel>2</iLevel>
-			<Help>TXT_KEY_TRAIT_ICE_BLOODED2_INFO_HELP</Help>
 			<iMinRequiredPoints>300</iMinRequiredPoints>
 			<TraitClass>TRAITCLASS_EMERGENT</TraitClass>
 			<Description>TXT_KEY_TRAIT_ICE_BLOODED</Description>

@@ -14729,12 +14729,12 @@ Your unit is even more surprised to realise there are two figures standing besid
 		<Spanish>Righteous Defence</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY</Tag>
-		<English></English>
-		<French></French>
-		<German></German>
-		<Italian></Italian>
-		<Spanish></Spanish>
+		<Tag>TXT_KEY_TRAIT_BLANK_BANNER_SHORT</Tag>
+		<English>BlkBnr</English>
+		<French>BlkBnr</French>
+		<German>BlkBnr</German>
+		<Italian>BlkBnr</Italian>
+		<Spanish>BlkBnr</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY</Tag>

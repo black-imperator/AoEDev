@@ -15697,14 +15697,25 @@ void CvGameTextMgr::parseCivicInfoRequires(CvWStringBuffer &szHelpText, CivicTyp
 /*************************************************************************************************/
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
-	if (GC.getCivicInfo(eCivic).getPrereqCivilization() != NO_CIVILIZATION)
+	if (GC.getCivicInfo(eCivic).getNumPrereqCivilizations() > 0)
 	{
-		if (!bPlayerContext || GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCivilizationType() != GC.getCivicInfo(eCivic).getPrereqCivilization())
+		for (int i = 0; i < GC.getCivicInfo(eCivic).getNumPrereqCivilizations(); i++)
 		{
-			szHelpText.append(NEWLINE);
-			szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_REQUIRES", GC.getCivilizationInfo((CivilizationTypes)GC.getCivicInfo(eCivic).getPrereqCivilization()).getDescription()));
+			if (!bPlayerContext || GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCivilizationType() != (CivilizationTypes)GC.getCivicInfo(eCivic).getPrereqCivilizations(i))
+			{
+				szHelpText.append(NEWLINE);
+				szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_REQUIRES", GC.getCivilizationInfo((CivilizationTypes)GC.getCivicInfo(eCivic).getPrereqCivilizations(i)).getDescription()));
+			}
 		}
 	}
+//	if (GC.getCivicInfo(eCivic).getPrereqCivilization() != NO_CIVILIZATION)
+//	{
+//		if (!bPlayerContext || GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCivilizationType() != GC.getCivicInfo(eCivic).getPrereqCivilization())
+//		{
+//			szHelpText.append(NEWLINE);
+//			szHelpText.append(gDLL->getText("TXT_KEY_CIVIC_REQUIRES", GC.getCivilizationInfo((CivilizationTypes)GC.getCivicInfo(eCivic).getPrereqCivilization()).getDescription()));
+//		}
+//	}
 	if (GC.getCivicInfo(eCivic).getPrereqReligion() != NO_RELIGION)
 	{
 		if (!bPlayerContext || GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getStateReligion() != GC.getCivicInfo(eCivic).getPrereqReligion())

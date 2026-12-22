@@ -759,6 +759,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_bMadeInterception = false;
 	m_bPromotionReady = false;
 	m_bDeathDelay = false;
+	m_bDeathDelayConvert = false;
 	m_bCombatFocus = false;
 	m_bInfoBarDirty = false;
 	m_bBlockading = false;
@@ -1868,7 +1869,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer, bool bPostConvert)
 		}
 
 	}
-	if (ePlayer != NO_PLAYER) //never applies on delayed death
+	if (ePlayer != NO_PLAYER && !bPostConvert) //never applies on delayed death
 	{
 		
 		TraitTriggeredData kTriggerData;
@@ -1932,7 +1933,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer, bool bPostConvert)
 	// Point of no return; everything before this should be OK to trigger repeatedly, after, trigger only once
 	if (bDelay)
 	{
-		startDelayedDeath();
+		startDelayedDeath(bPostConvert);
 		return;
 	}
 
@@ -2039,7 +2040,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer, bool bPostConvert)
 			GET_PLAYER(getOwnerINLINE()).changeAvailableBuild(-1, iI);
 		}
 	}
-	if (isWorldUnitClass((UnitClassTypes)(m_pUnitInfo->getUnitClassType())) && GC.getGameINLINE().getUnitClassCreatedCount((UnitClassTypes)(m_pUnitInfo->getUnitClassType())) == 1)
+	if (isWorldUnitClass((UnitClassTypes)(m_pUnitInfo->getUnitClassType())) && GC.getGameINLINE().getUnitClassCreatedCount((UnitClassTypes)(m_pUnitInfo->getUnitClassType())) == 1 && !bPostConvert)
 	{
 		for (int iI = 0; iI < MAX_PLAYERS; iI++)
 		{
@@ -19908,9 +19909,10 @@ bool CvUnit::isDelayedDeath() const
 }
 
 
-void CvUnit::startDelayedDeath()
+void CvUnit::startDelayedDeath(bool bPostConvert)
 {
 	m_bDeathDelay = true;
+	m_bDeathDelayConvert = bPostConvert;
 }
 
 
@@ -19919,7 +19921,7 @@ bool CvUnit::doDelayedDeath()
 {
 	if (m_bDeathDelay && !isFighting())
 	{
-		kill(false);
+		kill(false,NO_PLAYER,m_bDeathDelayConvert);
 		return true;
 	}
 
@@ -30625,6 +30627,7 @@ void CvUnit::read(FDataStreamBase* pStream)
 	pStream->Read(&m_bMadeInterception);
 	pStream->Read(&m_bPromotionReady);
 	pStream->Read(&m_bDeathDelay);
+	pStream->Read(&m_bDeathDelayConvert);
 	pStream->Read(&m_bCombatFocus);
 	// m_bInfoBarDirty not saved...
 	pStream->Read(&m_bBlockading);
@@ -31196,6 +31199,7 @@ void CvUnit::write(FDataStreamBase* pStream)
 	pStream->Write(m_bMadeInterception);
 	pStream->Write(m_bPromotionReady);
 	pStream->Write(m_bDeathDelay);
+	pStream->Write(m_bDeathDelayConvert);
 	pStream->Write(m_bCombatFocus);
 	// m_bInfoBarDirty not saved...
 	pStream->Write(m_bBlockading);

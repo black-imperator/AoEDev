@@ -780,7 +780,7 @@ public:
 	void testPromotionReady();
 
 	bool isDelayedDeath() const;
-	void startDelayedDeath();
+	void startDelayedDeath(bool bPostConvert=false);
 	bool doDelayedDeath();
 
 	bool isCombatFocus() const;
@@ -1901,6 +1901,7 @@ protected:
 	bool m_bMadeInterception;
 	bool m_bPromotionReady;
 	bool m_bDeathDelay;
+	bool m_bDeathDelayConvert;
 	bool m_bCombatFocus;
 	bool m_bInfoBarDirty;
 	bool m_bBlockading;

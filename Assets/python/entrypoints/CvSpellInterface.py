@@ -1848,7 +1848,7 @@ def reqFeast(caster):
 def spellFeast(caster):
 	pPlot = caster.plot()
 	pCity = pPlot.getPlotCity()
-	caster.changeExperience(pCity.getPopulation()-2, -1, False, False, False)
+	caster.changeExperience(pCity.getPopulation()-1, -1, False, False, False)
 	pCity.changeHurryAngerTimer(3)
 	pCity.changeCrime(-pCity.getPopulation()*5)
 	
@@ -2538,10 +2538,12 @@ def reqLichdom(caster):
 		return False
 	if isWorldUnitClass(caster.getUnitClassType()):
 		return False
+	pPlayer = gc.getPlayer(caster.getOwner())
+	eCiv = pPlayer.getCivilizationType()
 	if gc.getInfoTypeForString("MODULE_ANSCARCA")!=-1 and eCiv == gc.getInfoTypeForString("CIVILIZATION_ANSCARCA"):
 		return False
 	#pyPlayer = PyPlayer(caster.getOwner()) TODO REMOVE
-	pPlayer = gc.getPlayer(caster.getOwner())
+	
 	return not pPlayer.isUnitClassMaxedOut(getInfoType('UNITCLASS_LICH'),0)
 
 def reqMask(caster):

@@ -1265,7 +1265,7 @@ class CvMainInterface:
 					iSoulCounter  = pPlayer.getCivCounter() # Souls in Storage
 					iInteger    = iSoulCounter
 					SRstr = u"<font=2i>%s</font>" %(str(" ") + str(iInteger) + str(" "))
-					screen.setImageButton("SoulCounter", "Modules\0\DrackAosNiSira\Art\Other\Souls.dds", 177, 7, 16, 16, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+					screen.setImageButton("SoulCounter", "Art\Modules\DrackAosNiSira\Other\Souls.dds", 177, 7, 16, 16, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 					screen.setText( "SRText", "Background", SRstr, CvUtil.FONT_LEFT_JUSTIFY, 189, 5, 0.5, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 					screen.setHitTest( "SRText", HitTestTypes.HITTEST_NOHIT )
 			#*************************************************************************************************#

@@ -10659,13 +10659,29 @@ bool CvPlayer::canDoCivics(CivicTypes eCivic) const
 /*************************************************************************************************/
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
-	if (GC.getCivicInfo(eCivic).getPrereqCivilization() != NO_CIVILIZATION)
+	if (GC.getCivicInfo(eCivic).getNumPrereqCivilizations() > 0)
 	{
-		if (getCivilizationType() != GC.getCivicInfo(eCivic).getPrereqCivilization())
+		bool bValid = false;
+		for (int i = 0; i < GC.getCivicInfo(eCivic).getNumPrereqCivilizations(); i++)
+		{
+			if (getCivilizationType() == GC.getCivicInfo(eCivic).getPrereqCivilizations(i))
+			{
+				bValid = true;
+				break;
+			}
+		}
+		if (!bValid)
 		{
 			return false;
 		}
 	}
+//	if (GC.getCivicInfo(eCivic).getPrereqCivilization() != NO_CIVILIZATION)
+//	{
+//		if (getCivilizationType() != GC.getCivicInfo(eCivic).getPrereqCivilization())
+//		{
+//			return false;
+//		}
+//	}
 	if (GC.getCivicInfo(eCivic).getPrereqReligion() != NO_RELIGION)
 	{
 		if (getStateReligion() != GC.getCivicInfo(eCivic).getPrereqReligion())
@@ -10690,7 +10706,7 @@ bool CvPlayer::canDoCivics(CivicTypes eCivic) const
 	/*************************************************************************************************/
 	/** Block religion and theocracy if agnostic or intolerant                                      **/
 	/*************************************************************************************************/
-	if ((GC.getCivicInfo(eCivic).isStateReligion()) || (GC.getCivicInfo(eCivic).isNoNonStateReligionSpread() && GC.getCivicInfo(eCivic).getPrereqCivilization() == NO_CIVILIZATION))
+	if ((GC.getCivicInfo(eCivic).isStateReligion()) || (GC.getCivicInfo(eCivic).isNoNonStateReligionSpread() && GC.getCivicInfo(eCivic).getNumPrereqCivilizations() == 0))
 	{
 		if ((isAgnostic()) || (isIntolerant()))
 		{

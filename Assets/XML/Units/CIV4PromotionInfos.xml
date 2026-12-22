@@ -47101,6 +47101,7 @@
 					<iResist>20</iResist>
 				</DamageTypeResist>
 			</DamageTypeResists>
+			<iMinLevel>-1</iMinLevel>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Path To Redemption -->
 			<Type>PROMOTION_PATH_TO_REDEMPTION</Type>

@@ -19444,6 +19444,8 @@ m_iPrereqEthicalAlignment(NO_ETHICAL_ALIGNMENT),
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 m_iPrereqCivilization(NO_CIVILIZATION),
+m_iNumPrereqCivilizations(0),
+m_piPrereqCivilizations(NULL),
 m_iPrereqReligion(NO_RELIGION)
 //FfH: End Add
 
@@ -19484,6 +19486,7 @@ CvCivicInfo::~CvCivicInfo()
 	SAFE_DELETE_ARRAY(m_piCapitalYieldModifier);
 	SAFE_DELETE_ARRAY(m_piTradeYieldModifier);
 	SAFE_DELETE_ARRAY(m_piForeignTradeYieldModifier);
+	SAFE_DELETE_ARRAY(m_piPrereqCivilizations);
 /*************************************************************************************************/
 /**	TradeCommerceModifiers	 				09/05/10								Valkrionn	**/
 /**																								**/
@@ -19932,6 +19935,8 @@ int CvCivicInfo::getPrereqCivilization() const
 {
 	return m_iPrereqCivilization;
 }
+int CvCivicInfo::getPrereqCivilizations(int iI) const { return (getNumPrereqCivilizations() > iI) ? m_piPrereqCivilizations[iI] : -1; }
+int CvCivicInfo::getNumPrereqCivilizations() const { return m_iNumPrereqCivilizations; }
 
 int CvCivicInfo::getPrereqReligion() const
 {
@@ -20346,6 +20351,14 @@ void CvCivicInfo::read(FDataStreamBase* stream)
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 	stream->Read(&m_iPrereqCivilization);
+	stream->Read(&m_iNumPrereqCivilizations);
+	if (m_iNumPrereqCivilizations > 0)
+	{
+		SAFE_DELETE_ARRAY(m_piPrereqCivilizations);
+		m_piPrereqCivilizations = new int[m_iNumPrereqCivilizations];
+		stream->Read(m_iNumPrereqCivilizations, m_piPrereqCivilizations);
+	}
+
 	stream->Read(&m_iPrereqReligion);
 //FfH: End Add
 
@@ -20630,6 +20643,10 @@ void CvCivicInfo::write(FDataStreamBase* stream)
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 	stream->Write(m_iPrereqCivilization);
+	stream->Write(m_iNumPrereqCivilizations);
+	if (m_iNumPrereqCivilizations > 0)
+		stream->Write(m_iNumPrereqCivilizations, m_piPrereqCivilizations);
+
 	stream->Write(m_iPrereqReligion);
 //FfH: End Add
 
@@ -21102,6 +21119,8 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 /*************************************************************************************************/
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "PrereqCivilizations"))	pXML->SetStringWithChildList(&m_iNumPrereqCivilizations, &m_aszExtraXMLforPass3);
+
 	pXML->GetChildXmlValByName(szTextVal, "PrereqCivilization");
 	m_aszExtraXMLforPass3.push_back(szTextVal);
 	pXML->GetChildXmlValByName(szTextVal, "PrereqReligion");
@@ -21150,12 +21169,12 @@ bool CvCivicInfo::readPass3()
 	m_iPrereqCivilization = GC.getInfoTypeForString(m_aszExtraXMLforPass3[0]);
 /**								----  End Original Code  ----									**/
 	int iSize = m_aszExtraXMLforPass3.size();
+	m_piPrereqCivilizations = new int[m_iNumPrereqCivilizations];
 	for ( int i = 0; i < iSize; i++ )
 	{
 		if ( GC.getInfoTypeForString(m_aszExtraXMLforPass3[i], true) != -1)
 		{
-			m_iPrereqCivilization = GC.getInfoTypeForString(m_aszExtraXMLforPass3[i]);
-			break;
+			m_piPrereqCivilizations[i] = GC.getInfoTypeForString(m_aszExtraXMLforPass3[i]);
 		}
 	}
 /*************************************************************************************************/

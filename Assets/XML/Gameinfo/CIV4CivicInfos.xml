@@ -57,7 +57,9 @@
 				<iCommerce>0</iCommerce>
 			</CommerceModifiers>
 			<WeLoveTheKing>TXT_KEY_CIVIC_WE_LOVE_MONARCH</WeLoveTheKing>
-			<PrereqCivilization>CIVILIZATION_CHISLEV</PrereqCivilization>
+			<PrereqCivilizations>
+				<PrereqCivilization>CIVILIZATION_CHISLEV</PrereqCivilization>
+			</PrereqCivilizations>
 		</CivicInfo>
 		<CivicInfo>		<!-- God King -->
 			<CivicOptionType>CIVICOPTION_GOVERNMENT</CivicOptionType>
@@ -546,7 +548,9 @@
 					<bHurry>1</bHurry>
 				</Hurry>
 			</Hurrys>
-			<PrereqCivilization>CIVILIZATION_CUALLI</PrereqCivilization>
+			<PrereqCivilizations>
+				<PrereqCivilization>CIVILIZATION_CUALLI</PrereqCivilization>
+			</PrereqCivilizations>
 			<iAlignmentModifier>-16</iAlignmentModifier>
 		</CivicInfo>
 		<CivicInfo>		<!-- Arete -->
@@ -969,7 +973,9 @@
 					</ImprovementYields>
 				</ImprovementYieldChange>
 			</ImprovementYieldChanges>
-			<PrereqCivilization>CIVILIZATION_MAZATL</PrereqCivilization>
+			<PrereqCivilizations>
+				<PrereqCivilization>CIVILIZATION_MAZATL</PrereqCivilization>
+			</PrereqCivilizations>
 		</CivicInfo>
 		<CivicInfo>		<!-- Guardian Of Nature -->
 			<CivicOptionType>CIVICOPTION_ECONOMY</CivicOptionType>
@@ -1079,7 +1085,9 @@
 					<bValid>1</bValid>
 				</SpecialistClassUnlimited>
 			</SpecialistClassUnlimiteds>
-			<PrereqCivilization>CIVILIZATION_SCIONS</PrereqCivilization>
+			<PrereqCivilizations>
+				<PrereqCivilization>CIVILIZATION_SCIONS</PrereqCivilization>
+			</PrereqCivilizations>
 		</CivicInfo>
 		<CivicInfo>
 			<CivicOptionType>CIVICOPTION_MEMBERSHIP</CivicOptionType>
@@ -1090,7 +1098,9 @@
 			<TechPrereq>TECH_FERAL_BOND</TechPrereq>
 			<iAIWeight>300</iAIWeight>
 			<iGreatGeneralRateModifier>20</iGreatGeneralRateModifier>
-			<PrereqCivilization>CIVILIZATION_DOVIELLO</PrereqCivilization>
+			<PrereqCivilizations>
+				<PrereqCivilization>CIVILIZATION_DOVIELLO</PrereqCivilization>
+			</PrereqCivilizations>
 		</CivicInfo>
 		<CivicInfo>		<!-- Crusade -->
 			<CivicOptionType>CIVICOPTION_MEMBERSHIP</CivicOptionType>
@@ -1110,7 +1120,9 @@
 			<bCompassionHigh>1</bCompassionHigh>
 			<bNoDiplomacyWithEnemies>1</bNoDiplomacyWithEnemies>
 			<bPrereqWar>1</bPrereqWar>
-			<PrereqCivilization>CIVILIZATION_BANNOR</PrereqCivilization>
+			<PrereqCivilizations>
+				<PrereqCivilization>CIVILIZATION_BANNOR</PrereqCivilization>
+			</PrereqCivilizations>
 		</CivicInfo>
 		<CivicInfo>		<!-- Slumbering Coven -->
 			<CivicOptionType>CIVICOPTION_GOVERNMENT</CivicOptionType>
