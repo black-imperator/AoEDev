@@ -1959,7 +1959,8 @@
 			<bNoXP>1</bNoXP>
 			<PrereqInCity>1</PrereqInCity>
 			<PromotionClass>PROMOTIONCLASS_NAVAL_CREW</PromotionClass>
-			<iWithdrawalChange>-35</iWithdrawalChange>
+			<iWithdrawalChange>-25</iWithdrawalChange>
+			<iCombatPercent>20</iCombatPercent>
 			<UnitCombats>
 				<UnitCombat>
 					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
@@ -1967,8 +1968,6 @@
 				</UnitCombat>
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/NavalCrew/Naval_Buccaneers.dds</Button>
-			<iExtraCombatStr>1</iExtraCombatStr>
-			<iExtraCombatDefense>1</iExtraCombatDefense>
 			<bForceOverwrite>1</bForceOverwrite>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Longshoremen -->

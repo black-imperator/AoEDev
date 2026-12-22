@@ -869,7 +869,7 @@
 			<iAnimalEscalationTurnsElapsed>35</iAnimalEscalationTurnsElapsed>
 			<iPercentDemonsPerEvilPlot>6</iPercentDemonsPerEvilPlot>
 			<iPercentDemonsPerEvilPlotPerGlobalCounter>24</iPercentDemonsPerEvilPlotPerGlobalCounter>
-			<iTilesPerLairDemon>40</iTilesPerLairDemon>
+			<iTilesPerLairDemon>1</iTilesPerLairDemon>
 			<iDemonGlobalCounterFreeXPPercent>66</iDemonGlobalCounterFreeXPPercent>
 			<iDemonPerTurnKnownTechsPercent>15</iDemonPerTurnKnownTechsPercent>
 			<iAnimalBonus>0</iAnimalBonus>

@@ -46082,7 +46082,7 @@
 			<iCost>225</iCost>
 			<iAIWeight>50</iAIWeight>
 			<iMinAreaSize>20</iMinAreaSize>
-			<iMoves>3</iMoves>
+			<iMoves>5</iMoves>
 			<iCombat>9</iCombat>
 			<DomainCargo>DOMAIN_LAND</DomainCargo>
 			<iCargo>6</iCargo>
