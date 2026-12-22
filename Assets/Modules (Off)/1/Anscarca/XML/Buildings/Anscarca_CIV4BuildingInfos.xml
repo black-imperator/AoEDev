@@ -97,6 +97,11 @@
 					<iPlayerInstancesChange>1</iPlayerInstancesChange>
 				</UnitClassPlayerInstancesChange>
 			</UnitClassPlayerInstancesChanges>
+			<PerPopBonuses>
+				<PerPopBonus>
+					<fProduction>1</fProduction>
+				</PerPopBonus>
+			</PerPopBonuses>
 		</BuildingInfo>
 		<BuildingInfo>		<!-- Lurker Lair, flag for if lurkers should spawn -->
 			<BuildingClass>BUILDINGCLASS_LURKER_LAIR_ANSCARCA</BuildingClass>

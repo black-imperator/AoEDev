@@ -15,5 +15,57 @@
 				</TerrainTrade>
 			</TerrainTrades>
 		</TechInfo>
+		<TechInfo>		<!-- Construction -->
+			<Type>TECH_CONSTRUCTION</Type>
+			<SpecialistTypeYieldChanges>
+				<SpecialistTypeYieldChange>
+					<SpecialistType>SPECIALIST_CITIZEN_ANSCARCA</SpecialistType>
+					<SpecialistTypeYields>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+					</SpecialistTypeYields>
+				</SpecialistTypeYieldChange>
+			</SpecialistTypeYieldChanges>
+		</TechInfo>
+		<TechInfo>		<!-- Alteration -->
+			<Type>TECH_ALTERATION</Type>
+			<SpecialistTypeYieldChanges>
+				<SpecialistTypeYieldChange>
+					<SpecialistType>SPECIALIST_CITIZEN_ANSCARCA</SpecialistType>
+					<SpecialistTypeYields>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+					</SpecialistTypeYields>
+				</SpecialistTypeYieldChange>
+			</SpecialistTypeYieldChanges>
+		</TechInfo>
+		<TechInfo>		<!-- Fanaticism -->
+			<Type>TECH_FANATICISM</Type>
+			<SpecialistTypeYieldChanges>
+				<SpecialistTypeYieldChange>
+					<SpecialistType>SPECIALIST_CITIZEN_ANSCARCA</SpecialistType>
+					<SpecialistTypeYields>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+					</SpecialistTypeYields>
+				</SpecialistTypeYieldChange>
+			</SpecialistTypeYieldChanges>
+		</TechInfo>
+		<TechInfo>		<!-- Smelting -->
+			<Type>TECH_SMELTING</Type>
+			<SpecialistTypeYieldChanges>
+				<SpecialistTypeYieldChange>
+					<SpecialistType>SPECIALIST_CITIZEN_ANSCARCA</SpecialistType>
+					<SpecialistTypeYields>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+					</SpecialistTypeYields>
+				</SpecialistTypeYieldChange>
+			</SpecialistTypeYieldChanges>
+		</TechInfo>
 	</TechInfos>
 </Civ4TechInfos>

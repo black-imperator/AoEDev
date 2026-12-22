@@ -36,7 +36,7 @@
 			<iNeutralHealChange>-10</iNeutralHealChange>
 			<iFriendlyHealChange>-10</iFriendlyHealChange>
 			<iExperiencePercent>-80</iExperiencePercent>
-			<iFreeXPPerTurn>0.05</iFreeXPPerTurn>
+			<iFreeXPPerTurn>0.15</iFreeXPPerTurn>
 			<bImmuneToCapture>1</bImmuneToCapture>
 			<iVisibilityChange>-1</iVisibilityChange>
 			<fFreeXPCap>10000</fFreeXPCap> <!-- Basically unlimited growth -->
@@ -527,8 +527,7 @@
 			<PrereqTraits>
 				<PrereqTrait>TRAIT_PANDEMIC2</PrereqTrait>
 			</PrereqTraits>
-			<iExtraCombatStr>2</iExtraCombatStr>
-			<iExtraCombatDefense>2</iExtraCombatDefense>
+			<iCombatPercent>20</iCombatPercent>
 			<PromotionCombatApply>PROMOTION_SOUL_BURN_ANSCARCA</PromotionCombatApply>
 			<PromotionSummonPerk>PROMOTION_DISEASE_ANSCARCA_4</PromotionSummonPerk>
 			<UnitCombats>
@@ -663,8 +662,8 @@
 			<PrereqCivilizations>
 				<PrereqCivilization>CIVILIZATION_ANSCARCA</PrereqCivilization>
 			</PrereqCivilizations>
-			<iExtraCombatStr>2</iExtraCombatStr>
-			<iExtraCombatDefense>2</iExtraCombatDefense>
+			<iExtraCombatStr>1</iExtraCombatStr>
+			<iExtraCombatDefense>1</iExtraCombatDefense>
 			<iMovesChange>1</iMovesChange>
 			<iMinLevel>16</iMinLevel>
 			<UnitCombats>
@@ -689,7 +688,8 @@
 			<iMovesChange>1</iMovesChange>
 			<iMinLevel>20</iMinLevel>
 			<bAutoAcquire>1</bAutoAcquire>
-			<iCombatPercent>50</iCombatPercent>
+			<iExtraCombatStr>2</iExtraCombatStr>
+			<iExtraCombatDefense>2</iExtraCombatDefense>
 			<UnitCombats>
 				<UnitCombat>
 					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
@@ -701,12 +701,6 @@
 				</UnitCombat>
 			</UnitCombats>
 			<bNoXP>1</bNoXP>
-			<BonusAffinities>
-				<BonusAffinity>
-					<BonusType>BONUS_MANA_LIFE</BonusType>
-					<iAffinity>1</iAffinity>
-				</BonusAffinity>
-			</BonusAffinities>
 			<Button>Art/Interface/Buttons/Spells/soulbarbs.dds</Button>
 		</PromotionInfo>
 		
@@ -1087,7 +1081,28 @@
 			</PrereqUnits>
 			<bStackEffect>1</bStackEffect>
 			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaCollatPlus.dds</Button>
-			<iMinLevel>12</iMinLevel>
+			<PrereqPromotionORs>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_HUNTER_II_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_GUARDIAN_II_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_OBSERVER_II_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_SEER_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_STALKER_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+			</PrereqPromotionORs>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Endless Speed -->
 			<Type>PROMOTION_ENDLESS_SPEED</Type>
@@ -1147,7 +1162,28 @@
 			</PrereqUnits>
 			<bStackEffect>1</bStackEffect>
 			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaSpeedPlus.dds</Button>
-			<iMinLevel>12</iMinLevel>
+			<PrereqPromotionORs>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_HUNTER_II_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_GUARDIAN_II_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_OBSERVER_II_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_SEER_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_STALKER_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+			</PrereqPromotionORs>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Endless Offense -->
 			<Type>PROMOTION_ENDLESS_OFFENSE</Type>
@@ -1199,7 +1235,28 @@
 				<PrereqUnit>UNIT_COMMANDER_ANSCARCA</PrereqUnit>
 			</PrereqUnits>
 			<bStackEffect>1</bStackEffect>
-			<iMinLevel>12</iMinLevel>
+			<PrereqPromotionORs>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_HUNTER_II_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_GUARDIAN_II_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_OBSERVER_II_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_SEER_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_STALKER_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+			</PrereqPromotionORs>
 			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaAttackPlus.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Endless Defense -->
@@ -1252,7 +1309,28 @@
 				<PrereqUnit>UNIT_COMMANDER_ANSCARCA</PrereqUnit>
 			</PrereqUnits>
 			<bStackEffect>1</bStackEffect>
-			<iMinLevel>12</iMinLevel>
+			<PrereqPromotionORs>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_HUNTER_II_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_GUARDIAN_II_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_OBSERVER_II_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_SEER_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_STALKER_ANSCARCA</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+			</PrereqPromotionORs>
 			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Promotions/AnscarcaDefencePlus.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Endless Projectiles -->

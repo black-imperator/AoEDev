@@ -37,16 +37,6 @@
 					</SpecialistClassCommerces>
 				</SpecialistClassCommerceChange>
 			</SpecialistClassCommerceChanges>
-			<SpecialistClassYieldChanges>
-				<SpecialistClassYieldChange>
-					<SpecialistClass>SPECIALISTCLASS_CITIZEN</SpecialistClass>
-					<SpecialistClassYields>
-						<iYield>0</iYield>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-					</SpecialistClassYields>
-				</SpecialistClassYieldChange>
-			</SpecialistClassYieldChanges>
 		</SpecialistInfo>
 		<SpecialistInfo> <!-- Hive -->
 			<Type>SPECIALIST_CITIZEN_ANSCARCA</Type>

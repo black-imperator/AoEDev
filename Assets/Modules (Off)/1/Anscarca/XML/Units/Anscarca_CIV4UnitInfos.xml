@@ -227,32 +227,11 @@
 			<iAIWeight>200</iAIWeight>
 			<iCost>-1</iCost>
 			<iMoves>1</iMoves>
-			<iCombat>1</iCombat>
+			<iCombat>2</iCombat>
 			<bCanMoveAllTerrain>1</bCanMoveAllTerrain>
-			<bHiddenNationality>1</bHiddenNationality>
 			<bRivalTerritory>1</bRivalTerritory>
 			<iAsset>16</iAsset>
 			<bPillage>0</bPillage>
-			<TerrainImpassables>
-				<TerrainImpassable>
-					<TerrainType>TERRAIN_OCEAN_DEEP</TerrainType>
-					<bTerrainImpassable>1</bTerrainImpassable>
-				</TerrainImpassable>
-				<TerrainImpassable>
-					<TerrainType>TERRAIN_OCEAN</TerrainType>
-					<bTerrainImpassable>1</bTerrainImpassable>
-				</TerrainImpassable>
-			</TerrainImpassables>
-			<TerrainPassableTechs>
-				<TerrainPassableTech>
-					<TerrainType>TERRAIN_OCEAN_DEEP</TerrainType>
-					<PassableTech>TECH_ASTRONOMY</PassableTech>
-				</TerrainPassableTech>
-				<TerrainPassableTech>
-					<TerrainType>TERRAIN_OCEAN</TerrainType>
-					<PassableTech>TECH_ASTRONOMY</PassableTech>
-				</TerrainPassableTech>
-			</TerrainPassableTechs>
 			<UnitMeshGroups>
 				<iGroupSize>1</iGroupSize>
 				<iMeleeWaveSize>1</iMeleeWaveSize>
@@ -1237,6 +1216,9 @@
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 			</FreePromotions>
+			<DenyPromotions>
+				<Promotion>PROMOTION_OVERLORD_AURA_EFFECT</Promotion>
+			</DenyPromotions>
 		</UnitInfo>
 		<UnitInfo>        <!-- Great Commander -->
 			<Class>UNITCLASS_COMMANDER</Class>

@@ -1222,7 +1222,7 @@ Core Civilization Changes[\H2]
 
 [ICON_BULLET]Buildings are created from food instead of only hammers. This halts city growth.
 
-[ICON_BULLET]Specialists and Research: The Anscarca only have two specialist types, the 'Hive' and the 'Mind': Hives produce hammers based on how many Minds are in the city, and Minds produce research for every other Mind present in the city. THERE ARE NO OTHER SOURCES OF RESEARCH.
+[ICON_BULLET]Specialists and Research: The Anscarca only have two specialist types, the 'Hive' and the 'Mind': Hives produce hammers based on technology researched, and Minds produce research for every other Mind present in the city. THERE ARE NO OTHER SOURCES OF RESEARCH.
 
 [ICON_BULLET]The larger a city becomes, the better it is at everything; multiple food bonus resources per city is ideal.
 
@@ -1289,7 +1289,7 @@ Core Civilization Changes[\H2]
 
 [ICON_BULLET]Buildings are created from food instead of only hammers. This halts city growth.
 
-[ICON_BULLET]Specialists and Research: The Anscarca only have two specialist types, the 'Hive' and the 'Mind': Hives produce hammers based on how many Minds are in the city, and Minds produce research for every other Mind present in the city. THERE ARE NO OTHER SOURCES OF RESEARCH.
+[ICON_BULLET]Specialists and Research: The Anscarca only have two specialist types, the 'Hive' and the 'Mind': Hives produce hammers based on technology researched, and Minds produce research for every other Mind present in the city. THERE ARE NO OTHER SOURCES OF RESEARCH.
 
 [ICON_BULLET]The larger a city becomes, the better it is at everything; multiple food bonus resources per city is ideal.
 
@@ -1356,7 +1356,7 @@ Core Civilization Changes[\H2]
 
 [ICON_BULLET]Buildings are created from food instead of only hammers. This halts city growth.
 
-[ICON_BULLET]Specialists and Research: The Anscarca only have two specialist types, the 'Hive' and the 'Mind': Hives produce hammers based on how many Minds are in the city, and Minds produce research for every other Mind present in the city. THERE ARE NO OTHER SOURCES OF RESEARCH.
+[ICON_BULLET]Specialists and Research: The Anscarca only have two specialist types, the 'Hive' and the 'Mind': Hives produce hammers based on technology researched, and Minds produce research for every other Mind present in the city. THERE ARE NO OTHER SOURCES OF RESEARCH.
 
 [ICON_BULLET]The larger a city becomes, the better it is at everything; multiple food bonus resources per city is ideal.
 
@@ -1423,7 +1423,7 @@ Core Civilization Changes[\H2]
 
 [ICON_BULLET]Buildings are created from food instead of only hammers. This halts city growth.
 
-[ICON_BULLET]Specialists and Research: The Anscarca only have two specialist types, the 'Hive' and the 'Mind': Hives produce hammers based on how many Minds are in the city, and Minds produce research for every other Mind present in the city. THERE ARE NO OTHER SOURCES OF RESEARCH.
+[ICON_BULLET]Specialists and Research: The Anscarca only have two specialist types, the 'Hive' and the 'Mind': Hives produce hammers based on technology researched, and Minds produce research for every other Mind present in the city. THERE ARE NO OTHER SOURCES OF RESEARCH.
 
 [ICON_BULLET]The larger a city becomes, the better it is at everything; multiple food bonus resources per city is ideal.
 
@@ -1490,7 +1490,7 @@ Core Civilization Changes[\H2]
 
 [ICON_BULLET]Buildings are created from food instead of only hammers. This halts city growth.
 
-[ICON_BULLET]Specialists and Research: The Anscarca only have two specialist types, the 'Hive' and the 'Mind': Hives produce hammers based on how many Minds are in the city, and Minds produce research for every other Mind present in the city. THERE ARE NO OTHER SOURCES OF RESEARCH.
+[ICON_BULLET]Specialists and Research: The Anscarca only have two specialist types, the 'Hive' and the 'Mind': Hives produce hammers based on technology researched, and Minds produce research for every other Mind present in the city. THERE ARE NO OTHER SOURCES OF RESEARCH.
 
 [ICON_BULLET]The larger a city becomes, the better it is at everything; multiple food bonus resources per city is ideal.
 
@@ -2440,11 +2440,11 @@ Core Civilization Changes[\H2]
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPECIALIST_CITIZEN_ANSCARCA_PEDIA</Tag>
-		<English>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production for every Mind overseeing them.</English>
-		<French>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production for every Mind overseeing them.</French>
-		<German>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production for every Mind overseeing them.</German>
-		<Italian>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production for every Mind overseeing them.</Italian>
-		<Spanish>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production for every Mind overseeing them.</Spanish>
+		<English>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production at Construction, Fanaticism, Alteration, and Smelting.</English>
+		<French>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production at Construction, Fanaticism, Alteration, and Smelting.</French>
+		<German>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production at Construction, Fanaticism, Alteration, and Smelting.</German>
+		<Italian>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production at Construction, Fanaticism, Alteration, and Smelting.</Italian>
+		<Spanish>The majority of production in an Anscarca city is done by Hive workers, nearly mindless drones who endlessly perform tasks at the direction of Minds. [NEWLINE}[ICON_BULLET]Hives gain extra production at Construction, Fanaticism, Alteration, and Smelting.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_PROPHET_ANSCARCA</Tag>

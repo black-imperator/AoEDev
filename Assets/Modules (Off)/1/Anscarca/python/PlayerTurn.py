@@ -451,12 +451,12 @@ def lurkerPromos(pCity, pUnit):
 		
 def pandemicPromos(pPlayer, newUnit):
 	#newUnit.setHasPromotion(gc.getInfoTypeForString("PROMOTION_PANDEMIC_ANSCARCA"), True) #Display promotion that summarizes all the hidden effect promos below.
-	#Find whisper and add promotions to new unit at a 1/2 rate
+	#Find whisper and add promotions to new unit at a 1/5 rate
 	for anscaracaUnit in pPlayer.getUnitList():
 		if anscaracaUnit.getUnitType() == gc.getInfoTypeForString("UNIT_WHISPER"):
 			#Found whisper, now transfer promos.
 			for v in set(pandemicMapping.values()):
-				for i in range(anscaracaUnit.countHasPromotion(gc.getInfoTypeForString(v)) // 2):
+				for i in range(anscaracaUnit.countHasPromotion(gc.getInfoTypeForString(v)) // 5):
 					newUnit.setHasPromotion(gc.getInfoTypeForString(v), True)
 			break
 
