@@ -26,6 +26,14 @@
 						<iYield>0</iYield>
 					</SpecialistTypeYields>
 				</SpecialistTypeYieldChange>
+				<SpecialistTypeYieldChange>
+					<SpecialistType>SPECIALIST_HEALER_ANSCARCA</SpecialistType>
+					<SpecialistTypeYields>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+					</SpecialistTypeYields>
+				</SpecialistTypeYieldChange>
 			</SpecialistTypeYieldChanges>
 		</TechInfo>
 		<TechInfo>		<!-- Alteration -->
@@ -33,6 +41,14 @@
 			<SpecialistTypeYieldChanges>
 				<SpecialistTypeYieldChange>
 					<SpecialistType>SPECIALIST_CITIZEN_ANSCARCA</SpecialistType>
+					<SpecialistTypeYields>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+					</SpecialistTypeYields>
+				</SpecialistTypeYieldChange>
+				<SpecialistTypeYieldChange>
+					<SpecialistType>SPECIALIST_HEALER_ANSCARCA</SpecialistType>
 					<SpecialistTypeYields>
 						<iYield>0</iYield>
 						<iYield>1</iYield>
@@ -52,6 +68,14 @@
 						<iYield>0</iYield>
 					</SpecialistTypeYields>
 				</SpecialistTypeYieldChange>
+				<SpecialistTypeYieldChange>
+					<SpecialistType>SPECIALIST_HEALER_ANSCARCA</SpecialistType>
+					<SpecialistTypeYields>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+					</SpecialistTypeYields>
+				</SpecialistTypeYieldChange>
 			</SpecialistTypeYieldChanges>
 		</TechInfo>
 		<TechInfo>		<!-- Smelting -->
@@ -59,6 +83,14 @@
 			<SpecialistTypeYieldChanges>
 				<SpecialistTypeYieldChange>
 					<SpecialistType>SPECIALIST_CITIZEN_ANSCARCA</SpecialistType>
+					<SpecialistTypeYields>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+					</SpecialistTypeYields>
+				</SpecialistTypeYieldChange>
+				<SpecialistTypeYieldChange>
+					<SpecialistType>SPECIALIST_HEALER_ANSCARCA</SpecialistType>
 					<SpecialistTypeYields>
 						<iYield>0</iYield>
 						<iYield>1</iYield>

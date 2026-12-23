@@ -37,14 +37,7 @@
 				<iCommerce>12</iCommerce>
 				<iCommerce>2</iCommerce>
 			</ObsoleteSafeCommerceChanges>
-			<!--<SpecialistClassCounts>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_HEALER</SpecialistClass>
-					<iSpecialistClassCount>2</iSpecialistClassCount>
-				</SpecialistClassCount>
-			</SpecialistClassCounts>-->
 			<iCrime>0</iCrime>
-			<!--<iPlotRadius>3</iPlotRadius>-->
 			<FreeBonus2>BONUS_MANA_BODY</FreeBonus2>
 			<FreeBonus3>BONUS_MANA_SPIRIT</FreeBonus3>
 			<iAlignmentModifier>-1</iAlignmentModifier>
@@ -65,13 +58,13 @@
 			<fVisibilityPriority>1</fVisibilityPriority>
 			<iMaintenanceModifier>-200</iMaintenanceModifier>
 			<iHealRateChange>15</iHealRateChange>
-			<iHealth>0</iHealth> <!-- Offset some of the cost of the overseer -->
+			<iHealth>0</iHealth>
 			<CommerceChanges>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>1</iCommerce>
 			</CommerceChanges>
-			<CommerceModifiers> <!-- Could be removed if I could lock the civic choice -->
+			<CommerceModifiers>
 				<iCommerce>-500</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
@@ -97,11 +90,6 @@
 					<iPlayerInstancesChange>1</iPlayerInstancesChange>
 				</UnitClassPlayerInstancesChange>
 			</UnitClassPlayerInstancesChanges>
-			<PerPopBonuses>
-				<PerPopBonus>
-					<fProduction>1</fProduction>
-				</PerPopBonus>
-			</PerPopBonuses>
 		</BuildingInfo>
 		<BuildingInfo>		<!-- Lurker Lair, flag for if lurkers should spawn -->
 			<BuildingClass>BUILDINGCLASS_LURKER_LAIR_ANSCARCA</BuildingClass>
@@ -113,645 +101,6 @@
 			<iCost>-1</iCost>
 			<iConquestProb>0</iConquestProb>
 		</BuildingInfo>
-		
-		
-		<!--<BuildingInfo>		<!{1}** Master Smith **{1}>
-			<BuildingClass>BUILDINGCLASS_MASTER_SMITH</BuildingClass>
-			<Type>BUILDING_MASTER_SMITH_ANSCARCA</Type>
-			<Description>TXT_KEY_BUILDING_MASTER_SMITH</Description>
-			<Civilopedia>TXT_KEY_BUILDING_MASTER_SMITH_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_MASTER_SMITH_STRATEGY</Strategy>
-			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MASTER_SMITH</ArtDefineTag>
-			<PrereqTech>TECH_WARFARE</PrereqTech>
-			<GreatPeopleUnitClass>UNITCLASS_ENGINEER</GreatPeopleUnitClass>
-			<iGreatPeopleRateChange>1</iGreatPeopleRateChange>
-			<FreePromotion>PROMOTION_SLAB_PLATE_MELEE_ANSCARCA</FreePromotion>
-			<iAIWeight>10</iAIWeight>
-			<iCost>300</iCost>
-			<iAdvancedStartCost>100</iAdvancedStartCost>
-			<iConquestProb>0</iConquestProb>
-			<iAsset>4</iAsset>
-			<iPower>2</iPower>
-			<fVisibilityPriority>10</fVisibilityPriority>
-			<YieldModifiers>
-				<iYield>0</iYield>
-				<iYield>10</iYield>
-				<iYield>0</iYield>
-			</YieldModifiers>
-			<CommerceChanges>
-				<iCommerce>0</iCommerce>
-				<iCommerce>2</iCommerce>
-				<iCommerce>0</iCommerce>
-			</CommerceChanges>
-			<SpecialistClassCounts>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_ENGINEER</SpecialistClass>
-					<iSpecialistClassCount>1</iSpecialistClassCount>
-				</SpecialistClassCount>
-			</SpecialistClassCounts>
-			<ConstructSound>AS2D_BUILD_FORGE</ConstructSound>
-			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_TRAINING_YARD</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
-			</BuildingClassNeededs>
-			<Flavors>
-				<Flavor>
-					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
-					<iFlavor>10</iFlavor>
-				</Flavor>
-			</Flavors>
-			<PrereqTeamBuildingClassANDs>
-				<PrereqBuildingClass>
-					<BuildingClassType>BUILDINGCLASS_MASTER_SMITH</BuildingClassType>
-					<iNumBuildingNeeded>1</iNumBuildingNeeded>
-				</PrereqBuildingClass>
-			</PrereqTeamBuildingClassANDs>
-		</BuildingInfo>
-		<BuildingInfo>		<!{1}** Master Fletcher **{1}>
-			<BuildingClass>BUILDINGCLASS_MASTER_FLETCHER</BuildingClass>
-			<Type>BUILDING_MASTER_FLETCHER_ANSCARCA</Type>
-			<Description>TXT_KEY_BUILDING_MASTER_FLETCHER</Description>
-			<Civilopedia>TXT_KEY_BUILDING_MASTER_FLETCHER_PEDIA</Civilopedia>
-			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MASTER_FLETCHER</ArtDefineTag>
-			<PrereqTech>TECH_ARCHERY</PrereqTech>
-			<GreatPeopleUnitClass>UNITCLASS_ENGINEER</GreatPeopleUnitClass>
-			<iGreatPeopleRateChange>1</iGreatPeopleRateChange>
-			<FreePromotion>PROMOTION_PROJECTILES_ANSCARCA_4</FreePromotion>
-			<iAIWeight>10</iAIWeight>
-			<iCost>300</iCost>
-			<iAdvancedStartCost>100</iAdvancedStartCost>
-			<iConquestProb>0</iConquestProb>
-			<iAsset>4</iAsset>
-			<iPower>2</iPower>
-			<fVisibilityPriority>10</fVisibilityPriority>
-			<YieldModifiers>
-				<iYield>0</iYield>
-				<iYield>10</iYield>
-				<iYield>0</iYield>
-			</YieldModifiers>
-			<CommerceChanges>
-				<iCommerce>0</iCommerce>
-				<iCommerce>2</iCommerce>
-				<iCommerce>0</iCommerce>
-			</CommerceChanges>
-			<SpecialistClassCounts>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_ENGINEER</SpecialistClass>
-					<iSpecialistClassCount>1</iSpecialistClassCount>
-				</SpecialistClassCount>
-			</SpecialistClassCounts>
-			<ConstructSound>AS2D_BUILD_FORGE</ConstructSound>
-			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_ARCHERY_RANGE</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
-			</BuildingClassNeededs>
-			<Flavors>
-				<Flavor>
-					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
-					<iFlavor>10</iFlavor>
-				</Flavor>
-			</Flavors>
-			<RemovePromotion></RemovePromotion>
-			<PrereqTeamBuildingClassANDs>
-				<PrereqBuildingClass>
-					<BuildingClassType>BUILDINGCLASS_MASTER_FLETCHER</BuildingClassType>
-					<iNumBuildingNeeded>1</iNumBuildingNeeded>
-				</PrereqBuildingClass>
-			</PrereqTeamBuildingClassANDs>
-		</BuildingInfo>
-		<BuildingInfo>		<!{1}** Master Outfitter **{1}>
-			<BuildingClass>BUILDINGCLASS_MASTER_OUTFITTER</BuildingClass>
-			<Type>BUILDING_MASTER_OUTFITTER_ANSCARCA</Type>
-			<Description>TXT_KEY_BUILDING_MASTER_OUTFITTER</Description>
-			<Civilopedia>TXT_KEY_BUILDING_MASTER_OUTFITTER_PEDIA</Civilopedia>
-			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MASTER_OUTFITTER</ArtDefineTag>
-			<PrereqTech>TECH_HUNTING</PrereqTech>
-			<GreatPeopleUnitClass>UNITCLASS_ENGINEER</GreatPeopleUnitClass>
-			<iGreatPeopleRateChange>1</iGreatPeopleRateChange>
-			<FreePromotion>PROMOTION_POISON_TRAPS_ANSCARCA</FreePromotion>
-			<iAIWeight>10</iAIWeight>
-			<iCost>300</iCost>
-			<iAdvancedStartCost>100</iAdvancedStartCost>
-			<iConquestProb>0</iConquestProb>
-			<iAsset>4</iAsset>
-			<iPower>2</iPower>
-			<fVisibilityPriority>10</fVisibilityPriority>
-			<YieldModifiers>
-				<iYield>0</iYield>
-				<iYield>10</iYield>
-				<iYield>0</iYield>
-			</YieldModifiers>
-			<CommerceChanges>
-				<iCommerce>0</iCommerce>
-				<iCommerce>2</iCommerce>
-				<iCommerce>0</iCommerce>
-			</CommerceChanges>
-			<SpecialistClassCounts>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_ENGINEER</SpecialistClass>
-					<iSpecialistClassCount>1</iSpecialistClassCount>
-				</SpecialistClassCount>
-			</SpecialistClassCounts>
-			<ConstructSound>AS2D_BUILD_FORGE</ConstructSound>
-			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_HUNTERS_HALL</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
-			</BuildingClassNeededs>
-			<Flavors>
-				<Flavor>
-					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
-					<iFlavor>10</iFlavor>
-				</Flavor>
-			</Flavors>
-			<RemovePromotion></RemovePromotion>
-			<PrereqTeamBuildingClassANDs>
-				<PrereqBuildingClass>
-					<BuildingClassType>BUILDINGCLASS_MASTER_OUTFITTER</BuildingClassType>
-					<iNumBuildingNeeded>1</iNumBuildingNeeded>
-				</PrereqBuildingClass>
-			</PrereqTeamBuildingClassANDs>
-		</BuildingInfo>
-		<BuildingInfo>		<!{1}** Master Breeder **{1}>
-			<BuildingClass>BUILDINGCLASS_MASTER_BREEDER</BuildingClass>
-			<Type>BUILDING_MASTER_BREEDER_ANSCARCA</Type>
-			<Description>TXT_KEY_BUILDING_MASTER_BREEDER</Description>
-			<Civilopedia>TXT_KEY_BUILDING_MASTER_BREEDER_PEDIA</Civilopedia>
-			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MASTER_BREEDER</ArtDefineTag>
-			<PrereqTech>TECH_FEUDALISM</PrereqTech>
-			<GreatPeopleUnitClass>UNITCLASS_ENGINEER</GreatPeopleUnitClass>
-			<iGreatPeopleRateChange>1</iGreatPeopleRateChange>
-			<FreePromotion>PROMOTION_MARCH_WINE_ANSCARCA</FreePromotion>
-			<iCost>300</iCost>
-			<iAdvancedStartCost>100</iAdvancedStartCost>
-			<iConquestProb>0</iConquestProb>
-			<iAsset>4</iAsset>
-			<iPower>2</iPower>
-			<fVisibilityPriority>10</fVisibilityPriority>
-			<YieldModifiers>
-				<iYield>3</iYield>
-				<iYield>0</iYield>
-				<iYield>0</iYield>
-			</YieldModifiers>
-			<CommerceChanges>
-				<iCommerce>0</iCommerce>
-				<iCommerce>3</iCommerce>
-				<iCommerce>0</iCommerce>
-			</CommerceChanges>
-			<SpecialistClassCounts>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_MERCHANT</SpecialistClass>
-					<iSpecialistClassCount>1</iSpecialistClassCount>
-				</SpecialistClassCount>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_ENGINEER</SpecialistClass>
-					<iSpecialistClassCount>1</iSpecialistClassCount>
-				</SpecialistClassCount>
-			</SpecialistClassCounts>
-			<ConstructSound>AS2D_BUILD_FORGE</ConstructSound>
-			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_JOUSTING_TILT</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
-			</BuildingClassNeededs>
-			<Flavors>
-				<Flavor>
-					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
-					<iFlavor>10</iFlavor>
-				</Flavor>
-			</Flavors>
-			<PrereqTeamBuildingClassANDs>
-				<PrereqBuildingClass>
-					<BuildingClassType>BUILDINGCLASS_MASTER_BREEDER</BuildingClassType>
-					<iNumBuildingNeeded>1</iNumBuildingNeeded>
-				</PrereqBuildingClass>
-			</PrereqTeamBuildingClassANDs>
-		</BuildingInfo>
-		<BuildingInfo>		<!{1}** Command Post **{1}>
-			<BuildingClass>BUILDINGCLASS_COMMAND_POST</BuildingClass>
-			<Type>BUILDING_COMMAND_POST_ANSCARCA</Type>
-			<Description>TXT_KEY_BUILDING_COMMAND_POST</Description>
-			<Civilopedia>TXT_KEY_BUILDING_COMMAND_POST_PEDIA</Civilopedia>
-			<Advisor>ADVISOR_MILITARY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_COMMAND_POST</ArtDefineTag>
-			<PrereqTech>TECH_MILITARY_STRATEGY</PrereqTech>
-			<bNeverCapture>1</bNeverCapture>
-			<iAIWeight>10</iAIWeight>
-			<iCost>180</iCost>
-			<iConquestProb>0</iConquestProb>
-			<iMilitaryProductionModifier>20</iMilitaryProductionModifier>
-			<iAsset>2</iAsset>
-			<fVisibilityPriority>1</fVisibilityPriority>
-			<DomainFreeExperiences>
-				<DomainFreeExperience>
-					<DomainType>DOMAIN_LAND</DomainType>
-					<iExperience>2</iExperience>
-				</DomainFreeExperience>
-			</DomainFreeExperiences>
-			<PrereqTrait>TRAIT_ORGANIZED</PrereqTrait>
-			<PrereqTrait2>TRAIT_INSTRUCTOR</PrereqTrait2>
-		</BuildingInfo>-->
-		
-		<!--<BuildingInfo>		 Master Siegesmith: Getting C++ exception when trying so until I figure out, this isn't avaliable
-			<BuildingClass>BUILDINGCLASS_MASTER_SIEGE</BuildingClass>
-			<Type>BUILDING_MASTER_SIEGE_ANSCARCA</Type>
-			<Description>TXT_KEY_BUILDING_MASTER_SIEGE</Description>
-			<Civilopedia>TXT_KEY_BUILDING_MASTER_SIEGE_PEDIA</Civilopedia>
-			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_SIEGE_WORKSHOP</ArtDefineTag>
-			<PrereqTech>TECH_CONSTRUCTION</PrereqTech>
-			<GreatPeopleUnitClass>UNITCLASS_ENGINEER</GreatPeopleUnitClass>
-			<iGreatPeopleRateChange>1</iGreatPeopleRateChange>
-			<bNeverCapture>0</bNeverCapture>
-			<bNukeImmune>0</bNukeImmune>
-			<iCost>300</iCost>
-			<iHurryCostModifier>0</iHurryCostModifier>
-			<iAdvancedStartCost>100</iAdvancedStartCost>
-			<iConquestProb>0</iConquestProb>
-			<iAsset>4</iAsset>
-			<iPower>2</iPower>
-			<fVisibilityPriority>10</fVisibilityPriority>
-			<FreePromotion>PROMOTION_SIEGE_MODE_DAMAGE_ANSCARCA</FreePromotion>
-			<YieldModifiers>
-				<iYield>0</iYield>
-				<iYield>10</iYield>
-				<iYield>0</iYield>
-			</YieldModifiers>
-			<CommerceChanges>
-				<iCommerce>0</iCommerce>
-				<iCommerce>3</iCommerce>
-				<iCommerce>0</iCommerce>
-			</CommerceChanges>
-			<SpecialistClassCounts>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_ENGINEER</SpecialistClass>
-					<iSpecialistClassCount>1</iSpecialistClassCount>
-				</SpecialistClassCount>
-			</SpecialistClassCounts>
-			<ConstructSound>AS2D_BUILD_FORGE</ConstructSound>
-			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_SIEGE_WORKSHOP</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
-			</BuildingClassNeededs>
-			<Flavors>
-				<Flavor>
-					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
-					<iFlavor>10</iFlavor>
-				</Flavor>
-			</Flavors>
-			<PrereqTeamBuildingClassANDs>
-				<PrereqBuildingClass>
-					<BuildingClassType>BUILDINGCLASS_MASTER_SIEGE</BuildingClassType>
-					<iNumBuildingNeeded>1</iNumBuildingNeeded>
-				</PrereqBuildingClass>
-			</PrereqTeamBuildingClassANDs>
-		</BuildingInfo>-->
-		<!--<BuildingInfo>		<!{1}** Basilica                                                   Religious Building **{1}>
-			<BuildingClass>BUILDINGCLASS_BASILICA</BuildingClass>
-			<Type>BUILDING_BASILICA_ANSCARCA</Type>
-			<Description>TXT_KEY_BUILDING_BASILICA</Description>
-			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
-			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_BASILICA</ArtDefineTag>
-			<ReligionType>RELIGION_THE_ORDER</ReligionType>
-			<StateReligion>RELIGION_THE_ORDER</StateReligion>
-			<PrereqReligion>RELIGION_THE_ORDER</PrereqReligion>
-			<PrereqTech>TECH_RELIGIOUS_LAW</PrereqTech>
-			<ProductionTraits>
-				<ProductionTrait>
-					<ProductionTraitType>TRAIT_ORGANIZED</ProductionTraitType>
-					<iProductionTrait>100</iProductionTrait>
-				</ProductionTrait>
-			</ProductionTraits>
-			<iAIWeight>30</iAIWeight>
-			<GreatPeopleUnitClass>UNITCLASS_PROPHET</GreatPeopleUnitClass>
-			<iGreatPeopleRateChange>1</iGreatPeopleRateChange>
-			<bNeverCapture>1</bNeverCapture>
-			<iCost>200</iCost>
-			<iAdvancedStartCost>100</iAdvancedStartCost>
-			<iConquestProb>0</iConquestProb>
-			<iAsset>4</iAsset>
-			<fVisibilityPriority>1</fVisibilityPriority>
-			<YieldModifiers>
-				<iYield>0</iYield>
-				<iYield>15</iYield>
-				<iYield>0</iYield>
-			</YieldModifiers>
-			<ConstructSound>AS2D_ORDER_DINK</ConstructSound>
-			<Flavors>
-				<Flavor>
-					<FlavorType>FLAVOR_GOLD</FlavorType>
-					<iFlavor>10</iFlavor>
-				</Flavor>
-				<Flavor>
-					<FlavorType>FLAVOR_MILITARY</FlavorType>
-					<iFlavor>5</iFlavor>
-				</Flavor>
-			</Flavors>
-			<iCrime>-10</iCrime>
-		</BuildingInfo>
-		<BuildingInfo>		<!{1}** Farmers Market **{1}>
-			<BuildingClass>BUILDINGCLASS_FARMERS_MARKET</BuildingClass>
-			<Type>BUILDING_FARMERS_MARKET_ANSCARCA</Type>
-			<Description>TXT_KEY_BUILDING_FARMERS_MARKET</Description>
-			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
-			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
-			<PrereqCorporation>CORPORATION_FARMERS_GUILD</PrereqCorporation>
-			<PrereqTech>TECH_CURRENCY</PrereqTech>
-			<bNeverCapture>1</bNeverCapture>
-			<iCost>100</iCost>
-			<iAdvancedStartCost>100</iAdvancedStartCost>
-			<iConquestProb>0</iConquestProb>
-			<iAsset>4</iAsset>
-			<fVisibilityPriority>1</fVisibilityPriority>
-			<BonusYieldModifiers>
-				<BonusYieldModifier>
-					<BonusType>BONUS_WHEAT</BonusType>
-					<YieldModifiers>
-						<iYield>2</iYield>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-					</YieldModifiers>
-				</BonusYieldModifier>
-				<BonusYieldModifier>
-					<BonusType>BONUS_CORN</BonusType>
-					<YieldModifiers>
-						<iYield>2</iYield>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-					</YieldModifiers>
-				</BonusYieldModifier>
-				<BonusYieldModifier>
-					<BonusType>BONUS_RICE</BonusType>
-					<YieldModifiers>
-						<iYield>2</iYield>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-					</YieldModifiers>
-				</BonusYieldModifier>
-				<BonusYieldModifier>
-					<BonusType>BONUS_COW</BonusType>
-					<YieldModifiers>
-						<iYield>2</iYield>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-					</YieldModifiers>
-				</BonusYieldModifier>
-				<BonusYieldModifier>
-					<BonusType>BONUS_PIG</BonusType>
-					<YieldModifiers>
-						<iYield>2</iYield>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-					</YieldModifiers>
-				</BonusYieldModifier>
-			</BonusYieldModifiers>
-			<Flavors>
-				<Flavor>
-					<FlavorType>FLAVOR_GROWTH</FlavorType>
-					<iFlavor>2</iFlavor>
-				</Flavor>
-			</Flavors>
-		</BuildingInfo>
-		<BuildingInfo>		<!{1}** Market **{1}>
-			<BuildingClass>BUILDINGCLASS_MARKET</BuildingClass>
-			<Type>BUILDING_MARKET_ANSCARCA</Type>
-			<Description>TXT_KEY_BUILDING_MARKET</Description>
-			<Civilopedia>TXT_KEY_BUILDING_MARKET_PEDIA</Civilopedia>
-			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_MARKET</ArtDefineTag>
-			<PrereqTech>TECH_FESTIVALS</PrereqTech>
-			<ProductionTraits>
-				<ProductionTrait>
-					<ProductionTraitType>TRAIT_FINANCIAL</ProductionTraitType>
-					<iProductionTrait>100</iProductionTrait>
-				</ProductionTrait>
-			</ProductionTraits>
-			<bCenterInCity>1</bCenterInCity>
-			<iAIWeight>30</iAIWeight>
-			<iCost>60</iCost>
-			<iAdvancedStartCost>100</iAdvancedStartCost>
-			<iConquestProb>25</iConquestProb>
-			<iAsset>2</iAsset>
-			<fVisibilityPriority>10</fVisibilityPriority>
-			<YieldChanges>
-				<iYield>1</iYield>
-				<iYield>0</iYield>
-				<iYield>0</iYield>
-			</YieldChanges>
-			<SpecialistClassCounts>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_MERCHANT</SpecialistClass>
-					<iSpecialistClassCount>1</iSpecialistClassCount>
-				</SpecialistClassCount>
-			</SpecialistClassCounts>
-			<ConstructSound>AS2D_BUILD_MARKETPLACE</ConstructSound>
-			<Flavors>
-				<Flavor>
-					<FlavorType>FLAVOR_GOLD</FlavorType>
-					<iFlavor>10</iFlavor>
-				</Flavor>
-			</Flavors>
-		</BuildingInfo>-->
-		<!--<BuildingInfo>		<!{1}** Lighthouse **{1}>
-			<BuildingClass>BUILDINGCLASS_LIGHTHOUSE</BuildingClass>
-			<Type>BUILDING_LIGHTHOUSE_ANSCARCA</Type>
-			<Description>TXT_KEY_BUILDING_LIGHTHOUSE</Description>
-			<Civilopedia>TXT_KEY_BUILDING_LIGHTHOUSE_PEDIA</Civilopedia>
-			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_LIGHTHOUSE</ArtDefineTag>
-			<PrereqTech>TECH_SAILING</PrereqTech>
-			<ProductionTraits>
-				<ProductionTrait>
-					<ProductionTraitType>TRAIT_ORGANIZED</ProductionTraitType>
-					<iProductionTrait>100</iProductionTrait>
-				</ProductionTrait>
-			</ProductionTraits>
-			<bWater>1</bWater>
-			<iAIWeight>15</iAIWeight>
-			<iCost>160</iCost>
-			<iAdvancedStartCost>100</iAdvancedStartCost>
-			<iMinAreaSize>10</iMinAreaSize>
-			<iConquestProb>25</iConquestProb>
-			<iTradeRoutes>1</iTradeRoutes>
-			<iAsset>3</iAsset>
-			<fVisibilityPriority>10</fVisibilityPriority>
-			<SeaPlotYieldChanges>
-				<iYield>1</iYield>
-			</SeaPlotYieldChanges>
-			<ConstructSound>AS2D_BUILD_LIGHTHOUSE</ConstructSound>
-			<Flavors>
-				<Flavor>
-					<FlavorType>FLAVOR_GROWTH</FlavorType>
-					<iFlavor>10</iFlavor>
-				</Flavor>
-			</Flavors>
-		</BuildingInfo>--><!--
-		<BuildingInfo>		<!{1}** Tavern **{1}>
-			<BuildingClass>BUILDINGCLASS_TAVERN</BuildingClass>
-			<Type>BUILDING_TAVERN_ANSCARCA</Type>
-			<Description>TXT_KEY_BUILDING_TAVERN</Description>
-			<Civilopedia>TXT_KEY_BUILDING_TAVERN_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_TAVERN_STRATEGY</Strategy>
-			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_TAVERN</ArtDefineTag>
-			<PrereqTech>TECH_MERCANTILISM</PrereqTech>
-			<GreatPeopleUnitClass>UNITCLASS_ARTIST</GreatPeopleUnitClass>
-			<iGreatPeopleRateChange>1</iGreatPeopleRateChange>
-			<bCenterInCity>1</bCenterInCity>
-			<iAIWeight>10</iAIWeight>
-			<iCost>300</iCost>
-			<iAdvancedStartCost>100</iAdvancedStartCost>
-			<iConquestProb>25</iConquestProb>
-			<iTradeRoutes>1</iTradeRoutes>
-			<iTradeRouteModifier>25</iTradeRouteModifier>
-			<iAsset>3</iAsset>
-			<fVisibilityPriority>1</fVisibilityPriority>
-			<Flavors>
-				<Flavor>
-					<FlavorType>FLAVOR_GOLD</FlavorType>
-					<iFlavor>10</iFlavor>
-				</Flavor>
-			</Flavors>
-			<iCrime>2</iCrime>
-		</BuildingInfo>-->
-		<!--<BuildingInfo>		<!{1}** Aqueduct **{1}>
-			<BuildingClass>BUILDINGCLASS_AQUEDUCT</BuildingClass>
-			<Type>BUILDING_AQUEDUCT_ANSCARCA</Type>
-			<Description>TXT_KEY_BUILDING_AQUEDUCT</Description>
-			<Civilopedia>TXT_KEY_BUILDING_AQUEDUCT_PEDIA</Civilopedia>
-			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_AQUEDUCT</ArtDefineTag>
-			<PrereqTech>TECH_CONSTRUCTION</PrereqTech>
-			<iAIWeight>12</iAIWeight>
-			<bCenterInCity>1</bCenterInCity>
-			<iCost>160</iCost>
-			<iAdvancedStartCost>100</iAdvancedStartCost>
-			<iConquestProb>25</iConquestProb>
-			<iAsset>4</iAsset>
-			<fVisibilityPriority>10240000</fVisibilityPriority>
-			<ConstructSound>AS2D_BUILD_AQUEDUCT</ConstructSound>
-			<BonusProductionModifiers>
-				<BonusProductionModifier>
-					<BonusType>BONUS_STONE</BonusType>
-					<iProductonModifier>50</iProductonModifier>
-				</BonusProductionModifier>
-			</BonusProductionModifiers>
-			<Flavors>
-				<Flavor>
-					<FlavorType>FLAVOR_GROWTH</FlavorType>
-					<iFlavor>10</iFlavor>
-				</Flavor>
-			</Flavors>
-			<bCarriesFreshWater>1</bCarriesFreshWater>
-			<bPrereqNoFreshWater>1</bPrereqNoFreshWater>
-		</BuildingInfo>--><!--
-		<BuildingInfo>		<!{1}** Temple Of The Hand                                         Religious Building **{1}>
-			<BuildingClass>BUILDINGCLASS_TEMPLE_OF_THE_HAND</BuildingClass>
-			<Type>BUILDING_TEMPLE_OF_THE_HAND_ANSCARCA</Type>
-			<Description>TXT_KEY_BUILDING_TEMPLE_OF_THE_HAND</Description>
-			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
-			<Advisor>ADVISOR_RELIGION</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_TEMPLE_OF_THE_HAND</ArtDefineTag>
-			<ReligionType>RELIGION_WHITE_HAND</ReligionType>
-			<PrereqReligion>RELIGION_WHITE_HAND</PrereqReligion>
-			<PrereqTech>TECH_WHITE_HAND</PrereqTech>
-			<ProductionTraits>
-				<ProductionTrait>
-					<ProductionTraitType>TRAIT_SPIRITUAL</ProductionTraitType>
-					<iProductionTrait>100</iProductionTrait>
-				</ProductionTrait>
-			</ProductionTraits>
-			<iAIWeight>70</iAIWeight>
-			<iCost>120</iCost>
-			<iAdvancedStartCost>100</iAdvancedStartCost>
-			<iConquestProb>25</iConquestProb>
-			<iAsset>4</iAsset>
-			<fVisibilityPriority>10</fVisibilityPriority>
-			<iCrime>-5</iCrime>
-			<YieldModifiers>
-				<iCommerce>5</iCommerce>
-				<iCommerce>10</iCommerce>
-				<iCommerce>0</iCommerce>
-			</YieldModifiers>
-			<CommerceModifiers>
-				<iCommerce>0</iCommerce>
-				<iCommerce>0</iCommerce>
-				<iCommerce>10</iCommerce>
-			</CommerceModifiers>
-			<SpecialistClassCounts>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_PRIEST</SpecialistClass>
-					<iSpecialistClassCount>1</iSpecialistClassCount>
-				</SpecialistClassCount>
-			</SpecialistClassCounts>
-			<BonusHappinessChanges>
-				<BonusHappinessChange>
-					<BonusType>BONUS_INCENSE</BonusType>
-					<iHappinessChange>1</iHappinessChange>
-				</BonusHappinessChange>
-			</BonusHappinessChanges>
-			<Flavors>
-				<Flavor>
-					<FlavorType>FLAVOR_CULTURE</FlavorType>
-					<iFlavor>2</iFlavor>
-				</Flavor>
-				<Flavor>
-					<FlavorType>FLAVOR_RELIGION</FlavorType>
-					<iFlavor>5</iFlavor>
-				</Flavor>
-			</Flavors>
-		</BuildingInfo>
-		<BuildingInfo>		<!{1}** Temple Of Kilmorph                                         Religious Building **{1}>
-			<BuildingClass>BUILDINGCLASS_TEMPLE_OF_KILMORPH</BuildingClass>
-			<Type>BUILDING_TEMPLE_OF_KILMORPH_ANSCARCA</Type>
-			<SpecialBuildingType>SPECIALBUILDING_TEMPLE</SpecialBuildingType>
-			<Description>TXT_KEY_BUILDING_TEMPLE_OF_KILMORPH</Description>
-			<Civilopedia>TXT_KEY_BUILDING_TEMPLE_OF_KILMORPH_PEDIA</Civilopedia>
-			<Advisor>ADVISOR_RELIGION</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_TEMPLE_KILMORPH</ArtDefineTag>
-			<ReligionType>RELIGION_RUNES_OF_KILMORPH</ReligionType>
-			<PrereqReligion>RELIGION_RUNES_OF_KILMORPH</PrereqReligion>
-			<PrereqTech>TECH_WAY_OF_THE_EARTHMOTHER</PrereqTech>
-			<iAIWeight>70</iAIWeight>
-			<iCost>120</iCost>
-			<iAdvancedStartCost>100</iAdvancedStartCost>
-			<iConquestProb>25</iConquestProb>
-			<iAsset>4</iAsset>
-			<fVisibilityPriority>10</fVisibilityPriority>
-			<iCrime>-5</iCrime>
-			<YieldChanges>
-				<iYield>0</iYield>
-				<iYield>1</iYield>
-				<iYield>0</iYield>
-			</YieldChanges>
-			<SpecialistClassCounts>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_PRIEST</SpecialistClass>
-					<iSpecialistClassCount>1</iSpecialistClassCount>
-				</SpecialistClassCount>
-			</SpecialistClassCounts>
-			<ConstructSound>AS2D_RUNES_DINK</ConstructSound>
-			<Flavors>
-				<Flavor>
-					<FlavorType>FLAVOR_RELIGION</FlavorType>
-					<iFlavor>5</iFlavor>
-				</Flavor>
-			</Flavors>
-		</BuildingInfo>-->
 		<BuildingInfo>		<!-- Bazaar Of Mammon                                           National Wonder -->
 			<BuildingClass>BUILDINGCLASS_BAZAAR_OF_MAMMON</BuildingClass>
 			<Type>BUILDING_BAZAAR_OF_MAMMON_ANSCARCA</Type>
@@ -761,8 +110,6 @@
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_BAZAAR_OF_MAMMON</ArtDefineTag>
 			<PrereqTech>TECH_MATHEMATICS</PrereqTech>
-			<!--<GreatPeopleUnitClass>UNITCLASS_MERCHANT</GreatPeopleUnitClass>
-			<iGreatPeopleRateChange>2</iGreatPeopleRateChange>-->
 			<bNeverCapture>1</bNeverCapture>
 			<iAIWeight>80</iAIWeight>
 			<iCost>600</iCost>
@@ -775,17 +122,8 @@
 				<iYield>0</iYield>
 				<iYield>0</iYield>
 			</YieldModifiers>
-			<!--<SpecialistClassCounts>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_MERCHANT</SpecialistClass>
-					<iSpecialistClassCount>3</iSpecialistClassCount>
-				</SpecialistClassCount>
-			</SpecialistClassCounts>-->
 			<iCrime>0</iCrime>
 		</BuildingInfo>
-		
-		
-		
 		<BuildingInfo>		<!-- Composer, replaces Deruptus Brewing House                      National Wonder -->
 			<BuildingClass>BUILDINGCLASS_BREWERY</BuildingClass>
 			<Type>BUILDING_COMPOSTER</Type>
@@ -842,36 +180,7 @@
 					<iFlavor>10</iFlavor>
 				</Flavor>
 			</Flavors>
-		</BuildingInfo><!--
-		<BuildingInfo>		<!{1}** Food processor, replaces public baths **{1}>
-			<BuildingClass>BUILDINGCLASS_PUBLIC_BATHS</BuildingClass>
-			<Type>BUILDING_FOOD_PROCESSOR</Type>
-			<Description>TXT_KEY_BUILDING_FOOD_PROCESSOR</Description>
-			<Civilopedia>TXT_KEY_BUILDING_FOOD_PROCESSOR_PEDIA</Civilopedia>
-			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_PUBLIC_BATHS</ArtDefineTag>
-			<PrereqTech>TECH_SANITATION</PrereqTech>
-			<bCenterInCity>1</bCenterInCity>
-			<iAIWeight>10</iAIWeight>
-			<iCost>400</iCost>
-			<iAdvancedStartCost>100</iAdvancedStartCost>
-			<iConquestProb>25</iConquestProb>
-			<iHealth>-1</iHealth>
-			<iAsset>3</iAsset>
-			<fVisibilityPriority>1</fVisibilityPriority>
-			<YieldChanges>
-				<iYield>2</iYield>
-				<iYield>0</iYield>
-				<iYield>0</iYield>
-			</YieldChanges>
-			<ConstructSound>AS2D_BUILD_AQUEDUCT</ConstructSound>
-			<Flavors>
-				<Flavor>
-					<FlavorType>FLAVOR_GROWTH</FlavorType>
-					<iFlavor>10</iFlavor>
-				</Flavor>
-			</Flavors>
-		</BuildingInfo>-->
+		</BuildingInfo>
 		<BuildingInfo>		<!-- Food Inspector, replaces Tax Office -->
 			<BuildingClass>BUILDINGCLASS_TAX_OFFICE</BuildingClass>
 			<Type>BUILDING_FOOD_INSPECTOR</Type>
@@ -898,30 +207,7 @@
 				</SpecialistClassCount>
 			</SpecialistClassCounts>
 			<ConstructSound>AS2D_BUILD_BANK</ConstructSound>
-		</BuildingInfo><!--
-		<BuildingInfo>		<!{1}** House of Gluttony, replaces Gambling House **{1}>
-			<BuildingClass>BUILDINGCLASS_GAMBLING_HOUSE</BuildingClass>
-			<Type>BUILDING_HOUSE_OF_GLUTTONY</Type>
-			<Description>TXT_KEY_BUILDING_HOUSE_OF_GLUTTONY</Description>
-			<Civilopedia>TXT_KEY_BUILDING_HOUSE_OF_GLUTTONY_PEDIA</Civilopedia>
-			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_GAMBLING_HOUSE</ArtDefineTag>
-			<PrereqTech>TECH_MATHEMATICS</PrereqTech>
-			<iAIWeight>30</iAIWeight>
-			<iCost>200</iCost>
-			<iAdvancedStartCost>100</iAdvancedStartCost>
-			<iConquestProb>25</iConquestProb>
-			<iAsset>3</iAsset>
-			<fVisibilityPriority>1</fVisibilityPriority>
-			<iHealth>-2</iHealth>
-			<YieldChanges>
-				<iYield>2</iYield>
-				<iYield>0</iYield>
-				<iYield>0</iYield>
-			</YieldChanges>
-			<iCrime>5</iCrime>
-		</BuildingInfo>-->
-		
+		</BuildingInfo>
 		<BuildingInfo>		<!-- Moneychanger -->
 			<BuildingClass>BUILDINGCLASS_MONEYCHANGER</BuildingClass>
 			<Type>BUILDING_FOODEXCHANGER</Type>
@@ -942,12 +228,6 @@
 				<iYield>5</iYield>
 				<iYield>0</iYield>
 			</YieldModifiers>
-			<!--<SpecialistClassCounts>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_MERCHANT</SpecialistClass>
-					<iSpecialistClassCount>1</iSpecialistClassCount>
-				</SpecialistClassCount>
-			</SpecialistClassCounts>-->
 			<ConstructSound>AS2D_BUILD_MARKETPLACE</ConstructSound>
 		</BuildingInfo>
 		<BuildingInfo>		<!-- Summer Palace                                              National Wonder -->
@@ -1032,9 +312,6 @@
 				</UnitClassPlayerInstancesChange>
 			</UnitClassPlayerInstancesChanges>
 		</BuildingInfo>
-		
-		
-		
 		<BuildingInfo>		<!-- Disease Breeder -->
 			<BuildingClass>BUILDINGCLASS_HUNTERS_HALL</BuildingClass>
 			<Type>BUILDING_DISEASE_BREEDER</Type>
@@ -1098,28 +375,6 @@
 				</TrainXPCap>
 			</TrainXPCaps>
 		</BuildingInfo>
-		
-		<!--<BuildingInfo>		<!{1}** Sewers **{1}>
-			<BuildingClass>BUILDINGCLASS_SEWERS</BuildingClass>
-			<Type>BUILDING_SEWERS_ANSCARCA</Type>
-			<Description>TXT_KEY_BUILDING_SEWER</Description>
-			<Civilopedia>TXT_KEY_BUILDING_SEWER_PEDIA</Civilopedia>
-			<Help>TXT_KEY_BUILDING_RIVERSIDE_HELP</Help>
-			<Advisor>ADVISOR_GROWTH</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_SEWER</ArtDefineTag>
-			<PrereqTech>TECH_SANITATION</PrereqTech>
-			<bBuildingOnlyHealthy>1</bBuildingOnlyHealthy>
-			<bCenterInCity>1</bCenterInCity>
-			<iCost>800</iCost> <!{1}** Heavily increasing the cost due to how much health gives by taking away building unhealthy **{1}>
-			<iAdvancedStartCost>100</iAdvancedStartCost>
-			<iConquestProb>25</iConquestProb>
-			<iHealth>1</iHealth>
-			<iAsset>4</iAsset>
-			<fVisibilityPriority>10240000</fVisibilityPriority>
-			<ConstructSound>AS2D_BUILD_AQUEDUCT</ConstructSound>
-		</BuildingInfo>-->
-		
-		
 		<BuildingInfo>		<!-- Fozen Storage                                               The White Hand Unique Building -->
 			<BuildingClass>BUILDINGCLASS_FROZEN_STORAGE</BuildingClass>
 			<Type>BUILDING_FROZEN_STORAGE</Type>
@@ -1204,45 +459,6 @@
 			<iAlignmentModifier>-300</iAlignmentModifier>
 			<iModifyGlobalCounter>10</iModifyGlobalCounter>
 		</BuildingInfo>
-		<!--<BuildingInfo>		<!{1}** Mines Of Galdur                                            Religious World Wonder**{1}>
-			<BuildingClass>BUILDINGCLASS_MINES_OF_GALDUR</BuildingClass>
-			<Type>BUILDING_MINES_OF_GALDUR_ANSCARCA</Type> <!{1}** Boosting advantages since Anscarca doesn't have the other religious advantages **{1}>
-			<Description>TXT_KEY_BUILDING_MINES_OF_GALDUR</Description>
-			<Civilopedia>TXT_KEY_BUILDING_MINES_OF_GALDUR_PEDIA</Civilopedia>
-			<Advisor>ADVISOR_ECONOMY</Advisor>
-			<ArtDefineTag>ART_DEF_BUILDING_IRON_WORKS</ArtDefineTag>
-			<MovieDefineTag>ART_DEF_MOVIE_MINES_OF_GALDUR</MovieDefineTag>
-			<StateReligion>RELIGION_RUNES_OF_KILMORPH</StateReligion>
-			<PrereqReligion>RELIGION_RUNES_OF_KILMORPH</PrereqReligion>
-			<FreePromotion>PROMOTION_SHIELD_OF_FAITH</FreePromotion>
-			<PrereqTech>TECH_ARETE</PrereqTech>
-			<FreeBonus>BONUS_IRON</FreeBonus>
-			<iNumFreeBonuses>3</iNumFreeBonuses>
-			<GreatPeopleUnitClass>UNITCLASS_ENGINEER</GreatPeopleUnitClass>
-			<iGreatPeopleRateChange>1</iGreatPeopleRateChange>
-			<iAIWeight>80</iAIWeight>
-			<iCost>800</iCost>
-			<iHurryCostModifier>100</iHurryCostModifier>
-			<iHealth>-2</iHealth>
-			<iAsset>8</iAsset>
-			<iPower>4</iPower>
-			<fVisibilityPriority>100</fVisibilityPriority>
-			<iAllCityDefense>10</iAllCityDefense>
-			<SpecialistClassCounts>
-				<SpecialistClassCount>
-					<SpecialistClass>SPECIALISTCLASS_ENGINEER</SpecialistClass>
-					<iSpecialistClassCount>3</iSpecialistClassCount>
-				</SpecialistClassCount>
-			</SpecialistClassCounts>
-			<ConstructSound>AS2D_BUILD_IRONWORKS</ConstructSound>
-			<Flavors>
-				<Flavor>
-					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
-					<iFlavor>10</iFlavor>
-				</Flavor>
-			</Flavors>
-			<bApplyFreePromotionOnMove>1</bApplyFreePromotionOnMove>
-		</BuildingInfo>-->
 		<BuildingInfo>		<!-- Bloodline Collection                               Religious World Wonder -->
 			<BuildingClass>BUILDINGCLASS_GRAND_MENAGERIE</BuildingClass>
 			<Type>BUILDING_BLOODLINE_COLLECTION</Type>
@@ -1308,7 +524,7 @@
 			<iFreePromotionPick>1</iFreePromotionPick>
 			<iAIWeight>70</iAIWeight>
 			<iCost>750</iCost>
-			<iDefense>100</iDefense> <!-- It can compute 5 moves ahead, better get on your game -->
+			<iDefense>20</iDefense>
 			<CommerceModifiers>
 				<iCommerce>0</iCommerce>
 				<iCommerce>50</iCommerce>
