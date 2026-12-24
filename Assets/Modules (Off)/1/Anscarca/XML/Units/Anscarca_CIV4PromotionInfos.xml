@@ -38,7 +38,7 @@
 			<iExperiencePercent>-80</iExperiencePercent>
 			<iFreeXPPerTurn>0.15</iFreeXPPerTurn>
 			<bImmuneToCapture>1</bImmuneToCapture>
-			<iVisibilityChange>-1</iVisibilityChange>
+			<!--<iVisibilityChange>-1</iVisibilityChange>-->
 			<fFreeXPCap>10000</fFreeXPCap> <!-- Basically unlimited growth -->
 			 <!-- Wasteland is cost 2 by default so want to reduce it down to 1 for Anscarca units -->
 			<TerrainDoubleMoves>
@@ -377,7 +377,7 @@
 			<iMovesChange>-1</iMovesChange>
 			<iResistMagic>20</iResistMagic>
 			<bGraphicalOnly>0</bGraphicalOnly>
-			<iVisibilityChange>3</iVisibilityChange>
+			<iVisibilityChange>1</iVisibilityChange>
 			<iExtraPerception>2</iExtraPerception>
 			<iPromotionRandomApplyChance>10</iPromotionRandomApplyChance>
 			<PromotionRandomApply>PROMOTION_REVELATION_ANSCARCA</PromotionRandomApply>
@@ -2175,7 +2175,7 @@
 			<iWithdrawalChange>10</iWithdrawalChange>
 			<iFreeXPPerTurn>0.05</iFreeXPPerTurn>
 			<iExtraPerception>2</iExtraPerception>
-			<iVisibilityChange>2</iVisibilityChange>
+			<iVisibilityChange>1</iVisibilityChange>
 			<bNoXP>1</bNoXP>
 			<UnitCombats>
 				<UnitCombat>
@@ -2357,7 +2357,7 @@
 			<iWithdrawalChange>20</iWithdrawalChange>
 			<iFreeXPPerTurn>0.05</iFreeXPPerTurn>
 			<iExtraPerception>2</iExtraPerception>
-			<iVisibilityChange>2</iVisibilityChange>
+			<iVisibilityChange>1</iVisibilityChange>
 			<bNoXP>1</bNoXP>
 			<UnitCombats>
 				<UnitCombat>
@@ -2590,7 +2590,7 @@
 			<iPromotionDuration>2</iPromotionDuration>
 			<iWithdrawalChange>100</iWithdrawalChange>
 			<iExtraPerception>3</iExtraPerception>
-			<iVisibilityChange>4</iVisibilityChange>
+			<iVisibilityChange>1</iVisibilityChange>
 			<iFirstStrikesChange>3</iFirstStrikesChange>
 			<bImmuneToDefensiveStrike>1</bImmuneToDefensiveStrike>
 			<bImmuneToFirstStrikes>1</bImmuneToFirstStrikes>
@@ -2682,7 +2682,7 @@
 			<iWithdrawalChange>50</iWithdrawalChange>
 			<iFreeXPPerTurn>0.1</iFreeXPPerTurn>
 			<iExtraPerception>3</iExtraPerception>
-			<iVisibilityChange>3</iVisibilityChange>
+			<iVisibilityChange>1</iVisibilityChange>
 			<iExtraCombatStr>1</iExtraCombatStr>
 			<iExtraCombatDefense>1</iExtraCombatDefense>
 			<bNoXP>1</bNoXP>

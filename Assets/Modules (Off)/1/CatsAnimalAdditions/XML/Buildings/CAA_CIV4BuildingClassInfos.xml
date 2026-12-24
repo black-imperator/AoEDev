@@ -139,7 +139,7 @@
 			<VictoryThresholds/>
 		</BuildingClassInfo>
 		<BuildingClassInfo><!-- Bat Guano Cave -->
-			<Type>BUILDING_BAT_GUANO_CAVE</Type>
+			<Type>BUILDINGCLASS_BAT_GUANO_CAVE</Type>
 			<Description>TXT_KEYBUILDING_BAT_GUANO_CAVE</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
