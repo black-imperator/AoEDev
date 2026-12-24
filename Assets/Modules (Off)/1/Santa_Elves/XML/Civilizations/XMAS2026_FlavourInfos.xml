@@ -1,0 +1,26 @@
+<CivFlavourInfos>
+    <CivFlavourInfo>
+		<Civilization>CIVILIZATION_SANTA_ELVES</Civilization>
+
+		<Preference>
+			<FlavourType>TERRAIN_TUNDRA</FlavourType>
+			<Value>2</Value>
+		</Preference>
+<Preference>
+<FlavourType>TERRAIN_TAIGA</FlavourType>
+<Value>2</Value>
+</Preference>
+<Preference>
+<FlavourType>FEATURE_ICE</FlavourType>
+<Value>2</Value>
+</Preference>
+		<Preference>
+			<FlavourType>TERRAIN_OCEAN</FlavourType>
+			<Value>-2</Value>
+		</Preference>
+        <Preference>
+			<FlavourType>TERRAIN_DESERT</FlavourType>
+			<Value>-2</Value>
+		</Preference>
+	</CivFlavourInfo>
+</CivFlavourInfos>

@@ -353,12 +353,22 @@
 	
 		<!-- Tribal -->
 	<TEXT>
-		<Tag>TXT_KEY_BUILDING_CLANHALL</Tag>
-		<English>Clanhall</English>
-		<French>Clanhall</French>
-		<German>Clanhall</German>
-		<Italian>Clanhall</Italian>
-		<Spanish>Clanhall</Spanish>
+		<Tag>TXT_KEY_BUILDING_ANCIENT_TOWER_PEDIA</Tag>
+		<English>The ancient watchtowers of Patria still stand against the skies. When the world froze and the great empire fractured, these towers were abandoned to the cold, their stones picked clean by desperate wanderers scraping through the waste. Now, as the ice retreats, they rise again from the frost like bones surfacing from the deep.
+
+Their presence is unsettling. The wind whistles through arrow slits no hand has drawn, and shadows move in corridors no foot has trod in millennia. Yet they offer something non of our structures can match: solid walls, commanding views, and a foundation laid by hands that once shaped the world.</English>
+		<French>The ancient watchtowers of Patria still stand against the skies. When the world froze and the great empire fractured, these towers were abandoned to the cold, their stones picked clean by desperate wanderers scraping through the waste. Now, as the ice retreats, they rise again from the frost like bones surfacing from the deep.
+
+Their presence is unsettling. The wind whistles through arrow slits no hand has drawn, and shadows move in corridors no foot has trod in millennia. Yet they offer something non of our structures can match: solid walls, commanding views, and a foundation laid by hands that once shaped the world.</French>
+		<German>The ancient watchtowers of Patria still stand against the skies. When the world froze and the great empire fractured, these towers were abandoned to the cold, their stones picked clean by desperate wanderers scraping through the waste. Now, as the ice retreats, they rise again from the frost like bones surfacing from the deep.
+
+Their presence is unsettling. The wind whistles through arrow slits no hand has drawn, and shadows move in corridors no foot has trod in millennia. Yet they offer something non of our structures can match: solid walls, commanding views, and a foundation laid by hands that once shaped the world.</German>
+		<Italian>The ancient watchtowers of Patria still stand against the skies. When the world froze and the great empire fractured, these towers were abandoned to the cold, their stones picked clean by desperate wanderers scraping through the waste. Now, as the ice retreats, they rise again from the frost like bones surfacing from the deep.
+
+Their presence is unsettling. The wind whistles through arrow slits no hand has drawn, and shadows move in corridors no foot has trod in millennia. Yet they offer something non of our structures can match: solid walls, commanding views, and a foundation laid by hands that once shaped the world.</Italian>
+		<Spanish>The ancient watchtowers of Patria still stand against the skies. When the world froze and the great empire fractured, these towers were abandoned to the cold, their stones picked clean by desperate wanderers scraping through the waste. Now, as the ice retreats, they rise again from the frost like bones surfacing from the deep.
+
+Their presence is unsettling. The wind whistles through arrow slits no hand has drawn, and shadows move in corridors no foot has trod in millennia. Yet they offer something non of our structures can match: solid walls, commanding views, and a foundation laid by hands that once shaped the world.</Spanish>
 	</TEXT>
 	
 		<!-- Garden Cities -->

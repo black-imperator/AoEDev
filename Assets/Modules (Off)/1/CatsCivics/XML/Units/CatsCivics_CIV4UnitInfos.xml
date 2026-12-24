@@ -138,58 +138,60 @@
 			<PrereqBuildingClass>BUILDINGCLASS_MAGE_GUILD</PrereqBuildingClass>
 			<iPowerMult>3</iPowerMult>
 		</UnitInfo>
-		<UnitInfo>        <!-- Nomad Wagon -->
-			<Class>UNITCLASS_NOMAD_WAGON</Class>
-			<Type>UNIT_NOMAD_WAGON</Type>
-			<Combat>NONE</Combat>
+		<UnitInfo>        <!-- Migratory Tribe -->
+			<Class>UNITCLASS_MIGRATORY_TRIBE</Class>
+			<Type>UNIT_MIGRATORY_TRIBE</Type>
 			<Domain>DOMAIN_LAND</Domain>
-			<DefaultUnitAI>UNITAI_MISSIONARY</DefaultUnitAI>
-			<Description>TXT_KEY_UNIT_NOMAD_WAGON</Description>
-			<Civilopedia>TXT_KEY_UNIT_NOMAD_WAGON_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_NOMAD_WAGON_STRATEGY</Strategy>
-			<Advisor>ADVISOR_ECONOMY</Advisor>
+			<DefaultUnitAI>UNITAI_EXPLORE</DefaultUnitAI>
+			<Description>TXT_KEY_UNIT_MIGRATORY_TRIBE</Description>
+			<Civilopedia>TXT_KEY_UNIT_MIGRATORY_TRIBE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_MIGRATORY_TRIBE_STRATEGY</Strategy>
+			<Advisor>ADVISOR_GROWTH</Advisor>
 			<bMilitarySupport>1</bMilitarySupport>
 			<bMilitaryProduction>1</bMilitaryProduction>
-			<bMechanized>1</bMechanized>
-			<PrereqTech>TECH_NEVER</PrereqTech>
+			<ProductionTraits>
+				<ProductionTrait>
+					<ProductionTraitType>TRAIT_EXPANSIVE</ProductionTraitType>
+					<iProductionTrait>100</iProductionTrait>
+				</ProductionTrait>
+			</ProductionTraits>
 			<Capture>UNITCLASS_WORKER</Capture>
-			<iCombat>0</iCombat>
-			<iCombatDefense>3</iCombatDefense>
+			<iCost>30</iCost>
+			<bFood>1</bFood>
+			<iCombat>2</iCombat>
+			<iCombatDefense>2</iCombatDefense>
 			<FreePromotions>
 				<FreePromotion>
-					<PromotionType>PROMOTION_NOMAD_WAGON</PromotionType>
+					<PromotionType>PROMOTION_SETTLE_IMPROVEMENT</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 			</FreePromotions>
 			<UnitAIs>
 				<UnitAI>
-					<UnitAIType>UNITAI_WORKER</UnitAIType>
+					<UnitAIType>UNITAI_EXPLORE</UnitAIType>
 					<bUnitAI>1</bUnitAI>
 				</UnitAI>
 			</UnitAIs>
-			<iMoves>2</iMoves>
-			<iWorkRate>100</iWorkRate>
-			<Builds>
-				<Build>
-					<BuildType>BUILD_ROAD</BuildType>
-					<bBuild>1</bBuild>
-				</Build>
-				<Build>
-					<BuildType>BUILD_CAMP</BuildType>
-					<bBuild>1</bBuild>
-				</Build>
-			</Builds>
+			<iMoves>1</iMoves>
 			<iAsset>0</iAsset>
 			<UnitMeshGroups>
-				<iGroupSize>1</iGroupSize>
-				<fMaxSpeed>2.25</fMaxSpeed>
-				<iMeleeWaveSize>2</iMeleeWaveSize>
-				<iRangedWaveSize>2</iRangedWaveSize>
+				<iGroupSize>4</iGroupSize>
+				<iMeleeWaveSize>4</iMeleeWaveSize>
+				<iRangedWaveSize>0</iRangedWaveSize>
+				<UnitMeshGroup>
+					<iRequired>2</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_WARRIOR</EarlyArtDefineTag>
+				</UnitMeshGroup>
 				<UnitMeshGroup>
 					<iRequired>1</iRequired>
-					<EarlyArtDefineTag>ART_DEF_UNIT_TRAVELLING_WAGON</EarlyArtDefineTag>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE</EarlyArtDefineTag>
+				</UnitMeshGroup>
+				<UnitMeshGroup>
+					<iRequired>1</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_SUPPLIES</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
+			<PrereqCivic>CIVIC_TRIBALISM</PrereqCivic>
 			<iTier>1</iTier>
 		</UnitInfo>
 		<UnitInfo>        <!-- Food Supplies -->

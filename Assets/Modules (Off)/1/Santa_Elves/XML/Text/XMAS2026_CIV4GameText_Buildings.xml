@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text - Risna -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_SANTA_ELVES_FORGE</Tag>
+        <English>Toy Factory</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_SANTA_ELVES_FORGE_PEDIA</Tag>
+        <English>These forge replacements are stronger than the normal forge, used for cranking out cheer at double speed!</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_SANTA_ELVES_FORGE_STRATEGY</Tag>
+        <English>A stronger version of the forge! The extra happiness is built in, there's no unhealthiness, 50 hammers cheaper, is available at crafting, and gives an extra 5% production! Ho Ho Ho!</English>
+    </TEXT>
+<TEXT>
+        <Tag>TXT_KEY_BUILDING_PALACE_SANTA_ELVES</Tag>
+        <English>Santa's Workshop</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_PALACE_SANTA_ELVES_PEDIA</Tag>
+        <English>Where the Christmas magic begins!</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_PALACE_SANTA_ELVES_STRATEGY</Tag>
+        <English>Santa's Palace Replacement.</English>
+    </TEXT>
+</Civ4GameText>

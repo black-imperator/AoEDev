@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<!-- Created with the FfH editor by Kael -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Spell Infos -->
+<Civ4SpellInfos xmlns="x-schema:XMAS2026_CIV4UnitSpellSchema.xml">
+	<SpellInfos>
+		<SpellInfo>			<!-- Snowfall (Greater) -->
+			<Type>SPELL_SNOWFALL_GREATOR</Type>
+			<Description>TXT_KEY_SPELL_SNOWFALL</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<Help>TXT_KEY_SPELL_SNOWFALL_GREATER_HELP</Help>
+			<SpellClasses>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_ICE</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_OFFENSIVE</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+			</SpellClasses>
+			<UnitClassPrereq>UNITCLASS_AURIC_ASCENDED</UnitClassPrereq>
+			<bAllowAI>1</bAllowAI>
+			<bCausesWar>1</bCausesWar>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bHasCasted>1</bHasCasted>
+			<iRange>2</iRange>
+			<iDamage>80</iDamage>
+			<iDamageLimit>100</iDamageLimit>
+			<DamageType>DAMAGE_COLD</DamageType>
+			<bImmuneTeam>1</bImmuneTeam>
+			<PyResult>spellSnowfallGreater(pCaster)</PyResult>
+			<Effect>EFFECT_SNOWFALL_GREATOR</Effect>
+			<Sound>AS3D_HAUNTY</Sound>
+			<bGraphicalOnly>1</bGraphicalOnly>
+			<Button>Art/Interface/Buttons/Spells/Civs/Illians/SnowfallGreater.dds</Button>
+		</SpellInfo>
+<SpellInfo>
+<!--  World Spell  -->
+<Type>SPELL_SANTA_PRESENTS</Type>
+<Description>TEXT_SPELL_SANTA_PRESENTS</Description>
+<Civilopedia>TEXT_SPELL_SANTA_PRESENTS_PEDIA</Civilopedia>
+<Help>TEXT_SPELL_SANTA_PRESENTS_HELP</Help>
+<CivilizationPrereq>CIVILIZATION_SANTA_ELVES</CivilizationPrereq>
+<bCityAction>1</bCityAction>
+<bAllowAI>1</bAllowAI>
+<bGlobal>1</bGlobal>
+<iAIWeight>300</iAIWeight>
+<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+<bHasCasted>1</bHasCasted>
+<PyResult>__import__('SantaCvSpells').spellPresents(pCaster)</PyResult>
+<Effect>EFFECT_SPELL1</Effect>
+<Sound>AS3D_SPELL_INSPIRATION</Sound>
+<Button>Modules\1\Santa_Elves\Art\Spells\Presents.dds</Button>
+</SpellInfo>
+	</SpellInfos>
+</Civ4SpellInfos>

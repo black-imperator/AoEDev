@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!--  -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- List of AI responses -->
+<!-- Pour chaque civilisation ou leader, on devrait trouver les tags suivants.-->
+<!-- Les noms entre [ ] listent les tags manquants-->
+
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<!-- Santa Elves-->
+		<!--Civ-Specific-->
+	<TEXT>
+<!-- DECLARE_WAR -->
+<Tag>AI_DIPLO_DECLARE_WAR_LEADER_SANTA</Tag>
+<English>I am taking you off the naughty list… the naughty way</English>
+<English>Our reindeer shall reign over your parade!</English>
+<French>I am taking you off the naughty list… the naughty way</French>
+<French>Our reindeer shall reign over your parade!</French>
+<German>I am taking you off the naughty list… the naughty way</German>
+<German>Our reindeer shall reign over your parade!</German>
+<Italian>I am taking you off the naughty list… the naughty way</Italian>
+<Italian>Our reindeer shall reign over your parade!</Italian>
+<Spanish>I am taking you off the naughty list… the naughty way</Spanish>
+<Spanish>Our reindeer shall reign over your parade!</Spanish>
+</TEXT>
+	<TEXT>	<!--FIRST_CONTACT-->
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_SANTA</Tag>
+		<English>Ho Ho Ho, well met [CT_NAME]. I am Santa, and I leave cheer in my wake.</English>
+		<French>Ho Ho Ho, well met [CT_NAME]. I am Santa, and I leave cheer in my wake.</French>
+		<German>Ho Ho Ho, well met [CT_NAME]. I am Santa, and I leave cheer in my wake.</German>
+		<Italian>Ho Ho Ho, well met [CT_NAME]. I am Santa, and I leave cheer in my wake.</Italian>
+		<Spanish>Ho Ho Ho, well met [CT_NAME]. I am Santa, and I leave cheer in my wake.</Spanish>
+	</TEXT>
+	<TEXT>	<!--REFUSE_TO_TALK-->
+		<Tag>AI_DIPLO_REFUSE_TO_TALK_LEADER_SANTA</Tag>
+		<English>Leave me some milk and cookies, and I will think about it.</English>
+		<French>Leave me some milk and cookies, and I will think about it.</French>
+		<German>Leave me some milk and cookies, and I will think about it.</German>
+		<Italian>Leave me some milk and cookies, and I will think about it.</Italian>
+		<Spanish>Leave me some milk and cookies, and I will think about it.</Spanish>
+	</TEXT>
+	<TEXT>	<!--PEACE-->
+		<Tag>AI_DIPLO_PEACE_LEADER_SANTA</Tag>
+		<English>Perhaps you can make it on to the nice list after all.</English>
+		<French>Perhaps you can make it on to the nice list after all.</French>
+		<German>Perhaps you can make it on to the nice list after all.</German>
+		<Italian>Perhaps you can make it on to the nice list after all.</Italian>
+		<Spanish>Perhaps you can make it on to the nice list after all.</Spanish>
+	</TEXT>
+	<TEXT>	<!--NO_PEACE-->
+		<Tag>AI_DIPLO_NO_PEACE_LEADER_SANTA</Tag>
+		<English>I am not playing nice anymore.</English>
+		<French>I am not playing nice anymore.</French>
+		<German>I am not playing nice anymore.</German>
+		<Italian>I am not playing nice anymore.</Italian>
+		<Spanish>I am not playing nice anymore.</Spanish>
+	</TEXT>
+	<TEXT>	<!--GREETINGS_FR_PL_CA-->
+		<Tag>AI_DIPLO_GREETINGS_ATT_FR_LEADER_SANTA</Tag>
+		<English>Ho Ho Ho, you have made my nice list! My elves are finishing up your present as we speak.</English>
+		<French>Ho Ho Ho, you have made my nice list! My elves are finishing up your present as we speak.</French>
+		<German>Ho Ho Ho, you have made my nice list! My elves are finishing up your present as we speak.</German>
+		<Italian>Ho Ho Ho, you have made my nice list! My elves are finishing up your present as we speak.</Italian>
+		<Spanish>Ho Ho Ho, you have made my nice list! My elves are finishing up your present as we speak.</Spanish>
+	</TEXT>
+	<TEXT>	<!--GREETINGS_AN_FUR-->
+		<Tag>AI_DIPLO_GREETINGS_ATT_FUR_LEADER_SANTA</Tag>
+		<English>Naughty naughty. Time is almost up.</English>
+		<French>Naughty naughty. Time is almost up.</French>
+		<German>Naughty naughty. Time is almost up.</German>
+		<Italian>Naughty naughty. Time is almost up.</Italian>
+		<Spanish>Naughty naughty. Time is almost up.</Spanish>
+	</TEXT>
+	<TEXT>	<!--REJECT-->
+		<Tag>AI_DIPLO_REJECT_LEADER_SANTA</Tag>
+		<English>Have you no Christmas spirit?</English>
+		<French>Have you no Christmas spirit?</French>
+		<German>Have you no Christmas spirit?</German>
+		<Italian>Have you no Christmas spirit?</Italian>
+		<Spanish>Have you no Christmas spirit?</Spanish>
+	</TEXT>
+	<TEXT>	<!--DEMAND_REJECTED-->
+		<Tag>AI_DIPLO_DEMAND_REJECTED_LEADER_SANTA</Tag>
+		<English>We need your help to deliver our presents on time.</English>
+		<French>We need your help to deliver our presents on time.</French>
+		<German>We need your help to deliver our presents on time.</German>
+		<Italian>We need your help to deliver our presents on time.</Italian>
+		<Spanish>We need your help to deliver our presents on time. </Spanish>
+	</TEXT>
+	<TEXT>	<!--POPUP_DEFEATED-->
+		<Tag>TXT_KEY_POPUP_DEFEATED_SANTA_ELVES</Tag>
+		<English>"Without us, who will bring the whimsy and joy to this dreary world? History will know you as the Grinch, as you have stolen Christmas from all of us."</English>
+		<French>"Without us, who will bring the whimsy and joy to this dreary world? History will know you as the Grinch, you have stolen from all of us."</French>
+		<German>"Without us, who will bring the whimsy and joy to this dreary world? History will know you as the Grinch, you have stolen from all of us."</German>
+		<Italian>"Without us, who will bring the whimsy and joy to this dreary world? History will know you as the Grinch, you have stolen from all of us."</Italian>
+		<Spanish>"Without us, who will bring the whimsy and joy to this dreary world? History will know you as the Grinch, you have stolen from all of us."</Spanish>
+	</TEXT>
+	<TEXT>	<!--POPUP_DEFEATED-->
+		<Tag>TXT_KEY_POPUP_DEFEATED_LEADER_SANTA</Tag>
+		<English>"Without us, who will bring the whimsy and joy to this dreary world? History will know you as the Grinch, as you have stolen Christmas from all of us."</English>
+		<French>"Without us, who will bring the whimsy and joy to this dreary world? History will know you as the Grinch, you have stolen from all of us."</French>
+		<German>"Without us, who will bring the whimsy and joy to this dreary world? History will know you as the Grinch, you have stolen from all of us."</German>
+		<Italian>"Without us, who will bring the whimsy and joy to this dreary world? History will know you as the Grinch, you have stolen from all of us."</Italian>
+		<Spanish>"Without us, who will bring the whimsy and joy to this dreary world? History will know you as the Grinch, you have stolen from all of us."</Spanish>
+	</TEXT>
+<TEXT>
+<!-- OFFER_VASSAL -->
+<Tag>AI_DIPLO_OFFER_VASSAL_LEADER_SANTA</Tag>
+<English>We need your protection to ensure we stay on schedule this year. Will you help us?</English>
+<French>We need your protection to ensure we stay on schedule this year. Will you help us?</French>
+<German>We need your protection to ensure we stay on schedule this year. Will you help us?</German>
+<Italian>We need your protection to ensure we stay on schedule this year. Will you help us?</Italian>
+<Spanish>We need your protection to ensure we stay on schedule this year. Will you help us?</Spanish>
+</TEXT>
+
+<TEXT>
+<!-- SORRY_FR -->
+<Tag>AI_DIPLO_SORRY_FR_LEADER_SANTA</Tag>
+<English>I apologize, [CT_NAME], but we must get back to work.</English>
+<French>I apologize, [CT_NAME], but we must get back to work.</French>
+<German>I apologize, [CT_NAME], but we must get back to work.</German>
+<Italian>I apologize, [CT_NAME], but we must get back to work.</Italian>
+<Spanish>I apologize, [CT_NAME], but we must get back to work.</Spanish>
+</TEXT>
+<TEXT>
+<!-- SORRY_PL_CA_AN -->
+<Tag>AI_DIPLO_SORRY_CA_LEADER_SANTA</Tag>
+<English>I apologize, [CT_NAME], but we must get back to work.</English>
+<French>I apologize, [CT_NAME], but we must get back to work.</French>
+<German>I apologize, [CT_NAME], but we must get back to work.</German>
+<Italian>I apologize, [CT_NAME], but we must get back to work.</Italian>
+<Spanish>I apologize, [CT_NAME], but we must get back to work.</Spanish>
+</TEXT>
+<TEXT>
+<!-- NO_VASSAL -->
+<Tag>AI_DIPLO_NO_VASSAL_LEADER_SANTA</Tag>
+<English>Christmas does not need your protection, [CT_NAME].</English>
+<French>Christmas does not need your protection, [CT_NAME].</French>
+<German>Christmas does not need your protection, [CT_NAME].</German>
+<Italian>Christmas does not need your protection, [CT_NAME].</Italian>
+<Spanish>Christmas does not need your protection, [CT_NAME].</Spanish>
+</TEXT>
+	<TEXT>	<!--DIPLO ACCEPT-->
+		<Tag>AI_DIPLO_ACCEPT_LEADER_SANTA</Tag>
+		<English>Good deal, but I must get back to making toys.</English>
+		<French>Good deal, but I must get back to making toys.</French>
+		<German>Good deal, but I must get back to making toys.</German>
+		<Italian>Good deal, but I must get back to making toys.</Italian>
+		<Spanish>Good deal, but I must get back to making toys.</Spanish>
+	</TEXT>
+	<TEXT>	<!--DIPLO REJECT-->
+		<Tag>AI_DIPLO_REJECT_LEADER_SANTA</Tag>
+		<English>We would rather some cookies.</English>
+		<French>We would rather some cookies.</French>
+		<German>We would rather some cookies.</German>
+		<Italian>We would rather some cookies.</Italian>
+		<Spanish>We would rather some cookies.</Spanish>
+	</TEXT>
+	<TEXT>	<!--DIPLO REJECT SORRY-->
+		<Tag>AI_DIPLO_SORRY_FR_LEADER_SANTA</Tag>
+		<English>Sorry, but we would rather some cookies.</English>
+		<French>Sorry, but we would rather some cookies.</French>
+		<German>Sorry, but we would rather some cookies.</German>
+		<Italian>Sorry, but we would rather some cookies.</Italian>
+		<Spanish>Sorry, but we would rather some cookies.</Spanish>
+	</TEXT>
+	<TEXT>	<!-- DIPLO OFFER PEACE-->
+		<Tag>AI_DIPLO_OFFER_PEACE_LEADER_SANTA</Tag>
+		<English>We must get back to making toys, shall we declare peace?</English>
+		<French>We must get back to making toys, shall we declare peace?</French>
+		<German>We must get back to making toys, shall we declare peace?</German>
+		<Italian>We must get back to making toys, shall we declare peace?</Italian>
+		<Spanish>We must get back to making toys, shall we declare peace?</Spanish>
+	</TEXT>
+
+	<TEXT>	<!-- DIPLO OFFER CITY-->
+		<Tag>AI_DIPLO_OFFER_CITY_LEADER_SANTA</Tag>
+		<English>I believe these toys toymakers would be happier under your rule.</English>
+		<French>I believe these toys toymakers would be happier under your rule.</French>
+		<German>I believe these toys toymakers would be happier under your rule.</German>
+		<Italian>I believe these toys toymakers would be happier under your rule.</Italian>
+		<Spanish>I believe these toys toymakers would be happier under your rule.</Spanish>
+	</TEXT>
+	<TEXT>	<!-- DIPLO OFFER TRADE-->
+		<Tag>AI_DIPLO_OFFER_DEAL_FR_LEADER_SANTA</Tag>
+		<English>To stay on schedule, we need this. Is  this a fair trade?</English>
+		<French>To stay on schedule, we need this. Is  this a fair trade?</French>
+		<German>To stay on schedule, we need this. Is  this a fair trade?</German>
+		<Italian>To stay on schedule, we need this. Is  this a fair trade?</Italian>
+		<Spanish>To stay on schedule, we need this. Is  this a fair trade?</Spanish>
+	</TEXT>
+	<TEXT>	<!-- DIPLO OFFER TRADE-->
+		<Tag>AI_DIPLO_OFFER_DEAL_FR_LEADER_SANTA</Tag>
+		<English>To stay on schedule, we need this. Is  this a fair trade?</English>
+		<French>To stay on schedule, we need this. Is  this a fair trade?</French>
+		<German>To stay on schedule, we need this. Is  this a fair trade?</German>
+		<Italian>To stay on schedule, we need this. Is  this a fair trade?</Italian>
+		<Spanish>To stay on schedule, we need this. Is  this a fair trade?</Spanish>
+	</TEXT>
+
+	<TEXT>	<!--Accept Player's Demand-->
+		<Tag>AI_DIPLO_ACCEPT_DEMAND_LEADER_SANTA</Tag>
+		<English>Fine, but expect a visit from Krampus shortly... </English>
+		<French>Fine, but expect a visit from Krampus shortly... </French>
+		<German>Fine, but expect a visit from Krampus shortly... </German>
+		<Italian>Fine, but expect a visit from Krampus shortly... </Italian>
+		<Spanish>Fine, but expect a visit from Krampus shortly... </Spanish>
+	</TEXT>
+	<TEXT>	<!--Reject Player's Demand-->
+		<Text>AI_DIPLO_REJECT_DEMAND_LEADER_SANTA</Text>
+		<English>I'm sorry, but we need this to stay on track for Christmas.</English>
+		<French>I'm sorry, but we need this to stay on track for Christmas.</French>
+		<German>I'm sorry, but we need this to stay on track for Christmas.</German>
+		<Italian>I'm sorry, but we need this to stay on track for Christmas.</Italian>
+		<Spanish>I'm sorry, but we need this to stay on track for Christmas.</Spanish>
+	</TEXT>
+	<TEXT>	<!--Offer Help-->
+		<Text>AI_DIPLO_GIVE_HELP_LEADER_SANTA</Text>
+		<English>Here's an early present, from me to you!</English>
+		<French>Here's an early present, from me to you!</French>
+		<German>Here's an early present, from me to you!</German>
+		<Italian>Here's an early present, from me to you!</Italian>
+		<Spanish>Here's an early present, from me to you!</Spanish>
+	</TEXT>
+	<TEXT>	<!--Ask for Help-->
+		<Text>AI_DIPLO_ASK_FOR_HELP_LEADER_SANTA</Text>
+		<English>I hope a little present is not too much to ask?</English>
+		<French>I hope a little present is not too much to ask?</French>
+		<German>I hope a little present is not too much to ask?</German>
+		<Italian>I hope a little present is not too much to ask?</Italian>
+		<Spanish>I hope a little present is not too much to ask?</Spanish>
+	</TEXT>
+	<TEXT>	<!--React to Player Refusing the Demand-->
+		<Text>AI_DIPLO_DEMAND_REJECTED_LEADER_SANTA</Text>
+		<English>Wow, you couldn't even spare us the smallest of presents. You are lucky Krampus is not around.</English>
+		<French>Wow, you couldn't even spare us the smallest of presents. You are lucky Krampus is not around.</French>
+		<German>Wow, you couldn't even spare us the smallest of presents. You are lucky Krampus is not around.</German>
+		<Italian>Wow, you couldn't even spare us the smallest of presents. You are lucky Krampus is not around.</Italian>
+		<Spanish>Wow, you couldn't even spare us the smallest of presents. You are lucky Krampus is not around.</Spanish>
+	</TEXT>
+	<TEXT>	<!--Request Player to Join War-->
+		<Text>AI_DIPLO_JOIN_WAR_LEADER_SANTA</Text>
+		<English>Care to join us in our crusade for Christmas?</English>
+		<French>Care to join us in our crusade for Christmas?</French>
+		<German>Care to join us in our crusade for Christmas?</German>
+		<Italian>Care to join us in our crusade for Christmas?</Italian>
+		<Spanish>Care to join us in our crusade for Christmas?</Spanish>
+	</TEXT>
+	<TEXT>
+<!-- DECLARE_WAR -->
+<Tag>AI_DIPLO_DECLARE_WAR_LEADER_KRAMPUS</Tag>
+<English>Santa needs more workers, and your populace is sufficiently naughty.</English>
+<French>Santa needs more workers, and your populace is sufficiently naughty.</French>
+<German>Santa needs more workers, and your populace is sufficiently naughty.</German>
+<Italian>Santa needs more workers, and your populace is sufficiently naughty.</Italian>
+<Spanish>Santa needs more workers, and your populace is sufficiently naughty.</Spanish>
+</TEXT>
+	<TEXT>	<!--FIRST_CONTACT-->
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_KRAMPUS</Tag>
+		<English>Be good to us [CT_NAME], and you shall receive the finest of presents. Be cruel, and your children will end up in our factories.</English>
+		<French>Be good to us [CT_NAME], and you shall receive the finest of presents. Be cruel, and your children will end up in our factories.</French>
+		<German>Be good to us [CT_NAME], and you shall receive the finest of presents. Be cruel, and your children will end up in our factories.</German>
+		<Italian>Be good to us [CT_NAME], and you shall receive the finest of presents. Be cruel, and your children will end up in our factories.</Italian>
+		<Spanish>Be good to us [CT_NAME], and you shall receive the finest of presents. Be cruel, and your children will end up in our factories.</Spanish>
+	</TEXT>
+	<TEXT>	<!--REFUSE_TO_TALK-->
+		<Tag>AI_DIPLO_REFUSE_TO_TALK_LEADER_KRAMPUS</Tag>
+		<English>Leave Santa some milk and cookies, and I will think about it.</English>
+		<French>Leave Santa some milk and cookies, and I will think about it.</French>
+		<German>Leave Santa some milk and cookies, and I will think about it.</German>
+		<Italian>Leave Santa some milk and cookies, and I will think about it.</Italian>
+		<Spanish>Leave Santa some milk and cookies, and I will think about it.</Spanish>
+	</TEXT>
+	<TEXT>	<!--GREETINGS_FR_PL_CA-->
+		<Tag>AI_DIPLO_GREETINGS_ATT_FR_LEADER_KRAMPUS</Tag>
+		<English>Well done, your children are on the nice list... for now...</English>
+		<French>Well done, your children are on the nice list... for now...</French>
+		<German>Well done, your children are on the nice list... for now...</German>
+		<Italian>Well done, your children are on the nice list... for now...</Italian>
+		<Spanish>Well done, your children are on the nice list... for now...</Spanish>
+	</TEXT>
+	<TEXT>	<!--GREETINGS_AN_FUR-->
+		<Tag>AI_DIPLO_GREETINGS_ATT_FUR_LEADER_KRAMPUS</Tag>
+		<English>Naughty naughty. You know what happens next.</English>
+		<French>Naughty naughty. You know what happens next.</French>
+		<German>Naughty naughty. You know what happens next.</German>
+		<Italian>Naughty naughty. You know what happens next.</Italian>
+		<Spanish>Naughty naughty. You know what happens next.</Spanish>
+	</TEXT>
+	<TEXT>	<!--NO_PEACE-->
+		<Tag>AI_DIPLO_NO_PEACE_LEADER_KRAMPUS</Tag>
+		<English>Santa needs more workers.</English>
+		<French>Santa needs more workers.</French>
+		<German>Santa needs more workers.</German>
+		<Italian>Santa needs more workers.</Italian>
+		<Spanish>Santa needs more workers.</Spanish>
+	</TEXT>
+		</Civ4GameText>

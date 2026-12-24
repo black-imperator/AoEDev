@@ -470,7 +470,7 @@ Republic is a civic that focuses on great people. If you run a lot of specialist
 	</TEXT>
 				<!-- Predestination (Caste System) -->
 	<TEXT>
-		<Tag>TXT_KEY_CIVIC_CASTE_SYSTEM_OVR</Tag>
+		<Tag>TXT_KEY_CIVIC_CASTE_SYSTEM_C_OVR</Tag>
 		<English>Predestination</English>
 		<French>Predestination</French>
 		<German>Predestination</German>
@@ -480,11 +480,11 @@ Republic is a civic that focuses on great people. If you run a lot of specialist
 				<!-- Nomadic -->
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_DECENTRALIZATION_V_OVR</Tag>
-		<English>Nomadic</English>
-		<French>Nomadic</French>
-		<German>Nomadic</German>
-		<Italian>Nomadic</Italian>
-		<Spanish>Nomadic</Spanish>
+		<English>Semi-Nomadic</English>
+		<French>Semi-Nomadic</French>
+		<German>Semi-Nomadic</German>
+		<Italian>Semi-Nomadic</Italian>
+		<Spanish>Semi-Nomadic</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_DECENTRALIZATION_V_OVR_PEDIA</Tag>

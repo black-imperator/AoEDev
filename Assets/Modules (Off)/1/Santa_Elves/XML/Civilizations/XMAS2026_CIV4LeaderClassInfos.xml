@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Alex Mantzaris (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Basic Infos -->
+
+<Civ4LeaderClassInfos xmlns="x-schema:XMAS2026_CIV4CivilizationsSchema.xml">
+	<LeaderClassInfos>
+		<LeaderClassInfo> <!-- Santa Elves Historical-->
+			<Type>LEADERCLASS_SANTA_ELVES_HISTORICAL</Type>
+			<Description>TXT_KEY_LEADERCLASS_HISTORICAL</Description>
+			<LeaderStatus>HISTORICAL_STATUS</LeaderStatus>
+			<MaxTraitsPerClass>
+				<TraitClassMax>
+					<TraitClass>TRAITCLASS_PERSONALITY</TraitClass>
+					<iMax>2</iMax>
+				</TraitClassMax>
+			</MaxTraitsPerClass>
+
+		</LeaderClassInfo>
+		<LeaderClassInfo> <!--Santa Elves			DYNREL Historical-->
+			<Type>LEADERCLASS_SANTA_ELVES_HISTORICAL</Type>
+			<bTypeDependency>1</bTypeDependency>
+			<AndDependencyTypes>
+				<DependencyType>MODULE_DYNAMIC_RELIGION</DependencyType>
+			</AndDependencyTypes>
+			<MaxTraitsPerClass>
+				<TraitClassMax>
+					<TraitClass>TRAITCLASS_RELIGION</TraitClass>
+					<iMax>8</iMax>
+				</TraitClassMax>
+			</MaxTraitsPerClass>
+			<EvolveTraitClasses>
+				<TraitClassEvolve>
+					<TraitClass>TRAITCLASS_RELIGION</TraitClass>
+					<bChange>1</bChange>
+				</TraitClassEvolve>
+			</EvolveTraitClasses>
+
+		</LeaderClassInfo>
+	</LeaderClassInfos>
+</Civ4LeaderClassInfos>

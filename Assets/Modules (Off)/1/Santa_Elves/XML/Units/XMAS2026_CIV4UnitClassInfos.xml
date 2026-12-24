@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSpy v2006 sp1 U (http://www.altova.com) by Derek Paxton (None) -->
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Jesse Smith (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- UnitClass Schema -->
+<Civ4UnitClassInfos xmlns="x-schema:XMAS2026_CIV4UnitSchema.xml">
+	<UnitClassInfos>
+<UnitClassInfo>
+<!--  AURIC_ASCENDED  -->
+<Type>UNITCLASS_AURIC_ASCENDED</Type>
+<Description>TXT_KEY_UNIT_AURIC_ASCENDED</Description>
+<iMaxGlobalInstances>1</iMaxGlobalInstances>
+<iMaxTeamInstances>-1</iMaxTeamInstances>
+<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+<iInstanceCostModifier>0</iInstanceCostModifier>
+<bUnique>1</bUnique>
+<DefaultUnit>UNIT_AURIC_ASCENDED</DefaultUnit>
+<iMercenaryWeight>0</iMercenaryWeight>
+</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_KRAMPUS_FRIENDS</Type>
+			<Description>Krampus's Friends</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_KRAMPUS_FRIENDS</DefaultUnit>
+			<bUnique>1</bUnique>
+		</UnitClassInfo>
+		<UnitClassInfo>
+			<Type>UNITCLASS_KRAMPUS_FRIENDS</Type>
+			<Description>Krampus's Friends</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_KRAMPUS_FRIENDS</DefaultUnit>
+			<bUnique>1</bUnique>
+		</UnitClassInfo>
+	</UnitClassInfos>
+</Civ4UnitClassInfos>

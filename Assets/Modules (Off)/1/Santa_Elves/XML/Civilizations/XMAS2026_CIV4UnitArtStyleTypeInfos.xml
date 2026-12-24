@@ -1,0 +1,548 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Alex Mantzaris (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Civilization Infos -->
+<Civ4UnitArtStyleTypeInfos xmlns="x-schema:XMAS2026_CIV4CivilizationsSchema.xml">
+	<UnitArtStyleTypeInfos>
+			<UnitArtStyleTypeInfo>
+			<Type>UNIT_ARTSTYLE_SANTA_ELVES</Type>
+				<StyleUnits>
+<StyleUnit>
+<UnitType>UNIT_LONGBOWMAN_LJOS</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_LONGBOWMAN_SANTA_ELVES</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_LONGBOWMAN_SANTA_ELVES</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_LONGBOWMAN_SANTA_ELVES</MiddleArtDefineTag>
+</UnitMeshGroup>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_LONGBOWMAN_SANTA_ELVES</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_LONGBOWMAN_SANTA_ELVES</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_LONGBOWMAN_SANTA_ELVES</MiddleArtDefineTag>
+</UnitMeshGroup>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_LONGBOWMAN_SANTA_ELVES</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_LONGBOWMAN_SANTA_ELVES</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_LONGBOWMAN_SANTA_ELVES</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+<StyleUnit>
+<UnitType>UNIT_THIEF</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_MARKSMAN_SANTA_ELVES</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_MARKSMAN_SANTA_ELVES</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_MARKSMAN_SANTA_ELVES</MiddleArtDefineTag>
+</UnitMeshGroup>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_MARKSMAN_SANTA_ELVES</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_MARKSMAN_SANTA_ELVES</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_MARKSMAN_SANTA_ELVES</MiddleArtDefineTag>
+</UnitMeshGroup>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_MARKSMAN_SANTA_ELVES</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_MARKSMAN_SANTA_ELVES</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_MARKSMAN_SANTA_ELVES</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+
+					<StyleUnit>
+						<UnitType>UNIT_RANGER_LJOS</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_RANGER_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_RANGER_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_RANGER_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_RANGER_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_RANGER_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_RANGER_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_RANGER_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_RANGER_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_RANGER_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					<StyleUnit>
+						<UnitType>UNIT_ASSASSIN</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_ASSASSIN_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_ASSASSIN_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_ASSASSIN_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_ASSASSIN_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_ASSASSIN_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_ASSASSIN_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_ASSASSIN_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_ASSASSIN_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_ASSASSIN_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+<StyleUnit>
+<UnitType>UNIT_SHADOW</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_ASSASSIN_SANTA_ELVES</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_ASSASSIN_SANTA_ELVES</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_ASSASSIN_SANTA_ELVES</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+					<StyleUnit>
+						<UnitType>UNIT_HORSEMAN</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_HORSEMAN_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_HORSEMAN_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_HORSEMAN_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_HORSEMAN_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_HORSEMAN_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_HORSEMAN_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_HORSEMAN_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_HORSEMAN_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_HORSEMAN_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					<StyleUnit>
+						<UnitType>UNIT_FLURRY</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_SANTA_ELVES_FLURRY_2</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_SANTA_ELVES_FLURRY_2</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_SANTA_ELVES_FLURRY_2</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_SANTA_ELVES_FLURRY_2</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_SANTA_ELVES_FLURRY_2</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_SANTA_ELVES_FLURRY_2</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_SANTA_ELVES_FLURRY_2</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_SANTA_ELVES_FLURRY_2</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_SANTA_ELVES_FLURRY_2</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					<StyleUnit>
+						<UnitType>UNIT_CHARIOT</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_CHARIOT_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_CHARIOT_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_CHARIOT_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_CHARIOT_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_CHARIOT_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_CHARIOT_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_CHARIOT_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_CHARIOT_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_CHARIOT_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					<StyleUnit>
+						<UnitType>UNIT_WAR_CHARIOT</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_CHARIOT_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_CHARIOT_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_CHARIOT_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_CHARIOT_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_CHARIOT_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_CHARIOT_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_CHARIOT_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_CHARIOT_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_CHARIOT_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					<StyleUnit>
+						<UnitType>UNIT_FYRDWELL</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_FYRDWELL_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_FYRDWELL_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_FYRDWELL_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_FYRDWELL_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_FYRDWELL_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_FYRDWELL_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_FYRDWELL_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_FYRDWELL_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_FYRDWELL_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					<StyleUnit>
+						<UnitType>UNIT_FYRDWELL_CHAMPION</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_FYRDWELL_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_FYRDWELL_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_FYRDWELL_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_FYRDWELL_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_FYRDWELL_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_FYRDWELL_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_FYRDWELL_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_FYRDWELL_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_FYRDWELL_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+				<StyleUnit>
+						<UnitType>UNIT_HUNTER_LJOS</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_HUNTER_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_HUNTER_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_HUNTER_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_HUNTER_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_HUNTER_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_HUNTER_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_HUNTER_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_HUNTER_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_HUNTER_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					<StyleUnit>
+						<UnitType>UNIT_WORKER</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_WORKER_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_WORKER_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_WORKER_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_WORKER_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					<StyleUnit>
+						<UnitType>UNIT_WARRIOR_LJOS</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_WARRIOR_LJOS_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_WARRIOR_LJOS_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_WARRIOR_LJOS_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_WARRIOR_LJOS_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_WARRIOR_LJOS_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_WARRIOR_LJOS_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_WARRIOR_LJOS_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_WARRIOR_LJOS_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_WARRIOR_LJOS_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					<StyleUnit>
+						<UnitType>UNIT_SWORDSMAN</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_SWORDSMAN_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_SWORDSMAN_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_WARRIOR_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_WARRIOR_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_SWORDSMAN_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_SWORDSMAN_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_SWORDSMAN_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_SWORDSMAN_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_SWORDSMAN_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					<StyleUnit>
+						<UnitType>UNIT_SCOUT</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_SCOUT_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_SCOUT_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_SCOUT_LJOS_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_SCOUT_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_SCOUT_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_SCOUT_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_SCOUT_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_SCOUT_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_SCOUT_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					<StyleUnit>
+						<UnitType>UNIT_ARCHER_LJOS</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_ARCHER_LJOS_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_ARCHER_LJOS_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_ARCHER_LJOS_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_ARCHER_LJOS_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_ARCHER_LJOS_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_ARCHER_LJOS_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_ARCHER_LJOS_SANTA_ELVES</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_ARCHER_LJOS_SANTA_ELVES</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_ARCHER_LJOS_SANTA_ELVES</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					<StyleUnit>
+						<UnitType>UNIT_FRIGATE</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_FRIGATE_WOODELF</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_FRIGATE_WOODELF</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_FRIGATE_WOODELF</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+		
+					<StyleUnit>
+						<UnitType>UNIT_MAN_O_WAR</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_MAN_O_WAR_WOODELF</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_MAN_O_WAR_WOODELF</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_MAN_O_WAR_WOODELF</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>	
+				
+					<StyleUnit>
+						<UnitType>UNIT_QUEEN_OF_THE_LINE</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_QUEEN_OF_THE_LINE_WOODELF</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_QUEEN_OF_THE_LINE_WOODELF</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_QUEEN_OF_THE_LINE_WOODELF</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					<StyleUnit>
+						<UnitType>UNIT_GALLEON</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_GALLEON_WOODELF</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_GALLEON_WOODELF</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_GALLEON_WOODELF</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					<StyleUnit>
+						<UnitType>UNIT_CARRACK</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_CARRACK_WOODELF</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_CARRACK_WOODELF</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_CARRACK_WOODELF</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					<StyleUnit>
+						<UnitType>UNIT_TRIREME</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_TRIREME_WOODELF</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_TRIREME_WOODELF</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_TRIREME_WOODELF</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					
+					<StyleUnit>
+						<UnitType>UNIT_GALLEY</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_GALLEY_WOODELF</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_GALLEY_WOODELF</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_GALLEY_WOODELF</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					<StyleUnit>
+						<UnitType>UNIT_CARAVEL</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_CARAVEL_WOODELF</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_CARAVEL_WOODELF</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_CARAVEL_WOODELF</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					<StyleUnit>
+						<UnitType>UNIT_ARCANE_BARGE</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_ARCANE_BARGE_WOODELF</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_ARCANE_BARGE_WOODELF</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_ARCANE_BARGE_WOODELF</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					<!--
+					<StyleUnit>
+						<UnitType>UNIT_ARCANE_BARGE</UnitType>
+						<UnitMeshGroup>
+							<EarlyArtDefineTag>ART_DEF_UNIT_ARCANE_MARINER_WOODELF</EarlyArtDefineTag>
+							<LateArtDefineTag>ART_DEF_UNIT_ARCANE_MARINER_WOODELF</LateArtDefineTag>
+							<MiddleArtDefineTag>ART_DEF_UNIT_ARCANE_MARINER_WOODELF</MiddleArtDefineTag>
+						</UnitMeshGroup>
+					</StyleUnit>
+					-->
+<StyleUnit>
+<UnitType>UNIT_ADEPT</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_NEW_ADEPT_LJOSALFAR</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_NEW_ADEPT_LJOSALFAR</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_NEW_ADEPT_LJOSALFAR</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+<StyleUnit>
+<UnitType>UNIT_ARCHMAGE</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_ARCHMAGE_LJOSALFAR</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_ARCHMAGE_LJOSALFAR</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_ARCHMAGE_LJOSALFAR</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+<StyleUnit>
+<UnitType>UNIT_DRUID</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_DRUID_LJOSALFAR</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_DRUID_LJOSALFAR</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_DRUID_LJOSALFAR</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+<StyleUnit>
+<UnitType>UNIT_IMMORTAL</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_IMMORTAL_LJOSALFAR</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_IMMORTAL_LJOSALFAR</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_IMMORTAL_LJOSALFAR</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+<StyleUnit>
+<UnitType>UNIT_KNIGHT</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_KNIGHT_LJOSALFAR</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_KNIGHT_LJOSALFAR</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_KNIGHT_LJOSALFAR</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+<StyleUnit>
+<UnitType>UNIT_CHAMPION</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_CHAMPION_LJOSALFAR</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_CHAMPION_LJOSALFAR</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_CHAMPION_LJOSALFAR</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+<StyleUnit>
+<UnitType>UNIT_MAGE</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_MAGE_LJOSALFAR</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_MAGE_LJOSALFAR</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_MAGE_LJOSALFAR</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+<StyleUnit>
+<UnitType>UNIT_BEASTMASTER</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_BEASTMASTER_LJOSALFAR</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_BEASTMASTER_LJOSALFAR</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_BEASTMASTER_LJOSALFAR</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+<StyleUnit>
+<UnitType>UNIT_PALADIN</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_PALADIN_LJOSALFAR</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_PALADIN_LJOSALFAR</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_PALADIN_LJOSALFAR</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+<StyleUnit>
+<UnitType>UNIT_SETTLER</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_LJOSALFAR</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_LJOSALFAR</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_MALE_LJOSALFAR</MiddleArtDefineTag>
+</UnitMeshGroup>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_LJOSALFAR</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_LJOSALFAR</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_FEMALE_LJOSALFAR</MiddleArtDefineTag>
+</UnitMeshGroup>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_LJOSALFAR</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_LJOSALFAR</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_SETTLER_CHILD_LJOSALFAR</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+<StyleUnit>
+<UnitType>UNIT_COMMANDER</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_COMMANDER_ELF</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_COMMANDER_ELF</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_COMMANDER_ELF</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+<StyleUnit>
+<UnitType>UNIT_WAR_ELEPHANT</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_WAR_ELEPHANT_LJOSALFAR</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_WAR_ELEPHANT_LJOSALFAR</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_WAR_ELEPHANT_LJOSALFAR</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+<StyleUnit>
+<UnitType>UNIT_BERSERKER</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_BERSERKER_ELF</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_BERSERKER_ELF</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_BERSERKER_ELF</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+<StyleUnit>
+<UnitType>UNIT_SPEARMAN</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_SPEARMAN_ELF</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_SPEARMAN_ELF</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_SPEARMAN_ELF</MiddleArtDefineTag>
+</UnitMeshGroup>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_SPEARMAN_ELF</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_SPEARMAN_ELF</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_SPEARMAN_ELF</MiddleArtDefineTag>
+</UnitMeshGroup>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_SPEARMAN_ELF</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_SPEARMAN_ELF</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_SPEARMAN_ELF</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+<StyleUnit>
+<UnitType>UNIT_PIKEMAN</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_PIKEMAN_ELF</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_PIKEMAN_ELF</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_PIKEMAN_ELF</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+<StyleUnit>
+<UnitType>UNIT_PHALANX</UnitType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_UNIT_PHALANX_ELF</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_UNIT_PHALANX_ELF</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_UNIT_PHALANX_ELF</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>
+<StyleUnit>
+<UnitType>UNIT_KITHRA</UnitType>
+<PromotionType>PROMOTION_PEGASUS</PromotionType>
+<UnitMeshGroup>
+<EarlyArtDefineTag>ART_DEF_MOUNTED_PEGASUS_UNIT_KITHRA_AUSTRIN</EarlyArtDefineTag>
+<LateArtDefineTag>ART_DEF_MOUNTED_PEGASUS_UNIT_KITHRA_AUSTRIN</LateArtDefineTag>
+<MiddleArtDefineTag>ART_DEF_MOUNTED_PEGASUS_UNIT_KITHRA_AUSTRIN+</MiddleArtDefineTag>
+</UnitMeshGroup>
+</StyleUnit>				</StyleUnits>
+			</UnitArtStyleTypeInfo>
+		</UnitArtStyleTypeInfos>
+</Civ4UnitArtStyleTypeInfos>

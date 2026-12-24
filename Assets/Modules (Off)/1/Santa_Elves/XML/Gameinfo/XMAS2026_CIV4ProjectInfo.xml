@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Soren Johnson (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Project -->
+<Civ4ProjectInfo xmlns="x-schema:XMAS2026_CIV4GameInfoSchema.xml">
+	<ProjectInfos>
+<!--Added in Santa Elves: TC01-->
+		<ProjectInfo>	<!-- The Draw -->
+			<Type>PROJECT_THE_DRAW</Type>
+			<Description>TXT_KEY_PROJECT_THE_DRAW</Description>
+			<Civilopedia>TXT_KEY_PROJECT_THE_DRAW_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_PROJECT_THE_DRAW_STRATEGY</Strategy>
+			<TechPrereq>TECH_STRENGTH_OF_WILL</TechPrereq>
+			<iMaxGlobalInstances>1</iMaxGlobalInstances>
+			<iCost>900</iCost>
+			<Button>Art/Interface/Buttons/Projects/The Draw.dds</Button>
+			<PrereqCivilizations>
+				<PrereqCivilization>CIVILIZATION_ILLIANS</PrereqCivilization>
+				<PrereqCivilization>CIVILIZATION_FROZEN</PrereqCivilization>
+				<PrereqCivilization>CIVILIZATION_SANTA_ELVES</PrereqCivilization>
+
+			</PrereqCivilizations>
+			<iAIWeight>1000</iAIWeight>
+			<iModifyGlobalCounter>10</iModifyGlobalCounter>
+		</ProjectInfo>
+		<ProjectInfo>	<!-- Ascension -->
+			<Type>PROJECT_ASCENSION</Type>
+			<Description>TXT_KEY_PROJECT_ASCENSION</Description>
+			<Civilopedia>TXT_KEY_PROJECT_ASCENSION_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_PROJECT_ASCENSION_STRATEGY</Strategy>
+			<TechPrereq>TECH_OMNISCIENCE</TechPrereq>
+			<AnyonePrereqProject>PROJECT_THE_DRAW</AnyonePrereqProject>
+			<iMaxGlobalInstances>1</iMaxGlobalInstances>
+			<iCost>1200</iCost>
+			<Button>Art/Interface/Buttons/Units/Auric Ascended.dds</Button>
+			<PrereqCivilizations>
+				<PrereqCivilization>CIVILIZATION_ILLIANS</PrereqCivilization>
+				<PrereqCivilization>CIVILIZATION_FROZEN</PrereqCivilization>
+				<PrereqCivilization>CIVILIZATION_SANTA_ELVES</PrereqCivilization>
+			</PrereqCivilizations>
+			<iAIWeight>1000</iAIWeight>
+		</ProjectInfo>
+	</ProjectInfos>
+</Civ4ProjectInfo>

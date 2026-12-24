@@ -199,6 +199,14 @@
 		<Italian>Tribal Warfare</Italian>
 		<Spanish>Tribal Warfare</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SETTLE_IMPROVEMENT</Tag>
+		<English>Settle Ancient Structures</English>
+		<French>Settle Ancient Structures</French>
+		<German>Settle Ancient Structures</German>
+		<Italian>Settle Ancient Structures</Italian>
+		<Spanish>Settle Ancient Structures</Spanish>
+	</TEXT>
 					
 					<!-- Apprenticeship Promotions -->
 					

@@ -13,14 +13,32 @@
 		<Italian>Adventuring Party</Italian>
 		<Spanish>Adventuring Party</Spanish>
 	</TEXT>
+	<!-- Migratory Tribe -->
 	<TEXT>
-		<Tag>TXT_KEY_UNIT_NOMAD_WAGON</Tag>
-		<English>Nomad Caravan</English>
-		<French>Nomad Caravan</French>
-		<German>Nomad Caravan</German>
-		<Italian>Nomad Caravan</Italian>
-		<Spanish>Nomad Caravan</Spanish>
+		<Tag>TXT_KEY_UNIT_MIGRATORY_TRIBE</Tag>
+		<English>Wandering Tribe</English>
+		<French>Wandering Tribe</French>
+		<German>Wandering Tribe</German>
+		<Italian>Wandering Tribe</Italian>
+		<Spanish>Wandering Tribe</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MIGRATORY_TRIBE_PEDIA</Tag>
+		<English>Born into the cold, they knew only the rhythm of hunger, migration, and firelight in cave mouths. When the glaciers began to groan and crack, they followed the retreating frost. Not out of courage, but necessity. They were not builders of great structures, nor dreamers of empires; they were scavengers, hunters, and tellers of stories by flickering flame.</English>
+		<French>Born into the cold, they knew only the rhythm of hunger, migration, and firelight in cave mouths. When the glaciers began to groan and crack, they followed the retreating frost. Not out of courage, but necessity. They were not builders of great structures, nor dreamers of empires; they were scavengers, hunters, and tellers of stories by flickering flame.</French>
+		<German>Born into the cold, they knew only the rhythm of hunger, migration, and firelight in cave mouths. When the glaciers began to groan and crack, they followed the retreating frost. Not out of courage, but necessity. They were not builders of great structures, nor dreamers of empires; they were scavengers, hunters, and tellers of stories by flickering flame.</German>
+		<Italian>Born into the cold, they knew only the rhythm of hunger, migration, and firelight in cave mouths. When the glaciers began to groan and crack, they followed the retreating frost. Not out of courage, but necessity. They were not builders of great structures, nor dreamers of empires; they were scavengers, hunters, and tellers of stories by flickering flame.</Italian>
+		<Spanish>Born into the cold, they knew only the rhythm of hunger, migration, and firelight in cave mouths. When the glaciers began to groan and crack, they followed the retreating frost. Not out of courage, but necessity. They were not builders of great structures, nor dreamers of empires; they were scavengers, hunters, and tellers of stories by flickering flame.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MIGRATORY_TRIBE_STRATEGY</Tag>
+		<English>Wandering Tribes are used to set up in the wilds and can settle Ancient Structures</English>
+		<French>Wandering Tribes are used to set up in the wilds and can settle Ancient Structures</French>
+		<German>Wandering Tribes are used to set up in the wilds and can settle Ancient Structures</German>
+		<Italian>Wandering Tribes are used to set up in the wilds and can settle Ancient Structures</Italian>
+		<Spanish>Wandering Tribes are used to set up in the wilds and can settle Ancient Structures</Spanish>
+	</TEXT>
+	<!-- Supplies -->
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FOOD_SUPPLIES</Tag>
 		<English>Food Wagon</English>

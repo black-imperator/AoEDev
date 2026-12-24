@@ -18,13 +18,13 @@
 			<iMercenaryWeight>0</iMercenaryWeight>
 		</UnitClassInfo>
 		<UnitClassInfo>		<!-- Migrant Wagon -->
-			<Type>UNITCLASS_NOMAD_WAGON</Type>
-			<Description>TXT_KEY_UNIT_NOMAD_WAGON</Description>
+			<Type>UNITCLASS_MIGRATORY_TRIBE</Type>
+			<Description>TXT_KEY_UNIT_MIGRATORY_TRIBE</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
-			<DefaultUnit>UNIT_NOMAD_WAGON</DefaultUnit>
+			<DefaultUnit>UNIT_MIGRATORY_TRIBE</DefaultUnit>
 			<iMercenaryWeight>0</iMercenaryWeight>
 		</UnitClassInfo>
 		<UnitClassInfo>		<!-- Food Supply -->

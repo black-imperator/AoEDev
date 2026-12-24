@@ -5,6 +5,8 @@
 <!-- -->
 <!-- Game Text - Units -->
 <Civ4GameText xmlns="http://www.firaxis.com">
+	
+	<!-- Culture -->
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_PLEAD</Tag>
 		<English>Plead</English>
@@ -29,6 +31,74 @@
 		<Italian>Plead</Italian>
 		<Spanish>Plead</Spanish>
 	</TEXT>
+	
+	<!-- Dangerous Settling (Tribalism/Migration) -->
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_IMPROVEMENT_TOWER_SETTLE</Tag>
+		<English>Settle around the Ancient Tower</English>
+		<French>Settle around the Ancient Tower</French>
+		<German>Settle around the Ancient Tower</German>
+		<Italian>Settle around the Ancient Tower</Italian>
+		<Spanish>Settle around the Ancient Tower</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_IMPROVEMENT_TOWER_SETTLE_PEDIA</Tag>
+		<English>The ice had held us in its grip for generations. We were born to the cold, and we knew only the long hunger of the frozen wastes. But the world was changing, and the elders said Mulcarn was finally dead.
+
+Then we saw it.
+
+It rose from the thawing earth like the spine of some great beast that had slept beneath the ice. Stone, but not our stone, too smooth, too straight, cut by hands that were not ours. The walls were higher than any cave mouth, and the opening at the top let the wind sing in a voice that made our hair stand up.
+
+We did not know what people had built it. We only knew that it kept the wind from our backs and that within its hollow belly, the cold could not reach. We left offerings at its base: the first kill of the season, the finest flint. Though we did not know to whom.
+
+The others of our kind kept their distance. They said the tower was haunted by the ghosts of past mistakes. But we stayed. We were tired of running. We were tired of the cold. And so we made our home where the stone giants once stood, and we told ourselves that the whispers in the walls were not ghosts at all, but the voices of the earth itself, finally warm enough to speak.</English>
+		<French>The ice had held us in its grip for generations. We were born to the cold, and we knew only the long hunger of the frozen wastes. But the world was changing, and the elders said Mulcarn was finally dead.
+
+Then we saw it.
+
+It rose from the thawing earth like the spine of some great beast that had slept beneath the ice. Stone, but not our stone, too smooth, too straight, cut by hands that were not ours. The walls were higher than any cave mouth, and the opening at the top let the wind sing in a voice that made our hair stand up.
+
+We did not know what people had built it. We only knew that it kept the wind from our backs and that within its hollow belly, the cold could not reach. We left offerings at its base: the first kill of the season, the finest flint. Though we did not know to whom.
+
+The others of our kind kept their distance. They said the tower was haunted by the ghosts of past mistakes. But we stayed. We were tired of running. We were tired of the cold. And so we made our home where the stone giants once stood, and we told ourselves that the whispers in the walls were not ghosts at all, but the voices of the earth itself, finally warm enough to speak.</French>
+		<German>The ice had held us in its grip for generations. We were born to the cold, and we knew only the long hunger of the frozen wastes. But the world was changing, and the elders said Mulcarn was finally dead.
+
+Then we saw it.
+
+It rose from the thawing earth like the spine of some great beast that had slept beneath the ice. Stone, but not our stone, too smooth, too straight, cut by hands that were not ours. The walls were higher than any cave mouth, and the opening at the top let the wind sing in a voice that made our hair stand up.
+
+We did not know what people had built it. We only knew that it kept the wind from our backs and that within its hollow belly, the cold could not reach. We left offerings at its base: the first kill of the season, the finest flint. Though we did not know to whom.
+
+The others of our kind kept their distance. They said the tower was haunted by the ghosts of past mistakes. But we stayed. We were tired of running. We were tired of the cold. And so we made our home where the stone giants once stood, and we told ourselves that the whispers in the walls were not ghosts at all, but the voices of the earth itself, finally warm enough to speak.</German>
+		<Italian>The ice had held us in its grip for generations. We were born to the cold, and we knew only the long hunger of the frozen wastes. But the world was changing, and the elders said Mulcarn was finally dead.
+
+Then we saw it.
+
+It rose from the thawing earth like the spine of some great beast that had slept beneath the ice. Stone, but not our stone, too smooth, too straight, cut by hands that were not ours. The walls were higher than any cave mouth, and the opening at the top let the wind sing in a voice that made our hair stand up.
+
+We did not know what people had built it. We only knew that it kept the wind from our backs and that within its hollow belly, the cold could not reach. We left offerings at its base: the first kill of the season, the finest flint. Though we did not know to whom.
+
+The others of our kind kept their distance. They said the tower was haunted by the ghosts of past mistakes. But we stayed. We were tired of running. We were tired of the cold. And so we made our home where the stone giants once stood, and we told ourselves that the whispers in the walls were not ghosts at all, but the voices of the earth itself, finally warm enough to speak.</Italian>
+		<Spanish>The ice had held us in its grip for generations. We were born to the cold, and we knew only the long hunger of the frozen wastes. But the world was changing, and the elders said Mulcarn was finally dead.
+
+Then we saw it.
+
+It rose from the thawing earth like the spine of some great beast that had slept beneath the ice. Stone, but not our stone, too smooth, too straight, cut by hands that were not ours. The walls were higher than any cave mouth, and the opening at the top let the wind sing in a voice that made our hair stand up.
+
+We did not know what people had built it. We only knew that it kept the wind from our backs and that within its hollow belly, the cold could not reach. We left offerings at its base: the first kill of the season, the finest flint. Though we did not know to whom.
+
+The others of our kind kept their distance. They said the tower was haunted by the ghosts of past mistakes. But we stayed. We were tired of running. We were tired of the cold. And so we made our home where the stone giants once stood, and we told ourselves that the whispers in the walls were not ghosts at all, but the voices of the earth itself, finally warm enough to speak.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_IMPROVEMENT_TOWER_SETTLE_STRATEGY</Tag>
+		<English>This spell allows you to settle on an Ancient Tower with your Tribe</English>
+		<French>This spell allows you to settle on an Ancient Tower with your Tribe</French>
+		<German>This spell allows you to settle on an Ancient Tower with your Tribe</German>
+		<Italian>This spell allows you to settle on an Ancient Tower with your Tribe</Italian>
+		<Spanish>This spell allows you to settle on an Ancient Tower with your Tribe</Spanish>
+	</TEXT>
+	<!-- Economy -->
+	
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_MIGRATE_OUT</Tag>
 		<English>Migrate Out</English>

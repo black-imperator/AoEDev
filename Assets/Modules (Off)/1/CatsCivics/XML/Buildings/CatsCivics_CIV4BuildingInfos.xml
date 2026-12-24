@@ -1466,43 +1466,26 @@
 			</BonusYieldModifiers>
 		</BuildingInfo>
 		
-		<!-- Tribal Stuff -->
+		<!-- Dangerous Settling (Tribalism/Migration) -->
 		
-		<!-- 
-		<BuildingInfo>		
-			<BuildingClass>BUILDINGCLASS_CLANHALL</BuildingClass>
-			<Type>BUILDING_CLANHALL</Type>
-			<Description>TXT_KEY_BUILDING_CLANHALL</Description>
-			<Civilopedia>TXT_KEY_BUILDING_CLANHALL_PEDIA</Civilopedia>
-			<ArtDefineTag>ART_DEF_BUILDING_ELDER_COUNCIL</ArtDefineTag>
-			<PrereqCivic>CIVIC_TRIBALISM</PrereqCivic>
+		<BuildingInfo>		<!-- Ancient Tower -->
+			<BuildingClass>BUILDINGCLASS_ANCIENT_TOWER</BuildingClass>
+			<Type>BUILDING_ANCIENT_TOWER</Type>
+			<Description>TXT_KEY_IMPROVEMENT_TOWER</Description>
+			<Civilopedia>TXT_KEY_BUILDING_ANCIENT_TOWER_PEDIA</Civilopedia>
+			<ArtDefineTag>ART_DEF_BUILDING_ANCIENT_TOWER</ArtDefineTag>
+			<iHappiness>-2</iHappiness>
+			<iMaintenanceModifier>-15</iMaintenanceModifier>
+			<CommerceChanges>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>2</iCommerce>
+			</CommerceChanges>
 			<iCost>-1</iCost>
-			<bNeverCapture>1</bNeverCapture>
 			<bNukeImmune>1</bNukeImmune>
-			<iConquestProb>0</iConquestProb>
-			<fVisibilityPriority>1</fVisibilityPriority>
-			<TerrainYieldChanges>										Ideally replaced with BonusYieldChanges for artic animals when that DLL drops 
-				<TerrainYieldChange>
-					<TerrainType>TERRAIN_TUNDRA</TerrainType>
-					<TerrainYields>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-					</TerrainYields>
-				</TerrainYieldChange>
-				<TerrainYieldChange>
-					<TerrainType>TERRAIN_GLACIER</TerrainType>
-					<TerrainYields>
-						<iYield>1</iYield>
-						<iYield>0</iYield>
-						<iYield>0</iYield>
-					</TerrainYields>
-				</TerrainYieldChange>
-			</TerrainYieldChanges>
-			<bAutoBuild>1</bAutoBuild>
-			<bMustMaintain>1</bMustMaintain>
+			<bCenterInCity>1</bCenterInCity>
+			<fVisibilityPriority>100</fVisibilityPriority>
 		</BuildingInfo>
-		-->
 		
 		<!-- Garden Cities -->
 		

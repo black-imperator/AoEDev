@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Created with the FfH editor by Kael -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text - Units -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+        <Tag>TXT_KEY_LEADER_SANTA</Tag>
+        <English>Santa</English>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_LEADER_SANTA_PEDIA</Tag>
+        <English>
+Santa was not a normal Dovellio. Unlike the rest of his pack, he enjoyed giving his possessions to other, and spreading cheer even in the coldest of blizzards. After being exiled from the Dovellio for his lack of ferocity, he made a home in the cold north. 
+
+Every year, he created a bunch of toys to give out on the coldest days of the winter. One recipient of his toys was a nearby tribe of Ljosalfar. During one particularly devestating storm, their grove was destroyed and they sought refuge in Santa's home. The Ljosalfar, being wood elves, were much faster than Santa at making toys. This band of Ljosalfar ended up staying with Santa, where they create a bastion of cheer in this dreary world.
+
+Do not get him wrong though, he would be perfectly jolly bashing your head in with if you threaten his holiday cheer.
+</English>
+    </TEXT>
+
+	<TEXT>
+        <Tag>TXT_KEY_LEADER_KRAMPUS</Tag>
+        <English>Krampus</English>
+    </TEXT>
+	<TEXT>
+        <Tag>TXT_KEY_LEADER_KRAMPUS_PEDIA</Tag>
+        <English>
+Santa and his elves were the only family Krampus had ever known. Constantly in conflict between his instincts and his experiences, he is constantly causing chaos. His latest stunt: kidnapping misbehaving children in the dead of winter, when he cannot be pursued. The demons cause much strife for Santa, so why not get a preemptive strike on those evil children while he still can? If they cannot see reason, Santa always needs more toymakers...
+
+Santa now faces a quandry: he cares about Krampus too much to throw him out, but this cannot persist and Krampus refuses to see reason. Krampus is starting to drive Santa insane...
+
+</English>
+    </TEXT>
+	</Civ4GameText>

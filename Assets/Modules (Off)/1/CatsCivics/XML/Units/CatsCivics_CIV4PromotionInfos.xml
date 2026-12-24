@@ -2352,6 +2352,17 @@
 			</NotCapturedUnitCombats>
 			<UnitClassPrereqs>
                 <UnitClassPrereq>UNITCLASS_WARRIOR</UnitClassPrereq>
+				<UnitClassPrereq>UNITCLASS_MIGRATORY_TRIBE</UnitClassPrereq>
+            </UnitClassPrereqs>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Improvement Settle -->
+			<Type>PROMOTION_SETTLE_IMPROVEMENT</Type>
+			<Description>TXT_KEY_PROMOTION_SETTLE_IMPROVEMENT</Description>
+			<Button>Modules/4/CatsCivics/Art/Interface/Buttons/Promotions/Tribal.dds</Button>
+			<bAutoAcquire>1</bAutoAcquire>
+			<bNoXP>1</bNoXP>
+			<UnitClassPrereqs>
+				<UnitClassPrereq>UNIT_MIGRATORY_TRIBE</UnitClassPrereq>
             </UnitClassPrereqs>
 		</PromotionInfo>
 		
@@ -2819,64 +2830,11 @@
 		
 	<!-- Econ Promotions -->
 		
-		<PromotionInfo>		<!-- Nomadic -->
-			<Type>PROMOTION_NOMADIC</Type>
-			<Description>TXT_KEY_PROMOTION_NOMADIC</Description>
-			<Help>TXT_KEY_PROMOTION_NOMADIC_HELP</Help>
-			<Button>Modules/1/CatsCivics/Art/Interface/Buttons/Promotions/Nomadic.dds</Button>
-			<PrereqCivics>
-				<PrereqCivic>CIVIC_DECENTRALIZATION</PrereqCivic>
-			</PrereqCivics>
-			<bAutoAcquire>1</bAutoAcquire>
-			<bMustMaintain>1</bMustMaintain>
-			<UnitCombats>
-				<UnitCombat>
-					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
-					<iMaxApplications>0</iMaxApplications>
-				</UnitCombat>
-				<UnitCombat>
-					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-					<iMaxApplications>0</iMaxApplications>
-				</UnitCombat>
-				<UnitCombat>
-					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
-					<iMaxApplications>0</iMaxApplications>
-				</UnitCombat>
-				<UnitCombat>
-					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-					<iMaxApplications>0</iMaxApplications>
-				</UnitCombat>
-				<UnitCombat>
-					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
-					<iMaxApplications>0</iMaxApplications>
-				</UnitCombat>
-				<UnitCombat>
-					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-					<iMaxApplications>0</iMaxApplications>
-				</UnitCombat>
-				<UnitCombat>
-					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
-					<iMaxApplications>0</iMaxApplications>
-				</UnitCombat>
-				<UnitCombat>
-					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
-					<iMaxApplications>0</iMaxApplications>
-				</UnitCombat>
-				<UnitCombat>
-					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
-					<iMaxApplications>0</iMaxApplications>
-				</UnitCombat>
-				<UnitCombat>
-					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
-					<iMaxApplications>0</iMaxApplications>
-				</UnitCombat>
-			</UnitCombats>
-			<bNoXP>1</bNoXP>
-		</PromotionInfo>
+
 		<PromotionInfo>		<!-- Nomad Wagon -->
 			<Type>PROMOTION_NOMAD_WAGON</Type>
 			<Description>TXT_KEY_PROMOTION_NOMAD_WAGON</Description>
-			<Button>Modules/1/CatsCivics/Art/Interface/Buttons/Promotions/Nomadic.dds</Button>
+			<Button>Modules/4/CatsCivics/Art/Interface/Buttons/Promotions/Nomadic.dds</Button>
 			<iFoodSacrifice>30</iFoodSacrifice>
 			<bNoXP>1</bNoXP>
 		</PromotionInfo>
