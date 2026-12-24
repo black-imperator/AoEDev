@@ -95,6 +95,14 @@
 		<Italian>Wandering Wyrm Caravan (Marsh)</Italian>
 		<Spanish>Wandering Wyrm Caravan (Marsh)</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_PET_BAT</Tag>
+		<English>Pet Bats</English>
+		<French>Pet Bats</French>
+		<German>Pet Bats</German>
+		<Italian>Pet Bats</Italian>
+		<Spanish>Pet Bats</Spanish>
+	</TEXT>
 	
 	<!-- Unites for the OLD Buildings -->
 	<TEXT>

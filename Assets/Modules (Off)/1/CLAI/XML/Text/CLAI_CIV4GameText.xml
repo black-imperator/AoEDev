@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_BANDIT_ENCAMPMENT_CLEARED</Tag>
+		<English>Bandit Encampment (Cleared Out)</English>
+		<French>Bandit Encampment (Cleared Out)</French>
+		<German>Bandit Encampment (Cleared Out)</German>
+		<Italian>Bandit Encampment (Cleared Out)</Italian>
+		<Spanish>Bandit Encampment (Cleared Out)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_WEREWOLF_DEN_CLEARED</Tag>
+		<English>Werewolf Den (Cleared Out)</English>
+		<French>Werewolf Den (Cleared Out)</French>
+		<German>Werewolf Den (Cleared Out)</German>
+		<Italian>Werewolf Den (Cleared Out)</Italian>
+		<Spanish>Werewolf Den (Cleared Out)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_BARROW_CLEARED</Tag>
+		<English>Barrow (Cleared Out)</English>
+		<French>Barrow (Cleared Out)</French>
+		<German>Barrow (Cleared Out)</German>
+		<Italian>Barrow (Cleared Out)</Italian>
+		<Spanish>Barrow (Cleared Out)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CENTAUR_CAMP_CLEARED</Tag>
+		<English>Centaur Camp (Cleared Out)</English>
+		<French>Centaur Camp (Cleared Out)</French>
+		<German>Centaur Camp (Cleared Out)</German>
+		<Italian>Centaur Camp (Cleared Out)</Italian>
+		<Spanish>Centaur Camp (Cleared Out)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_DUNGEON_CLEARED</Tag>
+		<English>Dungeon (Cleared Out)</English>
+		<French>Dungeon (Cleared Out)</French>
+		<German>Dungeon (Cleared Out)</German>
+		<Italian>Dungeon (Cleared Out)</Italian>
+		<Spanish>Dungeon (Cleared Out)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_MAGE_TOWER_CLEARED</Tag>
+		<English>Mage Tower (Cleared Out)</English>
+		<French>Mage Tower (Cleared Out)</French>
+		<German>Mage Tower (Cleared Out)</German>
+		<Italian>Mage Tower (Cleared Out)</Italian>
+		<Spanish>Mage Tower (Cleared Out)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_GRAVEYARD_CLEARED</Tag>
+		<English>Graveyard (Cleared Out)</English>
+		<French>Graveyard (Cleared Out)</French>
+		<German>Graveyard (Cleared Out)</German>
+		<Italian>Graveyard (Cleared Out)</Italian>
+		<Spanish>Graveyard (Cleared Out)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_MARNOK_HILLGIANT_STEADING_CLEARED</Tag>
+		<English>Giant Steading (Cleared Out)</English>
+		<French>Giant Steading (Cleared Out)</French>
+		<German>Giant Steading (Cleared Out)</German>
+		<Italian>Giant Steading (Cleared Out)</Italian>
+		<Spanish>Giant Steading (Cleared Out)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_RUINS_CLEARED</Tag>
+		<English>Ruins (Cleared Out)</English>
+		<French>Ruins (Cleared Out)</French>
+		<German>Ruins (Cleared Out)</German>
+		<Italian>Ruins (Cleared Out)</Italian>
+		<Spanish>Ruins (Cleared Out)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_FROSTLING_ENCAMPMENT_CLEARED</Tag>
+		<English>Frostling Encampment (Cleared Out)</English>
+		<French>Frostling Encampment (Cleared Out)</French>
+		<German>Frostling Encampment (Cleared Out)</German>
+		<Italian>Frostling Encampment (Cleared Out)</Italian>
+		<Spanish>Frostling Encampment (Cleared Out)</Spanish>
+	</TEXT>
+</Civ4GameText>

@@ -821,6 +821,64 @@
 			<iTier>1</iTier>
 		</UnitInfo>
 		
+		<!-- Bat Building -->
+		<UnitInfo>
+			<Type>UNIT_BAT</Type>
+			<Buildings>
+				<Building>
+					<BuildingType>BUILDING_BAT_GUANO_CAVE</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+			</Buildings>
+		</UnitInfo>
+		<UnitInfo>
+			<Type>UNIT_CHORT</Type>
+			<Buildings>
+				<Building>
+					<BuildingType>BUILDING_BAT_GUANO_CAVE</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+			</Buildings>
+		</UnitInfo>
+		<UnitInfo>        <!-- Pet Bat -->
+			<Class>UNITCLASS_PET_BAT</Class>
+			<Type>UNIT_PET_BAT</Type>
+			<DefaultUnitAI>UNITAI_MISSIONARY</DefaultUnitAI>
+			<Description>TXT_KEY_UNIT_PET_BAT</Description>
+			<Strategy>TEXT_MUST_BE_WRITTEN</Strategy>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<Advisor>NONE</Advisor>
+			<iMoves>1</iMoves>
+			<iCombat>0</iCombat>
+			<iAsset>0</iAsset>
+			<bMilitarySupport>1</bMilitarySupport>
+			<bMilitaryProduction>1</bMilitaryProduction>
+			<bNoDefensiveBonus>1</bNoDefensiveBonus>
+			<UnitMeshGroups>
+				<iGroupSize>3</iGroupSize>
+				<iMeleeWaveSize>3</iMeleeWaveSize>
+				<iRangedWaveSize>0</iRangedWaveSize>
+				<UnitMeshGroup>
+					<iRequired>3</iRequired>
+					<EarlyArtDefineTag>ART_DEF_UNIT_BAT</EarlyArtDefineTag>
+				</UnitMeshGroup>
+			</UnitMeshGroups>
+			<iCost>120</iCost>
+			<PrereqBuildingClass>BUILDINGCLASS_BAT_GUANO_CAVE</PrereqBuildingClass>
+			<Buildings>
+				<Building>
+					<BuildingType>BUILDING_BAT_GUANO_CAVE</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+			</Buildings>
+			<FreePromotions>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FLYING</PromotionType>
+					<iNumApplied>1</iNumApplied>
+				</FreePromotion>
+			</FreePromotions>
+		</UnitInfo>
+		
 		<!-- Old Buildings Integration -->
 		
 		<UnitInfo>        <!-- Docile Griffon -->

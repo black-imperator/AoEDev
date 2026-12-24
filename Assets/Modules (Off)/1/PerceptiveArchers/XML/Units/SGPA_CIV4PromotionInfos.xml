@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- Formatted by Xienwolf -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Promotion Infos -->
+<Civ4PromotionInfos xmlns="x-schema:SGPA_CIV4UnitSchema.xml">
+	<PromotionInfos>
+		<PromotionInfo>		<!-- I CAN SEE -->
+			<Type>PROMOTION_ARCHER_GLASSES</Type>
+			<Description>TXT_KEY_ARCHER_GLASSES</Description>
+			<Help>TXT_KEY_PROMOTION_ARCHER_GLASSES_PEDIA</Help>
+			<iAsset>10</iAsset>
+			<bAutoAcquire>1</bAutoAcquire>
+			<bNoXP>1</bNoXP>
+			<bEffectProm>1</bEffectProm>
+			<iExtraPerception>2</iExtraPerception>
+			<Button>Art/Interface/Buttons/Units/Mimic.dds</Button>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+		</PromotionInfo>
+	</PromotionInfos>
+</Civ4PromotionInfos>

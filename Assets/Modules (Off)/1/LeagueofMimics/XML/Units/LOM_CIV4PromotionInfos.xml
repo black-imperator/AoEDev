@@ -11,6 +11,7 @@
 			<Description>TXT_KEY_PROMOTION_MIMIC_ABILITY</Description>
 			<Help>TXT_KEY_PROMOTION_MIMIC_ABILITY_PEDIA</Help>
 			<iAsset>10</iAsset>
+			<bAutoAcquire>1</bAutoAcquire>
 			<bNoXP>1</bNoXP>
 			<Button>Art/Interface/Buttons/Units/Mimic.dds</Button>
 			<PythonPostCombatWon>postCombatMimic(pCaster,pOpponent)</PythonPostCombatWon>

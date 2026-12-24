@@ -120,6 +120,16 @@
 			<DefaultUnit>UNIT_MARSH_WORM_WANDERING_CARAVAN</DefaultUnit>
 			<iMercenaryWeight>-1</iMercenaryWeight>
 		</UnitClassInfo>
+		<UnitClassInfo>		<!-- Pet Bat -->
+			<Type>UNITCLASS_PET_BAT</Type>
+			<Description>TXT_KEY_UNIT_PET_BAT</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<DefaultUnit>UNIT_PET_BAT</DefaultUnit>
+			<iMercenaryWeight>-1</iMercenaryWeight>
+		</UnitClassInfo>
 		
 		<!-- Unites that spread the OLD Buildings -->
 		

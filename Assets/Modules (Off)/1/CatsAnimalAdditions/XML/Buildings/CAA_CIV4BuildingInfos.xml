@@ -382,5 +382,27 @@
 				</Flavor>
 			</Flavors>
 		</BuildingInfo>
+		<BuildingInfo>		<!-- Bat Guano Cave -->
+			<BuildingClass>BUILDINGCLASS_BAT_GUANO_CAVE</BuildingClass>
+			<Type>BUILDING_BAT_GUANO_CAVE</Type>
+			<Description>TXT_KEYBUILDING_BAT_GUANO_CAVE</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_CAVE_OF_ANCESTORS</ArtDefineTag>
+			<iAsset>8</iAsset>
+			<iPower>8</iPower>
+			<fVisibilityPriority>100</fVisibilityPriority>
+			<YieldChanges>
+				<iYield>4</iYield>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+			</YieldChanges>
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_GROWTH</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+		</BuildingInfo>
 	</BuildingInfos>
 </Civ4BuildingInfos>
