@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!-- Created with the FfH editor by Kael -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Spell Infos -->
+<Civ4SpellInfos xmlns="x-schema:DRACKA_CIV4UnitSpellSchema.xml">
+	<SpellInfos>
+        <SpellInfo>			<!-- Eat Mana -->
+			<Type>SPELL_SPO_EAT_MANA</Type>
+			<Description>TXT_KEY_SPELL_SPO_EAT_MANA</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<Help>TXT_KEY_SPELL_SPO_EAT_MANA_HELP</Help>
+			<SpellClasses>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_BUFF</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+			</SpellClasses>
+			<PromotionPrereq1>PROMOTION_SPO_INFECTED</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<bHasCasted>1</bHasCasted>
+			<PyResult>__import__('spoSpells').spellEatMana(pCaster)</PyResult>
+			<PyRequirement>__import__('spoSpells').reqEatMana(pCaster)</PyRequirement>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS3D_SPELL_DISPEL_MAGIC</Sound>
+			<TechPrereq>TECH_KNOWLEDGE_OF_THE_ETHER</TechPrereq>
+			<Button>Modules\1\DrackAdditionalCivs\Art\Promotions\Spo\InfusedMycelium.dds</Button>
+		</SpellInfo>
+        <SpellInfo>			<!-- Drop Mana Core -->
+			<Type>SPELL_SPO_DROP_MANA_CORE</Type>
+			<Description>TXT_KEY_SPELL_DROP_MANA_CORE</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<Help>TXT_KEY_SPELL_DROP_MANA_CORE_HELP</Help>
+			<PromotionPrereq1>PROMOTION_SPO_MANA_CORE</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<PyResult>__import__('spoSpells').spellDropManaCore(pCaster)</PyResult>
+			<PyRequirement>__import__('spoSpells').reqDropManaCore(pCaster)</PyRequirement>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS3D_SPELL_DISPEL_MAGIC</Sound>
+			<Button>Modules\1\DrackAdditionalCivs\Art\Promotions\Spo\ManaCore.dds</Button>
+		</SpellInfo>
+    </SpellInfos>
+</Civ4SpellInfos>

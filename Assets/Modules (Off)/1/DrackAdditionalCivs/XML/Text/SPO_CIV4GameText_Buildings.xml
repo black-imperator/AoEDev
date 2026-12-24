@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text - Risna -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_PALACE_DRACKA_SPO_NAME</Tag>
+        <English>Spo Mycelium Hive Node</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_MYCELIUM_I_NAME</Tag>
+        <English>Spo Mycelium I</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_MYCELIUM_I_PEDIA</Tag>
+        <English>TODO</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_MYCELIUM_I_STRATEGY</Tag>
+        <English>Spo Mycelium automatically grows in cities with the required size. 1, 10, 25</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_MYCELIUM_II_NAME</Tag>
+        <English>Spo Mycelium II</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_MYCELIUM_II_PEDIA</Tag>
+        <English>TODO</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_MYCELIUM_II_STRATEGY</Tag>
+        <English>Spo Mycelium automatically grows in cities with the required size. 1, 10, 25</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_MYCELIUM_III_NAME</Tag>
+        <English>Spo Mycelium III</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_MYCELIUM_III_PEDIA</Tag>
+        <English>TODO</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_MYCELIUM_III_STRATEGY</Tag>
+        <English>Spo Mycelium automatically grows in cities with the required size. 1, 10, 25</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_MYCELIUM_I_HELP</Tag>
+        <English>[ICON_BULLET] Spreads Mushrooms in its radius</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_MYCELIUM_II_HELP</Tag>
+        <English>[ICON_BULLET] Spreads Mushrooms in its radius</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_MYCELIUM_III_HELP</Tag>
+        <English>[ICON_BULLET] Spreads Ancient Mushrooms in its radius</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_SPO_ELDER_COUNCIL</Tag>
+        <English>Spo Meditation Council</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_ELDER_COUNCIL_PEDIA</Tag>
+        <English>TODO</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_SPO_COMMUNE_CENTER</Tag>
+        <English>Spo Commune Center</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_SPO_COMMUNE_CENTER_PEDIA</Tag>
+        <English>TODO</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_SPO_COMMUNE_MARKET</Tag>
+        <English>Commune Market</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_SPO_COMMUNE_MARKET_PEDIA</Tag>
+        <English>TODO</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_SPO_SHROOM_MARKET</Tag>
+        <English>Shroom Market</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_SPO_SHROOM_MARKET_PEDIA</Tag>
+        <English>TODO</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILDING_SPO_TOWER</Tag>
+        <English>Spo Tower</English>
+    </TEXT>
+</Civ4GameText>
