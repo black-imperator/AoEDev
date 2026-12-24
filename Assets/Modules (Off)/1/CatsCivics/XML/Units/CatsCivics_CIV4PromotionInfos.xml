@@ -2351,7 +2351,6 @@
 				</NotCapturedUnitCombat>
 			</NotCapturedUnitCombats>
 			<UnitClassPrereqs>
-                <UnitClassPrereq>UNITCLASS_WARRIOR</UnitClassPrereq>
 				<UnitClassPrereq>UNITCLASS_MIGRATORY_TRIBE</UnitClassPrereq>
             </UnitClassPrereqs>
 		</PromotionInfo>
