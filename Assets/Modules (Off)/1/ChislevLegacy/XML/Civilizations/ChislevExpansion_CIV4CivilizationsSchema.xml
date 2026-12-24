@@ -8,6 +8,7 @@
 	<ElementType name="Civilopedia" content="textOnly"/>
 	<ElementType name="DefeatQuote" content="textOnly"/>
 	<ElementType name="Image" content="textOnly"/>
+	<ElementType name="Flag" content="textOnly"/>
 	<ElementType name="Strategy" content="textOnly"/>
 	<ElementType name="ArtDefineTag" content="textOnly"/>
 	<ElementType name="iWonderConstructRand" content="textOnly" dt:type="int"/>
@@ -321,6 +322,7 @@
 		<element type="Civilopedia"/>
 		<element type="DefeatQuote"/>
 		<element type="Image"/>
+		<element type="Flag"/>
 		<element type="ArtDefineTag"/>
 		<element type="iWonderConstructRand"/>
 		<element type="iBaseAttitude"/>
@@ -487,6 +489,7 @@
 	<ElementType name="iModReligionSpreadChance" content="textOnly" dt:type="int"/>
 	<ElementType name="bBarbarianAlly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bIgnoreFood" content="textOnly" dt:type="boolean"/><!-- the player does not consume food. Fallow and undying traits (dtesh, frozen, infernal, scions) -->
+	<ElementType name="bIgnoreGold" content="textOnly" dt:type="boolean"/><!-- the player does generate, use, or spend gold/commerce. -->
 	<ElementType name="bIgnoreProduction" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bIgnoreHealth" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bIgnoreHappy" content="textOnly" dt:type="boolean"/>

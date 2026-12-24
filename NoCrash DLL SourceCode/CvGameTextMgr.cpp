@@ -22834,7 +22834,7 @@ void CvGameTextMgr::buildBuildingRequiresString(CvWStringBuffer& szBuffer, Build
 		if (kBuilding.getPrereqPopulation() != 0)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_PREREQ_POPULATION", kBuilding.getPrereqPopulation()));
-			szBuffer.append(NEWLINE);
+//			szBuffer.append(NEWLINE);
 		}
 
 		bFirst = true;

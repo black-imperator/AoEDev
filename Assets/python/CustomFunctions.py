@@ -237,7 +237,7 @@ class CustomFunctions:
 		iGreen			= gc.getInfoTypeForString("COLOR_GREEN")
 		iRed			= gc.getInfoTypeForString("COLOR_RED")
 		for iBuilding in xrange(gc.getNumBuildingInfos()):
-			if iBuilding == self.Buildings["Demonic Citizens"]:								continue
+			if iBuilding == gc.getInfoTypeForString("BUILDING_DEMONIC_CITIZENS"):								continue
 			if pCity.getNumRealBuilding(iBuilding) <= 0:									continue
 			if gc.getBuildingInfo(iBuilding).getConquestProbability() == 100:				continue
 			if isLimitedWonderClass(gc.getBuildingInfo(iBuilding).getBuildingClassType()):	continue

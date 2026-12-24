@@ -135,6 +135,7 @@
 	<ElementType name="iPrereqBroadEthicalAlignment" content="textOnly" dt:type="int"/>
 	<ElementType name="iEthicalAlignmentModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="bSummonMaster" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bBypassFeaturePrereq" content="textOnly" dt:type="boolean"/>
 	<ElementType name="PrereqNotAttacked" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bSetHasAttacked" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bRemoveHasAttacked" content="textOnly" dt:type="boolean"/>
@@ -345,6 +346,7 @@
 		<element type="bSacrificeCaster"/>
 		<element type="bIsAutoCastable"/>
 		<element type="bSummonMaster"/>
+		<element type="bBypassFeaturePrereq"/>
 		<element type="bResurrect"/>
 		<element type="iChangePopulation"/>
 		<element type="iCost"/>

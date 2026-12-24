@@ -1051,8 +1051,8 @@ void CvTeam::doTurn()
 				iresearchprogress /= 100;
 				iresearchprogress *= iCount;
 				iresearchprogress /= iPossibleCount;
-				iresearchprogress *= GC.getGameSpeedInfo(GC.getGame().getGameSpeedType()).getResearchPercent();
-				iresearchprogress /= 100;
+				iresearchprogress /= GC.getGameSpeedInfo(GC.getGame().getGameSpeedType()).getResearchPercent();
+				iresearchprogress *= 100;
 
 				changeResearchProgress((TechTypes)iI,
 					iresearchprogress,
@@ -1065,8 +1065,8 @@ void CvTeam::doTurn()
 				iresearchprogress *= GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getDemonPerTurnKnownTechsPercent();
 				iresearchprogress /= 100;
 				iresearchprogress *= iCount;
-				iresearchprogress *= GC.getGameSpeedInfo(GC.getGame().getGameSpeedType()).getResearchPercent();
-				iresearchprogress /= 100;
+				iresearchprogress /= GC.getGameSpeedInfo(GC.getGame().getGameSpeedType()).getResearchPercent();
+				iresearchprogress *= 100;
 
 				changeResearchProgress(((TechTypes)iI),
 					iresearchprogress,
