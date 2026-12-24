@@ -47595,7 +47595,7 @@
 					<iMaxApplications>0</iMaxApplications>
 				</UnitCombat>
 			</UnitCombats>
-			<Button>Art/Interface/Buttons/Promotions/Enchantedblade.dds</Button>
+			<Button>Art/Interface/Buttons/Spells/RighteousDefence.dds</Button>
 			<bDispellable>1</bDispellable>
 			<bValidate>1</bValidate>
 			<iAIWeight>100</iAIWeight>
@@ -47634,7 +47634,7 @@
 					<iMaxApplications>0</iMaxApplications>
 				</UnitCombat>
 			</UnitCombats>
-			<Button>Art/Interface/Buttons/Promotions/Enchantedblade.dds</Button>
+			<Button>Art/Interface/Buttons/Spells/RighteousDefence.dds</Button>
 			<bDispellable>1</bDispellable>
 			<bValidate>1</bValidate>
 			<iAIWeight>100</iAIWeight>

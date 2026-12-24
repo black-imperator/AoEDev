@@ -13381,7 +13381,7 @@
 			<PyResult>spellDispelMagic(pCaster)</PyResult>
 			<Effect>EFFECT_SPELL1</Effect>
 			<Sound>AS3D_SPELL_DISPEL_MAGIC</Sound>
-			<Button>Art/Interface/Buttons/Spells/Dispel Magic.dds</Button>
+			<Button>Art/Interface/Buttons/Spells/PurifyFlame.dds</Button>
 		</SpellInfo>
 			<SpellInfo>			<!-- Brigit 2 Righteous Defence -->
 			<Type>SPELL_RIGHTEOUS_DEFENCE</Type>
@@ -13411,7 +13411,7 @@
 		
 			<Effect>EFFECT_ENCHANTED_BLADE</Effect>
 			<Sound>AS3D_SWORD_CHECK</Sound>
-			<Button>Art/Interface/Buttons/Promotions/Enchantedblade.dds</Button>
+			<Button>Art/Interface/Buttons/Spells/RighteousDefence.dds</Button>
 		</SpellInfo>
 	
 	</SpellInfos>
