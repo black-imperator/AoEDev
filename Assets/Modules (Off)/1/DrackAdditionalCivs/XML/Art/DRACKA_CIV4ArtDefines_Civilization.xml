@@ -18,5 +18,11 @@
 			<Path>Modules\1\DrackAdditionalCivs\Art\Flag\Yinara\YinaraFlagTransparent.dds</Path>
 			<bWhiteFlag>0</bWhiteFlag>
 		</CivilizationArtInfo>
+		<CivilizationArtInfo> 
+			<Type>ART_DEF_CIVILIZATION_DRACKA_SPO</Type> 
+			<Button>Modules\1\DrackAdditionalCivs\Art\Flag\Spo\SpoFlag.dds</Button>
+			<Path>Modules\1\DrackAdditionalCivs\Art\Flag\Spo\SpoFlagTransparent.dds</Path>
+			<bWhiteFlag>0</bWhiteFlag>
+		</CivilizationArtInfo>
 	</CivilizationArtInfos>
 </Civ4ArtDefines>

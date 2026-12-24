@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text - Risna -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+    <TEXT>
+        <Tag>TXT_KEY_CIV_DRACKA_SPO_NAME</Tag>
+        <English>Mind of Spo</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_CIV_DRACKA_SPO_PEDIA</Tag>
+        <English>
+The Spo Mushroom is a infecting fungi that spreads not only in the ground, but also inside living beings, perfectly able to adapt to all kinds of bodies. These who get infected share their emotions, their thoughts and are able to communicate over long distances with each other.
+
+During the Age of Ice, several waring tribes settled in the same cave network. While they continued their fights for the minor ressources the caves had, a small yellow fungi began spreading near the groups, drawn in by their warm bodies. After discovering the fungi and eating it, the waring tribes found themselves joining in a single psionic network with each other. They felt all the pain they had inflicted on the members of the other tribes. They knew what each tribe had and what they were missing. In less than a day, all fights ended and after a week, the tribes had joined together and began sharing what they had.
+
+After the Age of Ice ended, a single joined tribe left the caves and began spreading above. Whereever they settled, they also spread the Spo Mushrooms. All were welcome to join them. To share their thoughts, their memories, their skills and their lives with the Spo and the psionic network.
+        </English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_CIV_DRACKA_SPO_STRATEGY</Tag>
+        <English>
+Complexity: Basic
+United under the Spo. 
+
+The Mind of Spo is a Semi-Hive mind that connects all kinds of people in a shared psionic network. They Terraform their Enviroment to a Swamp-Mushroom Forest.
+
+[H2]General[\H2]
+- They automatically terraform their Land to Swamp.
+- Mushrooms grow around their cities. With the Spo Mycelium III, bigger Mushrooms grow.
+
+[H2]Economy[\H2]
+- Big Cities are a central Element of the Spo. With a Population of 1, your city radius is 1. Above 12, it grows to 2 and above 30, it grows to 3. Same for the spread of your mushrooms and swamps.
+- Don't spam cities, but place them to be able to grow big. Small cities are far less useful for the Spo.
+
+[H2]Military[\H2]
+- Your Units are weak, especially outside of the Mushrooms. Discovering Mana Nodes allows a unit to Infuse their Mycelium to become much stronger. You will need Knowledge of the Ether to consume a Mana Node tho.
+- The Spo Carrier allows to spread Mushrooms in fights.
+- You have little access to Magic in general. In Exchange, your Units consume Mana Nodes to become much stronger and your Units are very resistant to Magic.
+        </English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_TRAIT_DRACKA_SPO</Tag>
+        <English>Spo Collective</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_TRAIT_DRACKA_SPO_PEDIA</Tag>
+        <English>
+The Spola Infection is a fungal symbiotic relationship with the Spo Mushroom. Being infected means joining a psionic network with all others infected in a certain area. The exact area of this network depends on the brain capacities of the infected host. The Spola Infection does not control a person but lets them feel more connected to all other infected ones, not only in their telepathic communication but also by sharing feelings and memories with each other.
+        </English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_TRAIT_DRACKA_SPO_SHORT</Tag>
+        <English>SC</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_BUILD_REMOVE_MUSHROOMS</Tag>
+        <English>Remove Mushrooms</English>
+    </TEXT>
+</Civ4GameText>
