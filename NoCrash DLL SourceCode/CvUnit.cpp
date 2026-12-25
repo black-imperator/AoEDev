@@ -27518,7 +27518,9 @@ void CvUnit::castCreateUnit(int spell, CvPlot* pTargetPlot)
 									/*************************************************************************************************/
 									CvPromotionInfo& kPerkInfo = GC.getPromotionInfo((PromotionTypes)GC.getPromotionInfo((PromotionTypes)iI).getPromotionSummonPerk());
 									bool bDurationAlter = (kPerkInfo.getDurationAlter() > 0 || kPerkInfo.getDurationPerTurn() > 0 || kPerkInfo.getChangeDuration() > 0);
-									if (pUnit->getSpecialUnitType() != GC.getDefineINT("SPECIALUNIT_SPELL") || !bDurationAlter)
+									// Permanent summons have a duration of 0, so extending it would turn them into temporary units
+									bool bMakesTemporary = (bPermanent && kPerkInfo.getChangeDuration() > 0);
+									if (!bMakesTemporary && (pUnit->getSpecialUnitType() != GC.getDefineINT("SPECIALUNIT_SPELL") || !bDurationAlter))
 									{
 										/*************************************************************************************************/
 										/**	1.4										03/28/11								Valkrionn	**/
