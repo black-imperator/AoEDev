@@ -26087,7 +26087,10 @@ void CvUnit::cast(int spell,CvPlot* pTargetPlot)
 				for (int j = -iRange; j <= iRange; ++j)
 				{
 					CvPlot* pLoopPlot = ::plotXY(pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE(), i, j);
-					pLoopPlot->setFeatureType((FeatureTypes)GC.getSpellInfo((SpellTypes)spell).getCreateFeatureType(), -1);
+					if (pLoopPlot != NULL)
+					{
+						pLoopPlot->setFeatureType((FeatureTypes)GC.getSpellInfo((SpellTypes)spell).getCreateFeatureType(), -1);
+					}
 				}
 			}
 		}
@@ -26103,7 +26106,10 @@ void CvUnit::cast(int spell,CvPlot* pTargetPlot)
 				for (int j = -iRange; j <= iRange; ++j)
 				{
 					CvPlot* pLoopPlot = ::plotXY(pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE(), i, j);
-					pLoopPlot->setPlotEffectType((PlotEffectTypes)GC.getSpellInfo((SpellTypes)spell).getCreatePlotEffectType());
+					if (pLoopPlot != NULL)
+					{
+						pLoopPlot->setPlotEffectType((PlotEffectTypes)GC.getSpellInfo((SpellTypes)spell).getCreatePlotEffectType());
+					}
 				}
 			}
 		}
