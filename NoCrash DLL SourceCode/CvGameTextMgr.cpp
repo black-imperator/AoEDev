@@ -15701,6 +15701,10 @@ void CvGameTextMgr::parseCivicInfoRequires(CvWStringBuffer &szHelpText, CivicTyp
 	{
 		for (int i = 0; i < GC.getCivicInfo(eCivic).getNumPrereqCivilizations(); i++)
 		{
+			if (GC.getCivicInfo(eCivic).getPrereqCivilizations(i) == NO_CIVILIZATION)
+			{
+				continue;
+			}
 			if (!bPlayerContext || GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getCivilizationType() != (CivilizationTypes)GC.getCivicInfo(eCivic).getPrereqCivilizations(i))
 			{
 				szHelpText.append(NEWLINE);
