@@ -6959,12 +6959,12 @@
 			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
 			<UnitPrereq>UNIT_MYCONID</UnitPrereq>
 			<bAllowAI>1</bAllowAI>
-			<bCausesWar>1</bCausesWar>
 			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
 			<bHasCasted>1</bHasCasted>
 			<bResistable>1</bResistable>
 			<iRange>1</iRange>
 			<bImmuneTeam>1</bImmuneTeam>
+			<bImmuneNeutral>1</bImmuneNeutral>
 			<bImmuneNotAlive>1</bImmuneNotAlive>
 			<iImmobileTurns>3</iImmobileTurns>
 			<Effect>EFFECT_SPORES</Effect>
