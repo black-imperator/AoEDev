@@ -39171,7 +39171,7 @@
 			</ReligionSpreads>
 			<ReligionType>RELIGION_RUNES_OF_KILMORPH</ReligionType>
 			<PrereqReligion>RELIGION_RUNES_OF_KILMORPH</PrereqReligion>
-			<PrereqBuilding>BUILDING_TEMPLE_OF_KILMORPH</PrereqBuilding>
+			<PrereqBuildingClass>BUILDINGCLASS_TEMPLE_OF_KILMORPH</PrereqBuildingClass>
 			<PrereqTech>TECH_WAY_OF_THE_EARTHMOTHER</PrereqTech>
 			<Flavors>
 				<Flavor>
@@ -39241,7 +39241,7 @@
 			<ReligionType>RELIGION_RUNES_OF_KILMORPH</ReligionType>
 			<StateReligion>RELIGION_RUNES_OF_KILMORPH</StateReligion>
 			<PrereqReligion>RELIGION_RUNES_OF_KILMORPH</PrereqReligion>
-			<PrereqBuilding>BUILDING_TEMPLE_OF_KILMORPH</PrereqBuilding>
+			<PrereqBuildingClass>BUILDINGCLASS_TEMPLE_OF_KILMORPH</PrereqBuildingClass>
 			<PrereqTech>TECH_PRIESTHOOD</PrereqTech>
 			<Flavors>
 				<Flavor>
