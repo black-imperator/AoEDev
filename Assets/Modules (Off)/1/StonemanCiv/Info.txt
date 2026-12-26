@@ -1,0 +1,65 @@
+;THIS IS A TEMPLATE, PLEASE USE IT
+;comments start with a semicolon and are ignored, and here for your convenience
+
+;User-readable name of the module, please keep the folder name and module name
+;starting with the same letter(s) to help avoid load sequencing issues.
+[name]
+Stoneman Civ
+
+;This is you!
+[author]
+Wonderblundr
+
+;Use this for versions of your own module. 1.0, 1.1, A, etc.
+[version]
+0.11
+
+;What version of AoE this module was last updated for. This template was introduced v387.
+;Refer to the SVN ver, or version.txt in the mod folder (assuming Black Imperator updated it...)
+[aoeversion]
+387
+
+;Use this to allow the user to sort by tags. Comma separated. Valid tags are:
+;Civ(N)      | Entirely new civs
+;Civ(E)      | When your module heavily edits a civ
+;Art         | Graphical packs and the like
+;Joke        | Meme and joke packs
+;Mech        | Mechanical system introduced or overhaul to one
+;Lead        | New leaders or content specifically tied to leaders
+;Bal         | Balance adjustments
+;Event       | Adds new or adjusts events
+[tags]
+Civ(N)
+
+;List any modules you support as a soft optional dependency that you want to be loaded after.
+;This isn't needed if you're ADDING something based on the other mod, but only if you want to overwrite with higher priority than the other mod.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-soft]
+
+;List any modules you require as a HARD dependency here.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-hard]
+
+;If this module should NOT be run alongside another (e.g. you both overhaul the same leader)
+;As dependency, use the exact folder name of that module, NOT the [name] field!
+[incompatible]
+
+;This shows up as a tooltip when the user mouses over it in the launcher.
+;Please keep it as short as possible, ideally even shorter than this line here.
+[shortdesc]
+Adds the Tzimachu, a fallow civilization of living statues that grow through production and cover the land in monuments.
+
+;Longer description to tell how awesome your stuff is.
+[desc]
+Adds the Tzimachu, a fallow civilization of living statues that grow through production and cover the land in monuments. They are tied to entropy, with their units growing weaker over time and their monuments collapsing outside of their cultural borders. They come with unique Great People and adepts that serve as their settlers.
+
+Theme music is The Sorceress Queen III by Skeleton Mage (used with their permission)
+
+See ArtCredits.txt for art sources/credits.
+
+V 0.11
+- Added the Coastal Monument UB, which replaces the Lighthouse and gives commerce on water tiles instead of food
+- Toned down the Great Idol's city attack from 400% to 100%, gave them the same collateral damage stats as Berserkers
+- Lowered the cost of the Stone Dance ritual
+- Lowered the cost of Stone Maidens and Stone Dancers
+- The Stonemen palace now gives production overflow. Other cities will still need the Artisan Workshop UB to get the same effect.

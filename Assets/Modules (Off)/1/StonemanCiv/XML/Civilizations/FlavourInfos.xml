@@ -1,0 +1,17 @@
+<CivFlavourInfos>
+	<CivFlavourInfo>
+		<Civilization>CIVILIZATION_STONEMEN</Civilization>
+		<Preference>
+			<FlavourType>BONUS_STONE</FlavourType>
+			<Value>4</Value>
+		</Preference>
+		<Preference>
+			<FlavourType>BONUS_MARBLE</FlavourType>
+			<Value>3</Value>
+		</Preference>
+		<Preference>
+			<FlavourType>PLOT_HILLS</FlavourType>
+			<Value>2</Value>
+		</Preference>
+	</CivFlavourInfo>
+</CivFlavourInfos>

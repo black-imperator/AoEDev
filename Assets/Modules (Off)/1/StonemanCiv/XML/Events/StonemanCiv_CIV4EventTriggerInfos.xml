@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!-- Created with the FfH editor by Kael -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Event Trigger Infos -->
+<Civ4EventTriggerInfos xmlns="x-schema:StonemanCiv_CIV4EventSchema.xml">
+	<EventTriggerInfos>
+		<EventTriggerInfo>
+			<Type>EVENTTRIGGER_POP_ITINNU</Type>
+			<TriggerTexts>
+				<TriggerText>
+					<Text>TXT_KEY_EVENT_POP_ITINNU</Text>
+					<Era>NONE</Era>
+				</TriggerText>
+			</TriggerTexts>
+			<iPercentGamesActive>100</iPercentGamesActive>
+			<iWeight>-1</iWeight>
+			<iMinPopulation>1</iMinPopulation>
+			<iMaxOurLandmass>-1</iMaxOurLandmass>
+			<iNumPlotsRequired>1</iNumPlotsRequired>
+			<bOwnPlot>1</bOwnPlot>
+			<iPlotType>-1</iPlotType>
+			<Events>
+				<Event>EVENT_CONTINUE</Event>
+			</Events>
+			<bRecurring>0</bRecurring>
+			<bShowPlot>1</bShowPlot>
+			<PythonCanDo>canTriggerStonemen</PythonCanDo>
+			<PythonCallback>doPopItinnu</PythonCallback>
+		</EventTriggerInfo>
+	</EventTriggerInfos>
+</Civ4EventTriggerInfos>

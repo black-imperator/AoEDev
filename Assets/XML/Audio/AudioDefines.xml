@@ -14610,6 +14610,13 @@ bInGeneric: Unknown. Always 1.
 			<bInGeneric>1</bInGeneric>
 		</SoundData>
   
+		<SoundData>
+			<SoundID>DIPLO_STONEMAN</SoundID>
+			<Filename>Sounds/Diplomacy/Stoneman_The_Sorceress_Queen3</Filename>
+			<LoadType>STREAMED</LoadType>
+			<bIsCompressed>1</bIsCompressed>
+			<bInGeneric>1</bInGeneric>
+		</SoundData>
 	</SoundDatas>
 	<ContextTypes>
 		<ContextType>Generic</ContextType>
