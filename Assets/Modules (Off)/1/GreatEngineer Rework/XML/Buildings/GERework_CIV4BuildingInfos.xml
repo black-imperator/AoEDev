@@ -15,7 +15,7 @@
 			<Advisor>ADVISOR_ECONOMY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_MASTERS_HALL</ArtDefineTag>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
-			<iConquestProb>25</iConquestProb>
+			<iConquestProb>100</iConquestProb>
 			<iAsset>4</iAsset>
 			<iPower>2</iPower>
 			<fVisibilityPriority>10</fVisibilityPriority>
