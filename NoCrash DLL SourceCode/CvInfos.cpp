@@ -21172,12 +21172,31 @@ bool CvCivicInfo::readPass3()
 	m_iPrereqCivilization = GC.getInfoTypeForString(m_aszExtraXMLforPass3[0]);
 /**								----  End Original Code  ----									**/
 	int iSize = m_aszExtraXMLforPass3.size();
-	m_piPrereqCivilizations = new int[m_iNumPrereqCivilizations];
+	// The vector holds the PrereqCivilizations list, the single PrereqCivilization tag and any entries
+	// inherited from the base civic, so it can be longer than the count read from the list alone.
+	SAFE_DELETE_ARRAY(m_piPrereqCivilizations);
+	m_piPrereqCivilizations = new int[iSize];
+	m_iNumPrereqCivilizations = 0;
 	for ( int i = 0; i < iSize; i++ )
 	{
-		if ( GC.getInfoTypeForString(m_aszExtraXMLforPass3[i], true) != -1)
+		if (m_aszExtraXMLforPass3[i].empty() || m_aszExtraXMLforPass3[i] == "NONE")
 		{
-			m_piPrereqCivilizations[i] = GC.getInfoTypeForString(m_aszExtraXMLforPass3[i]);
+			continue;
+		}
+		// A civilization that isn't loaded is kept as NO_CIVILIZATION, so the civic stays restricted
+		int iCivilization = GC.getInfoTypeForString(m_aszExtraXMLforPass3[i], true);
+		bool bDuplicate = false;
+		for ( int j = 0; j < m_iNumPrereqCivilizations; j++ )
+		{
+			if (m_piPrereqCivilizations[j] == iCivilization)
+			{
+				bDuplicate = true;
+				break;
+			}
+		}
+		if (!bDuplicate)
+		{
+			m_piPrereqCivilizations[m_iNumPrereqCivilizations++] = iCivilization;
 		}
 	}
 /*************************************************************************************************/
