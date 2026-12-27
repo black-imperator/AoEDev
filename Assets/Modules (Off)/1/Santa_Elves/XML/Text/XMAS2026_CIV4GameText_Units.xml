@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Created with the FfH editor by Kael -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text - Units -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+<TEXT>
+<Tag>TXT_KEY_UNIT_SANTA_SLAVE</Tag>
+<English>Santa's Little Helpers</English>
+<French>Santa's Little Helpers</French>
+<German>Santa's Little Helpers</German>
+<Italian>Santa's Little Helpers</Italian>
+<Spanish>Santa's Little Helpers</Spanish>
+</TEXT>
+<TEXT>
+<Tag>TXT_KEY_UNIT_SANTA_SLAVE_STRATEGY</Tag>
+<English>These slaves have a faster work rate than normal slaves. Due to the Enslavers trait on Krampus, these are quite easy to get too.</English>
+<French>These slaves have a faster work rate than normal slaves. Due to the Enslavers trait on Krampus, these are quite easy to get too.</French>
+<German>These slaves have a faster work rate than normal slaves. Due to the Enslavers trait on Krampus, these are quite easy to get too.</German>
+<Italian>These slaves have a faster work rate than normal slaves. Due to the Enslavers trait on Krampus, these are quite easy to get too.</Italian>
+<Spanish>These slaves have a faster work rate than normal slaves. Due to the Enslavers trait on Krampus, these are quite easy to get too.</Spanish>
+</TEXT>
+<TEXT>
+<Tag>TXT_KEY_UNIT_SANTA_SLAVE_PEDIA</Tag>
+<English>Naughtiness is the first step towards being a full-fledged demon worshipper, or so Krampus thinks. In an effort to help Santa fend off the demons, he has been preemptively kidnapping nearby Santa’s kingdom, especially naughty children, and bringing them back. If they cannot see reason, they are sent to work in Santa’s factories.</English>
+<French>Naughtiness is the first step towards being a full-fledged demon worshipper, or so Krampus thinks. In an effort to help Santa fend off the demons, he has been preemptively kidnapping nearby Santa’s kingdom, especially naughty children, and bringing them back. If they cannot see reason, they are sent to work in Santa’s factories.</French>
+<German>Naughtiness is the first step towards being a full-fledged demon worshipper, or so Krampus thinks. In an effort to help Santa fend off the demons, he has been preemptively kidnapping nearby Santa’s kingdom, especially naughty children, and bringing them back. If they cannot see reason, they are sent to work in Santa’s factories.</German>
+<Italian>Naughtiness is the first step towards being a full-fledged demon worshipper, or so Krampus thinks. In an effort to help Santa fend off the demons, he has been preemptively kidnapping nearby Santa’s kingdom, especially naughty children, and bringing them back. If they cannot see reason, they are sent to work in Santa’s factories.</Italian>
+<Spanish>Naughtiness is the first step towards being a full-fledged demon worshipper, or so Krampus thinks. In an effort to help Santa fend off the demons, he has been preemptively kidnapping nearby Santa’s kingdom, especially naughty children, and bringing them back. If they cannot see reason, they are sent to work in Santa’s factories.</Spanish>
+</TEXT>
+<TEXT>
+<Tag>TXT_KEY_UNIT_SANTA_ASCENDED</Tag>
+<English>Santa Ascended</English>
+<French>Santa Exalté</French>
+<German>Santa Taranis</German>
+<Italian>Santa Ascended</Italian>
+<Spanish>Santa Ascended</Spanish>
+</TEXT>
+<TEXT>
+<Tag>TXT_KEY_UNIT_SANTA_ASCENDED_STRATEGY</Tag>
+<English>A Christmas Miracle! Santa has completely gone insane, use him to totally annihilate all your foes.</English>
+<French>A Christmas Miracle! Santa has completely gone insane, use him to totally annihilate all your foes.</French>
+<German>A Christmas Miracle! Santa has completely gone insane, use him to totally annihilate all your foes.</German>
+<Italian>A Christmas Miracle! Santa has completely gone insane, use him to totally annihilate all your foes.</Italian>
+<Spanish>A Christmas Miracle! Santa has completely gone insane, use him to totally annihilate all your foes.</Spanish>
+</TEXT>
+<TEXT>
+<Tag>TXT_KEY_UNIT_SANTA_ASCENDED_PEDIA</Tag>
+<English>Wha... How? WHY?!</English>
+<French>Wha... How? WHY?!</French>
+<German>Wha... How? WHY?!</German>
+<Italian>Wha... How? WHY?!</Italian>
+<Spanish>Wha... How? WHY?!</Spanish>
+</TEXT>
+<TEXT>
+<Tag>TXT_KEY_UNIT_KRAMPUS_FRIENDS</Tag>
+<English>Krampus's Friends</English>
+<French>Krampus's Friends</French>
+<German>Krampus's Friends</German>
+<Italian>Krampus's Friends</Italian>
+<Spanish>Krampus's Friends</Spanish>
+</TEXT>
+<TEXT>
+<Tag>TXT_KEY_UNIT_KRAMPUS_FRIENDS_STRATEGY</Tag>
+<English>A strong late game unit, Krampus's Friends are faster Treants with an Ice Mana affinity.</English>
+<French>A strong late game unit, Krampus's Friends are faster Treants with an Ice Mana affinity.</French>
+<German>A strong late game unit, Krampus's Friends are faster Treants with an Ice Mana affinity.</German>
+<Italian>A strong late game unit, Krampus's Friends are faster Treants with an Ice Mana affinity.</Italian>
+<Spanish>A strong late game unit, Krampus's Friends are faster Treants with an Ice Mana affinity.</Spanish>
+</TEXT>
+<TEXT>
+<Tag>TXT_KEY_UNIT_KRAMPUS_FRIENDS_PEDIA</Tag>
+<English>No one quite knows what these are... but they are more than eager to assist Krampus in his raiding.</English>
+<French>No one quite knows what these are... but they are more than eager to assist Krampus in his raiding.</French>
+<German>No one quite knows what these are... but they are more than eager to assist Krampus in his raiding.</German>
+<Italian>No one quite knows what these are... but they are more than eager to assist Krampus in his raiding.</Italian>
+<Spanish>No one quite knows what these are... but they are more than eager to assist Krampus in his raiding.</Spanish>
+</TEXT>
+<TEXT>
+<Tag>TXT_KEY_UNIT_SANTA</Tag>
+<English>Santa</English>
+<French>Santa</French>
+<German>Santa</German>
+<Italian>Santa</Italian>
+<Spanish>Santa</Spanish>
+</TEXT>
+<TEXT>
+<Tag>TXT_KEY_UNIT_SANTA_STRATEGY</Tag>
+<English>Ho Ho Ho!</English>
+<French>Ho Ho Ho!</French>
+<German>Ho Ho Ho!</German>
+<Italian>Ho Ho Ho!</Italian>
+<Spanish>Ho Ho Ho!</Spanish>
+</TEXT>
+</Civ4GameText>

@@ -8,6 +8,7 @@
 	<ElementType name="Civilopedia" content="textOnly"/>
 	<ElementType name="DefeatQuote" content="textOnly"/>
 	<ElementType name="Image" content="textOnly"/>
+	<ElementType name="Flag" content="textOnly"/>
 	<ElementType name="Strategy" content="textOnly"/>
 	<ElementType name="ArtDefineTag" content="textOnly"/>
 	<ElementType name="iWonderConstructRand" content="textOnly" dt:type="int"/>
@@ -321,6 +322,7 @@
 		<element type="Civilopedia"/>
 		<element type="DefeatQuote"/>
 		<element type="Image"/>
+		<element type="Flag"/>
 		<element type="ArtDefineTag"/>
 		<element type="iWonderConstructRand"/>
 		<element type="iBaseAttitude"/>
@@ -464,6 +466,7 @@
 	<ElementType name="Help" content="textOnly"/>
 	<ElementType name="iHealth" content="textOnly" dt:type="int"/>
 	<ElementType name="iHappiness" content="textOnly" dt:type="int"/>
+	<ElementType name="iHappyPerMilitaryUnit" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxAnarchy" content="textOnly" dt:type="int"/>
 	<ElementType name="iUpkeepModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iRelationModifier" content="textOnly" dt:type="int"/>
@@ -486,6 +489,7 @@
 	<ElementType name="iModReligionSpreadChance" content="textOnly" dt:type="int"/>
 	<ElementType name="bBarbarianAlly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bIgnoreFood" content="textOnly" dt:type="boolean"/><!-- the player does not consume food. Fallow and undying traits (dtesh, frozen, infernal, scions) -->
+	<ElementType name="bIgnoreGold" content="textOnly" dt:type="boolean"/><!-- the player does generate, use, or spend gold/commerce. -->
 	<ElementType name="bIgnoreProduction" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bIgnoreHealth" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bIgnoreHappy" content="textOnly" dt:type="boolean"/>
@@ -682,7 +686,7 @@
 		<element type="SpecialistClassCommerceChange" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 <!-- Heretics (by Opera) -->
-	<ElementType name="bUniqueCult" content="textOnly" dt:type="boolean"/>
+	<ElementType name="UniqueCult" content="textOnly"/>
 	<ElementType name="bIntolerant" content="textOnly" dt:type="boolean"/>
 <!-- Heretics END -->
 	<ElementType name="bFixedBorders" content="textOnly" dt:type="boolean"/>
@@ -728,6 +732,7 @@
 		<element type="iRitualProductionModifier"/>
 		<element type="iMilitaryProductionModifier"/>
 		<element type="iHappiness"/>
+		<element type="iHappyPerMilitaryUnit"/>
 		<element type="iMaxAnarchy"/>
 		<element type="iUpkeepModifier"/>
 		<element type="iRelationModifier"/>
@@ -754,7 +759,7 @@
 		<element type="bAmphibian"/>
 		<element type="bAssimilation"/>
 		<element type="iModReligionSpreadChance"/>
-		<element type="bUniqueCult"/><!-- the leader is the only god -> no religious tech, no religion spread. Dislikes religious civs, dislikes other unique cults, dislikes intolerant (leader risen emperor, dtesh) -->
+		<element type="UniqueCult"/><!-- the leader is the only god -> no religious tech, no religion spread. Dislikes religious civs, dislikes other unique cults, dislikes intolerant (leader risen emperor, dtesh) -->
 		<element type="bIntolerant"/><!-- Religion is heresy -> no religious tech, no religion spread. Dislikes religious civs, dislikes unique cults, likes intolerant (civ mechanos, civ dtesh) -->
 		<element type="bFixedBorders"/>
 		<element type="bInfluenceAllowed"/>
@@ -853,6 +858,14 @@
 	</ElementType>
 	<ElementType name="Specialists" content="eltOnly">
 		<element type="Specialist" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="SpecialistArtTag" content="textOnly"/>
+	<ElementType name="SpecialistArtstyle" content="eltOnly">
+		<element type="SpecialistClassType"/>
+		<element type="SpecialistArtTag"/>
+	</ElementType>
+	<ElementType name="SpecialistArtstyles" content="eltOnly">
+		<element type="SpecialistArtstyle" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="iFreeUnits" content="textOnly" dt:type="int"/>
 	<ElementType name="FreeUnitClass" content="eltOnly">
@@ -991,6 +1004,7 @@
 		<element type="Buildings"/>
 		<element type="Units"/>
 		<element type="Specialists"/>
+		<element type="SpecialistArtstyles"/>
 		<element type="Improvements"/>
 		<element type="FreeUnitClasses"/>
 		<element type="FreeBuildingClasses"/>

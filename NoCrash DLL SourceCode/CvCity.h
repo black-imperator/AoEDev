@@ -112,6 +112,7 @@ public:
 	bool isFoodProduction() const;																								// Exposed to Python
 	bool isFoodProduction(UnitTypes eUnit) const;																	// Exposed to Python
 	bool isFoodProduction(BuildingTypes eBuilding) const;																	// Exposed to Python
+	bool isFoodProduction(ProjectTypes eProject) const;																	// Exposed to Python
 	int getFirstUnitOrder(UnitTypes eUnit) const;																	// Exposed to Python
 	int getFirstBuildingOrder(BuildingTypes eBuilding) const;											// Exposed to Python
 	int getFirstProjectOrder(ProjectTypes eProject) const;												// Exposed to Python
@@ -954,12 +955,17 @@ public:
 /**	GWSLocalSpecialist																	Milaga	**/
 /** Buildings can change give bonuses to specialists in only one city							**/
 /*************************************************************************************************/
+	void initLocalSpecialistExtras();
 	int getLocalSpecialistClassYield(SpecialistClassTypes eSpecialist, YieldTypes eYield) const;
 	int getLocalSpecialistYield(YieldTypes eYield) const;
 	void setLocalSpecialistClassYield(SpecialistClassTypes eSpecialist, YieldTypes eYield, int iValue);
 	void changeLocalSpecialistClassYield(SpecialistClassTypes eSpecialist, YieldTypes eYield, int iChange);
 	void changeLocalSpecialistYield(YieldTypes eYield, int iChange);
-/*************************************************************************************************/
+	
+	int getLocalImprovementClassYield(ImprovementClassTypes eImprovement, YieldTypes eYield) const;
+	void setLocalImprovementClassYield(ImprovementClassTypes eImprovement, YieldTypes eYield, int iValue);
+	void changeLocalImprovementClassYield(ImprovementClassTypes eImprovement, YieldTypes eYield, int iChange);
+	/*************************************************************************************************/
 	int getLocalSpecialistClassCommerce(SpecialistClassTypes eSpecialist, CommerceTypes eCommerce) const;
 	int getLocalSpecialistCommerce(CommerceTypes eCommerce) const;
 	void setLocalSpecialistClassCommerce(SpecialistClassTypes eSpecialist, CommerceTypes eCommerce, int iValue);
@@ -1217,6 +1223,7 @@ public:
 	float getProximityFood() const;
 	float getProximityFreeXP() const;
 	float getProximityGold() const;
+	float getProximityScience() const;
 	float getProximityGPP() const;
 	float getProximityHappy() const;
 	float getProximityHealth() const;
@@ -1235,6 +1242,7 @@ public:
 	void changeProximityFood(float fChange);
 	void changeProximityFreeXP(float fChange);
 	void changeProximityGold(float fChange);
+	void changeProximityScience(float fChange);
 	void changeProximityGPP(float fChange);
 	void changeProximityHappy(float fChange);
 	void changeProximityHealth(float fChange);
@@ -1270,6 +1278,7 @@ public:
 	float getPerPopDefense() const;
 	float getPerPopFood() const;
 	float getPerPopCrimePerTurn() const;
+	float getPerPopScience() const;
 	float getPerPopFreeXP() const;
 	float getPerPopGold() const;
 	float getPerPopGPP() const;
@@ -1289,6 +1298,7 @@ public:
 	void changePerPopDefense(float fChange);
 	void changePerPopFood(float fChange);
 	void changePerPopCrimePerTurn(float fChange);
+	void changePerPopScience(float fChange);
 	void changePerPopFreeXP(float fChange);
 	void changePerPopGold(float fChange);
 	void changePerPopGPP(float fChange);
@@ -1740,6 +1750,7 @@ protected:
 	float m_fProximityFood;
 	float m_fProximityFreeXP;
 	float m_fProximityGold;
+	float m_fProximityScience;
 	float m_fProximityGPP;
 	float m_fProximityHappy;
 	float m_fProximityHealth;
@@ -1783,6 +1794,7 @@ protected:
 	float m_fPerPopDefense;
 	float m_fPerPopFood;
 	float m_fPerPopCrimePerTurn;
+	float m_fPerPopScience;
 	float m_fPerPopFreeXP;
 	float m_fPerPopGold;
 	float m_fPerPopGPP;
@@ -1880,6 +1892,7 @@ protected:
 /** Buildings can change give bonuses to specialists in only one city							**/
 /*************************************************************************************************/
 	int** m_paaiLocalSpecialistYield;
+	int** m_paaiLocalImprovementYield;
 	int** m_paaiLocalSpecialistCommerce;
 	int* m_paiLocalSpecialistHappiness;
 	int* m_paiLocalSpecialistHealth;

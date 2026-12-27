@@ -482,11 +482,101 @@ Poor Civs for Crime: Clan of Embers, Balseraphs, Khazad, Kuriotates, Scions of P
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_WEAPON_UPGRADES_PEDIA</Tag>
-		<English>[H1]Weapon Upgrades[\H1][NEWLINE][NEWLINE]Some units can have their strength upgraded by certain weapon types. Units capable of using [LINK=PROMOTION_BRONZE_WEAPONS]Bronze weapons[\LINK] get +1 strength if you have access to [LINK=BONUS_COPPER]copper[\LINK]. Units capable of using [LINK=PROMOTION_IRON_WEAPONS]Iron weapons[\LINK] get +2 strength if you have access to [LINK=BONUS_IRON]iron[\LINK] and units capable of using [LINK=PROMOTION_MITHRIL_WEAPONS]Mithril weapons[\LINK] get +4 strength if you have access to [LINK=BONUS_MITHRIL]mithril[\LINK]. Multiple weapon types aren't cumulative (a unit can't have both iron and mithril weapons) and units have to enter one of your cities to upgrade their weapons.[NEWLINE][NEWLINE]Note that getting access to copper requires the [LINK=TECH_BRONZE_WORKING]Bronze Working[\LINK] tech (even though it is revealed with Mining). Getting access to Iron requires the [LINK=TECH_IRON_WORKING]Iron Working[\LINK] tech (though it is revealed with Smelting) and getting access to Mithril requires the [LINK=TECH_MITHRIL_WORKING]Mithril Working[\LINK] tech.</English>
-		<French>[H1]Weapon Upgrades[\H1][NEWLINE][NEWLINE]Some units can have their strength upgraded by certain weapon types. Units capable of using [LINK=PROMOTION_BRONZE_WEAPONS]Bronze weapons[\LINK] get +1 strength if you have access to [LINK=BONUS_COPPER]copper[\LINK]. Units capable of using [LINK=PROMOTION_IRON_WEAPONS]Iron weapons[\LINK] get +2 strength if you have access to [LINK=BONUS_IRON]iron[\LINK] and units capable of using [LINK=PROMOTION_MITHRIL_WEAPONS]Mithril weapons[\LINK] get +4 strength if you have access to [LINK=BONUS_MITHRIL]mithril[\LINK]. Multiple weapon types aren't cumulative (a unit can't have both iron and mithril weapons) and units have to enter one of your cities to upgrade their weapons.[NEWLINE][NEWLINE]Note that getting access to copper requires the [LINK=TECH_BRONZE_WORKING]Bronze Working[\LINK] tech (even though it is revealed with Mining). Getting access to Iron requires the [LINK=TECH_IRON_WORKING]Iron Working[\LINK] tech (though it is revealed with Smelting) and getting access to Mithril requires the [LINK=TECH_MITHRIL_WORKING]Mithril Working[\LINK] tech.</French>
-		<German>[H1]Weapon Upgrades[\H1][NEWLINE][NEWLINE]Some units can have their strength upgraded by certain weapon types. Units capable of using [LINK=PROMOTION_BRONZE_WEAPONS]Bronze weapons[\LINK] get +1 strength if you have access to [LINK=BONUS_COPPER]copper[\LINK]. Units capable of using [LINK=PROMOTION_IRON_WEAPONS]Iron weapons[\LINK] get +2 strength if you have access to [LINK=BONUS_IRON]iron[\LINK] and units capable of using [LINK=PROMOTION_MITHRIL_WEAPONS]Mithril weapons[\LINK] get +4 strength if you have access to [LINK=BONUS_MITHRIL]mithril[\LINK]. Multiple weapon types aren't cumulative (a unit can't have both iron and mithril weapons) and units have to enter one of your cities to upgrade their weapons.[NEWLINE][NEWLINE]Note that getting access to copper requires the [LINK=TECH_BRONZE_WORKING]Bronze Working[\LINK] tech (even though it is revealed with Mining). Getting access to Iron requires the [LINK=TECH_IRON_WORKING]Iron Working[\LINK] tech (though it is revealed with Smelting) and getting access to Mithril requires the [LINK=TECH_MITHRIL_WORKING]Mithril Working[\LINK] tech.</German>
-		<Italian>[H1]Weapon Upgrades[\H1][NEWLINE][NEWLINE]Some units can have their strength upgraded by certain weapon types. Units capable of using [LINK=PROMOTION_BRONZE_WEAPONS]Bronze weapons[\LINK] get +1 strength if you have access to [LINK=BONUS_COPPER]copper[\LINK]. Units capable of using [LINK=PROMOTION_IRON_WEAPONS]Iron weapons[\LINK] get +2 strength if you have access to [LINK=BONUS_IRON]iron[\LINK] and units capable of using [LINK=PROMOTION_MITHRIL_WEAPONS]Mithril weapons[\LINK] get +4 strength if you have access to [LINK=BONUS_MITHRIL]mithril[\LINK]. Multiple weapon types aren't cumulative (a unit can't have both iron and mithril weapons) and units have to enter one of your cities to upgrade their weapons.[NEWLINE][NEWLINE]Note that getting access to copper requires the [LINK=TECH_BRONZE_WORKING]Bronze Working[\LINK] tech (even though it is revealed with Mining). Getting access to Iron requires the [LINK=TECH_IRON_WORKING]Iron Working[\LINK] tech (though it is revealed with Smelting) and getting access to Mithril requires the [LINK=TECH_MITHRIL_WORKING]Mithril Working[\LINK] tech.</Italian>
-		<Spanish>[H1]Weapon Upgrades[\H1][NEWLINE][NEWLINE]Some units can have their strength upgraded by certain weapon types. Units capable of using [LINK=PROMOTION_BRONZE_WEAPONS]Bronze weapons[\LINK] get +1 strength if you have access to [LINK=BONUS_COPPER]copper[\LINK]. Units capable of using [LINK=PROMOTION_IRON_WEAPONS]Iron weapons[\LINK] get +2 strength if you have access to [LINK=BONUS_IRON]iron[\LINK] and units capable of using [LINK=PROMOTION_MITHRIL_WEAPONS]Mithril weapons[\LINK] get +4 strength if you have access to [LINK=BONUS_MITHRIL]mithril[\LINK]. Multiple weapon types aren't cumulative (a unit can't have both iron and mithril weapons) and units have to enter one of your cities to upgrade their weapons.[NEWLINE][NEWLINE]Note that getting access to copper requires the [LINK=TECH_BRONZE_WORKING]Bronze Working[\LINK] tech (even though it is revealed with Mining). Getting access to Iron requires the [LINK=TECH_IRON_WORKING]Iron Working[\LINK] tech (though it is revealed with Smelting) and getting access to Mithril requires the [LINK=TECH_MITHRIL_WORKING]Mithril Working[\LINK] tech.</Spanish>
+		<English>[H1]Weapon Upgrades[\H1][NEWLINE][NEWLINE]Some units can have their strength upgraded by certain weapon types.
+
+Common Materials:
+Bronze Weapons generally apply to melee, defensive melee, mounted, and some disciple unit types.
+Oak Weapons and Hulls generally apply to archer and naval unit types respectively.
+
+Quality Materials:
+Iron Weapons generally apply to melee, defensive melee, mounted, and some disciple unit types.
+Yew Weapons and Hulls generally apply to archer and naval unit types respectively.
+
+Mythical Materials:
+Mithril Weapons generally apply to melee, defensive melee, mounted, and some disciple unit types.
+Duskwood Weapons and Hulls generally apply to archer and naval unit types respectively.
+
+Multiple weapon types aren't cumulative (a unit can't have both iron and mithril weapons), and units have to enter one of your cities or forts to upgrade their weapons.
+They also do not overlap (a unit with metal weaponry can not also have wooden weaponry)
+
+Note that getting access to copper requires the [LINK=TECH_BRONZE_WORKING]Bronze Working[\LINK] tech (even though it is revealed with Mining), and the other metals and woods work the same way(Yew resource requiring Woodworking, but only equipped on units at Bowyer technology)
+(As always, there are exceptions: the Mines of Gal-Dur wonder gives Iron Weaponry before you have Ironworking as an example)</English>
+		<French>[H1]Weapon Upgrades[\H1][NEWLINE][NEWLINE]Some units can have their strength upgraded by certain weapon types.
+
+Common Materials:
+Bronze Weapons generally apply to melee, defensive melee, mounted, and some disciple unit types.
+Oak Weapons and Hulls generally apply to archer and naval unit types respectively.
+
+Quality Materials:
+Iron Weapons generally apply to melee, defensive melee, mounted, and some disciple unit types.
+Yew Weapons and Hulls generally apply to archer and naval unit types respectively.
+
+Mythical Materials:
+Mithril Weapons generally apply to melee, defensive melee, mounted, and some disciple unit types.
+Duskwood Weapons and Hulls generally apply to archer and naval unit types respectively.
+
+Multiple weapon types aren't cumulative (a unit can't have both iron and mithril weapons), and units have to enter one of your cities or forts to upgrade their weapons.
+They also do not overlap (a unit with metal weaponry can not also have wooden weaponry)
+
+Note that getting access to copper requires the [LINK=TECH_BRONZE_WORKING]Bronze Working[\LINK] tech (even though it is revealed with Mining), and the other metals and woods work the same way(Yew resource requiring Woodworking, but only equipped on units at Bowyer technology)
+(As always, there are exceptions: the Mines of Gal-Dur wonder gives Iron Weaponry before you have Ironworking as an example)</French>
+		<German>[H1]Weapon Upgrades[\H1][NEWLINE][NEWLINE]Some units can have their strength upgraded by certain weapon types.
+
+Common Materials:
+Bronze Weapons generally apply to melee, defensive melee, mounted, and some disciple unit types.
+Oak Weapons and Hulls generally apply to archer and naval unit types respectively.
+
+Quality Materials:
+Iron Weapons generally apply to melee, defensive melee, mounted, and some disciple unit types.
+Yew Weapons and Hulls generally apply to archer and naval unit types respectively.
+
+Mythical Materials:
+Mithril Weapons generally apply to melee, defensive melee, mounted, and some disciple unit types.
+Duskwood Weapons and Hulls generally apply to archer and naval unit types respectively.
+
+Multiple weapon types aren't cumulative (a unit can't have both iron and mithril weapons), and units have to enter one of your cities or forts to upgrade their weapons.
+They also do not overlap (a unit with metal weaponry can not also have wooden weaponry)
+
+Note that getting access to copper requires the [LINK=TECH_BRONZE_WORKING]Bronze Working[\LINK] tech (even though it is revealed with Mining), and the other metals and woods work the same way(Yew resource requiring Woodworking, but only equipped on units at Bowyer technology)
+(As always, there are exceptions: the Mines of Gal-Dur wonder gives Iron Weaponry before you have Ironworking as an example)</German>
+		<Italian>[H1]Weapon Upgrades[\H1][NEWLINE][NEWLINE]Some units can have their strength upgraded by certain weapon types.
+
+Common Materials:
+Bronze Weapons generally apply to melee, defensive melee, mounted, and some disciple unit types.
+Oak Weapons and Hulls generally apply to archer and naval unit types respectively.
+
+Quality Materials:
+Iron Weapons generally apply to melee, defensive melee, mounted, and some disciple unit types.
+Yew Weapons and Hulls generally apply to archer and naval unit types respectively.
+
+Mythical Materials:
+Mithril Weapons generally apply to melee, defensive melee, mounted, and some disciple unit types.
+Duskwood Weapons and Hulls generally apply to archer and naval unit types respectively.
+
+Multiple weapon types aren't cumulative (a unit can't have both iron and mithril weapons), and units have to enter one of your cities or forts to upgrade their weapons.
+They also do not overlap (a unit with metal weaponry can not also have wooden weaponry)
+
+Note that getting access to copper requires the [LINK=TECH_BRONZE_WORKING]Bronze Working[\LINK] tech (even though it is revealed with Mining), and the other metals and woods work the same way(Yew resource requiring Woodworking, but only equipped on units at Bowyer technology)
+(As always, there are exceptions: the Mines of Gal-Dur wonder gives Iron Weaponry before you have Ironworking as an example)</Italian>
+		<Spanish>[H1]Weapon Upgrades[\H1][NEWLINE][NEWLINE]Some units can have their strength upgraded by certain weapon types.
+
+Common Materials:
+Bronze Weapons generally apply to melee, defensive melee, mounted, and some disciple unit types.
+Oak Weapons and Hulls generally apply to archer and naval unit types respectively.
+
+Quality Materials:
+Iron Weapons generally apply to melee, defensive melee, mounted, and some disciple unit types.
+Yew Weapons and Hulls generally apply to archer and naval unit types respectively.
+
+Mythical Materials:
+Mithril Weapons generally apply to melee, defensive melee, mounted, and some disciple unit types.
+Duskwood Weapons and Hulls generally apply to archer and naval unit types respectively.
+
+Multiple weapon types aren't cumulative (a unit can't have both iron and mithril weapons), and units have to enter one of your cities or forts to upgrade their weapons.
+They also do not overlap (a unit with metal weaponry can not also have wooden weaponry)
+
+Note that getting access to copper requires the [LINK=TECH_BRONZE_WORKING]Bronze Working[\LINK] tech (even though it is revealed with Mining), and the other metals and woods work the same way(Yew resource requiring Woodworking, but only equipped on units at Bowyer technology)
+(As always, there are exceptions: the Mines of Gal-Dur wonder gives Iron Weaponry before you have Ironworking as an example)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CONCEPT_WEREWOLVES</Tag>
@@ -1508,7 +1598,7 @@ multipliers:
 		[ICON_BULLET][LINK=IMPROVEMENT_BRADELINES_WELL]Bradeline's Well[\LINK] - [LINK=PROMOTION_KEEPERS_WELL]Keepers of the Underworld's Gate[\LINK]: Disciple and Arcane units gain +30% vs Demon. If it could be purified, however...
 		[ICON_BULLET][LINK=IMPROVEMENT_BROKEN_SEPULCHER]Broken Sepulcher[\LINK] - [LINK=PROMOTION_KEEPERS_SEPULCHER]Keepers of Death's Shattered Jail[\LINK]: All combat units gain +25% Resistance to Death Damage, and -25% to Enemy Withdrawal Chance.
 		[ICON_BULLET][LINK=IMPROVEMENT_CLIFFS_OF_TALI]Cliffs of Kelle[\LINK] - [LINK=PROMOTION_KEEPERS_TALI]Keepers of Storm's Crag[\LINK]: Commander, Recon, and Rogue units gain +25% Chance to Avoid Bad Lair Results and +25% Withdrawal Chance.
-		[ICON_BULLET][LINK=IMPROVEMENT_CLOCKWORK_TOWER]Clockwork City[\LINK] - [LINK=PROMOTION_KEEPERS_CLOCKWORK]Keepers of the Mechanical Marvel[\LINK]: Siege units recieve +1 Range, +3 Ranged Strength, +15% Ranged Damage Limit, and Magic Immunity.
+		[ICON_BULLET][LINK=IMPROVEMENT_CLOCKWORK_TOWER]Clockwork City[\LINK] - [LINK=PROMOTION_KEEPERS_CLOCKWORK]Keepers of the Mechanical Marvel[\LINK]: Siege units receive +1 Range, +3 Ranged Strength, +15% Ranged Damage Limit, and Magic Immunity.
 		[ICON_BULLET][LINK=IMPROVEMENT_DRAGON_BONES]Dragon Bones[\LINK] - [LINK=PROMOTION_KEEPERS_BONES]Keepers of the Giant Skull[\LINK]: Melee and Defensive Melee Units gain +25% vs Animal and Beast Units, and capture defeated Beast Units.
 		[ICON_BULLET][LINK=IMPROVEMENT_FOXFORD]Foxford[\LINK] - [LINK=PROMOTION_KEEPERS_FOXFORD]Keepers of the Howling Hamlet[\LINK]: Animal, Beast, and Melee Units get +2 First Strike Chances and +25% vs Animal, Beast, Melee, and Defensive Melee Units.
 		[ICON_BULLET][LINK=IMPROVEMENT_GUARDIAN]Guardian of the Pristin Pass[\LINK] - Keepers of Stone Guardians: Free [LINK=BUILDING_PRISTIN_GUARDIAN]Pristin Guardian Building[\LINK] in Every City (+25% Defense, -25% Damage From Bombardment) and all non-animal combat units gain [LINK=PROMOTION_LIGHTNING_RESISTANCE]Resist Lightning[\LINK].
@@ -1541,7 +1631,7 @@ multipliers:
 		[ICON_BULLET][LINK=IMPROVEMENT_BRADELINES_WELL]Bradeline's Well[\LINK] - [LINK=PROMOTION_KEEPERS_WELL]Keepers of the Underworld's Gate[\LINK]: Disciple and Arcane units gain +30% vs Demon. If it could be purified, however...
 		[ICON_BULLET][LINK=IMPROVEMENT_BROKEN_SEPULCHER]Broken Sepulcher[\LINK] - [LINK=PROMOTION_KEEPERS_SEPULCHER]Keepers of Death's Shattered Jail[\LINK]: All combat units gain +25% Resistance to Death Damage, and -25% to Enemy Withdrawal Chance.
 		[ICON_BULLET][LINK=IMPROVEMENT_CLIFFS_OF_TALI]Cliffs of Kelle[\LINK] - [LINK=PROMOTION_KEEPERS_TALI]Keepers of Storm's Crag[\LINK]: Commander, Recon, and Rogue units gain +25% Chance to Avoid Bad Lair Results and +25% Withdrawal Chance.
-		[ICON_BULLET][LINK=IMPROVEMENT_CLOCKWORK_TOWER]Clockwork City[\LINK] - [LINK=PROMOTION_KEEPERS_CLOCKWORK]Keepers of the Mechanical Marvel[\LINK]: Siege units recieve +1 Range, +3 Ranged Strength, +15% Ranged Damage Limit, and Magic Immunity.
+		[ICON_BULLET][LINK=IMPROVEMENT_CLOCKWORK_TOWER]Clockwork City[\LINK] - [LINK=PROMOTION_KEEPERS_CLOCKWORK]Keepers of the Mechanical Marvel[\LINK]: Siege units receive +1 Range, +3 Ranged Strength, +15% Ranged Damage Limit, and Magic Immunity.
 		[ICON_BULLET][LINK=IMPROVEMENT_DRAGON_BONES]Dragon Bones[\LINK] - [LINK=PROMOTION_KEEPERS_BONES]Keepers of the Giant Skull[\LINK]: Melee and Defensive Melee Units gain +25% vs Animal and Beast Units, and capture defeated Beast Units.
 		[ICON_BULLET][LINK=IMPROVEMENT_FOXFORD]Foxford[\LINK] - [LINK=PROMOTION_KEEPERS_FOXFORD]Keepers of the Howling Hamlet[\LINK]: Animal, Beast, and Melee Units get +2 First Strike Chances and +25% vs Animal, Beast, Melee, and Defensive Melee Units.
 		[ICON_BULLET][LINK=IMPROVEMENT_GUARDIAN]Guardian of the Pristin Pass[\LINK] - Keepers of Stone Guardians: Free [LINK=BUILDING_PRISTIN_GUARDIAN]Pristin Guardian Building[\LINK] in Every City (+25% Defense, -25% Damage From Bombardment) and all non-animal combat units gain [LINK=PROMOTION_LIGHTNING_RESISTANCE]Resist Lightning[\LINK].
@@ -1574,7 +1664,7 @@ multipliers:
 		[ICON_BULLET][LINK=IMPROVEMENT_BRADELINES_WELL]Bradeline's Well[\LINK] - [LINK=PROMOTION_KEEPERS_WELL]Keepers of the Underworld's Gate[\LINK]: Disciple and Arcane units gain +30% vs Demon. If it could be purified, however...
 		[ICON_BULLET][LINK=IMPROVEMENT_BROKEN_SEPULCHER]Broken Sepulcher[\LINK] - [LINK=PROMOTION_KEEPERS_SEPULCHER]Keepers of Death's Shattered Jail[\LINK]: All combat units gain +25% Resistance to Death Damage, and -25% to Enemy Withdrawal Chance.
 		[ICON_BULLET][LINK=IMPROVEMENT_CLIFFS_OF_TALI]Cliffs of Kelle[\LINK] - [LINK=PROMOTION_KEEPERS_TALI]Keepers of Storm's Crag[\LINK]: Commander, Recon, and Rogue units gain +25% Chance to Avoid Bad Lair Results and +25% Withdrawal Chance.
-		[ICON_BULLET][LINK=IMPROVEMENT_CLOCKWORK_TOWER]Clockwork City[\LINK] - [LINK=PROMOTION_KEEPERS_CLOCKWORK]Keepers of the Mechanical Marvel[\LINK]: Siege units recieve +1 Range, +3 Ranged Strength, +15% Ranged Damage Limit, and Magic Immunity.
+		[ICON_BULLET][LINK=IMPROVEMENT_CLOCKWORK_TOWER]Clockwork City[\LINK] - [LINK=PROMOTION_KEEPERS_CLOCKWORK]Keepers of the Mechanical Marvel[\LINK]: Siege units receive +1 Range, +3 Ranged Strength, +15% Ranged Damage Limit, and Magic Immunity.
 		[ICON_BULLET][LINK=IMPROVEMENT_DRAGON_BONES]Dragon Bones[\LINK] - [LINK=PROMOTION_KEEPERS_BONES]Keepers of the Giant Skull[\LINK]: Melee and Defensive Melee Units gain +25% vs Animal and Beast Units, and capture defeated Beast Units.
 		[ICON_BULLET][LINK=IMPROVEMENT_FOXFORD]Foxford[\LINK] - [LINK=PROMOTION_KEEPERS_FOXFORD]Keepers of the Howling Hamlet[\LINK]: Animal, Beast, and Melee Units get +2 First Strike Chances and +25% vs Animal, Beast, Melee, and Defensive Melee Units.
 		[ICON_BULLET][LINK=IMPROVEMENT_GUARDIAN]Guardian of the Pristin Pass[\LINK] - Keepers of Stone Guardians: Free [LINK=BUILDING_PRISTIN_GUARDIAN]Pristin Guardian Building[\LINK] in Every City (+25% Defense, -25% Damage From Bombardment) and all non-animal combat units gain [LINK=PROMOTION_LIGHTNING_RESISTANCE]Resist Lightning[\LINK].
@@ -1607,7 +1697,7 @@ multipliers:
 		[ICON_BULLET][LINK=IMPROVEMENT_BRADELINES_WELL]Bradeline's Well[\LINK] - [LINK=PROMOTION_KEEPERS_WELL]Keepers of the Underworld's Gate[\LINK]: Disciple and Arcane units gain +30% vs Demon. If it could be purified, however...
 		[ICON_BULLET][LINK=IMPROVEMENT_BROKEN_SEPULCHER]Broken Sepulcher[\LINK] - [LINK=PROMOTION_KEEPERS_SEPULCHER]Keepers of Death's Shattered Jail[\LINK]: All combat units gain +25% Resistance to Death Damage, and -25% to Enemy Withdrawal Chance.
 		[ICON_BULLET][LINK=IMPROVEMENT_CLIFFS_OF_TALI]Cliffs of Kelle[\LINK] - [LINK=PROMOTION_KEEPERS_TALI]Keepers of Storm's Crag[\LINK]: Commander, Recon, and Rogue units gain +25% Chance to Avoid Bad Lair Results and +25% Withdrawal Chance.
-		[ICON_BULLET][LINK=IMPROVEMENT_CLOCKWORK_TOWER]Clockwork City[\LINK] - [LINK=PROMOTION_KEEPERS_CLOCKWORK]Keepers of the Mechanical Marvel[\LINK]: Siege units recieve +1 Range, +3 Ranged Strength, +15% Ranged Damage Limit, and Magic Immunity.
+		[ICON_BULLET][LINK=IMPROVEMENT_CLOCKWORK_TOWER]Clockwork City[\LINK] - [LINK=PROMOTION_KEEPERS_CLOCKWORK]Keepers of the Mechanical Marvel[\LINK]: Siege units receive +1 Range, +3 Ranged Strength, +15% Ranged Damage Limit, and Magic Immunity.
 		[ICON_BULLET][LINK=IMPROVEMENT_DRAGON_BONES]Dragon Bones[\LINK] - [LINK=PROMOTION_KEEPERS_BONES]Keepers of the Giant Skull[\LINK]: Melee and Defensive Melee Units gain +25% vs Animal and Beast Units, and capture defeated Beast Units.
 		[ICON_BULLET][LINK=IMPROVEMENT_FOXFORD]Foxford[\LINK] - [LINK=PROMOTION_KEEPERS_FOXFORD]Keepers of the Howling Hamlet[\LINK]: Animal, Beast, and Melee Units get +2 First Strike Chances and +25% vs Animal, Beast, Melee, and Defensive Melee Units.
 		[ICON_BULLET][LINK=IMPROVEMENT_GUARDIAN]Guardian of the Pristin Pass[\LINK] - Keepers of Stone Guardians: Free [LINK=BUILDING_PRISTIN_GUARDIAN]Pristin Guardian Building[\LINK] in Every City (+25% Defense, -25% Damage From Bombardment) and all non-animal combat units gain [LINK=PROMOTION_LIGHTNING_RESISTANCE]Resist Lightning[\LINK].
@@ -1640,7 +1730,7 @@ multipliers:
 		[ICON_BULLET][LINK=IMPROVEMENT_BRADELINES_WELL]Bradeline's Well[\LINK] - [LINK=PROMOTION_KEEPERS_WELL]Keepers of the Underworld's Gate[\LINK]: Disciple and Arcane units gain +30% vs Demon. If it could be purified, however...
 		[ICON_BULLET][LINK=IMPROVEMENT_BROKEN_SEPULCHER]Broken Sepulcher[\LINK] - [LINK=PROMOTION_KEEPERS_SEPULCHER]Keepers of Death's Shattered Jail[\LINK]: All combat units gain +25% Resistance to Death Damage, and -25% to Enemy Withdrawal Chance.
 		[ICON_BULLET][LINK=IMPROVEMENT_CLIFFS_OF_TALI]Cliffs of Kelle[\LINK] - [LINK=PROMOTION_KEEPERS_TALI]Keepers of Storm's Crag[\LINK]: Commander, Recon, and Rogue units gain +25% Chance to Avoid Bad Lair Results and +25% Withdrawal Chance.
-		[ICON_BULLET][LINK=IMPROVEMENT_CLOCKWORK_TOWER]Clockwork City[\LINK] - [LINK=PROMOTION_KEEPERS_CLOCKWORK]Keepers of the Mechanical Marvel[\LINK]: Siege units recieve +1 Range, +3 Ranged Strength, +15% Ranged Damage Limit, and Magic Immunity.
+		[ICON_BULLET][LINK=IMPROVEMENT_CLOCKWORK_TOWER]Clockwork City[\LINK] - [LINK=PROMOTION_KEEPERS_CLOCKWORK]Keepers of the Mechanical Marvel[\LINK]: Siege units receive +1 Range, +3 Ranged Strength, +15% Ranged Damage Limit, and Magic Immunity.
 		[ICON_BULLET][LINK=IMPROVEMENT_DRAGON_BONES]Dragon Bones[\LINK] - [LINK=PROMOTION_KEEPERS_BONES]Keepers of the Giant Skull[\LINK]: Melee and Defensive Melee Units gain +25% vs Animal and Beast Units, and capture defeated Beast Units.
 		[ICON_BULLET][LINK=IMPROVEMENT_FOXFORD]Foxford[\LINK] - [LINK=PROMOTION_KEEPERS_FOXFORD]Keepers of the Howling Hamlet[\LINK]: Animal, Beast, and Melee Units get +2 First Strike Chances and +25% vs Animal, Beast, Melee, and Defensive Melee Units.
 		[ICON_BULLET][LINK=IMPROVEMENT_GUARDIAN]Guardian of the Pristin Pass[\LINK] - Keepers of Stone Guardians: Free [LINK=BUILDING_PRISTIN_GUARDIAN]Pristin Guardian Building[\LINK] in Every City (+25% Defense, -25% Damage From Bombardment) and all non-animal combat units gain [LINK=PROMOTION_LIGHTNING_RESISTANCE]Resist Lightning[\LINK].
@@ -1977,5 +2067,794 @@ multipliers:
 
 [BOLD]Sky
 [ICON_BULLET]Likes religion, culture and constructing buildings.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_FREED_CIVILIZATIONS</Tag>
+		<English>Freed Civilizations</English>
+		<French>Freed Civilizations</French>
+		<German>Freed Civilizations</German>
+		<Italian>Freed Civilizations</Italian>
+		<Spanish>Freed Civilizations</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_FREED_CIVILIZATIONS_PEDIA</Tag>
+		<English>Freed Civilizations
+
+Most of the factions of Erebus emerged after the age of ice ended, setting out to stake their claim in the new world they found themselves in.
+But not all of them noticed the age of ice ending.
+Some got comfortable underground, some lost track of time, and others got captured and held prisoner.
+Further still, some may have lacked the numbers and needed time to gather like-minded people to their banner before they could form a nation.
+
+Whatever the reason, these factions have a chance of emerging at later stages of the game, triggered by exploration of lairs associated with their themes or stories.
+
+Things to know:
+
+[ICON_BULLET] If the player is the one who frees a faction, they will be given the option to abandon their current faction and assume control of the freed faction.
+[ICON_BULLET] The freed faction will throw down their first city next to where they were freed. The lair being inside another faction's borders will not stop the freed faction from settling there. 
+[ICON_BULLET] The freed faction will join the game with troops, supplies, workers, and settlers.
+[ICON_BULLET] The number of these units and troops is affected by how many technologies are known by the faction that helped free them. If you know Ironworking, and you free a faction, they will have more melee troops, and they will be upgraded to pikemen, for example.
+[ICON_BULLET]The freed factions' units will also have more experience based on technologies already researched. A freed faction's magic troops will have more starting experience if Strength of Will is known.
+[ICON_BULLET] Freed Civilizations appear with a hero unit related to their faction, if possible.
+
+
+The conditions to see a faction join the game are as follows:
+
+
+[ICON_BULLET] Is the faction already in play? If so, it will not be possible to free them unless the first instance of the faction dies off; then the faction may return at a later point. (Don't call it a comeback!)
+[ICON_BULLET] Is the faction disabled from using the Restrict Random Civilizations game option? Then it will not be freed.
+[ICON_BULLET] Is the No Freed Civilizations game option turned on? Then it will not be freed.
+[ICON_BULLET] Is the lair you are exploring associated with a faction? To find the Kuriotates, for example, you would want to explore Centaur Camps.
+[ICON_BULLET] Is the civilisation evil? Evil Civilizations are generally counted as Bad Lair Events and will be less likely to be found by scouts or heroes, and more likely to be found by other unit types.
+[ICON_BULLET] Freeing a faction is considered a Low Chance Event, meaning that you may not see a freed civilisation appear every game. (Though if the dice roll well, it may become quite the party in Erebus!)
+
+
+Not all factions can be freed.
+As of yet, the factions in the Freed Civilizations system are loosely as follows:
+
+Amurites in places with magic.
+Archos in places with spiders.
+Austrin anywhere.
+Balseraphs in the Tower of Eyes.
+Calabim in places with banditry or death.
+Chislev in places with Bhall's followers.
+Cualli in places with lizardmen.
+Doviello in places with animals.
+Elohim in places of importance.
+Grigori in places with depths for adventurers to explore.
+Hippus in places with Bandits.
+Illians in places with a connection to Ice.
+Khazad in places closer to the Underhome.
+Kuriotates in places with Centaurs.
+Lanun in places with an ocean.
+The Legion in places with the undead.
+Ljosalfar in places with nature.
+Luchuirp in places closer to the Underhome.
+Malakim in places with Scorpions and Lions.
+Mechanos in places with clockwork marvels.
+Mekara in places with banditry and magic.
+Scions in places with access to the afterlife.
+Sheaim in places with corruption, demons and dark magic.
+Sidar in places with undead to hunt.
+Svartalfar in places with nature.
+
+Dungeon lairs can contain nearly anything.
+[NEWLINE]
+[NEWLINE]
+
+</English>
+		<French>Freed Civilizations
+
+Most of the factions of Erebus emerged after the age of ice ended, setting out to stake their claim in the new world they found themselves in.
+But not all of them noticed the age of ice ending.
+Some got comfortable underground, some lost track of time, and others got captured and held prisoner.
+Further still, some may have lacked the numbers and needed time to gather like-minded people to their banner before they could form a nation.
+
+Whatever the reason, these factions have a chance of emerging at later stages of the game, triggered by exploration of lairs associated with their themes or stories.
+
+Things to know:
+
+[ICON_BULLET] If the player is the one who frees a faction, they will be given the option to abandon their current faction and assume control of the freed faction.
+[ICON_BULLET] The freed faction will throw down their first city next to where they were freed. The lair being inside another faction's borders will not stop the freed faction from settling there. 
+[ICON_BULLET] The freed faction will join the game with troops, supplies, workers, and settlers.
+[ICON_BULLET] The number of these units and troops is affected by how many technologies are known by the faction that helped free them. If you know Ironworking, and you free a faction, they will have more melee troops, and they will be upgraded to pikemen, for example.
+[ICON_BULLET]The freed factions' units will also have more experience based on technologies already researched. A freed faction's magic troops will have more starting experience if Strength of Will is known.
+[ICON_BULLET] Freed Civilizations appear with a hero unit related to their faction, if possible.
+
+
+The conditions to see a faction join the game are as follows:
+
+
+[ICON_BULLET] Is the faction already in play? If so, it will not be possible to free them unless the first instance of the faction dies off; then the faction may return at a later point. (Don't call it a comeback!)
+[ICON_BULLET] Is the faction disabled from using the Restrict Random Civilizations game option? Then it will not be freed.
+[ICON_BULLET] Is the No Freed Civilizations game option turned on? Then it will not be freed.
+[ICON_BULLET] Is the lair you are exploring associated with a faction? To find the Kuriotates, for example, you would want to explore Centaur Camps.
+[ICON_BULLET] Is the civilisation evil? Evil Civilizations are generally counted as Bad Lair Events and will be less likely to be found by scouts or heroes, and more likely to be found by other unit types.
+[ICON_BULLET] Freeing a faction is considered a Low Chance Event, meaning that you may not see a freed civilisation appear every game. (Though if the dice roll well, it may become quite the party in Erebus!)
+
+
+Not all factions can be freed.
+As of yet, the factions in the Freed Civilizations system are loosely as follows:
+
+Amurites in places with magic.
+Archos in places with spiders.
+Austrin anywhere.
+Balseraphs in the Tower of Eyes.
+Calabim in places with banditry or death.
+Chislev in places with Bhall's followers.
+Cualli in places with lizardmen.
+Doviello in places with animals.
+Elohim in places of importance.
+Grigori in places with depths for adventurers to explore.
+Hippus in places with Bandits.
+Illians in places with a connection to Ice.
+Khazad in places closer to the Underhome.
+Kuriotates in places with Centaurs.
+Lanun in places with an ocean.
+The Legion in places with the undead.
+Ljosalfar in places with nature.
+Luchuirp in places closer to the Underhome.
+Malakim in places with Scorpions and Lions.
+Mechanos in places with clockwork marvels.
+Mekara in places with banditry and magic.
+Scions in places with access to the afterlife.
+Sheaim in places with corruption, demons and dark magic.
+Sidar in places with undead to hunt.
+Svartalfar in places with nature.
+
+Dungeon lairs can contain nearly anything.
+[NEWLINE]
+[NEWLINE]</French>
+		<German>Freed Civilizations
+
+Most of the factions of Erebus emerged after the age of ice ended, setting out to stake their claim in the new world they found themselves in.
+But not all of them noticed the age of ice ending.
+Some got comfortable underground, some lost track of time, and others got captured and held prisoner.
+Further still, some may have lacked the numbers and needed time to gather like-minded people to their banner before they could form a nation.
+
+Whatever the reason, these factions have a chance of emerging at later stages of the game, triggered by exploration of lairs associated with their themes or stories.
+
+Things to know:
+
+[ICON_BULLET] If the player is the one who frees a faction, they will be given the option to abandon their current faction and assume control of the freed faction.
+[ICON_BULLET] The freed faction will throw down their first city next to where they were freed. The lair being inside another faction's borders will not stop the freed faction from settling there. 
+[ICON_BULLET] The freed faction will join the game with troops, supplies, workers, and settlers.
+[ICON_BULLET] The number of these units and troops is affected by how many technologies are known by the faction that helped free them. If you know Ironworking, and you free a faction, they will have more melee troops, and they will be upgraded to pikemen, for example.
+[ICON_BULLET]The freed factions' units will also have more experience based on technologies already researched. A freed faction's magic troops will have more starting experience if Strength of Will is known.
+[ICON_BULLET] Freed Civilizations appear with a hero unit related to their faction, if possible.
+
+
+The conditions to see a faction join the game are as follows:
+
+
+[ICON_BULLET] Is the faction already in play? If so, it will not be possible to free them unless the first instance of the faction dies off; then the faction may return at a later point. (Don't call it a comeback!)
+[ICON_BULLET] Is the faction disabled from using the Restrict Random Civilizations game option? Then it will not be freed.
+[ICON_BULLET] Is the No Freed Civilizations game option turned on? Then it will not be freed.
+[ICON_BULLET] Is the lair you are exploring associated with a faction? To find the Kuriotates, for example, you would want to explore Centaur Camps.
+[ICON_BULLET] Is the civilisation evil? Evil Civilizations are generally counted as Bad Lair Events and will be less likely to be found by scouts or heroes, and more likely to be found by other unit types.
+[ICON_BULLET] Freeing a faction is considered a Low Chance Event, meaning that you may not see a freed civilisation appear every game. (Though if the dice roll well, it may become quite the party in Erebus!)
+
+
+Not all factions can be freed.
+As of yet, the factions in the Freed Civilizations system are loosely as follows:
+
+Amurites in places with magic.
+Archos in places with spiders.
+Austrin anywhere.
+Balseraphs in the Tower of Eyes.
+Calabim in places with banditry or death.
+Chislev in places with Bhall's followers.
+Cualli in places with lizardmen.
+Doviello in places with animals.
+Elohim in places of importance.
+Grigori in places with depths for adventurers to explore.
+Hippus in places with Bandits.
+Illians in places with a connection to Ice.
+Khazad in places closer to the Underhome.
+Kuriotates in places with Centaurs.
+Lanun in places with an ocean.
+The Legion in places with the undead.
+Ljosalfar in places with nature.
+Luchuirp in places closer to the Underhome.
+Malakim in places with Scorpions and Lions.
+Mechanos in places with clockwork marvels.
+Mekara in places with banditry and magic.
+Scions in places with access to the afterlife.
+Sheaim in places with corruption, demons and dark magic.
+Sidar in places with undead to hunt.
+Svartalfar in places with nature.
+
+Dungeon lairs can contain nearly anything.
+[NEWLINE]
+[NEWLINE]</German>
+		<Italian>Freed Civilizations
+
+Most of the factions of Erebus emerged after the age of ice ended, setting out to stake their claim in the new world they found themselves in.
+But not all of them noticed the age of ice ending.
+Some got comfortable underground, some lost track of time, and others got captured and held prisoner.
+Further still, some may have lacked the numbers and needed time to gather like-minded people to their banner before they could form a nation.
+
+Whatever the reason, these factions have a chance of emerging at later stages of the game, triggered by exploration of lairs associated with their themes or stories.
+
+Things to know:
+
+[ICON_BULLET] If the player is the one who frees a faction, they will be given the option to abandon their current faction and assume control of the freed faction.
+[ICON_BULLET] The freed faction will throw down their first city next to where they were freed. The lair being inside another faction's borders will not stop the freed faction from settling there. 
+[ICON_BULLET] The freed faction will join the game with troops, supplies, workers, and settlers.
+[ICON_BULLET] The number of these units and troops is affected by how many technologies are known by the faction that helped free them. If you know Ironworking, and you free a faction, they will have more melee troops, and they will be upgraded to pikemen, for example.
+[ICON_BULLET]The freed factions' units will also have more experience based on technologies already researched. A freed faction's magic troops will have more starting experience if Strength of Will is known.
+[ICON_BULLET] Freed Civilizations appear with a hero unit related to their faction, if possible.
+
+
+The conditions to see a faction join the game are as follows:
+
+
+[ICON_BULLET] Is the faction already in play? If so, it will not be possible to free them unless the first instance of the faction dies off; then the faction may return at a later point. (Don't call it a comeback!)
+[ICON_BULLET] Is the faction disabled from using the Restrict Random Civilizations game option? Then it will not be freed.
+[ICON_BULLET] Is the No Freed Civilizations game option turned on? Then it will not be freed.
+[ICON_BULLET] Is the lair you are exploring associated with a faction? To find the Kuriotates, for example, you would want to explore Centaur Camps.
+[ICON_BULLET] Is the civilisation evil? Evil Civilizations are generally counted as Bad Lair Events and will be less likely to be found by scouts or heroes, and more likely to be found by other unit types.
+[ICON_BULLET] Freeing a faction is considered a Low Chance Event, meaning that you may not see a freed civilisation appear every game. (Though if the dice roll well, it may become quite the party in Erebus!)
+
+
+Not all factions can be freed.
+As of yet, the factions in the Freed Civilizations system are loosely as follows:
+
+Amurites in places with magic.
+Archos in places with spiders.
+Austrin anywhere.
+Balseraphs in the Tower of Eyes.
+Calabim in places with banditry or death.
+Chislev in places with Bhall's followers.
+Cualli in places with lizardmen.
+Doviello in places with animals.
+Elohim in places of importance.
+Grigori in places with depths for adventurers to explore.
+Hippus in places with Bandits.
+Illians in places with a connection to Ice.
+Khazad in places closer to the Underhome.
+Kuriotates in places with Centaurs.
+Lanun in places with an ocean.
+The Legion in places with the undead.
+Ljosalfar in places with nature.
+Luchuirp in places closer to the Underhome.
+Malakim in places with Scorpions and Lions.
+Mechanos in places with clockwork marvels.
+Mekara in places with banditry and magic.
+Scions in places with access to the afterlife.
+Sheaim in places with corruption, demons and dark magic.
+Sidar in places with undead to hunt.
+Svartalfar in places with nature.
+
+Dungeon lairs can contain nearly anything.
+[NEWLINE]
+[NEWLINE]</Italian>
+		<Spanish>Freed Civilizations
+
+Most of the factions of Erebus emerged after the age of ice ended, setting out to stake their claim in the new world they found themselves in.
+But not all of them noticed the age of ice ending.
+Some got comfortable underground, some lost track of time, and others got captured and held prisoner.
+Further still, some may have lacked the numbers and needed time to gather like-minded people to their banner before they could form a nation.
+
+Whatever the reason, these factions have a chance of emerging at later stages of the game, triggered by exploration of lairs associated with their themes or stories.
+
+Things to know:
+
+[ICON_BULLET] If the player is the one who frees a faction, they will be given the option to abandon their current faction and assume control of the freed faction.
+[ICON_BULLET] The freed faction will throw down their first city next to where they were freed. The lair being inside another faction's borders will not stop the freed faction from settling there. 
+[ICON_BULLET] The freed faction will join the game with troops, supplies, workers, and settlers.
+[ICON_BULLET] The number of these units and troops is affected by how many technologies are known by the faction that helped free them. If you know Ironworking, and you free a faction, they will have more melee troops, and they will be upgraded to pikemen, for example.
+[ICON_BULLET]The freed factions' units will also have more experience based on technologies already researched. A freed faction's magic troops will have more starting experience if Strength of Will is known.
+[ICON_BULLET] Freed Civilizations appear with a hero unit related to their faction, if possible.
+
+
+The conditions to see a faction join the game are as follows:
+
+
+[ICON_BULLET] Is the faction already in play? If so, it will not be possible to free them unless the first instance of the faction dies off; then the faction may return at a later point. (Don't call it a comeback!)
+[ICON_BULLET] Is the faction disabled from using the Restrict Random Civilizations game option? Then it will not be freed.
+[ICON_BULLET] Is the No Freed Civilizations game option turned on? Then it will not be freed.
+[ICON_BULLET] Is the lair you are exploring associated with a faction? To find the Kuriotates, for example, you would want to explore Centaur Camps.
+[ICON_BULLET] Is the civilisation evil? Evil Civilizations are generally counted as Bad Lair Events and will be less likely to be found by scouts or heroes, and more likely to be found by other unit types.
+[ICON_BULLET] Freeing a faction is considered a Low Chance Event, meaning that you may not see a freed civilisation appear every game. (Though if the dice roll well, it may become quite the party in Erebus!)
+
+
+Not all factions can be freed.
+As of yet, the factions in the Freed Civilizations system are loosely as follows:
+
+Amurites in places with magic.
+Archos in places with spiders.
+Austrin anywhere.
+Balseraphs in the Tower of Eyes.
+Calabim in places with banditry or death.
+Chislev in places with Bhall's followers.
+Cualli in places with lizardmen.
+Doviello in places with animals.
+Elohim in places of importance.
+Grigori in places with depths for adventurers to explore.
+Hippus in places with Bandits.
+Illians in places with a connection to Ice.
+Khazad in places closer to the Underhome.
+Kuriotates in places with Centaurs.
+Lanun in places with an ocean.
+The Legion in places with the undead.
+Ljosalfar in places with nature.
+Luchuirp in places closer to the Underhome.
+Malakim in places with Scorpions and Lions.
+Mechanos in places with clockwork marvels.
+Mekara in places with banditry and magic.
+Scions in places with access to the afterlife.
+Sheaim in places with corruption, demons and dark magic.
+Sidar in places with undead to hunt.
+Svartalfar in places with nature.
+
+Dungeon lairs can contain nearly anything.
+[NEWLINE]
+[NEWLINE]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_KANTOLIN_PERCEPTION</Tag>
+		<English>Kantolin's Quick Perception Guide</English>
+		<French>Kantolin's Quick Perception Guide</French>
+		<German>Kantolin's Quick Perception Guide</German>
+		<Italian>Kantolin's Quick Perception Guide</Italian>
+		<Spanish>Kantolin's Quick Perception Guide</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONCEPT_KANTOLIN_PERCEPTION_PEDIA</Tag>
+		<English>Kantolin's Quick Perception Guide!
+
+(Not absolutely comprehensive, but should be a good list?)
+
+Base Units: (Base Perception)
+Scout:  2 
+Hunter:  2 
+Ranger:  2 
+Beastmaster: 2 
+Hawk: 4
+Marksman: 3 
+Celvar (Hamstalfar): 4
+Chalid Astrakein (Empyrean): 2
+Corgayle Ascendwed (Mekara): 3
+Deadeye (Jotnar): 3
+Devout (Elohim): 2
+Evangelist (Elohim): 2
+Apostle (Elohim): 2
+Dietrich, Chosen of Hali (Teuhali Order): 3
+Feris (Mechanos): 3
+Giant Spider: 2
+Gothi (Jotnar): 2
+Greater Werewolf: 2
+Hamstertruppen (Hamstalfar): 2
+Harmatt (Austrin): 2
+Miquiztli (Cualli): 2
+Mouth of the Divine (Jotnar): 3
+Ravenous Werewolf: 2
+Shadow Priest of Arguonn: 2
+Solar (Mercurian): 5
+Taranis Ascended (Illians, Frozen): 3
+Arcane Barge: Casts Floating Eye, which is a 3
+
+Religious Units: 
+Ecclessiastic: 1
+Vicar: 2 
+Luridus: 2
+Radiant Guard: 3
+Ratha: 3
+Fawn: 2
+Satyr: 2
+Elder Satyr: 2
+Kithra Kyriel: 3
+Emryss (Sheaim, Veil): 3
+High Priest of the Emyress (Sheaim, Veil): 3
+
+Animal Units: 
+Bats: 8
+Kraken: 3
+Kraken Spawn: 3
+Videlicet (Scorpion promotion): 3
+Spider: 2
+Giant Spider: 2
+Wyrm (All of them): 2
+
+Spells:
+Floating Eye (Metamagic 1): 3
+Illuminating Light (Sun 1): Stack gets +2 Perception
+Crown of Brilliance (Empyrean Archpriest): +2
+Revelation (Empyrean Priest): +3
+(Surprisingly, not Aurealis)
+Burning Eye (Sheaim, Fire 2): 6
+Sand Lion (Malakim, Channeling 2): 2
+
+Promotions: 
+Sentry 1: +1 (Requires combat 1 and the tracking technology, or the cathedral of tali)
+Sentry 2: +1 (Requires sentry 1, only Recon, Archery, Worker, and Commanders)
+Perfect Sight: +2 (Requires Sentry 2, only Recon, Archery, and Commander)
+Dinosaur Blood: +1
+Dragon: +1
+Flying: +1
+Giantkin: +1
+Griffon Blood: +1
+Monstrous Creature: +1
+Videlicet (Scorpion promotion): 3
+Deepened Vision (Vicious Seas, Megalair): +1 
+Pack Alpha (Werewolf level 6): +1
+Help! I am being attacked by a...
+Thief (Stealth 1): Any recon unit
+
+Assassin (Stealth 2): Hawk, Floating Eye (Meta 1), Recon with a bump (Sun 1 adept, Dinosaur blood, Sentry 1).
+
+Shadow (Stealth 4): Combine effects.  Recon with sun 1 and sentry, Recon with Dinosaur Blood and Sentry 2, Vicar using Revelation, Kithra Kyriel with Sentry and Deepened Vision.
+
+Mask of the Coven (Stealth 8): Recon with Perfect Sight, Illuminating Light, and a blood promotion.  Marksman can do it without the extra blood needed.  A bat with any buff can do it (Try illuminating light)
+
+Always works: Light of Lugus is a ritual learned with the Way of the Wise technology, and automatically reveals anyone in your civilization's borders that is stealthed.  Building Deis Dei (Requires the holy city of Empyrean and a great prophet) gives you a permanent Light of Lugus effect.
+
+High Defense: The Guardsman promotion (requires Combat 2 or City Defense 2) lets a Beast unit or a Defensive Melee unit protect the stack against assassins or shadows.  Assassins are 8s, and thus may struggle to get through a spearsman with iron (That's a 7 plus you get defensive bonus), let alone pikemen.  If concerned further, you can also learn guardsman 2, giving you a +50% bonus against rogue units - this enables a pikemen with iron to block a shadow, presuming equal promotions.  The Patrol promotion line lowers crime in a city and simultaneously helps the unit be yet further resistant to rogue units, so you could stack all of these and have a good unit with Guardsman 2 and Patrol 3 who makes the stack functionally immune to rogues.
+
+Bring multiple defenders and a good healer if you're worried about successive attacks.</English>
+		<French>Kantolin's Quick Perception Guide!
+
+(Not absolutely comprehensive, but should be a good list?)
+
+Base Units: (Base Perception)
+Scout:  2 
+Hunter:  2 
+Ranger:  2 
+Beastmaster: 2 
+Hawk: 4
+Marksman: 3 
+Celvar (Hamstalfar): 4
+Chalid Astrakein (Empyrean): 2
+Corgayle Ascendwed (Mekara): 3
+Deadeye (Jotnar): 3
+Devout (Elohim): 2
+Evangelist (Elohim): 2
+Apostle (Elohim): 2
+Dietrich, Chosen of Hali (Teuhali Order): 3
+Feris (Mechanos): 3
+Giant Spider: 2
+Gothi (Jotnar): 2
+Greater Werewolf: 2
+Hamstertruppen (Hamstalfar): 2
+Harmatt (Austrin): 2
+Miquiztli (Cualli): 2
+Mouth of the Divine (Jotnar): 3
+Ravenous Werewolf: 2
+Shadow Priest of Arguonn: 2
+Solar (Mercurian): 5
+Taranis Ascended (Illians, Frozen): 3
+Arcane Barge: Casts Floating Eye, which is a 3
+
+Religious Units: 
+Ecclessiastic: 1
+Vicar: 2 
+Luridus: 2
+Radiant Guard: 3
+Ratha: 3
+Fawn: 2
+Satyr: 2
+Elder Satyr: 2
+Kithra Kyriel: 3
+Emryss (Sheaim, Veil): 3
+High Priest of the Emyress (Sheaim, Veil): 3
+
+Animal Units: 
+Bats: 8
+Kraken: 3
+Kraken Spawn: 3
+Videlicet (Scorpion promotion): 3
+Spider: 2
+Giant Spider: 2
+Wyrm (All of them): 2
+
+Spells:
+Floating Eye (Metamagic 1): 3
+Illuminating Light (Sun 1): Stack gets +2 Perception
+Crown of Brilliance (Empyrean Archpriest): +2
+Revelation (Empyrean Priest): +3
+(Surprisingly, not Aurealis)
+Burning Eye (Sheaim, Fire 2): 6
+Sand Lion (Malakim, Channeling 2): 2
+
+Promotions: 
+Sentry 1: +1 (Requires combat 1 and the tracking technology, or the cathedral of tali)
+Sentry 2: +1 (Requires sentry 1, only Recon, Archery, Worker, and Commanders)
+Perfect Sight: +2 (Requires Sentry 2, only Recon, Archery, and Commander)
+Dinosaur Blood: +1
+Dragon: +1
+Flying: +1
+Giantkin: +1
+Griffon Blood: +1
+Monstrous Creature: +1
+Videlicet (Scorpion promotion): 3
+Deepened Vision (Vicious Seas, Megalair): +1 
+Pack Alpha (Werewolf level 6): +1
+Help! I am being attacked by a...
+Thief (Stealth 1): Any recon unit
+
+Assassin (Stealth 2): Hawk, Floating Eye (Meta 1), Recon with a bump (Sun 1 adept, Dinosaur blood, Sentry 1).
+
+Shadow (Stealth 4): Combine effects.  Recon with sun 1 and sentry, Recon with Dinosaur Blood and Sentry 2, Vicar using Revelation, Kithra Kyriel with Sentry and Deepened Vision.
+
+Mask of the Coven (Stealth 8): Recon with Perfect Sight, Illuminating Light, and a blood promotion.  Marksman can do it without the extra blood needed.  A bat with any buff can do it (Try illuminating light)
+
+Always works: Light of Lugus is a ritual learned with the Way of the Wise technology, and automatically reveals anyone in your civilization's borders that is stealthed.  Building Deis Dei (Requires the holy city of Empyrean and a great prophet) gives you a permanent Light of Lugus effect.
+
+High Defense: The Guardsman promotion (requires Combat 2 or City Defense 2) lets a Beast unit or a Defensive Melee unit protect the stack against assassins or shadows.  Assassins are 8s, and thus may struggle to get through a spearsman with iron (That's a 7 plus you get defensive bonus), let alone pikemen.  If concerned further, you can also learn guardsman 2, giving you a +50% bonus against rogue units - this enables a pikemen with iron to block a shadow, presuming equal promotions.  The Patrol promotion line lowers crime in a city and simultaneously helps the unit be yet further resistant to rogue units, so you could stack all of these and have a good unit with Guardsman 2 and Patrol 3 who makes the stack functionally immune to rogues.
+
+Bring multiple defenders and a good healer if you're worried about successive attacks.</French>
+		<German>Kantolin's Quick Perception Guide!
+
+(Not absolutely comprehensive, but should be a good list?)
+
+Base Units: (Base Perception)
+Scout:  2 
+Hunter:  2 
+Ranger:  2 
+Beastmaster: 2 
+Hawk: 4
+Marksman: 3 
+Celvar (Hamstalfar): 4
+Chalid Astrakein (Empyrean): 2
+Corgayle Ascendwed (Mekara): 3
+Deadeye (Jotnar): 3
+Devout (Elohim): 2
+Evangelist (Elohim): 2
+Apostle (Elohim): 2
+Dietrich, Chosen of Hali (Teuhali Order): 3
+Feris (Mechanos): 3
+Giant Spider: 2
+Gothi (Jotnar): 2
+Greater Werewolf: 2
+Hamstertruppen (Hamstalfar): 2
+Harmatt (Austrin): 2
+Miquiztli (Cualli): 2
+Mouth of the Divine (Jotnar): 3
+Ravenous Werewolf: 2
+Shadow Priest of Arguonn: 2
+Solar (Mercurian): 5
+Taranis Ascended (Illians, Frozen): 3
+Arcane Barge: Casts Floating Eye, which is a 3
+
+Religious Units: 
+Ecclessiastic: 1
+Vicar: 2 
+Luridus: 2
+Radiant Guard: 3
+Ratha: 3
+Fawn: 2
+Satyr: 2
+Elder Satyr: 2
+Kithra Kyriel: 3
+Emryss (Sheaim, Veil): 3
+High Priest of the Emyress (Sheaim, Veil): 3
+
+Animal Units: 
+Bats: 8
+Kraken: 3
+Kraken Spawn: 3
+Videlicet (Scorpion promotion): 3
+Spider: 2
+Giant Spider: 2
+Wyrm (All of them): 2
+
+Spells:
+Floating Eye (Metamagic 1): 3
+Illuminating Light (Sun 1): Stack gets +2 Perception
+Crown of Brilliance (Empyrean Archpriest): +2
+Revelation (Empyrean Priest): +3
+(Surprisingly, not Aurealis)
+Burning Eye (Sheaim, Fire 2): 6
+Sand Lion (Malakim, Channeling 2): 2
+
+Promotions: 
+Sentry 1: +1 (Requires combat 1 and the tracking technology, or the cathedral of tali)
+Sentry 2: +1 (Requires sentry 1, only Recon, Archery, Worker, and Commanders)
+Perfect Sight: +2 (Requires Sentry 2, only Recon, Archery, and Commander)
+Dinosaur Blood: +1
+Dragon: +1
+Flying: +1
+Giantkin: +1
+Griffon Blood: +1
+Monstrous Creature: +1
+Videlicet (Scorpion promotion): 3
+Deepened Vision (Vicious Seas, Megalair): +1 
+Pack Alpha (Werewolf level 6): +1
+Help! I am being attacked by a...
+Thief (Stealth 1): Any recon unit
+
+Assassin (Stealth 2): Hawk, Floating Eye (Meta 1), Recon with a bump (Sun 1 adept, Dinosaur blood, Sentry 1).
+
+Shadow (Stealth 4): Combine effects.  Recon with sun 1 and sentry, Recon with Dinosaur Blood and Sentry 2, Vicar using Revelation, Kithra Kyriel with Sentry and Deepened Vision.
+
+Mask of the Coven (Stealth 8): Recon with Perfect Sight, Illuminating Light, and a blood promotion.  Marksman can do it without the extra blood needed.  A bat with any buff can do it (Try illuminating light)
+
+Always works: Light of Lugus is a ritual learned with the Way of the Wise technology, and automatically reveals anyone in your civilization's borders that is stealthed.  Building Deis Dei (Requires the holy city of Empyrean and a great prophet) gives you a permanent Light of Lugus effect.
+
+High Defense: The Guardsman promotion (requires Combat 2 or City Defense 2) lets a Beast unit or a Defensive Melee unit protect the stack against assassins or shadows.  Assassins are 8s, and thus may struggle to get through a spearsman with iron (That's a 7 plus you get defensive bonus), let alone pikemen.  If concerned further, you can also learn guardsman 2, giving you a +50% bonus against rogue units - this enables a pikemen with iron to block a shadow, presuming equal promotions.  The Patrol promotion line lowers crime in a city and simultaneously helps the unit be yet further resistant to rogue units, so you could stack all of these and have a good unit with Guardsman 2 and Patrol 3 who makes the stack functionally immune to rogues.
+
+Bring multiple defenders and a good healer if you're worried about successive attacks.</German>
+		<Italian>Kantolin's Quick Perception Guide!
+
+(Not absolutely comprehensive, but should be a good list?)
+
+Base Units: (Base Perception)
+Scout:  2 
+Hunter:  2 
+Ranger:  2 
+Beastmaster: 2 
+Hawk: 4
+Marksman: 3 
+Celvar (Hamstalfar): 4
+Chalid Astrakein (Empyrean): 2
+Corgayle Ascendwed (Mekara): 3
+Deadeye (Jotnar): 3
+Devout (Elohim): 2
+Evangelist (Elohim): 2
+Apostle (Elohim): 2
+Dietrich, Chosen of Hali (Teuhali Order): 3
+Feris (Mechanos): 3
+Giant Spider: 2
+Gothi (Jotnar): 2
+Greater Werewolf: 2
+Hamstertruppen (Hamstalfar): 2
+Harmatt (Austrin): 2
+Miquiztli (Cualli): 2
+Mouth of the Divine (Jotnar): 3
+Ravenous Werewolf: 2
+Shadow Priest of Arguonn: 2
+Solar (Mercurian): 5
+Taranis Ascended (Illians, Frozen): 3
+Arcane Barge: Casts Floating Eye, which is a 3
+
+Religious Units: 
+Ecclessiastic: 1
+Vicar: 2 
+Luridus: 2
+Radiant Guard: 3
+Ratha: 3
+Fawn: 2
+Satyr: 2
+Elder Satyr: 2
+Kithra Kyriel: 3
+Emryss (Sheaim, Veil): 3
+High Priest of the Emyress (Sheaim, Veil): 3
+
+Animal Units: 
+Bats: 8
+Kraken: 3
+Kraken Spawn: 3
+Videlicet (Scorpion promotion): 3
+Spider: 2
+Giant Spider: 2
+Wyrm (All of them): 2
+
+Spells:
+Floating Eye (Metamagic 1): 3
+Illuminating Light (Sun 1): Stack gets +2 Perception
+Crown of Brilliance (Empyrean Archpriest): +2
+Revelation (Empyrean Priest): +3
+(Surprisingly, not Aurealis)
+Burning Eye (Sheaim, Fire 2): 6
+Sand Lion (Malakim, Channeling 2): 2
+
+Promotions: 
+Sentry 1: +1 (Requires combat 1 and the tracking technology, or the cathedral of tali)
+Sentry 2: +1 (Requires sentry 1, only Recon, Archery, Worker, and Commanders)
+Perfect Sight: +2 (Requires Sentry 2, only Recon, Archery, and Commander)
+Dinosaur Blood: +1
+Dragon: +1
+Flying: +1
+Giantkin: +1
+Griffon Blood: +1
+Monstrous Creature: +1
+Videlicet (Scorpion promotion): 3
+Deepened Vision (Vicious Seas, Megalair): +1 
+Pack Alpha (Werewolf level 6): +1
+Help! I am being attacked by a...
+Thief (Stealth 1): Any recon unit
+
+Assassin (Stealth 2): Hawk, Floating Eye (Meta 1), Recon with a bump (Sun 1 adept, Dinosaur blood, Sentry 1).
+
+Shadow (Stealth 4): Combine effects.  Recon with sun 1 and sentry, Recon with Dinosaur Blood and Sentry 2, Vicar using Revelation, Kithra Kyriel with Sentry and Deepened Vision.
+
+Mask of the Coven (Stealth 8): Recon with Perfect Sight, Illuminating Light, and a blood promotion.  Marksman can do it without the extra blood needed.  A bat with any buff can do it (Try illuminating light)
+
+Always works: Light of Lugus is a ritual learned with the Way of the Wise technology, and automatically reveals anyone in your civilization's borders that is stealthed.  Building Deis Dei (Requires the holy city of Empyrean and a great prophet) gives you a permanent Light of Lugus effect.
+
+High Defense: The Guardsman promotion (requires Combat 2 or City Defense 2) lets a Beast unit or a Defensive Melee unit protect the stack against assassins or shadows.  Assassins are 8s, and thus may struggle to get through a spearsman with iron (That's a 7 plus you get defensive bonus), let alone pikemen.  If concerned further, you can also learn guardsman 2, giving you a +50% bonus against rogue units - this enables a pikemen with iron to block a shadow, presuming equal promotions.  The Patrol promotion line lowers crime in a city and simultaneously helps the unit be yet further resistant to rogue units, so you could stack all of these and have a good unit with Guardsman 2 and Patrol 3 who makes the stack functionally immune to rogues.
+
+Bring multiple defenders and a good healer if you're worried about successive attacks.</Italian>
+		<Spanish>Kantolin's Quick Perception Guide!
+
+(Not absolutely comprehensive, but should be a good list?)
+
+Base Units: (Base Perception)
+Scout:  2 
+Hunter:  2 
+Ranger:  2 
+Beastmaster: 2 
+Hawk: 4
+Marksman: 3 
+Celvar (Hamstalfar): 4
+Chalid Astrakein (Empyrean): 2
+Corgayle Ascendwed (Mekara): 3
+Deadeye (Jotnar): 3
+Devout (Elohim): 2
+Evangelist (Elohim): 2
+Apostle (Elohim): 2
+Dietrich, Chosen of Hali (Teuhali Order): 3
+Feris (Mechanos): 3
+Giant Spider: 2
+Gothi (Jotnar): 2
+Greater Werewolf: 2
+Hamstertruppen (Hamstalfar): 2
+Harmatt (Austrin): 2
+Miquiztli (Cualli): 2
+Mouth of the Divine (Jotnar): 3
+Ravenous Werewolf: 2
+Shadow Priest of Arguonn: 2
+Solar (Mercurian): 5
+Taranis Ascended (Illians, Frozen): 3
+Arcane Barge: Casts Floating Eye, which is a 3
+
+Religious Units: 
+Ecclessiastic: 1
+Vicar: 2 
+Luridus: 2
+Radiant Guard: 3
+Ratha: 3
+Fawn: 2
+Satyr: 2
+Elder Satyr: 2
+Kithra Kyriel: 3
+Emryss (Sheaim, Veil): 3
+High Priest of the Emyress (Sheaim, Veil): 3
+
+Animal Units: 
+Bats: 8
+Kraken: 3
+Kraken Spawn: 3
+Videlicet (Scorpion promotion): 3
+Spider: 2
+Giant Spider: 2
+Wyrm (All of them): 2
+
+Spells:
+Floating Eye (Metamagic 1): 3
+Illuminating Light (Sun 1): Stack gets +2 Perception
+Crown of Brilliance (Empyrean Archpriest): +2
+Revelation (Empyrean Priest): +3
+(Surprisingly, not Aurealis)
+Burning Eye (Sheaim, Fire 2): 6
+Sand Lion (Malakim, Channeling 2): 2
+
+Promotions: 
+Sentry 1: +1 (Requires combat 1 and the tracking technology, or the cathedral of tali)
+Sentry 2: +1 (Requires sentry 1, only Recon, Archery, Worker, and Commanders)
+Perfect Sight: +2 (Requires Sentry 2, only Recon, Archery, and Commander)
+Dinosaur Blood: +1
+Dragon: +1
+Flying: +1
+Giantkin: +1
+Griffon Blood: +1
+Monstrous Creature: +1
+Videlicet (Scorpion promotion): 3
+Deepened Vision (Vicious Seas, Megalair): +1 
+Pack Alpha (Werewolf level 6): +1
+Help! I am being attacked by a...
+Thief (Stealth 1): Any recon unit
+
+Assassin (Stealth 2): Hawk, Floating Eye (Meta 1), Recon with a bump (Sun 1 adept, Dinosaur blood, Sentry 1).
+
+Shadow (Stealth 4): Combine effects.  Recon with sun 1 and sentry, Recon with Dinosaur Blood and Sentry 2, Vicar using Revelation, Kithra Kyriel with Sentry and Deepened Vision.
+
+Mask of the Coven (Stealth 8): Recon with Perfect Sight, Illuminating Light, and a blood promotion.  Marksman can do it without the extra blood needed.  A bat with any buff can do it (Try illuminating light)
+
+Always works: Light of Lugus is a ritual learned with the Way of the Wise technology, and automatically reveals anyone in your civilization's borders that is stealthed.  Building Deis Dei (Requires the holy city of Empyrean and a great prophet) gives you a permanent Light of Lugus effect.
+
+High Defense: The Guardsman promotion (requires Combat 2 or City Defense 2) lets a Beast unit or a Defensive Melee unit protect the stack against assassins or shadows.  Assassins are 8s, and thus may struggle to get through a spearsman with iron (That's a 7 plus you get defensive bonus), let alone pikemen.  If concerned further, you can also learn guardsman 2, giving you a +50% bonus against rogue units - this enables a pikemen with iron to block a shadow, presuming equal promotions.  The Patrol promotion line lowers crime in a city and simultaneously helps the unit be yet further resistant to rogue units, so you could stack all of these and have a good unit with Guardsman 2 and Patrol 3 who makes the stack functionally immune to rogues.
+
+Bring multiple defenders and a good healer if you're worried about successive attacks.</Spanish>
 	</TEXT>
 </Civ4GameText>

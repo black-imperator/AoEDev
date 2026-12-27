@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<Civ4StateNameInfos xmlns="x-schema:Anscarca_CIV4GameInfoSchema.xml">
+	<StateNameInfos>
+		<StateNameInfo>	<!-- Hivemind -->
+			<Type>STATE_NAME_HIVEMIND</Type>
+			<Description>TXT_KEY_STATE_NAME_HIVEMIND</Description>
+			<iMinNumCities>1</iMinNumCities>
+			<bFullCiv>1</bFullCiv>
+			<bSovereign>1</bSovereign>
+			<PrereqCivics>
+				<CivicType>CIVIC_HIVEMIND</CivicType>
+			</PrereqCivics>
+		</StateNameInfo>
+	</StateNameInfos>
+</Civ4StateNameInfos>

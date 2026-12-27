@@ -11,6 +11,7 @@
 #include "CvTeamAI.h"
 #include "CvGlobals.h"
 #include "CvInitCore.h"
+#include "CvSaveManifest.h"
 #include "CvMapGenerator.h"
 #include "CvArtFileMgr.h"
 #include "CvDiploParameters.h"
@@ -20,6 +21,7 @@
 #include "CvPopupInfo.h"
 #include "FProfiler.h"
 #include "CvReplayInfo.h"
+#include "CvSyncLog.h"
 #include "CvGameTextMgr.h"
 /*************************************************************************************************/
 /**	Xienwolf Tweak							02/01/09											**/
@@ -40,6 +42,8 @@
 #include "CvDLLPythonIFaceBase.h"
 
 #include "CvSnarkoProfiler.h"
+#include "CvSaveSizeProbe.h"
+#include "CvTaggedStream.h"
 
 #include <stdarg.h>
 #include <stdio.h>
@@ -117,7 +121,7 @@ CvGame::CvGame()
 //FfH: Added by Kael 11/14/2007
 	m_pabEventTriggered = NULL;
 	m_pabGamblingRing = NULL;
-	m_pabNoBonus = NULL;
+	m_ppabNoBonus = NULL;
 	m_pabNoOutsideTechTrades = NULL;
 	m_pabSlaveTrade = NULL;
 	m_pabSmugglingRing = NULL;
@@ -196,6 +200,7 @@ void CvGame::init(HandicapTypes eHandicap)
 	//--------------------------------
 	// Init containers
 	m_deals.init();
+	m_deadunits.init();
 	m_voteSelections.init();
 	m_votesTriggered.init();
 
@@ -700,7 +705,20 @@ void CvGame::uninit()
 //FfH: Added by Kael 11/14/2007
 	SAFE_DELETE_ARRAY(m_pabEventTriggered);
 	SAFE_DELETE_ARRAY(m_pabGamblingRing);
-	SAFE_DELETE_ARRAY(m_pabNoBonus);
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					08/24/26									 Fix #420	**/
+/*************************************************************************************************/
+	if (m_ppabNoBonus != NULL)
+	{
+		for (int iI = 0; iI < GC.getNumVoteSourceInfos(); iI++)
+		{
+			SAFE_DELETE_ARRAY(m_ppabNoBonus[iI]);
+		}
+		SAFE_DELETE_ARRAY(m_ppabNoBonus);
+	}
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					END													**/
+/*************************************************************************************************/
 	SAFE_DELETE_ARRAY(m_pabNoOutsideTechTrades);
 	SAFE_DELETE_ARRAY(m_pabSlaveTrade);
 	SAFE_DELETE_ARRAY(m_pabSmugglingRing);
@@ -741,6 +759,7 @@ void CvGame::uninit()
 	m_aszGreatPeopleBorn.clear();
 
 	m_deals.uninit();
+	m_deadunits.uninit();
 	m_voteSelections.uninit();
 	m_votesTriggered.uninit();
 
@@ -850,6 +869,13 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	m_iGlobalCounterLimit = GC.getDefineINT("GLOBAL_COUNTER_LIMIT_DEFAULT");
 	m_iScenarioCounter = 0;
 //FfH: End Add
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					08/24/26									 Fix #420	**/
+/*************************************************************************************************/
+	m_bAnyNoBonus = false;
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					END													**/
+/*************************************************************************************************/
 
 	for (int iI = 0; iI < MAX_PLAYERS; iI++)
 	{
@@ -879,11 +905,21 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 		{
 			m_pabGamblingRing[iI] = false;
 		}
-		m_pabNoBonus = new bool[GC.getNumBonusInfos()];
-		for (int iI = 0; iI < GC.getNumBonusInfos(); iI++)
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					08/24/26									 Fix #420	**/
+/*************************************************************************************************/
+		m_ppabNoBonus = new bool*[GC.getNumVoteSourceInfos()];
+		for (int iI = 0; iI < GC.getNumVoteSourceInfos(); iI++)
 		{
-			m_pabNoBonus[iI] = false;
+			m_ppabNoBonus[iI] = new bool[GC.getNumBonusInfos()];
+			for (int iJ = 0; iJ < GC.getNumBonusInfos(); iJ++)
+			{
+				m_ppabNoBonus[iI][iJ] = false;
+			}
 		}
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					END													**/
+/*************************************************************************************************/
 		m_pabNoOutsideTechTrades = new bool[GC.getNumVoteSourceInfos()];
 		for (int iI = 0; iI < GC.getNumVoteSourceInfos(); iI++)
 		{
@@ -1032,6 +1068,7 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 	}
 
 	m_deals.removeAll();
+	m_deadunits.removeAll();
 	m_voteSelections.removeAll();
 	m_votesTriggered.removeAll();
 
@@ -6212,7 +6249,7 @@ void CvGame::makeSpecialBuildingValid(SpecialBuildingTypes eIndex, bool bAnnounc
 			{
 				if (GET_PLAYER((PlayerTypes)iI).isAlive())
 				{
-					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PROJECT_COMPLETED", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+					GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PROJECT_COMPLETED", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 				}
 			}
 		}
@@ -6381,12 +6418,12 @@ void CvGame::setHolyCity(ReligionTypes eIndex, CvCity* pNewValue, bool bAnnounce
 							)
 							{
 								szBuffer = gDLL->getText("TXT_KEY_MISC_REL_FOUNDED", GC.getReligionInfo(eIndex).getTextKeyWide(), pHolyCity->getNameKey());
-								gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, GC.getReligionInfo(eIndex).getSound(), MESSAGE_TYPE_MAJOR_EVENT, GC.getReligionInfo(eIndex).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), pHolyCity->getX_INLINE(), pHolyCity->getY_INLINE());
+								GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, GC.getReligionInfo(eIndex).getSound(), MESSAGE_TYPE_MAJOR_EVENT, GC.getReligionInfo(eIndex).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), pHolyCity->getX_INLINE(), pHolyCity->getY_INLINE());
 							}
 							else
 							{
 								szBuffer = gDLL->getText("TXT_KEY_MISC_REL_FOUNDED_UNKNOWN", GC.getReligionInfo(eIndex).getTextKeyWide());
-								gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, GC.getReligionInfo(eIndex).getSound(), MESSAGE_TYPE_MAJOR_EVENT, GC.getReligionInfo(eIndex).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+								GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, GC.getReligionInfo(eIndex).getSound(), MESSAGE_TYPE_MAJOR_EVENT, GC.getReligionInfo(eIndex).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 							}
 						}
 					}
@@ -6484,12 +6521,12 @@ void CvGame::setHeadquarters(CorporationTypes eIndex, CvCity* pNewValue, bool bA
 						{
 							if (pHeadquarters->isRevealed(GET_PLAYER((PlayerTypes)iI).getTeam(), false))
 							{
-								gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, GC.getCorporationInfo(eIndex).getSound(), MESSAGE_TYPE_MAJOR_EVENT, GC.getCorporationInfo(eIndex).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), pHeadquarters->getX_INLINE(), pHeadquarters->getY_INLINE());
+								GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer, GC.getCorporationInfo(eIndex).getSound(), MESSAGE_TYPE_MAJOR_EVENT, GC.getCorporationInfo(eIndex).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), pHeadquarters->getX_INLINE(), pHeadquarters->getY_INLINE());
 							}
 							else
 							{
 								CvWString szBuffer2 = gDLL->getText("TXT_KEY_MISC_CORPORATION_FOUNDED_UNKNOWN", GC.getCorporationInfo(eIndex).getTextKeyWide());
-								gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer2, GC.getCorporationInfo(eIndex).getSound(), MESSAGE_TYPE_MAJOR_EVENT, GC.getCorporationInfo(eIndex).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+								GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getDefineINT("EVENT_MESSAGE_TIME_LONG"), szBuffer2, GC.getCorporationInfo(eIndex).getSound(), MESSAGE_TYPE_MAJOR_EVENT, GC.getCorporationInfo(eIndex).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 							}
 						}
 					}
@@ -6654,6 +6691,12 @@ void CvGame::doTurn()
 
 	// END OF TURN
 	CvEventReporter::getInstance().beginGameTurn( getGameTurn() );
+
+	// Record the state this turn STARTS from, before anything processes it. If two
+	// clients diverge during turn N, it is turn N+1's lines that differ -- which dates
+	// the divergence to turn N's processing rather than leaving it unbounded. Off
+	// unless SYNC_LOG is set; see CvSyncLog.h.
+	CvSyncLog::logTurn();
 
 	doUpdateCacheOnTurn();
 	setTurnSliceSinceBeginning(0);
@@ -7003,7 +7046,7 @@ void CvGame::doGlobalWarming()
 						if (pPlot->isVisible(pCity->getTeam(), false))
 						{
 							CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_GLOBAL_WARMING_NEAR_CITY", pCity->getNameKey());
-							gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_GLOBALWARMING", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+							GC.getGame().addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_GLOBALWARMING", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 						}
 					}
 				}
@@ -8087,19 +8130,20 @@ void CvGame::processVote(const VoteTriggeredData& kData, int iChange)
 	{
 		bChange = true;
 	}
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					08/24/26									 Fix #420	**/
+/**		The ban used to be pushed into each member's CvPlayer::m_paiNoBonus counter, which		**/
+/**		froze the membership list at the moment the vote passed and gave the ban no way to		**/
+/**		ever lapse. Store it on the vote source instead, like the other council decrees, and	**/
+/**		let CvPlayer::isNoBonus resolve it against live membership.								**/
+/*************************************************************************************************/
 	if (kVote.getNoBonus() != NO_BONUS)
 	{
-	//	setNoBonus((BonusTypes)kVote.getNoBonus(), bChange);
-
-		for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; ++iPlayer)
-		{
-			CvPlayer& pPlayer = GET_PLAYER((PlayerTypes)iPlayer);
-			if (pPlayer.isAlive() && pPlayer.isFullMember(kData.eVoteSource))
-			{
-				pPlayer.changeNoBonus(iChange, kVote.getNoBonus());
-			}
-		}
+		setNoBonus(kData.eVoteSource, (BonusTypes)kVote.getNoBonus(), bChange);
 	}
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					END													**/
+/*************************************************************************************************/
 	if (kVote.isGamblingRing())
 	{
 		setGamblingRing(kData.eVoteSource, bChange);
@@ -8310,7 +8354,124 @@ CvDeal* CvGame::nextDeal(int *pIterIdx, bool bRev)
 	return !bRev ? m_deals.nextIter(pIterIdx) : m_deals.prevIter(pIterIdx);
 }
 
+DeadUnitData* CvGame::firstDeadUnit(int* pIterIdx, bool bRev) const
+{
+	return !bRev ? m_deadunits.beginIter(pIterIdx) : m_deadunits.endIter(pIterIdx);
+}
 
+
+DeadUnitData* CvGame::nextDeadUnit(int* pIterIdx, bool bRev) const
+{
+	return !bRev ? m_deadunits.nextIter(pIterIdx) : m_deadunits.prevIter(pIterIdx);
+}
+
+
+int CvGame::getNumDeadUnits() const
+{
+	return m_deadunits.getCount();
+}
+
+
+DeadUnitData* CvGame::getDeadUnit(int iID) const
+{
+	return(m_deadunits.getAt(iID));
+}
+
+
+DeadUnitData* CvGame::addDeadUnit()
+{
+	return(m_deadunits.add());
+}
+void CvGame::deleteDeadUnit(int iID)
+{
+	// DeadUnitData has no destructor (it is copied by value in compare()), so free its array here.
+	DeadUnitData* pData = m_deadunits.getAt(iID);
+	if (pData != NULL)
+	{
+		SAFE_DELETE_ARRAY(pData->piPromotions);
+	}
+	m_deadunits.removeAt(iID);
+}
+
+DeadUnitData* CvGame::nextDeathListUnit(int iDeathList, bool bypassreturndelay) const
+{
+	DeadUnitData* pLoopData;
+	int iLoop;
+	for (pLoopData = firstDeadUnit(&iLoop); pLoopData != NULL; pLoopData = nextDeadUnit(&iLoop))
+	{
+		if (pLoopData->iDeathList== iDeathList)
+		{
+			if (!bypassreturndelay && GC.getDeathListInfo((DeathListTypes)iDeathList).getReturnDelay() > 0)
+			{
+				if (pLoopData->iDeathTurn + GC.getDeathListInfo((DeathListTypes)iDeathList).getReturnDelay() <= getTurnSlice())
+				{
+					return pLoopData;
+				}
+			}
+			else
+			{
+				return pLoopData;
+			}
+		}
+	}
+	return NULL;
+}
+
+bool CvGame::releaseNextDeathListUnit(int iDeathList, bool bReturnOriginalOwner, int inewOwner, bool bBypassDelay)
+{
+	DeadUnitData* pData = nextDeathListUnit(iDeathList, bBypassDelay);
+	int iOwner = inewOwner;
+	CvUnit* pUnit;
+	if (pData != NULL)
+	{
+		if (bReturnOriginalOwner)
+		{
+			iOwner =pData->iOriginalOwner;
+		}
+		if (GET_PLAYER((PlayerTypes)iOwner).isAlive() && GET_PLAYER((PlayerTypes)iOwner).getCapitalCity() != NULL)
+		{
+			if (GC.getDeathListInfo((DeathListTypes)iDeathList).getDefaultUnitType() != NO_UNIT)
+			{
+				pUnit = GET_PLAYER((PlayerTypes)iOwner).initUnit((UnitTypes)GC.getDeathListInfo((DeathListTypes)iDeathList).getDefaultUnitType(), GET_PLAYER((PlayerTypes)iOwner).getCapitalCity()->getX_INLINE(), GET_PLAYER((PlayerTypes)iOwner).getCapitalCity()->getY_INLINE());
+			}
+			else
+			{
+				pUnit = GET_PLAYER((PlayerTypes)iOwner).initUnit((UnitTypes)pData->iUnitType, GET_PLAYER((PlayerTypes)iOwner).getCapitalCity()->getX_INLINE(), GET_PLAYER((PlayerTypes)iOwner).getCapitalCity()->getY_INLINE());
+			}
+			if (GC.getDeathListInfo((DeathListTypes)iDeathList).isKeepExp())
+			{
+				pUnit->setLevel(pData->iLevel);
+				pUnit->setExperience(pData->iExperience);
+			}
+			if (GC.getDeathListInfo((DeathListTypes)iDeathList).isKeepPromo())
+			{
+				for (int i = 0; i < GC.getNumPromotionInfos(); i++)
+				{
+					if (pData->piPromotions[i] > 0)
+					{
+						for (int j = 0; j < pData->piPromotions[i]; j++)
+						{
+							if (!GC.getPromotionInfo((PromotionTypes)i).isEquipment())
+							{
+								pUnit->setHasPromotion((PromotionTypes)i, true);
+							}
+						}
+					}
+				}
+			}
+			deleteDeadUnit(pData->iID);
+			return true;
+		}
+		else
+		{
+			return false;
+		}
+	}
+	else
+	{
+		return false;
+	}
+}
  CvRandom& CvGame::getMapRand()
 {
 	return m_mapRand;
@@ -8624,6 +8785,36 @@ uint CvGame::getNumReplayMessages() const
 
 // Private Functions...
 
+// Tag numbers for this class's tagged record. APPEND ONLY: renumbering an existing
+// tag makes every save written before the change decode that field as something
+// else, silently. A retired field leaves its number unused rather than handing it on.
+namespace
+{
+	enum GameTag
+	{
+		TAG_ELAPSED_GAME_TURNS = 1,
+		TAG_START_TURN,
+		TAG_START_YEAR,
+		TAG_ESTIMATE_END_TURN,
+		TAG_TURN_SLICE,
+		TAG_CUTOFF_SLICE,
+		TAG_NUM_GAME_TURN_ACTIVE,
+		TAG_NUM_CITIES,
+		TAG_TOTAL_POPULATION,
+		TAG_TRADE_ROUTES,
+		TAG_FREE_TRADE_COUNT,
+		TAG_NO_NUKES_COUNT,
+		TAG_NUKES_EXPLODED,
+		TAG_MAX_POPULATION,
+		TAG_MAX_LAND,
+		TAG_MAX_TECH,
+		TAG_MAX_WONDERS,
+		TAG_INIT_POPULATION,
+		TAG_INIT_LAND,
+		TAG_INIT_TECH,
+		TAG_INIT_WONDERS,
+	};
+}
 void CvGame::read(FDataStreamBase* pStream)
 {
 	int iI;
@@ -8632,33 +8823,93 @@ void CvGame::read(FDataStreamBase* pStream)
 
 	uint uiFlag=0;
 	pStream->Read(&uiFlag);	// flags for expansion
+	// NOTE: this record is read BEFORE the manifest below, because that is the order
+	// the writer emits them in. Nothing in here may therefore use
+	// CvSaveManifest::remapId -- the remap tables do not exist yet. Every field here is
+	// a plain counter, which is why it is safe; a content id added to this record would
+	// silently skip remapping. Put such a field after the manifest read instead.
+	if (uiFlag >= SAVE_FORMAT_VERSION_TAGGED)
+	{
+		// Tagged. Order does not matter, an unknown tag is stepped over, and a field
+		// the writer omitted keeps what reset() gave it.
+		CvTagReader kReader(pStream);
+		while (kReader.next())
+		{
+			switch (kReader.tag())
+			{
+			case TAG_ELAPSED_GAME_TURNS: m_iElapsedGameTurns = kReader.asInt(); break;
+			case TAG_START_TURN: m_iStartTurn = kReader.asInt(); break;
+			case TAG_START_YEAR: m_iStartYear = kReader.asInt(); break;
+			case TAG_ESTIMATE_END_TURN: m_iEstimateEndTurn = kReader.asInt(); break;
+			case TAG_TURN_SLICE: m_iTurnSlice = kReader.asInt(); break;
+			case TAG_CUTOFF_SLICE: m_iCutoffSlice = kReader.asInt(); break;
+			case TAG_NUM_GAME_TURN_ACTIVE: m_iNumGameTurnActive = kReader.asInt(); break;
+			case TAG_NUM_CITIES: m_iNumCities = kReader.asInt(); break;
+			case TAG_TOTAL_POPULATION: m_iTotalPopulation = kReader.asInt(); break;
+			case TAG_TRADE_ROUTES: m_iTradeRoutes = kReader.asInt(); break;
+			case TAG_FREE_TRADE_COUNT: m_iFreeTradeCount = kReader.asInt(); break;
+			case TAG_NO_NUKES_COUNT: m_iNoNukesCount = kReader.asInt(); break;
+			case TAG_NUKES_EXPLODED: m_iNukesExploded = kReader.asInt(); break;
+			case TAG_MAX_POPULATION: m_iMaxPopulation = kReader.asInt(); break;
+			case TAG_MAX_LAND: m_iMaxLand = kReader.asInt(); break;
+			case TAG_MAX_TECH: m_iMaxTech = kReader.asInt(); break;
+			case TAG_MAX_WONDERS: m_iMaxWonders = kReader.asInt(); break;
+			case TAG_INIT_POPULATION: m_iInitPopulation = kReader.asInt(); break;
+			case TAG_INIT_LAND: m_iInitLand = kReader.asInt(); break;
+			case TAG_INIT_TECH: m_iInitTech = kReader.asInt(); break;
+			case TAG_INIT_WONDERS: m_iInitWonders = kReader.asInt(); break;
+			default: kReader.skip(); break;
+			}
+		}
+	}
+	else
+	{
+		// Positional, exactly as it always was. This branch is the compatibility
+		// shim; it is not new code and must not be edited.
+		pStream->Read(&m_iElapsedGameTurns);
+		pStream->Read(&m_iStartTurn);
+		pStream->Read(&m_iStartYear);
+		pStream->Read(&m_iEstimateEndTurn);
+		pStream->Read(&m_iTurnSlice);
+		pStream->Read(&m_iCutoffSlice);
+		pStream->Read(&m_iNumGameTurnActive);
+		pStream->Read(&m_iNumCities);
+		pStream->Read(&m_iTotalPopulation);
+		pStream->Read(&m_iTradeRoutes);
+		pStream->Read(&m_iFreeTradeCount);
+		pStream->Read(&m_iNoNukesCount);
+		pStream->Read(&m_iNukesExploded);
+		pStream->Read(&m_iMaxPopulation);
+		pStream->Read(&m_iMaxLand);
+		pStream->Read(&m_iMaxTech);
+		pStream->Read(&m_iMaxWonders);
+		pStream->Read(&m_iInitPopulation);
+		pStream->Read(&m_iInitLand);
+		pStream->Read(&m_iInitTech);
+		pStream->Read(&m_iInitWonders);
+	}
+
+	// Unconditional, and before anything else: this clears remap state from any
+	// earlier load in the same session. Skipping it for a save with no manifest would
+	// leave the previous game's tables in place and silently permute this one.
+	CvSaveSizeProbe::flush();
+	CvSaveManifest::beginRead(uiFlag);
+
+	// The manifest sits immediately after the flag, at the very top of the compressed
+	// body, so it is read before any content-sized array has had a chance to desync.
+	// A mismatch is reported and the load continues: there is no engine-supported way
+	// to refuse a save from inside deserialisation, and reading on at least leaves the
+	// explanation as the first entry in the log rather than the last.
+	if (uiFlag >= SAVE_FORMAT_VERSION_MANIFEST)
+	{
+		CvSaveManifest::readAndCheck(pStream);
+	}
 
 	if (uiFlag < 1)
 	{
 		int iEndTurnMessagesSent;
 		pStream->Read(&iEndTurnMessagesSent);
 	}
-	pStream->Read(&m_iElapsedGameTurns);
-	pStream->Read(&m_iStartTurn);
-	pStream->Read(&m_iStartYear);
-	pStream->Read(&m_iEstimateEndTurn);
-	pStream->Read(&m_iTurnSlice);
-	pStream->Read(&m_iCutoffSlice);
-	pStream->Read(&m_iNumGameTurnActive);
-	pStream->Read(&m_iNumCities);
-	pStream->Read(&m_iTotalPopulation);
-	pStream->Read(&m_iTradeRoutes);
-	pStream->Read(&m_iFreeTradeCount);
-	pStream->Read(&m_iNoNukesCount);
-	pStream->Read(&m_iNukesExploded);
-	pStream->Read(&m_iMaxPopulation);
-	pStream->Read(&m_iMaxLand);
-	pStream->Read(&m_iMaxTech);
-	pStream->Read(&m_iMaxWonders);
-	pStream->Read(&m_iInitPopulation);
-	pStream->Read(&m_iInitLand);
-	pStream->Read(&m_iInitTech);
-	pStream->Read(&m_iInitWonders);
 	pStream->Read(&m_iAIAutoPlay);
 /*************************************************************************************************/
 /**	xUPT								02/08/11									Afforess	**/
@@ -8682,11 +8933,11 @@ void CvGame::read(FDataStreamBase* pStream)
 	// m_bPlayerOptionsSent not saved
 	pStream->Read(&m_bNukesValid);
 
-	pStream->Read((int*)&m_eHandicap);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_HANDICAP, &m_eHandicap);
 	pStream->Read((int*)&m_ePausePlayer);
-	pStream->Read((int*)&m_eBestLandUnit);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_UNIT, &m_eBestLandUnit);
 	pStream->Read((int*)&m_eWinner);
-	pStream->Read((int*)&m_eVictory);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_VICTORY, &m_eVictory);
 	pStream->Read((int*)&m_eGameState);
 
 	pStream->ReadString(m_szScriptData);
@@ -8703,41 +8954,76 @@ void CvGame::read(FDataStreamBase* pStream)
 	pStream->Read(MAX_TEAMS, m_aiTeamRank);
 	pStream->Read(MAX_TEAMS, m_aiTeamScore);
 
-	pStream->Read(GC.getNumUnitInfos(), m_paiUnitCreatedCount);
-	pStream->Read(GC.getNumUnitClassInfos(), m_paiUnitClassCreatedCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_UNIT, m_paiUnitCreatedCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_UNIT_CLASS, m_paiUnitClassCreatedCount);
 /*************************************************************************************************/
 /**	Spawn Groups						08/05/10									Valkrionn	**/
 /**																								**/
 /**					New spawn mechanic, allowing us to customize stacks							**/
 /*************************************************************************************************/
-	pStream->Read(GC.getNumSpawnGroupInfos(), m_paiSpawnGroupCreatedCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_SPAWN_GROUP, m_paiSpawnGroupCreatedCount);
 /*************************************************************************************************/
 /**	Spawn Groups							END													**/
 /*************************************************************************************************/
-	pStream->Read(GC.getNumBuildingClassInfos(), m_paiBuildingClassCreatedCount);
-	pStream->Read(GC.getNumProjectInfos(), m_paiProjectCreatedCount);
-	pStream->Read(GC.getNumCivicInfos(), m_paiForceCivicCount);
-	pStream->Read(GC.getNumVoteInfos(), (int*)m_paiVoteOutcome);
-	pStream->Read(GC.getNumReligionInfos(), m_paiReligionGameTurnFounded);
-	pStream->Read(GC.getNumCorporationInfos(), m_paiCorporationGameTurnFounded);
-	pStream->Read(GC.getNumVoteSourceInfos(), m_aiSecretaryGeneralTimer);
-	pStream->Read(GC.getNumVoteSourceInfos(), m_aiVoteTimer);
-	pStream->Read(GC.getNumVoteSourceInfos(), m_aiDiploVote);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BUILDING_CLASS, m_paiBuildingClassCreatedCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_PROJECT, m_paiProjectCreatedCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_CIVIC, m_paiForceCivicCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_VOTE, (int*)m_paiVoteOutcome);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_RELIGION, m_paiReligionGameTurnFounded);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_CORPORATION, m_paiCorporationGameTurnFounded);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_VOTE_SOURCE, m_aiSecretaryGeneralTimer);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_VOTE_SOURCE, m_aiVoteTimer);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_VOTE_SOURCE, m_aiDiploVote);
 
-	pStream->Read(GC.getNumSpecialUnitInfos(), m_pabSpecialUnitValid);
-	pStream->Read(GC.getNumSpecialBuildingInfos(), m_pabSpecialBuildingValid);
-	pStream->Read(GC.getNumReligionInfos(), m_abReligionSlotTaken);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_SPECIAL_UNIT, m_pabSpecialUnitValid);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_SPECIAL_BUILDING, m_pabSpecialBuildingValid);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_RELIGION, m_abReligionSlotTaken);
 
-	for (int iI=0;iI<GC.getNumReligionInfos();iI++)
+	// One IDInfo per religion and per corporation, at the width the save used. Not a
+	// content array readArray can take -- the row is two unrelated fields, neither of
+	// them a content id -- so the placement is done here.
 	{
-		pStream->Read((int*)&m_paHolyCity[iI].eOwner);
-		pStream->Read(&m_paHolyCity[iI].iID);
+		const int* piRemap = CvSaveManifest::remapTable(CvSaveManifest::CONTENT_RELIGION);
+		const int iSaved = CvSaveManifest::savedCount(CvSaveManifest::CONTENT_RELIGION);
+
+		for (int iI=0;iI<GC.getNumReligionInfos();iI++)
+		{
+			m_paHolyCity[iI] = IDInfo();
+		}
+		for (int iI=0;iI<iSaved;iI++)
+		{
+			IDInfo kHolyCity;
+			pStream->Read((int*)&kHolyCity.eOwner);
+			pStream->Read(&kHolyCity.iID);
+
+			const int iTo = (piRemap != NULL) ? piRemap[iI] : iI;
+			if (iTo >= 0 && iTo < GC.getNumReligionInfos())
+			{
+				m_paHolyCity[iTo] = kHolyCity;
+			}
+		}
 	}
 
-	for (int iI=0;iI<GC.getNumCorporationInfos();iI++)
 	{
-		pStream->Read((int*)&m_paHeadquarters[iI].eOwner);
-		pStream->Read(&m_paHeadquarters[iI].iID);
+		const int* piRemap = CvSaveManifest::remapTable(CvSaveManifest::CONTENT_CORPORATION);
+		const int iSaved = CvSaveManifest::savedCount(CvSaveManifest::CONTENT_CORPORATION);
+
+		for (int iI=0;iI<GC.getNumCorporationInfos();iI++)
+		{
+			m_paHeadquarters[iI] = IDInfo();
+		}
+		for (int iI=0;iI<iSaved;iI++)
+		{
+			IDInfo kHeadquarters;
+			pStream->Read((int*)&kHeadquarters.eOwner);
+			pStream->Read(&kHeadquarters.iID);
+
+			const int iTo = (piRemap != NULL) ? piRemap[iI] : iI;
+			if (iTo >= 0 && iTo < GC.getNumCorporationInfos())
+			{
+				m_paHeadquarters[iTo] = kHeadquarters;
+			}
+		}
 	}
 
 	{
@@ -8920,8 +9206,8 @@ void CvGame::read(FDataStreamBase* pStream)
 	}
 
 	pStream->Read(&m_iShrineBuildingCount);
-	pStream->Read(GC.getNumBuildingInfos(), m_aiShrineBuilding);
-	pStream->Read(GC.getNumBuildingInfos(), m_aiShrineReligion);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BUILDING, m_aiShrineBuilding);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BUILDING, m_aiShrineReligion);
 	pStream->Read(&m_iNumCultureVictoryCities);
 	pStream->Read(&m_eCultureVictoryCultureLevel);
 
@@ -8935,58 +9221,77 @@ void CvGame::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iMaxGlobalCounter);
 	pStream->Read(&m_iGlobalCounterLimit);
 	pStream->Read(&m_iScenarioCounter);
-	pStream->Read(GC.getNumEventTriggerInfos(), m_pabEventTriggered);
-	pStream->Read(GC.getNumVoteSourceInfos(), m_pabGamblingRing);
-	pStream->Read(GC.getNumBonusInfos(), m_pabNoBonus);
-	pStream->Read(GC.getNumVoteSourceInfos(), m_pabNoOutsideTechTrades);
-	pStream->Read(GC.getNumVoteSourceInfos(), m_pabSlaveTrade);
-	pStream->Read(GC.getNumVoteSourceInfos(), m_pabSmugglingRing);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_EVENT_TRIGGER, m_pabEventTriggered);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_VOTE_SOURCE, m_pabGamblingRing);
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					08/24/26									 Fix #420	**/
+/**		NoBonus bans are stored per vote source instead of as one global bonus-indexed array.	**/
+/*************************************************************************************************/
+	CvSaveManifest::readRows(pStream, CvSaveManifest::CONTENT_VOTE_SOURCE, CvSaveManifest::CONTENT_BONUS, m_ppabNoBonus);
+	updateAnyNoBonus();
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					END													**/
+/*************************************************************************************************/
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_VOTE_SOURCE, m_pabNoOutsideTechTrades);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_VOTE_SOURCE, m_pabSlaveTrade);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_VOTE_SOURCE, m_pabSmugglingRing);
 //FfH: End Add
 /*************************************************************************************************/
 /**	New Tag Defs	(ProjectInfos)			10/01/08								Xienwolf	**/
 /**	New Tag Defs	(GameInfos)				10/01/08								Xienwolf	**/
 /**									Read Data from Save Files									**/
 /*************************************************************************************************/
-	for (int i=0;i<GC.getNumProjectInfos();i++)
-	{
-		pStream->Read(GC.getMaxNumProjectsAllowed(), m_ppaaiProjectTimers[i]);
-	}
+	CvSaveManifest::readRows(pStream, CvSaveManifest::CONTENT_PROJECT, m_ppaaiProjectTimers, GC.getMaxNumProjectsAllowed());
 /*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
 
-	pStream->Read(GC.getNumGoodyInfos(), m_pabTriggeredGoodies);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_GOODY, m_pabTriggeredGoodies);
 }
 
 
 void CvGame::write(FDataStreamBase* pStream)
 {
+	CvSaveSizeProbe::flush();
+	CvSaveSizeProbe::countObject("CvGame");
 	int iI;
 
-	uint uiFlag=1;
+	uint uiFlag=SAVE_FORMAT_VERSION;	// see SAVE_FORMAT_VERSION in CvSaveManifest.h
 	pStream->Write(uiFlag);		// flag for expansion
+	{
+		CvTagWriter kWriter(pStream);
+		kWriter.writeIfNonZero(TAG_ELAPSED_GAME_TURNS, m_iElapsedGameTurns);
+		kWriter.writeIfNonZero(TAG_START_TURN, m_iStartTurn);
+		kWriter.writeIfNonZero(TAG_START_YEAR, m_iStartYear);
+		kWriter.writeIfNonZero(TAG_ESTIMATE_END_TURN, m_iEstimateEndTurn);
+		kWriter.writeIfNonZero(TAG_TURN_SLICE, m_iTurnSlice);
+		kWriter.writeIfNonZero(TAG_CUTOFF_SLICE, m_iCutoffSlice);
+		kWriter.writeIfNonZero(TAG_NUM_GAME_TURN_ACTIVE, m_iNumGameTurnActive);
+		kWriter.writeIfNonZero(TAG_NUM_CITIES, m_iNumCities);
+		kWriter.writeIfNonZero(TAG_TOTAL_POPULATION, m_iTotalPopulation);
+		kWriter.writeIfNonZero(TAG_TRADE_ROUTES, m_iTradeRoutes);
+		kWriter.writeIfNonZero(TAG_FREE_TRADE_COUNT, m_iFreeTradeCount);
+		kWriter.writeIfNonZero(TAG_NO_NUKES_COUNT, m_iNoNukesCount);
+		kWriter.writeIfNonZero(TAG_NUKES_EXPLODED, m_iNukesExploded);
+		kWriter.writeIfNonZero(TAG_MAX_POPULATION, m_iMaxPopulation);
+		kWriter.writeIfNonZero(TAG_MAX_LAND, m_iMaxLand);
+		kWriter.writeIfNonZero(TAG_MAX_TECH, m_iMaxTech);
+		kWriter.writeIfNonZero(TAG_MAX_WONDERS, m_iMaxWonders);
+		kWriter.writeIfNonZero(TAG_INIT_POPULATION, m_iInitPopulation);
+		kWriter.writeIfNonZero(TAG_INIT_LAND, m_iInitLand);
+		kWriter.writeIfNonZero(TAG_INIT_TECH, m_iInitTech);
+		kWriter.writeIfNonZero(TAG_INIT_WONDERS, m_iInitWonders);
+		kWriter.end();
+	}
 
-	pStream->Write(m_iElapsedGameTurns);
-	pStream->Write(m_iStartTurn);
-	pStream->Write(m_iStartYear);
-	pStream->Write(m_iEstimateEndTurn);
-	pStream->Write(m_iTurnSlice);
-	pStream->Write(m_iCutoffSlice);
-	pStream->Write(m_iNumGameTurnActive);
-	pStream->Write(m_iNumCities);
-	pStream->Write(m_iTotalPopulation);
-	pStream->Write(m_iTradeRoutes);
-	pStream->Write(m_iFreeTradeCount);
-	pStream->Write(m_iNoNukesCount);
-	pStream->Write(m_iNukesExploded);
-	pStream->Write(m_iMaxPopulation);
-	pStream->Write(m_iMaxLand);
-	pStream->Write(m_iMaxTech);
-	pStream->Write(m_iMaxWonders);
-	pStream->Write(m_iInitPopulation);
-	pStream->Write(m_iInitLand);
-	pStream->Write(m_iInitTech);
-	pStream->Write(m_iInitWonders);
+	// Guarded, so that dropping SAVE_FORMAT_VERSION to 2 gives a build that READS
+	// manifests but still writes saves older builds can open. That is the transition
+	// build, if we want one before turning manifest writing on for everybody.
+	if (SAVE_FORMAT_VERSION >= SAVE_FORMAT_VERSION_MANIFEST)
+	{
+		CvSaveManifest::write(pStream);
+	}
+
 /*************************************************************************************************/
 /**	Xienwolf Tweak							02/01/09											**/
 /**																								**/
@@ -9155,7 +9460,16 @@ void CvGame::write(FDataStreamBase* pStream)
 	pStream->Write(m_iScenarioCounter);
 	pStream->Write(GC.getNumEventTriggerInfos(), m_pabEventTriggered);
 	pStream->Write(GC.getNumVoteSourceInfos(), m_pabGamblingRing);
-	pStream->Write(GC.getNumBonusInfos(), m_pabNoBonus);
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					08/24/26									 Fix #420	**/
+/*************************************************************************************************/
+	for (int iSource = 0; iSource < GC.getNumVoteSourceInfos(); iSource++)
+	{
+		pStream->Write(GC.getNumBonusInfos(), m_ppabNoBonus[iSource]);
+	}
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					END													**/
+/*************************************************************************************************/
 	pStream->Write(GC.getNumVoteSourceInfos(), m_pabNoOutsideTechTrades);
 	pStream->Write(GC.getNumVoteSourceInfos(), m_pabSlaveTrade);
 	pStream->Write(GC.getNumVoteSourceInfos(), m_pabSmugglingRing);
@@ -9668,7 +9982,7 @@ void CvGame::setVoteSourceReligion(VoteSourceTypes eVoteSource, ReligionTypes eR
 			{
 				if (GET_PLAYER((PlayerTypes)iI).isAlive())
 				{
-					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getReligionInfo(eReligion).getSound(), MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+					GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getReligionInfo(eReligion).getSound(), MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 				}
 			}
 		}
@@ -10068,7 +10382,7 @@ void CvGame::doVoteResults()
 				{
 					CvWString szMessage;
 					szMessage.Format(L"%s: %s", gDLL->getText("TXT_KEY_ELECTION_CANCELLED").GetCString(), GC.getVoteInfo(eVote).getDescription());
-					gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_NEW_ERA", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+					GC.getGame().addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_NEW_ERA", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 				}
 			}
 		}
@@ -10254,7 +10568,7 @@ void CvGame::doVoteResults()
 					if (bShow && bPassed)
 					{
 						CvWString szMessage = gDLL->getText("TXT_KEY_VOTE_RESULTS", GC.getVoteSourceInfo(eVoteSource).getTextKeyWide(), pVoteTriggered->kVoteOption.szText.GetCString());
-						gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_NEW_ERA", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+						GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_NEW_ERA", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 					}
 
 				}
@@ -10309,7 +10623,7 @@ void CvGame::doVoteSelection()
 
 				if (eSecretaryGeneral != NO_TEAM)
 				{
-					eSecretaryPlayer = GET_TEAM(eSecretaryGeneral).getSecretaryID();
+					eSecretaryPlayer = GET_TEAM(eSecretaryGeneral).getSecretaryID(eVoteSource);
 				}
 				else
 				{
@@ -10784,15 +11098,45 @@ void CvGame::setGamblingRing(VoteSourceTypes eIndex, bool bNewValue)
 	m_pabGamblingRing[eIndex] = bNewValue;
 }
 
-bool CvGame::isNoBonus(BonusTypes eIndex) const
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					08/24/26									 Fix #420	**/
+/**		Per vote source now, so CvPlayer::isNoBonus can test live council membership.			**/
+/*************************************************************************************************/
+bool CvGame::isNoBonus(VoteSourceTypes eVoteSource, BonusTypes eIndex) const
 {
-	return m_pabNoBonus[eIndex];
+	return m_ppabNoBonus[eVoteSource][eIndex];
 }
 
-void CvGame::setNoBonus(BonusTypes eIndex, bool bNewValue)
+void CvGame::setNoBonus(VoteSourceTypes eVoteSource, BonusTypes eIndex, bool bNewValue)
 {
-	m_pabNoBonus[eIndex] = bNewValue;
+	m_ppabNoBonus[eVoteSource][eIndex] = bNewValue;
+	updateAnyNoBonus();
 }
+
+bool CvGame::isAnyNoBonus() const
+{
+	return m_bAnyNoBonus;
+}
+
+// Cheap early out for CvPlayer::isNoBonus, which is called from CvCity::getNumBonuses.
+void CvGame::updateAnyNoBonus()
+{
+	m_bAnyNoBonus = false;
+	for (int iI = 0; iI < GC.getNumVoteSourceInfos(); iI++)
+	{
+		for (int iJ = 0; iJ < GC.getNumBonusInfos(); iJ++)
+		{
+			if (m_ppabNoBonus[iI][iJ])
+			{
+				m_bAnyNoBonus = true;
+				return;
+			}
+		}
+	}
+}
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					END													**/
+/*************************************************************************************************/
 
 bool CvGame::isNoOutsideTechTrades(VoteSourceTypes eIndex) const
 {
@@ -10938,7 +11282,12 @@ void CvGame::clearProjectTimer(ProjectTypes eProject)
 	{
 		m_ppaaiProjectTimers[eProject][i] = m_ppaaiProjectTimers[eProject][i+1];
 	}
-	m_ppaaiProjectTimers[eProject][GC.getMaxNumProjectsAllowed()] = -1;
+	// The row holds getMaxNumProjectsAllowed() entries, so the last one is at Max - 1.
+	// Writing [Max] overwrote the next heap block's header.
+	if (GC.getMaxNumProjectsAllowed() > 0)
+	{
+		m_ppaaiProjectTimers[eProject][GC.getMaxNumProjectsAllowed() - 1] = -1;
+	}
 	if (getProjectCreatedCount(eProject) != 0)
 	{
 		incrementProjectCreatedCount(eProject, -1);
@@ -11445,12 +11794,24 @@ void CvGame::createBarbarianUnits()
 		return;
 
 	// Random spawn can't be on 1-tile island I guess, nor in deep ocean. Weighting is also weird for peaks, so don't spawn on those
-	iFlags = RANDPLOT_ORC_ALLY | RANDPLOT_ADJACENT_LAND | RANDPLOT_NOT_PEAK | RANDPLOT_PASSIBLE | RANDPLOT_UNOCCUPIED;
+	iFlags = RANDPLOT_ORC_ALLY | RANDPLOT_ADJACENT_LAND | RANDPLOT_NOT_PEAK | RANDPLOT_PASSIBLE | RANDPLOT_UNOCCUPIED | RANDPLOT_NOT_ENCLOSED_WATER;
 	if (isOption(GAMEOPTION_NO_VISIBLE_BARBARIANS))
 		iFlags |= RANDPLOT_NOT_VISIBLE_TO_CIV;
 
 	for (pLoopArea = GC.getMapINLINE().firstArea(&iLoop); pLoopArea != NULL; pLoopArea = GC.getMapINLINE().nextArea(&iLoop))
 	{
+/*************************************************************************************************/
+/**	LakeBarbFix								2026									 Issue #161 **/
+/**																								**/
+/**		Barbarian navies have nowhere to go in a lake, so lakes do not count					**/
+/**		towards naval barbarian density either													**/
+/*************************************************************************************************/
+		if (pLoopArea->isWater() && pLoopArea->isLake())
+			continue;
+/*************************************************************************************************/
+/**	LakeBarbFix								END													**/
+/*************************************************************************************************/
+
 		// Spawn at most 10% of the actual missing amount, gamespeed modulated. This prevents instant-replacement of killed animals when near target threshold
 		iTargetBarbs = calcTargetBarbs(pLoopArea, ORC_PLAYER);
 		iNeededBarbs = iTargetBarbs - pLoopArea->getUnitsPerPlayer(ORC_PLAYER);
@@ -11824,7 +12185,7 @@ void CvGame::createSpawnGroup(SpawnGroupTypes eSpawnGroup, CvPlot* pPlot, Player
 				else
 					szBuffer = gDLL->getText("TXT_KEY_SPAWNGROUP_SPAWN_GROUP", pCommanderUnit->getName().GetCString());
 			}
-			gDLL->getInterfaceIFace()->addMessage(ePlayer, false, GC.getEVENT_MESSAGE_TIME(), szBuffer,  "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO,
+			GC.getGame().addMessage(ePlayer, false, GC.getEVENT_MESSAGE_TIME(), szBuffer,  "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO,
 				pCommanderUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
 			if (GC.getSpawnGroupInfo(eSpawnGroup).getNumCommanderPromotions() > 0)
@@ -11885,7 +12246,7 @@ void CvGame::createSpawnGroup(SpawnGroupTypes eSpawnGroup, CvPlot* pPlot, Player
 				else if (ePlayer != DEMON_PLAYER && ePlayer != ANIMAL_PLAYER && ePlayer != ORC_PLAYER)
 				{
 					szBuffer = gDLL->getText("TXT_KEY_SPAWNGROUP_SPAWN_UNIT", pUnit->getName().GetCString());
-					gDLL->getInterfaceIFace()->addMessage(ePlayer, false, GC.getEVENT_MESSAGE_TIME(), szBuffer,  "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO,
+					GC.getGame().addMessage(ePlayer, false, GC.getEVENT_MESSAGE_TIME(), szBuffer,  "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO,
 						pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), iK==0, iK==0);
 				}
 			}
@@ -12084,6 +12445,7 @@ void CvGame::changeGlobalFlagValue(FlagTypes eFlag, int eChange)
 }
 bool CvGame::isTikuCurse()
 {
+	return false;
 	if (isHasTrophy("TROPHY_TIKU_CURSE"))
 	{
 		return true;
@@ -12110,6 +12472,10 @@ bool CvGame::isUniDay() {
 	time_t rawtime;
 	tm* ptm;
 //	return false;
+	if (GC.getDefineINT("DEBUG_TW") > 0)
+	{
+		return false;
+	}
 	if (isTikuCurse())
 	{
 		return true;
@@ -12142,5 +12508,18 @@ void CvGame::setTriggeredGoody(GoodyTypes eIndex, bool bValue)
 	FAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
 	FAssertMsg(eIndex < GC.getNumGoodyInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
 	m_pabTriggeredGoodies[eIndex] = bValue;
+}
+void CvGame::addMessage(PlayerTypes ePlayer, bool bForce, int iLength, CvWString szString, LPCTSTR pszSound,
+	InterfaceMessageTypes eType, LPCSTR pszIcon, ColorTypes eFlashColor,
+	int iFlashX, int iFlashY, bool bShowOffScreenArrows, bool bShowOnScreenArrows)
+{
+	if (getAIAutoPlay()>0)
+	{
+		return;
+	}
+	else
+	{
+		gDLL->getInterfaceIFace()->addMessage(ePlayer, bForce, iLength, szString, pszSound, eType, pszIcon, eFlashColor, iFlashX, iFlashY, bShowOffScreenArrows, bShowOnScreenArrows);
+	}
 }
 

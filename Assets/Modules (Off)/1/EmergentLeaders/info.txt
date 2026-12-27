@@ -1,0 +1,60 @@
+;THIS IS A TEMPLATE, PLEASE USE IT
+;comments start with a semicolon and are ignored, and here for your convenience
+
+;User-readable name of the module, please keep the folder name and module name
+;starting with the same letter(s) to help avoid load sequencing issues.
+[name]
+Emergent Leaders
+
+;This is you!
+[author]
+azatote
+
+;Use this for versions of your own module. 1.0, 1.1, A, etc.
+[version]
+1.4
+
+;What version of AoE this module was last updated for. This template was introduced v387.
+;Refer to the SVN ver, or version.txt in the mod folder (assuming Black Imperator updated it...)
+[aoeversion]
+387
+
+;Use this to allow the user to sort by tags. Comma separated. Valid tags are:
+;Civ(N)      | Entirely new civs
+;Civ(E)      | When your module heavily edits a civ
+;Art         | Graphical packs and the like
+;Joke        | Meme and joke packs
+;Mech        | Mechanical system introduced or overhaul to one
+;Lead        | New leaders or content specifically tied to leaders
+;Bal         | Balance adjustments
+;Event       | Adds new or adjusts events
+[tags]
+Lead
+
+;List any modules you support as a soft optional dependency that you want to be loaded after.
+;This isn't needed if you're ADDING something based on the other mod, but only if you want to overwrite with higher priority than the other mod.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-soft]
+Dural
+
+;List any modules you require as a HARD dependency here.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-hard]
+
+;If this module should NOT be run alongside another (e.g. you both overhaul the same leader)
+;As dependency, use the exact folder name of that module, NOT the [name] field!
+[incompatible]
+
+;This shows up as a tooltip when the user mouses over it in the launcher.
+;Please keep it as short as possible, ideally even shorter than this line here.
+[shortdesc]
+Adds leaders with traits that upgrade during the game
+
+;Longer description to tell how awesome your stuff is.
+[desc]
+Adds new leaders with the Emergent mechanic.
+Current leaders added:
+- Detlesias (Amurites, ch-ev): Pyromancer - gives your army, especially your adepts, fire proficiency in various ways.
+- Rigmora the Forgotten (Hippus, ne-ev): Incorporeal - transforms your cavalry into ghost riders, giving them various abilities but capping the damage they can deal.
+- Rizuruk (Clan, ne-ev): Matriarch - Orthus will join you when he spawns, your improved trait buffs your heroes in various ways.
+- Angaad (overhaul of the existing leader): Warleader - improves your commanders and the efficiency of the chain of command promotions.

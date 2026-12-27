@@ -123,6 +123,14 @@
 		<Spanish>[ICON_BULLET]%D1% a la investigación</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_BONUS_CRIME_CHANGE</Tag>
+		<English>[ICON_BULLET]%D1 change to crime</English>
+		<French>[ICON_BULLET]%D1 change to crime</French>
+		<German>[ICON_BULLET]%D1 change to crime</German>
+		<Italian>[ICON_BULLET]%D1 change to crime</Italian>
+		<Spanish>[ICON_BULLET]%D1 change to crime</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_AIRLIFT</Tag>
 		<English>[ICON_BULLET]Can Transport %d1_Num Land [NUM1:Unit:Units] per Turn</English>
 		<French>[ICON_BULLET]Peut déplacer %d1_Num [NUM1:unité terrestre:unités terrestres] par tour</French>
@@ -403,6 +411,38 @@
 		<Spanish>%d1 Extra Promotion Stacking[SPACE]</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_SPELL_BONUS_EXTRA_SUMMON_DURATION</Tag>
+		<English>%d1 Extra Summon Duration[SPACE]</English>
+		<French>%d1 Extra Summon Duration[SPACE]</French>
+		<German>%d1 Extra Summon Duration[SPACE]</German>
+		<Italian>%d1 Extra Summon Duration[SPACE]</Italian>
+		<Spanish>%d1 Extra Summon Duration[SPACE]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_BONUS_EXTRA_SUMMON_NUMBER</Tag>
+		<English>%d1 Extra Number of Summons[SPACE]</English>
+		<French>%d1 Extra  Number of Summons[SPACE]</French>
+		<German>%d1 Extra  Number of Summons[SPACE]</German>
+		<Italian>%d1 Extra  Number of Summons[SPACE]</Italian>
+		<Spanish>%d1 Extra  Number of Summons[SPACE]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_BONUS_EXTRA_SUMMON_PROMOTION</Tag>
+		<English>Applies %s1 to Summons[SPACE]</English>
+		<French>Applies %s1 to Summons[SPACE]</French>
+		<German>Applies %s1 to Summons[SPACE]</German>
+		<Italian>Applies %s1 to Summons[SPACE]</Italian>
+		<Spanish>Applies %s1 to Summons[SPACE]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_BONUS_EXTRA_SUMMON_PROMOTION_APPLY</Tag>
+		<English>%d1 Extra Promotion Stacking on Summons[SPACE]</English>
+		<French>%d1 Extra Promotion Stacking on Summons[SPACE]</French>
+		<German>%d1 Extra Promotion Stacking on Summons[SPACE]</German>
+		<Italian>%d1 Extra Promotion Stacking on Summons[SPACE]</Italian>
+		<Spanish>%d1 Extra Promotion Stacking on Summons[SPACE]</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_SPELL_BONUS_EXTRA_IMMOBILE_TURNS</Tag>
 		<English>%d1 Extra Turns of Immobility[SPACE]</English>
 		<French>%d1 Extra Turns of Immobility[SPACE]</French>
@@ -449,6 +489,14 @@
 		<German>Permanent Effect</German>
 		<Italian>Permanent Effect</Italian>
 		<Spanish>Permanent Effect</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_BONUS_EXTRA_SUMMON_PERMANENT</Tag>
+		<English>Permanent Summons</English>
+		<French>Permanent Summons</French>
+		<German>Permanent Summons</German>
+		<Italian>Permanent Summons</Italian>
+		<Spanish>Permanent Summons</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_NUM_TARGETS</Tag>
@@ -581,11 +629,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVILIZATION_YIELD_CHANGE</Tag>
-		<English>[NEWLINE]  [ICON_BULLET]%D1%F2 from %s3</English>
-		<French>[NEWLINE]  [ICON_BULLET]%D1%F2 avec %s3</French>
-		<German>[NEWLINE]  [ICON_BULLET]%D1%F2 durch %s3</German>
-		<Italian>[NEWLINE]  [ICON_BULLET]%D1%F2 from %s3</Italian>
-		<Spanish>[NEWLINE]  [ICON_BULLET]%D1%F2 from %s3</Spanish>
+		<English>[NEWLINE][ICON_BULLET]%D1%F2 from %s3</English>
+		<French>[NEWLINE][ICON_BULLET]%D1%F2 avec %s3</French>
+		<German>[NEWLINE][ICON_BULLET]%D1%F2 durch %s3</German>
+		<Italian>[NEWLINE][ICON_BULLET]%D1%F2 from %s3</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]%D1%F2 from %s3</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVILIZATION_YIELD_CHANGE_PEDIA</Tag>
@@ -932,6 +980,14 @@
 		<Spanish>[ICON_BULLET]%D1 %F2 from Population</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MISC_HELP_YIELD_PROXIMITY</Tag>
+		<English>[ICON_BULLET]%D1%F2 from Nearby Units</English>
+		<French>[ICON_BULLET]%D1%F2 from Nearby Units</French>
+		<German>[ICON_BULLET]%D1%F2 from Nearby Units</German>
+		<Italian>[ICON_BULLET]%D1%F2 from Nearby Units</Italian>
+		<Spanish>[ICON_BULLET]%D1 %F2 from Nearby Units</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MISC_LOST_PROD_CONVERTED</Tag>
 		<English>%s1_CityName can't carry over [ICON_PRODUCTION] overflow any more. The lost %d2_NumProduction[ICON_PRODUCTION] is converted into %d3_NumGold[ICON_GOLD]!</English>
 		<French>%s1_CityName ne peut plus reporter le surplus de [ICON_PRODUCTION]. Les %d2_NumProduction[ICON_PRODUCTION] en excédent sont convertis en %d3_NumGold[ICON_GOLD]!</French>
@@ -1250,6 +1306,30 @@
 		<German>[ICON_BULLET]Units with this promotion are worthy of resurrection</German>
 		<Italian>[ICON_BULLET]Units with this promotion are worthy of resurrection</Italian>
 		<Spanish>[ICON_BULLET]Units with this promotion are worthy of resurrection</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DEATHLIST_TARGET</Tag>
+		<English>[ICON_BULLET]Units with this promotion are bound to %s1</English>
+		<French>[ICON_BULLET]Units with this promotion are bound to %s1</French>
+		<German>[ICON_BULLET]Units with this promotion are bound to %s1</German>
+		<Italian>[ICON_BULLET]Units with this promotion are bound to %s1</Italian>
+		<Spanish>[ICON_BULLET]Units with this promotion are bound to %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_RELIGION_DEATHLIST</Tag>
+		<English>[ICON_BULLET]Units following this religion are bound to %s1</English>
+		<French>[ICON_BULLET]Units following this religion are bound to %s1</French>
+		<German>[ICON_BULLET]Units following this religion are bound to %s1</German>
+		<Italian>[ICON_BULLET]Units following this religion are bound to %s1</Italian>
+		<Spanish>[ICON_BULLET]Units following this religion are bound to %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_DEATHLIST_COMBAT</Tag>
+		<English>[ICON_BULLET]Units with this promotion bind their enemies to %s1</English>
+		<French>[ICON_BULLET]Units with this promotion bind their enemies to %s1</French>
+		<German>[ICON_BULLET]Units with this promotion bind their enemies to %s1</German>
+		<Italian>[ICON_BULLET]Units with this promotion bind their enemies to %s1</Italian>
+		<Spanish>[ICON_BULLET]Units with this promotion bind their enemies to %s1</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_MINION_PRE</Tag>
@@ -1758,11 +1838,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SPELL_SUMMON_UNIT_TEMPORARY</Tag>
-		<English>[SPACE](temporary)</English>
-		<French>[SPACE](temporaire)</French>
-		<German>[SPACE](temporary)</German>
-		<Italian>[SPACE](temporary)</Italian>
-		<Spanish>[SPACE](temporary)</Spanish>
+		<English>[SPACE](temporary) for %d1 turns</English>
+		<French>[SPACE](temporaire) for %d1 turns</French>
+		<German>[SPACE](temporary) for %d1 turns</German>
+		<Italian>[SPACE](temporary) for %d1 turns</Italian>
+		<Spanish>[SPACE](temporary) for %d1 turns</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TECH_PREREQ_RELIGION</Tag>
@@ -2358,27 +2438,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WEAPON_TIER_1_1</Tag>
-		<English>[ICON_BULLET]Unit can use Bronze weapons.</English>
-		<French>[ICON_BULLET]L'unité peut utiliser des armes de Bronze.</French>
-		<German>[ICON_BULLET]Kann Bronzewaffen benutzen</German>
-		<Italian>[ICON_BULLET]Unit can use Bronze weapons.</Italian>
-		<Spanish>[ICON_BULLET]Unit can use Bronze weapons.</Spanish>
+		<English>[ICON_BULLET]Unit can use common resource [LINK=CONCEPT_WEAPON_UPGRADES]weapons.[\LINK]</English>
+		<French>[ICON_BULLET]L'unité peut utiliser des [LINK=CONCEPT_WEAPON_UPGRADES]armes[\LINK] en matériaux communs.</French>
+		<German>[ICON_BULLET]Einheit kann einfache Waffen [LINK=CONCEPT_WEAPON_UPGRADES]benutzen[\LINK]</German>
+		<Italian>[ICON_BULLET]Unit can use common resource [LINK=CONCEPT_WEAPON_UPGRADES]weapons.[\LINK]</Italian>
+		<Spanish>[ICON_BULLET]Unit can use common resource [LINK=CONCEPT_WEAPON_UPGRADES]weapons.[\LINK]</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WEAPON_TIER_1_2</Tag>
-		<English>[ICON_BULLET]Unit can use Bronze and Iron weapons.</English>
-		<French>[ICON_BULLET]L'unité peut utiliser des armes de Bronze et de Fer.</French>
-		<German>[ICON_BULLET]Kann Bronze- und Eisenwaffen benutzen</German>
-		<Italian>[ICON_BULLET]Unit can use Bronze and Iron weapons.</Italian>
-		<Spanish>[ICON_BULLET]Unit can use Bronze and Iron weapons.</Spanish>
+		<English>[ICON_BULLET]Unit can use common and quality resource [LINK=CONCEPT_WEAPON_UPGRADES]weapons.[\LINK]</English>
+		<French>[ICON_BULLET]L'unité peut utiliser des [LINK=CONCEPT_WEAPON_UPGRADES]armes[\LINK] en matériaux communs et qualité.</French>
+		<German>[ICON_BULLET]Einheit kann einfache und hochwertige Waffen [LINK=CONCEPT_WEAPON_UPGRADES]benutzen[\LINK]</German>
+		<Italian>[ICON_BULLET]Unit can use common and quality resource [LINK=CONCEPT_WEAPON_UPGRADES]weapons.[\LINK]</Italian>
+		<Spanish>[ICON_BULLET]Unit can use common and quality resource [LINK=CONCEPT_WEAPON_UPGRADES]weapons.[\LINK]</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WEAPON_TIER_1_3</Tag>
-		<English>[ICON_BULLET]Unit can use Bronze, Iron and Mithril weapons.</English>
-		<French>[ICON_BULLET]L'unité peut utiliser des armes de Bronze, de Fer et de Mithril.</French>
-		<German>[ICON_BULLET]Kann Bronze-, Eisen- und Mithrilwaffen benutzen</German>
-		<Italian>[ICON_BULLET]Unit can use Bronze, Iron and Mithril weapons.</Italian>
-		<Spanish>[ICON_BULLET]Unit can use Bronze, Iron and Mithril weapons.</Spanish>
+		<English>[ICON_BULLET]Unit can use common, quality, and mythical resource [LINK=CONCEPT_WEAPON_UPGRADES]weapons.[\LINK]</English>
+		<French>[ICON_BULLET]L'unité peut utiliser des [LINK=CONCEPT_WEAPON_UPGRADES]armes[\LINK] en matériaux communs, de qualité et mythiques.</French>
+		<German>[ICON_BULLET]Einheit kann einfache, hochwertige und mystische Waffen [LINK=CONCEPT_WEAPON_UPGRADES]benutzen[\LINK</German>
+		<Italian>[ICON_BULLET]Unit can use common, quality, and mythical resource [LINK=CONCEPT_WEAPON_UPGRADES]weapons.[\LINK]</Italian>
+		<Spanish>[ICON_BULLET]Unit can use common, quality, and mythical resource [LINK=CONCEPT_WEAPON_UPGRADES]weapons.[\LINK]</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_WEAPON_TIER_1_6</Tag>
@@ -2576,10 +2656,10 @@
 	<TEXT>
 		<Tag>TXT_KEY_CITY_BAR_CRIME</Tag>
 		<English>[ICON_CRIME] : %d1 (+ %d2/turn)</English>
-		<French>Taux de criminalité : %d1(+ %d2/turn)</French>
-		<German>Verbrechensrate : %d1(+ %d2/turn)</German>
-		<Italian>Crime Rate : %d1(+ %d2/turn)</Italian>
-		<Spanish>Índice de Criminalidad : %d1(+ %d2/turn)</Spanish>
+		<French>Taux de criminalité : %d1 (+ %d2/turn)</French>
+		<German>Verbrechensrate : %d1 (+ %d2/turn)</German>
+		<Italian>Crime Rate : %d1 (+ %d2/turn)</Italian>
+		<Spanish>Índice de Criminalidad : %d1 (+ %d2/turn)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIV_TRAIT</Tag>
@@ -2927,11 +3007,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_FREE_SPECIALISTS</Tag>
-		<English>[ICON_BULLET]Provides a free [COLOR_HIGHLIGHT_TEXT][LINK=literal]%s1[\LINK][COLOR_REVERT] to the nearest city</English>
-		<French>[ICON_BULLET]Provides a free [COLOR_HIGHLIGHT_TEXT][LINK=literal]%s1[\LINK][COLOR_REVERT] to the nearest city</French>
-		<German>[ICON_BULLET]Erzeugt einen freien [COLOR_HIGHLIGHT_TEXT][LINK=literal]%s1[\LINK][COLOR_REVERT] für die nahegelegenste Stadt</German>
-		<Italian>[ICON_BULLET]Provides a free [COLOR_HIGHLIGHT_TEXT][LINK=literal]%s1[\LINK][COLOR_REVERT] to the nearest city</Italian>
-		<Spanish>[ICON_BULLET]Provides a free [COLOR_HIGHLIGHT_TEXT][LINK=literal]%s1[\LINK][COLOR_REVERT] to the nearest city</Spanish>
+		<English>[ICON_BULLET]Provides a free [COLOR_HIGHLIGHT_TEXT][LINK=%s1]%s2[\LINK][COLOR_REVERT] to the nearest city</English>
+		<French>[ICON_BULLET]Provides a free [COLOR_HIGHLIGHT_TEXT][LINK=%s1]%s2[\LINK][COLOR_REVERT] to the nearest city</French>
+		<German>[ICON_BULLET]Erzeugt einen freien [COLOR_HIGHLIGHT_TEXT][LINK=%s1]%s2[\LINK][COLOR_REVERT] für die nahegelegenste Stadt</German>
+		<Italian>[ICON_BULLET]Provides a free [COLOR_HIGHLIGHT_TEXT][LINK=%s1]%s2[\LINK][COLOR_REVERT] to the nearest city</Italian>
+		<Spanish>[ICON_BULLET]Provides a free [COLOR_HIGHLIGHT_TEXT][LINK=%s1]%s2[\LINK][COLOR_REVERT] to the nearest city</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_CITY_CRIME_PLOT</Tag>

@@ -1055,6 +1055,8 @@ class CvMainInterface:
 			szName = "ScoreText" + str(i)
 			screen.setText( szName, "Background", u"", CvUtil.FONT_RIGHT_JUSTIFY, 996, 622, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_CONTACT_CIV, i, -1 )
 			screen.hide( szName )
+		screen.setText( "ActivePlayerScore", "Background", u"", CvUtil.FONT_RIGHT_JUSTIFY, 996, 622, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.hide( "ActivePlayerScore" )
 
 		# This should be a forced redraw screen
 		screen.setForcedRedraw( True )
@@ -1263,7 +1265,7 @@ class CvMainInterface:
 					iSoulCounter  = pPlayer.getCivCounter() # Souls in Storage
 					iInteger    = iSoulCounter
 					SRstr = u"<font=2i>%s</font>" %(str(" ") + str(iInteger) + str(" "))
-					screen.setImageButton("SoulCounter", "Modules\NormalModules\DrackAosNiSira\Art\Other\Souls.dds", 177, 7, 16, 16, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+					screen.setImageButton("SoulCounter", "Art\Modules\DrackAosNiSira\Other\Souls.dds", 177, 7, 16, 16, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 					screen.setText( "SRText", "Background", SRstr, CvUtil.FONT_LEFT_JUSTIFY, 189, 5, 0.5, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 					screen.setHitTest( "SRText", HitTestTypes.HITTEST_NOHIT )
 			#*************************************************************************************************#
@@ -2574,10 +2576,6 @@ class CvMainInterface:
 					if CyInterface().isCitySelected(loopCity):
 						iSelectedCount+=1
 					(loopCity,iter)=pPlayer.nextCity(iter,False)
-		#		for iCity in xrange (pPlayer.getNumCities()):
-		#			pCity = pPlayer.getCity(iCity)
-		#			if CyInterface().isCitySelected(pCity):
-		#				iSelectedCount += 1
 				if iSelectedCount == 1:
 					for i in xrange ( gc.getNumSpellInfos() ):
 
@@ -2643,6 +2641,11 @@ class CvMainInterface:
 					if (not isLimitedWonderClass(i)):
 						eLoopBuilding = pHeadSelectedCity.getCityBuildings(i)
 
+						# UI: a city that is already a government center cannot build a second one
+						# (Forbidden Palace / Winter Palace) - don't offer the button in such cities.
+						if (eLoopBuilding != -1 and gc.getBuildingInfo(eLoopBuilding).isGovernmentCenter() and pHeadSelectedCity.isGovernmentCenter()):
+							continue
+
 						if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
 # High Res stuff - Modified by Grey Fox 03/29/2010
 							screen.appendMultiListButton( eMultiList, gc.getBuildingInfo(eLoopBuilding).getButton(), iRow, WidgetTypes.WIDGET_CONSTRUCT, i, -1, False )
@@ -2670,7 +2673,18 @@ class CvMainInterface:
 				i = 0
 				for i in xrange( g_NumBuildingClassInfos ):
 					if (isLimitedWonderClass(i)):
-						eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
+						# Trait-granted building classes (CIV4TraitInfos <ExtraBuildingClasses>) are never
+						# listed in any civilization's <Buildings> block, and a bUnique class gets no
+						# per-civ default, so getCivilizationBuildings() answers -1 for them.  Ask the
+						# owning player first, then fall back to the city's own civilization.
+						eLoopBuilding = gc.getPlayer(pHeadSelectedCity.getOwner()).getPlayerBuilding(i)
+						if (eLoopBuilding == -1):
+							eLoopBuilding = gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getCivilizationBuildings(i)
+
+						# UI: a city that is already a government center cannot build a second one
+						# (Forbidden Palace / Winter Palace) - don't offer the button in such cities.
+						if (eLoopBuilding != -1 and gc.getBuildingInfo(eLoopBuilding).isGovernmentCenter() and pHeadSelectedCity.isGovernmentCenter()):
+							continue
 
 						if (pHeadSelectedCity.canConstruct(eLoopBuilding, False, True, False)):
 # High Res stuff - Modified by Grey Fox 03/29/2010
@@ -2843,8 +2857,11 @@ class CvMainInterface:
 									pCity = pPlot.getPlotCity()
 									iSpecialistClass = getAction(i).getMissionData()
 									iSpecialistType = pCity.getSpecialistTypeFromClass(iSpecialistClass)
+									image=gc.getSpecialistInfo(iSpecialistType).getTexture()
+									if(gc.getCivilizationInfo(pCity.getCivilizationType()).getSpecialistArtstyle(iSpecialistClass)!=-1):
+										image=gc.getSpecialistArtstyleInfo(gc.getCivilizationInfo(pCity.getCivilizationType()).getSpecialistArtstyle(iSpecialistClass)).getButton()
 									if iSpecialistType != -1:
-										szButton = gc.getSpecialistInfo(iSpecialistType).getButton()
+										szButton = image
 							elif eMissionType	== MissionTypes.MISSION_CONSTRUCT:
 								eMultiList = "BottomButtonContainer2"
 							elif eMissionType	== MissionTypes.MISSION_DISCOVER:
@@ -3071,9 +3088,12 @@ class CvMainInterface:
 					for i in xrange(gc.getNumSpecialistClassInfos()):
 						if (pHeadSelectedCity.getFreeSpecialistClassCount(i) > 0):
 							iSpecialist = pHeadSelectedCity.getSpecialistTypeFromClass(i)
+							image=gc.getSpecialistInfo(iSpecialist).getTexture()
+							if(gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getSpecialistArtstyle(i)!=-1):
+								image=gc.getSpecialistArtstyleInfo(gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getSpecialistArtstyle(i)).getButton()
 							if (iCount < MAX_CITIZEN_BUTTONS):
 								szName = "FreeSpecialist" + str(iCount)
-								screen.setImageButton(szName, gc.getSpecialistInfo(iSpecialist).getTexture(),
+								screen.setImageButton(szName, image,
 													  (xResolution - 74 - (26 * iCount)), yResolution - 206, 24, 24,
 													  WidgetTypes.WIDGET_FREE_CITIZEN, i, 1)
 								screen.show(szName)
@@ -3084,9 +3104,12 @@ class CvMainInterface:
 					for i in xrange(gc.getNumSpecialistClassInfos()):
 						for j in xrange(pHeadSelectedCity.getFreeSpecialistClassCount(i)):
 							iSpecialist = pHeadSelectedCity.getSpecialistTypeFromClass(i)
+							image=gc.getSpecialistInfo(iSpecialist).getTexture()
+							if(gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getSpecialistArtstyle(i)!=-1):
+								image=gc.getSpecialistArtstyleInfo(gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getSpecialistArtstyle(i)).getButton()
 							if (iCount < MAX_CITIZEN_BUTTONS):
 								szName = "FreeSpecialist" + str(iCount)
-								screen.setImageButton(szName, gc.getSpecialistInfo(iSpecialist).getTexture(),
+								screen.setImageButton(szName, image,
 													  (xResolution - 74 - (26 * iCount)), yResolution - 206, 24, 24,
 													  WidgetTypes.WIDGET_FREE_CITIZEN, i, -1)
 								screen.show(szName)
@@ -3102,6 +3125,9 @@ class CvMainInterface:
 						continue
 					if not gc.getSpecialistInfo(iSpecialist).isVisible():
 						continue
+					image=gc.getSpecialistInfo(iSpecialist).getTexture()
+					if(gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getSpecialistArtstyle(i)!=-1):
+						image=gc.getSpecialistArtstyleInfo(gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).getSpecialistArtstyle(i)).getButton()
 					if (pHeadSelectedCity.getOwner() == gc.getGame().getActivePlayer() or gc.getGame().isDebugMode()):
 
 						if (pHeadSelectedCity.isCitizensAutomated()):
@@ -3121,7 +3147,7 @@ class CvMainInterface:
 												ButtonStyles.BUTTON_STYLE_CITY_PLUS)
 							screen.show(szName)
 							szName = "CitizenDisabledButton" + str(i)
-							screen.setImageButton(szName, gc.getSpecialistInfo(iSpecialist).getTexture(),
+							screen.setImageButton(szName,image,
 												  xResolution - 74,
 												  (yResolution - 272 - (26 * iButtonOffset)), 24, 24,
 												  WidgetTypes.WIDGET_DISABLED_CITIZEN, i, -1)
@@ -3150,7 +3176,7 @@ class CvMainInterface:
 					for j in xrange(iCount):
 						bHandled = True
 						szName = "CitizenButton" + str((i * 100) + j)
-						screen.addCheckBoxGFC(szName, gc.getSpecialistInfo(iSpecialist).getTexture(), "",
+						screen.addCheckBoxGFC(szName, image, "",
 											  xResolution - 74 - (26 * j), (yResolution - 272 - (26 * iButtonOffset)),
 											  24, 24, WidgetTypes.WIDGET_CITIZEN, i, j, ButtonStyles.BUTTON_STYLE_LABEL)
 						screen.show(szName)
@@ -3177,7 +3203,7 @@ class CvMainInterface:
 
 					if (not bHandled):
 						szName = "CitizenDisabledButton" + str(i)
-						screen.setImageButton(szName, gc.getSpecialistInfo(iSpecialist).getTexture(), xResolution - 74,
+						screen.setImageButton(szName, image, xResolution - 74,
 											  (yResolution - 272 - (26 * iButtonOffset)), 24, 24,
 											  WidgetTypes.WIDGET_DISABLED_CITIZEN, i, -1)
 						screen.enable(szName, False)
@@ -3250,7 +3276,7 @@ class CvMainInterface:
 				szText = CyGameTextMgr().getGoldStr(ePlayer)
 
 #FfH: Added by Kael 12/08/2007, upgraded by Ronkhar 2025-01
-				if (gc.getPlayer(ePlayer).getCivilizationType() == gc.getInfoTypeForString('CIVILIZATION_KHAZAD') and gc.getPlayer(ePlayer).getNumCities() > 0):
+				if   (gc.getPlayer(ePlayer).getCivilizationType() == gc.getInfoTypeForString('CIVILIZATION_KHAZAD') and gc.getPlayer(ePlayer).getNumCities() > 0):
 					iCities = gc.getPlayer(ePlayer).getNumCities()
 					iGold = gc.getPlayer(ePlayer).getGold() / iCities
 					if iGold <= 49:
@@ -3267,7 +3293,10 @@ class CvMainInterface:
 						szText = szText + " ("+str(300*iCities-1) + localText.getText("TXT_KEY_MISC_DWARVEN_VAULT_6FULL"       , ()) + str(500*iCities) + ")"
 					else: # iGold > 499
 						szText = szText + " ("+str(500*iCities-1) + localText.getText("TXT_KEY_MISC_DWARVEN_VAULT_7OVERFLOWING", ())                    + ")"
-#FfH: End Add
+
+				elif gc.getInfoTypeForString("MODULE_ANSCARCA") != -1:
+					if gc.getPlayer(ePlayer).getCivilizationType() == gc.getInfoTypeForString("CIVILIZATION_ANSCARCA"):
+						szText = ""
 
 				iShift = 60
 				if (CyInterface().isCityScreenUp()):
@@ -3543,17 +3572,17 @@ class CvMainInterface:
 
 		screen.addPanel( "BonusPane0", u"", u"", True, False, xResolution - 244, 94, 57, yResolution - 560, PanelStyles.PANEL_STYLE_CITY_COLUMNL )
 		screen.hide( "BonusPane0" )
-		screen.addScrollPanel( "BonusBack0", u"", xResolution - 242, 94, 157, yResolution - 576, PanelStyles.PANEL_STYLE_EXTERNAL )
+		screen.addScrollPanel( "BonusBack0", u"", xResolution - 242, 94, 53, yResolution - 576, PanelStyles.PANEL_STYLE_EXTERNAL )
 		screen.hide( "BonusBack0" )
 
 		screen.addPanel( "BonusPane1", u"", u"", True, False, xResolution - 187, 94, 68, yResolution - 560, PanelStyles.PANEL_STYLE_CITY_COLUMNC )
 		screen.hide( "BonusPane1" )
-		screen.addScrollPanel( "BonusBack1", u"", xResolution - 191, 94, 184, yResolution - 576, PanelStyles.PANEL_STYLE_EXTERNAL )
+		screen.addScrollPanel( "BonusBack1", u"", xResolution - 185, 94, 64, yResolution - 576, PanelStyles.PANEL_STYLE_EXTERNAL )
 		screen.hide( "BonusBack1" )
 
 		screen.addPanel( "BonusPane2", u"", u"", True, False, xResolution - 119, 94, 107, yResolution - 560, PanelStyles.PANEL_STYLE_CITY_COLUMNR )
 		screen.hide( "BonusPane2" )
-		screen.addScrollPanel( "BonusBack2", u"", xResolution - 125, 94, 205, yResolution - 576, PanelStyles.PANEL_STYLE_EXTERNAL )
+		screen.addScrollPanel( "BonusBack2", u"", xResolution - 117, 94, 103, yResolution - 576, PanelStyles.PANEL_STYLE_EXTERNAL )
 		screen.hide( "BonusBack2" )
 
 		screen.hide( "TradeRouteTable" )
@@ -4215,7 +4244,7 @@ class CvMainInterface:
 							szName = "RightBonusItemLeft" + str(iRightCount)
 							screen.setLabelAt( szName, "BonusBack2", szLeadBuffer, CvUtil.FONT_LEFT_JUSTIFY, 0, (iRightCount * 20) + 4, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, i, -1 )
 							szName = "RightBonusItemRight" + str(iRightCount)
-							screen.setLabelAt( szName, "BonusBack2", szTempBuffer, CvUtil.FONT_RIGHT_JUSTIFY, 102, (iRightCount * 20) + 4, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, i, -1 )
+							screen.setLabelAt( szName, "BonusBack2", szTempBuffer, CvUtil.FONT_RIGHT_JUSTIFY, 84, (iRightCount * 20) + 4, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, i, -1 )
 
 							iRightCount = iRightCount + 1
 
@@ -4230,7 +4259,7 @@ class CvMainInterface:
 							szName = "CenterBonusItemLeft" + str(iCenterCount)
 							screen.setLabelAt( szName, "BonusBack1", szLeadBuffer, CvUtil.FONT_LEFT_JUSTIFY, 0, (iCenterCount * 20) + 4, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, i, -1 )
 							szName = "CenterBonusItemRight" + str(iCenterCount)
-							screen.setLabelAt( szName, "BonusBack1", szTempBuffer, CvUtil.FONT_RIGHT_JUSTIFY, 62, (iCenterCount * 20) + 4, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, i, -1 )
+							screen.setLabelAt( szName, "BonusBack1", szTempBuffer, CvUtil.FONT_RIGHT_JUSTIFY, 46, (iCenterCount * 20) + 4, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_PEDIA_JUMP_TO_BONUS, i, -1 )
 
 							iCenterCount = iCenterCount + 1
 
@@ -4637,9 +4666,10 @@ class CvMainInterface:
 				else:
 					szBuffer += localText.getText("INTERFACE_PANE_UNIT_NAME_HOT_KEY", (pHeadSelectedUnit.getHotKeyNumber(), pHeadSelectedUnit.getName()))
 				if (len(szBuffer) > 50):
-					print "len"
-					print szBuffer
-					print len(szBuffer)
+					# A long unit name is drawn one font size down so it still fits the
+					# panel. Nothing to report: this fires whenever a name happens to be
+					# long, which is often, and it was writing the name and its length to
+					# PythonDbg.log every time the selection changed.
 					szBuffer = "<font=2>" + szBuffer + "</font>"
 
 				screen.setText( "SelectedUnitLabel", "Background", szBuffer, CvUtil.FONT_LEFT_JUSTIFY, xPos, yPos - 2, -0.1, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_UNIT_NAME, -1, -1 )
@@ -4864,6 +4894,7 @@ class CvMainInterface:
 		screen.hide( "DisableSpellcastingTag" )
 		for i in xrange( gc.getMAX_PLAYERS() ):
 			screen.hide( "ScoreText" + str(i) )
+		screen.hide( "ActivePlayerScore" )
 		if CyGame().getWBMapScript():
 			screen.hide( "GoalTag" )
 
@@ -5037,7 +5068,10 @@ class CvMainInterface:
 						for j in lEAlignment:
 							if iEAlignment == j:
 								index = lAlignment.index(i) + lEAlignment.index(j) * 3
-								szTempBuffer = " (" + localText.getColorText(lStrAlignment[index], (), lColor[lAlignment.index(i)]) + ")"
+								if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_BROADER_ALIGNMENTS):
+									szTempBuffer = " (" + localText.getColorText(lStrAlignment[index] + "_BA", (pPlayer.getBroadEthicalAlignment(), pPlayer.getBroadAlignment()), lColor[lAlignment.index(i)]) + ")"
+								else:
+									szTempBuffer = " (" + localText.getColorText(lStrAlignment[index], (), lColor[lAlignment.index(i)]) + ")"
 								szPlayerString += szTempBuffer
 			szTempBuffer = u""
 			if pPlayer.getLeaderStatus() == git('HISTORICAL_STATUS'):
@@ -5058,7 +5092,11 @@ class CvMainInterface:
 			if CyInterface().determineWidth(szPlayerString) > iWidth:
 				iWidth = CyInterface().determineWidth(szPlayerString)
 
-			screen.setText( szName, "Background", szPlayerString, CvUtil.FONT_RIGHT_JUSTIFY, iX, iY - (iRow * iBtnHeight), -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_CONTACT_CIV, iPlayer, -1 )
+			if iPlayer != iActivePlayer:
+				screen.setText( szName, "Background", szPlayerString, CvUtil.FONT_RIGHT_JUSTIFY, iX, iY - (iRow * iBtnHeight), -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_CONTACT_CIV, iPlayer, -1 )
+			else:
+				szName = "ActivePlayerScore"
+				screen.setText( szName, "Background", szPlayerString, CvUtil.FONT_RIGHT_JUSTIFY, iX, iY - (iRow * iBtnHeight), -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_CONTACT_CIV, iPlayer, -1 )
 			screen.show( szName )
 			iRow += 1
 
@@ -5790,7 +5828,7 @@ class CvMainInterface:
 			self.updateInfoPaneStrings()
 			return 1
 
-		if(inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED and inputClass.getFunctionName() == "ScoreToggle"):
+		if(inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED and inputClass.getFunctionName() in ("ScoreToggle", "ActivePlayerScore")):
 			iScoreState += 1
 			if iScoreState > 2:
 				iScoreState = 0
@@ -6168,11 +6206,11 @@ def getSpecialistList( iCivilization ):
 			civSpecialists[getInfoType('CIVILIZATION_MEKARA')] = ['Art/Civs/CivSpecialists/Human/Citizen.dds', 'Art/Civs/CivSpecialists/Human/Priest.dds', 'Art/Civs/CivSpecialists/Human/Bard.dds', 'Art/Civs/CivSpecialists/Human/Sage.dds', 'Art/Civs/CivSpecialists/Human/Merchant.dds', 'Art/Civs/CivSpecialists/Human/Engineer.dds', 'Art/Civs/CivSpecialists/Human/Healer.dds', 'Art/Civs/CivSpecialists/Human/Statesman.dds', 'Art/Civs/CivSpecialists/Human/GreatPriest.dds', 'Art/Civs/CivSpecialists/Human/GreatBard.dds', 'Art/Civs/CivSpecialists/Human/GreatSage.dds', 'Art/Civs/CivSpecialists/Human/GreatMerchant.dds', 'Art/Civs/CivSpecialists/Human/GreatEngineer.dds', 'Art/Civs/CivSpecialists/Human/GreatHealer.dds', 'Art/Civs/CivSpecialists/Human/Citizen.dds']
 
 		folderlist = []
-		folderlist.append(CvPath.assetsPath[2] + "\\Modules\\NormalModules\\")
-		folderlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\FirstLoad\\")
-		folderlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\SecondLoad\\")
-		folderlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\ThirdLoad\\")
-		folderlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\FourthLoad\\")
+		folderlist.append(CvPath.assetsPath[2] + "\\Modules\\0\\")
+		folderlist.append(CvPath.assetsPath[2] + "\\Modules\\1\\")
+		folderlist.append(CvPath.assetsPath[2] + "\\Modules\\2\\")
+		folderlist.append(CvPath.assetsPath[2] + "\\Modules\\3\\")
+		folderlist.append(CvPath.assetsPath[2] + "\\Modules\\4\\")
 
 		for folderpath in folderlist:
 				if os.path.exists(folderpath):

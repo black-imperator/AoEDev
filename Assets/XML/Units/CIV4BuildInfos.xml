@@ -127,8 +127,6 @@
 					<TechType>TECH_CONSTRUCTION</TechType>
 					<iDiscount>700</iDiscount>
 				</TechBuildDiscount>
-			</TechBuildDiscounts>
-			<TechBuildDiscounts>
 				<TechBuildDiscount>
 					<TechType>TECH_MIND_STAPLING</TechType>
 					<iDiscount>700</iDiscount>
@@ -428,9 +426,9 @@
 		<BuildInfo> <!-- Lumbermill -->
 			<Type>BUILD_LUMBERMILL</Type>
 			<Description>TXT_KEY_BUILD_LUMBERMILL</Description>
-			<Help/>
-			<PrereqTech>TECH_SMELTING</PrereqTech>
-			<iTime>3500</iTime>
+			<Help>TXT_KEY_BUILD_LUMBERMILL_HELP</Help>
+			<PrereqTech>TECH_ARCHERY</PrereqTech>
+			<iTime>2500</iTime>
 			<iCost>0</iCost>
 			<bKill>0</bKill>
 			<ImprovementType>IMPROVEMENTCLASS_LUMBERMILL</ImprovementType>
@@ -445,8 +443,12 @@
 			<Button>,Art/Interface/Buttons/Builds/BuildLumberMill.dds,Art/Interface/Buttons/Actions_Builds_LeaderHeads_Specialists_Atlas.dds,5,7</Button>
 			<TechBuildDiscounts>
 				<TechBuildDiscount>
-					<TechType>TECH_IRON_WORKING</TechType>
-					<iDiscount>1750</iDiscount>
+					<TechType>TECH_WOOD_WORKING</TechType>
+					<iDiscount>625</iDiscount>
+				</TechBuildDiscount>
+				<TechBuildDiscount>
+					<TechType>TECH_BOWYERS</TechType>
+					<iDiscount>625</iDiscount>
 				</TechBuildDiscount>
 			</TechBuildDiscounts>
 		</BuildInfo>
@@ -1202,7 +1204,7 @@
 			<Type>BUILD_REMOVE_FOREST</Type>
 			<Description>TXT_KEY_BUILD_REMOVE_FOREST</Description>
 			<Help/>
-			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
+			<PrereqTech>TECH_ARCHERY</PrereqTech>
 			<iTime>0</iTime>
 			<iCost>0</iCost>
 			<bKill>0</bKill>
@@ -2847,7 +2849,7 @@
 			<RouteType>NONE</RouteType>
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
 			<FeatureStructs/>
-			<HotKey>KB_S</HotKey>
+			<HotKey>KB_H</HotKey>
 			<bAltDown>0</bAltDown>
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
@@ -2876,7 +2878,7 @@
 			<RouteType>NONE</RouteType>
 			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
 			<FeatureStructs/>
-			<HotKey>KB_T</HotKey>
+			<HotKey>KB_A</HotKey>
 			<bAltDown>0</bAltDown>
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
@@ -3048,7 +3050,7 @@
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 			</FeatureStructs>
-			<HotKey>KB_M</HotKey>
+			<HotKey>KB_P</HotKey>
 			<bAltDown>0</bAltDown>
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
@@ -3117,7 +3119,7 @@
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 			</FeatureStructs>
-			<HotKey>KB_M</HotKey>
+			<HotKey>KB_V</HotKey>
 			<bAltDown>0</bAltDown>
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
@@ -3186,7 +3188,7 @@
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 			</FeatureStructs>
-			<HotKey>KB_M</HotKey>
+			<HotKey>KB_D</HotKey>
 			<bAltDown>0</bAltDown>
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>

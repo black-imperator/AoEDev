@@ -1,0 +1,66 @@
+;THIS IS A TEMPLATE, PLEASE USE IT
+;comments start with a semicolon and are ignored, and here for your convenience
+
+;User-readable name of the module, please keep the folder name and module name
+;starting with the same letter(s) to help avoid load sequencing issues.
+[name]
+Mom Can We Have Koun
+
+;This is you!
+[author]
+Tikumara
+
+;Use this for versions of your own module. 1.0, 1.1, A, etc.
+[version]
+1.0
+
+;What version of AoE this module was last updated for. This template was introduced v387.
+;Refer to the SVN ver, or version.txt in the mod folder (assuming Black Imperator updated it...)
+[aoeversion]
+387
+
+;Use this to allow the user to sort by tags. Comma separated. Valid tags are:
+;Civ(N)      | Entirely new civs
+;Civ(E)      | When your module heavily edits a civ
+;Art         | Graphical packs and the like
+;Joke        | Meme and joke packs
+;Mech        | Mechanical system introduced or overhaul to one
+;Lead        | New leaders or content specifically tied to leaders
+;Bal         | Balance adjustments
+;Event       | Adds new or adjusts events
+[tags]
+Civ(E), Lead, Joke
+
+;List any modules you support as a soft optional dependency that you want to be loaded after.
+;This isn't needed if you're ADDING something based on the other mod, but only if you want to overwrite with higher priority than the other mod.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-soft]
+Jotnar, ViciousSeas
+
+;List any modules you require as a HARD dependency here.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-hard]
+
+;If this module should NOT be run alongside another (e.g. you both overhaul the same leader)
+;As dependency, use the exact folder name of that module, NOT the [name] field!
+[incompatible]
+
+;This shows up as a tooltip when the user mouses over it in the launcher.
+;Please keep it as short as possible, ideally even shorter than this line here.
+[shortdesc]
+Adds ridiculous leaders who allow the merging of different civs' main features, which leads to brand new subfactions
+
+;Longer description to tell how awesome your stuff is.
+[desc]
+Minister Koun is a master of disguise, he is so good in fact that he has assumed control of every civilization that has settled the plane Erebus!
+
+Select one of his many faces to assume the civilization features and traits of his disguised civilization(or most of them...)
+Select The Kounperor and be able to build Scion units and features as any civilization!
+Select The Klouwn and be able to build Balseraph units and features as any civilization!
+Select The Kount and be able to build Calabim units and features as any civilization!
+
+You get the idea, go have fun!
+(Use the custom game option "Unrestricted Leaders" if you wish to spread the kounsanity)
+(No, it isn't balanced at all.)
+
+(If your game crashes and this module is in your active modules list, the Devs are not going to help you fix your save)

@@ -784,6 +784,14 @@
 		<Spanish>[NEWLINE][ICON_BULLET]Cities won't change population due to food</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_IGNORE_GOLD_HELP</Tag>
+		<English>[NEWLINE][ICON_BULLET]Civilization will not accumulate or require Gold.</English>
+		<French>[NEWLINE][ICON_BULLET]Civilization will not accumulate or require Gold.</French>
+		<German>[NEWLINE][ICON_BULLET]Civilization will not accumulate or require Gold.</German>
+		<Italian>[NEWLINE][ICON_BULLET]Civilization will not accumulate or require Gold.</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Civilization will not accumulate or require Gold.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_TRAIT_IGNORE_PRODUCTION_HELP</Tag>
 		<English>[NEWLINE][ICON_BULLET]Cities won't use production to build buildings, projects and units.</English>
 		<French>[NEWLINE][ICON_BULLET]Cities won't use production to build buildings, projects and units.</French>
@@ -1302,6 +1310,14 @@
 		<German>[NEWLINE][ICON_BULLET]Can Build Buildings with Food.</German>
 		<Italian>[NEWLINE][ICON_BULLET]Can Build Buildings with Food.</Italian>
 		<Spanish>[NEWLINE][ICON_BULLET]Can Build Buildings with Food.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_FOOD_PROJECT_PRODUCTION_HELP</Tag>
+		<English>[NEWLINE][ICON_BULLET]Can Build Rituals with Food.</English>
+		<French>[NEWLINE][ICON_BULLET]Can Build Rituals with Food.</French>
+		<German>[NEWLINE][ICON_BULLET]Can Build Rituals with Food.</German>
+		<Italian>[NEWLINE][ICON_BULLET]Can Build Rituals with Food.</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Can Build Rituals with Food.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_PEACECOMMERCE_MODIFIERS</Tag>
@@ -1848,6 +1864,14 @@
 		<Spanish>Gain the Treacherous Trait.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TREACHEROUS_HELP</Tag>
+		<English>[NEWLINE][ICON_BULLET]Recon, Commander, and Rogue units gain the [LINK=PROMOTION_CREEPING_DEAD]Creeping Dead[\LINK] promotion.</English>
+		<French>[NEWLINE][ICON_BULLET]Recon, Commander, and Rogue units gain the [LINK=PROMOTION_CREEPING_DEAD]Creeping Dead[\LINK] promotion.</French>
+		<German>[NEWLINE][ICON_BULLET]Recon, Commander, and Rogue units gain the [LINK=PROMOTION_CREEPING_DEAD]Creeping Dead[\LINK] promotion.</German>
+		<Italian>[NEWLINE][ICON_BULLET]Recon, Commander, and Rogue units gain the [LINK=PROMOTION_CREEPING_DEAD]Creeping Dead[\LINK] promotion.</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Recon, Commander, and Rogue units gain the [LINK=PROMOTION_CREEPING_DEAD]Creeping Dead[\LINK] promotion.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_EVENT_ADD_TREACHEROUS_TRAIT_1</Tag>
 		<English>Gain the Treacherous Trait, Lose the Important Status.</English>
 		<French>Obtenir le trait Perfide, perdre le Statut de Dirigeant Important.</French>
@@ -1881,11 +1905,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_UNIQUE_CULT_HELP</Tag>
-		<English>[NEWLINE][ICON_BULLET]The leader is following a personal cult, upsetting other religions</English>
-		<French>[NEWLINE][ICON_BULLET]Le dirigeant pratique un culte personnel, irritant les autres religions</French>
-		<German>[NEWLINE][ICON_BULLET]Der Anführer ist Teil eines Personenkults, was zu Irritationen mit anderen Religionen führt</German>
-		<Italian>[NEWLINE][ICON_BULLET]The leader is following a personal cult, upsetting other religions</Italian>
-		<Spanish>[NEWLINE][ICON_BULLET]The leader is following a personal cult, upsetting other religions</Spanish>
+		<English>[NEWLINE][ICON_BULLET]The leader is following %s1, upsetting other religions</English>
+		<French>[NEWLINE][ICON_BULLET]Le dirigeant pratique %s1, irritant les autres religions</French>
+		<German>[NEWLINE][ICON_BULLET]Der Anführer ist Teil %s1, was zu Irritationen mit anderen Religionen führt</German>
+		<Italian>[NEWLINE][ICON_BULLET]The leader is following %s1, upsetting other religions</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]The leader is following %s1, upsetting other religions</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_VICTORY_INFLUENCE_HELP</Tag>

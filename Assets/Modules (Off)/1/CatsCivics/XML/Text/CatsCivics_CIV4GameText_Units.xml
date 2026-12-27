@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Created with the FfH editor by Kael -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text - Units -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ADVENTURING_PARTY</Tag>
+		<English>Adventuring Party</English>
+		<French>Adventuring Party</French>
+		<German>Adventuring Party</German>
+		<Italian>Adventuring Party</Italian>
+		<Spanish>Adventuring Party</Spanish>
+	</TEXT>
+	<!-- Migratory Tribe -->
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MIGRATORY_TRIBE</Tag>
+		<English>Wandering Tribe</English>
+		<French>Wandering Tribe</French>
+		<German>Wandering Tribe</German>
+		<Italian>Wandering Tribe</Italian>
+		<Spanish>Wandering Tribe</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MIGRATORY_TRIBE_PEDIA</Tag>
+		<English>Born into the cold, they knew only the rhythm of hunger, migration, and firelight in cave mouths. When the glaciers began to groan and crack, they followed the retreating frost. Not out of courage, but necessity. They were not builders of great structures, nor dreamers of empires; they were scavengers, hunters, and tellers of stories by flickering flame.</English>
+		<French>Born into the cold, they knew only the rhythm of hunger, migration, and firelight in cave mouths. When the glaciers began to groan and crack, they followed the retreating frost. Not out of courage, but necessity. They were not builders of great structures, nor dreamers of empires; they were scavengers, hunters, and tellers of stories by flickering flame.</French>
+		<German>Born into the cold, they knew only the rhythm of hunger, migration, and firelight in cave mouths. When the glaciers began to groan and crack, they followed the retreating frost. Not out of courage, but necessity. They were not builders of great structures, nor dreamers of empires; they were scavengers, hunters, and tellers of stories by flickering flame.</German>
+		<Italian>Born into the cold, they knew only the rhythm of hunger, migration, and firelight in cave mouths. When the glaciers began to groan and crack, they followed the retreating frost. Not out of courage, but necessity. They were not builders of great structures, nor dreamers of empires; they were scavengers, hunters, and tellers of stories by flickering flame.</Italian>
+		<Spanish>Born into the cold, they knew only the rhythm of hunger, migration, and firelight in cave mouths. When the glaciers began to groan and crack, they followed the retreating frost. Not out of courage, but necessity. They were not builders of great structures, nor dreamers of empires; they were scavengers, hunters, and tellers of stories by flickering flame.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_MIGRATORY_TRIBE_STRATEGY</Tag>
+		<English>Wandering Tribes are used to set up in the wilds and can settle Ancient Structures</English>
+		<French>Wandering Tribes are used to set up in the wilds and can settle Ancient Structures</French>
+		<German>Wandering Tribes are used to set up in the wilds and can settle Ancient Structures</German>
+		<Italian>Wandering Tribes are used to set up in the wilds and can settle Ancient Structures</Italian>
+		<Spanish>Wandering Tribes are used to set up in the wilds and can settle Ancient Structures</Spanish>
+	</TEXT>
+	<!-- Supplies -->
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_FOOD_SUPPLIES</Tag>
+		<English>Food Wagon</English>
+		<French>Food Wagon</French>
+		<German>Food Wagon</German>
+		<Italian>Food Wagon</Italian>
+		<Spanish>Food Wagon</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_VALUABLES_SUPPLIES</Tag>
+		<English>Loot Wagon</English>
+		<French>Loot Wagon</French>
+		<German>Loot Wagon</German>
+		<Italian>Loot Wagon</Italian>
+		<Spanish>Loot Wagon</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WORKABLES_SUPPLIES</Tag>
+		<English>Workable Wagon</English>
+		<French>Workable Wagon</French>
+		<German>Workable Wagon</German>
+		<Italian>Workable Wagon</Italian>
+		<Spanish>Workable Wagon</Spanish>
+	</TEXT>
+</Civ4GameText>

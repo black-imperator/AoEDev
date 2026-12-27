@@ -86,6 +86,7 @@ void CyInfoPythonInterface2()
 		.def("getAdjective", &CvCivilizationInfo::pyGetAdjective, "wstring ()")
 		.def("getFlagTexture", &CvCivilizationInfo::getFlagTexture, "string ()")
 		.def("getArtDefineTag", &CvCivilizationInfo::getArtDefineTag, "string ()")
+		.def("getSpecialistArtstyle", &CvCivilizationInfo::getSpecialistArtstyle, "string (int i)")
 		.def("getButton", &CvCivilizationInfo::getButton, "string ()")
 
 		.def("getDerivativeCiv", &CvCivilizationInfo::getDerivativeCiv, "int ()")
@@ -93,6 +94,7 @@ void CyInfoPythonInterface2()
 		// Arrays
 
 		.def("getCivilizationBuildings", &CvCivilizationInfo::getCivilizationBuildings, "int (int i)")
+		.def("getCivilizationSpecialists", &CvCivilizationInfo::getCivilizationSpecialists, "int (int i)")
 		.def("getCivilizationImprovements", &CvCivilizationInfo::getCivilizationImprovements, "int (int i)")
 		.def("getCivilizationUnits", &CvCivilizationInfo::getCivilizationUnits, "int (int i)")
 		.def("getCivilizationFreeUnitsClass", &CvCivilizationInfo::getCivilizationFreeUnitsClass, "int (int i)")
@@ -383,6 +385,7 @@ void CyInfoPythonInterface2()
 		/*************************************************************************************************/
 
 		.def("getSound", &CvGoodyInfo::getSound, "string ()")
+		.def("getPythonCallback", &CvGoodyInfo::getPythonCallback, "string ()")
 		;
 
 	python::class_<CvRouteInfo, python::bases<CvInfoBase> >("CvRouteInfo")

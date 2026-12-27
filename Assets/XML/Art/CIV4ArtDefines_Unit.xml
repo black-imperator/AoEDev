@@ -5844,6 +5844,28 @@
 		</UnitArtInfo>
 	<!-- Austrin End-->
 <!-- Balseraph Start -->
+		<UnitArtInfo> <!-- UNIT_HORNCRIER -->
+            <Type>ART_DEF_UNIT_HORNCRIER</Type>
+            <Button>Art/Interface/Buttons/Units/Horncrier.dds</Button>
+            <fScale>0.55</fScale>
+            <fInterfaceScale>1</fInterfaceScale>
+            <bActAsLand>0</bActAsLand>
+            <bActAsAir>0</bActAsAir>
+            <NIF>Art/Units/Civs/Balseraphs/Horncrier/horncrier.nif</NIF>
+            <KFM>Art/Animations/Skirmisher/maliskirmisher blood.kfm</KFM>
+            <ShadowDef>
+                <ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+                <ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+                <fShadowScale>0.95</fShadowScale>
+            </ShadowDef>
+                <fBattleDistance>0.35</fBattleDistance>
+                <fRangedDeathTime>0.31</fRangedDeathTime>
+                <bActAsRanged>1</bActAsRanged>
+            <AudioRunSounds>
+                <AudioRunTypeLoop/>
+                <AudioRunTypeEnd/>
+            </AudioRunSounds>
+        </UnitArtInfo>
 		<UnitArtInfo>  <!-- UNIT_ADEPT in UNIT_ARTSTYLE_BALSERAPHS -->
 			<Type>ART_DEF_UNIT_ADEPT_BALSERAPHS</Type>
 			<Button>Art/Interface/Buttons/Units/Adept Balseraphs.dds</Button>
@@ -6144,6 +6166,29 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/Civs/Balseraphs/Hunter/Scout.nif</NIF>
 			<KFM>Art/Units/Scout/Scout.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo>  <!-- UNIT_PERPENTACH -->
+			<Type>ART_DEF_UNIT_PERPENTACH</Type>
+			<Button>Art/Interface/Leaderheads/Perpentach Button.dds</Button>
+			<fScale>0.55</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Heroes/Perpentach/DogSoldier.nif</NIF>
+			<KFM>Art/Units/Unique_NativeAmerica_DogSoldier/DogSoldier.kfm</KFM>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
@@ -9070,6 +9115,30 @@
 		</UnitArtInfo>
 	<!-- Chimar End -->
 <!-- Chislev Start -->
+		<UnitArtInfo>
+			<Type>ART_DEF_UNIT_WORKER_CHISLEV</Type>
+			<Button>,Art/Interface/Buttons/Units/Worker.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,3,5</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Worker_South_America/Worker_South_America.nif</NIF>
+			<KFM>Art/Units/Worker_South_America/Worker.kfm</KFM>
+			<SHADERNIF>Art/Units/Worker_South_America/Worker_South_America_fx.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.9</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
 		<UnitArtInfo>  <!-- UNIT_ARCHER in UNIT_ARTSTYLE_CHISLEV -->
 			<Type>ART_DEF_UNIT_ARCHER_CHISLEV</Type>
 			<Button>Art/Interface/Buttons/Units/ChislevArcher.dds</Button>
@@ -28939,6 +29008,98 @@
 		</UnitArtInfo>
 	<!-- Scions End -->
 <!-- Sheaim Start -->
+		<UnitArtInfo><!-- UNIT_GOSEA -->
+			<Type>ART_DEF_UNIT_GOSEA</Type>
+			<Button>Art/Interface/Leaderheads/gosea button.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Heroes/Gosea/Aztec_Jaguar.nif</NIF>
+			<KFM>Art/Units/Unique/Aztec/Jaguar/Aztec_Jaguar.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.4</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_GOSEA with Basium Mase -->
+			<Type>ART_DEF_UNIT_GOSEA_MACE</Type>
+			<Button>Art/Interface/Leaderheads/gosea button.dds</Button>
+			<fScale>0.55</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Heroes/Gosea/Unique_Sumerian_Vulture_w_basiumMace.nif</NIF>
+			<KFM>Art\animations\vulture\Unique_Sumerian_Vulture.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+     	<UnitArtInfo> <!-- UNIT_OSGABELLA -->
+			<Type>ART_DEF_UNIT_OS_GABELLA</Type>
+			<Button>Art/Interface/Leaderheads/os-gabella Button.dds</Button>
+			<fScale>0.55</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Heroes/Gabella/Swordsman.nif</NIF>
+			<KFM>Art/Units/Swordsman/Swordsman.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_OSGABELLA_REDEEMED -->
+			<Type>ART_DEF_UNIT_OS_GABELLA_REDEEMED</Type>
+			<Button>Art/Interface/Buttons/Units/OsgabellaRedeemed.dds</Button>
+			<fScale>0.55</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Heroes/Gabella_Redeemed/Maceman.nif</NIF>
+			<KFM>Art/Units/Maceman/Maceman.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
 		<UnitArtInfo>  <!-- UNIT_ABASHI -->
 			<Type>ART_DEF_UNIT_ABASHI</Type>
 			<Button>Art/Interface/Buttons/Units/Abashi.dds</Button>
@@ -31479,6 +31640,67 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_CHARIOT in UNIT_ARTSTYLE_ONCE_ELF-->
+			<Type>ART_DEF_UNIT_CHARIOT_ONCE_ELVES</Type>
+			<Button>Art/Interface/Buttons/Units/Chariot.dds</Button>
+			<fScale>0.35</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/civs/Onceelves/OnceElf_Chariot/Chariot.nif</NIF>
+			<KFM>Art/Units/Chariot/Chariot.kfm</KFM>
+			<SHADERNIF>Art/Units/default/Chariot/Chariot_FX.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/ChariotShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<TrailDefinition>
+				<Texture>Art/Shared/wheeltread.dds</Texture>
+				<fWidth>1</fWidth>
+				<fLength>180</fLength>
+				<fTaper>0</fTaper>
+				<fFadeStartTime>0.2</fFadeStartTime>
+				<fFadeFalloff>0.35</fFadeFalloff>
+			</TrailDefinition>
+			<fBattleDistance>0.2</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bSmoothMove>1</bSmoothMove>
+			<fAngleInterpRate>360</fAngleInterpRate>
+			<fExchangeAngle>-30</fExchangeAngle>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop>LOOPSTEP_WHEELS</AudioRunTypeLoop>
+				<AudioRunTypeEnd>ENDSTEP_WHEELS</AudioRunTypeEnd>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_WAR_CHARIOT in UNIT_ARTSTYLE_ONCE_ELF -->
+			<Type>ART_DEF_UNIT_WAR_CHARIOT_ONCE_ELVES</Type>
+			<Button>Art/Interface/Buttons/Units/War Chariot.dds</Button>
+			<fScale>0.37</fScale>
+			<fInterfaceScale>0.8</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Civs/Onceelves/OnceElf_WarChariot/WarChariot.nif</NIF>
+			<KFM>Art/animations/WarChariot/EgyptianWarChariot.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/WarChariotShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.2</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bSmoothMove>1</bSmoothMove>
+			<fAngleInterpRate>360</fAngleInterpRate>
+			<fExchangeAngle>-30</fExchangeAngle>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop>LOOPSTEP_WHEELS_2</AudioRunTypeLoop>
+				<AudioRunTypeEnd>ENDSTEP_WHEELS_2</AudioRunTypeEnd>
+			</AudioRunSounds>
+		</UnitArtInfo>
 	
 	 <!--Once Elves End-->
  <!-- Civilizations End -->
@@ -32337,6 +32559,31 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_AUXHOUND -->
+			<Type>ART_DEF_UNIT_AUXHOUND</Type>
+			<Button>Art/Interface/Buttons/Units/Auxhound.dds</Button>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>1.4</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/animal/Auxhound/Wolf.nif</NIF>
+			<KFM>Art/animations/Wolf/Wolf.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/WolfShadow.nif</ShadowNIF>
+				<ShadowAttachNode>LionBip Spine</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_UN_WOLF_FIDGT_VOX</SelectionSound>
+			<ActionSound>AS3D_UN_WOLF_ATTK_VOX</ActionSound>
+		</UnitArtInfo>
 		<UnitArtInfo> <!-- UNIT_AMICUS -->
 			<Type>ART_DEF_UNIT_AMICUS</Type>
 			<Button>Art/Interface/Buttons/Units/Wolf Pack.dds</Button>
@@ -32595,6 +32842,52 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_SCORPION_BAT -->
+			<Type>ART_DEF_UNIT_SCORPION_BAT</Type>
+			<Button>Art/Interface/Buttons/Units/Batty.dds</Button>
+			<fScale>3.0</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>1</bActAsAir>
+			<NIF>Art/Units/Animal/ScorpionBat/ScorpionBat.nif</NIF>
+			<KFM>Art/Units/Animal/HornedOwl/owl.kfm</KFM>
+		<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/FighterShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.15</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>1.1</fBattleDistance>
+			<fRangedDeathTime>0.35</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+		<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_BAT -->
+			<Type>ART_DEF_UNIT_BAT</Type>
+			<Button>Art/Interface/Buttons/Units/Batty.dds</Button>
+			<fScale>3.0</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>1</bActAsAir>
+			<NIF>Art/Units/Animal/Bat/Bat.nif</NIF>
+			<KFM>Art/Units/Animal/HornedOwl/owl.kfm</KFM>
+		<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/FighterShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.15</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>1.1</fBattleDistance>
+			<fRangedDeathTime>0.35</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+		<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
 		<UnitArtInfo> <!-- UNIT_BEREGUINE -->
 			<Type>ART_DEF_UNIT_BEREGUINE</Type>
 			<Button>Art/units/default/druid/druid.dds</Button>
@@ -32710,6 +33003,58 @@
 				<AudioRunTypeLoop/>
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_UNDEAD_DRAKE_RIDER --> <!-- WELLSPRING_OF_UNDEATH TRAIT -->
+			<Type>ART_DEF_UNIT_UNDEAD_DRAKE_RIDER</Type>
+			<Button>Art/Units/animal/Drakes/black_drake/black_drake_btn.dds</Button>
+			<fScale>16</fScale>
+			<fInterfaceScale>0.55</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/civs/aristrakh/dragon_rider2/storm_drake.nif</NIF>
+			<KFM>Art/animations/stormdrake/black_drake.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>Bone_Pelvis</ShadowAttachNode>
+				<fShadowScale>0.03</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.30</fBattleDistance>
+			<fRangedDeathTime>0.28</fRangedDeathTime>
+			<bSmoothMove>1</bSmoothMove>
+			<fBankRate>0.2</fBankRate>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_VAMPIRE_SELECT</SelectionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_UNDEAD_DRAKE_LORD -->
+			<Type>ART_DEF_UNIT_UNDEAD_DRAKE_LORD</Type>
+			<Button>Art/Units/animal/Drakes/black_drake/black_drake_btn.dds</Button>
+			<fScale>16</fScale>
+			<fInterfaceScale>0.70</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/civs/aristrakh/dragon_rider2/storm_drake.nif</NIF>
+			<KFM>Art/animations/stormdrake/black_drake.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>Bone_Pelvis</ShadowAttachNode>
+				<fShadowScale>0.03</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.30</fBattleDistance>
+			<fRangedDeathTime>0.28</fRangedDeathTime>
+			<bSmoothMove>1</bSmoothMove>
+			<fBankRate>0.2</fBankRate>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_VAMPIRE_SELECT</SelectionSound>
 		</UnitArtInfo>
 		<UnitArtInfo> <!-- UNIT_BLACK_DRAKE --> <!-- UNIT_BLACK_DRAKE_FLIGHT -->
 			<Type>ART_DEF_UNIT_BLACK_DRAKE</Type>
@@ -33227,6 +33572,30 @@
 			<bActAsAir>0</bActAsAir>
 			<NIF>Art/Units/animal/Scorpions/scorpion_water/scorp.nif</NIF>
 			<KFM>Art/Units/animal/scorpion/scorp.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/LionShadow.nif</ShadowNIF>
+				<ShadowAttachNode>Bip01 Spine</ShadowAttachNode>
+				<fShadowScale>0.03</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.28</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_SCORPION Demon-->
+			<Type>ART_DEF_UNIT_SCORPION_DEMON</Type>
+			<Button>Art/Interface/Buttons/Units/Scorpion.dds</Button>
+			<fScale>10</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/animal/scorpiondemon/scorp.nif</NIF>
+			<KFM>Art/Units/animal/scorpion/scorp.kfm</KFM>
+			<SHADERNIF>Art/Units/animal/scorpiondemon/scorp.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/LionShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bip01 Spine</ShadowAttachNode>
@@ -34301,6 +34670,31 @@
 			<SelectionSound>AS3D_UN_WOLF_FIDGT_VOX</SelectionSound>
 			<ActionSound>AS3D_UN_WOLF_ATTK_VOX</ActionSound>
 		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_WINTER_WOLF -->
+			<Type>ART_DEF_UNIT_WINTER_WOLF</Type>
+			<Button>Art/Interface/Buttons/Units/Wolf.dds</Button>
+			<fScale>0.7</fScale>
+			<fInterfaceScale>1.2</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/animal/Winter_Wolf/Wolf.nif</NIF>
+			<KFM>Art/animations/Wolf/Wolf.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/WolfShadow.nif</ShadowNIF>
+				<ShadowAttachNode>LionBip Spine</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_UN_WOLF_FIDGT_VOX</SelectionSound>
+			<ActionSound>AS3D_UN_WOLF_ATTK_VOX</ActionSound>
+		</UnitArtInfo>
 		<UnitArtInfo> <!-- UNIT_SAND_WORM -->
 			<Type>ART_DEF_UNIT_SAND_WORM</Type>
 			<Button>Art/Interface/Buttons/Units/wyrm.dds</Button>
@@ -34380,6 +34774,29 @@
 			<NIF>Art/Units/animal/Marshworm/sandworm.nif</NIF>
 			<KFM>Art/Units/animal/Marshworm/marshworm.kfm</KFM><!-- We need a kfm editor (not just a hex editor) to change "sandworm.nif" into "marshworm.nif" before we can update the name of the nif file -->
 			<SHADERNIF>Art/Units/animal/Marshworm/sandworm.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>Bone</ShadowAttachNode>
+				<fShadowScale>1.0</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>1.5</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds/>
+			<SelectionSound>AS3D_WORMLIONFIDC</SelectionSound>
+			<ActionSound>AS3D_WORMLIONATTKC</ActionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_HELL_WORM -->
+			<Type>ART_DEF_UNIT_HELL_WORM</Type>
+			<Button>Art/Interface/Buttons/Units/wyrm.dds</Button>
+			<fScale>.55</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/animal/hellworm/sandworm.nif</NIF>
+			<KFM>Art/Units/animal/hellworm/marshworm.kfm</KFM><!-- We need a kfm editor (not just a hex editor) to change "sandworm.nif" into "marshworm.nif" before we can update the name of the nif file -->
+			<SHADERNIF>Art/Units/animal/hellworm/sandworm.nif</SHADERNIF>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
 				<ShadowAttachNode>Bone</ShadowAttachNode>
@@ -35413,6 +35830,29 @@
 		</UnitArtInfo>
 <!-- Fellowship of Leaves End -->
 <!-- Octopus Overlords Start -->
+		<UnitArtInfo> <!-- UNIT_BURNT_PRIEST -->
+			<Type>ART_DEF_UNIT_PRIEST_OVERLORDS</Type>
+			<Button>Art/Interface/Buttons/Units/Burnpriest.dds</Button>
+			<fScale>0.55</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Heroes/Burnt_Priest/Spearman.nif</NIF>
+			<KFM>Art/Units/Spearman/Spearman.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
 		<UnitArtInfo>  <!-- UNIT_DISCIPLE_OCTOPUS_OVERLORDS -->
 			<Type>ART_DEF_UNIT_DISCIPLE_OVERLORDS</Type>
 			<Button>Art/Interface/Buttons/Units/Disciple Overlords.dds</Button>
@@ -35628,6 +36068,29 @@
 		</UnitArtInfo>
 <!-- Octopus Overlords End -->
 <!-- Order Start -->
+		<UnitArtInfo> <!-- UNIT_ASHMEDAI -->
+			<Type>ART_DEF_UNIT_ASHMEDAI</Type>
+			<Button>Art/Interface/Buttons/Units/Ashmedai.dds</Button>
+			<fScale>0.55</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Heroes/Ashmedai/HeavySpearman.nif</NIF>
+			<KFM>Art/Units/Charlemagne_HeavySpearman/HeavySpearman.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
 		<UnitArtInfo>  <!-- UNIT_CRUSADER -->
 			<Type>ART_DEF_UNIT_CRUSADER</Type>
 			<Button>Art/Interface/Buttons/Units/Crusader.dds</Button>
@@ -36276,7 +36739,7 @@
 		<UnitArtInfo> <!-- UNIT_SHIMMERING_DRAGON -->
 			<Type>ART_DEF_UNIT_SHIMMERING_DRAGON</Type>
 			<Button>Art/Interface/Buttons/Units/SandaraCrystalDragonButton.dds</Button>
-			<fScale>9.0</fScale>
+			<fScale>11.0</fScale>
 			<fInterfaceScale>0.4</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>1</bActAsAir>
@@ -36297,6 +36760,56 @@
 			</AudioRunSounds>
 			<SelectionSound>AS3D_UN_DRAGON_BREATH_IN_SELECT</SelectionSound>
 			<ActionSound>AS3D_UN_DRAGON_ROAR</ActionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- Shimmering Dragon Human Form -->
+			<Type>ART_DEF_UNIT_SHIMMERING_HUMAN</Type> 
+			<Button>Art/Interface/Buttons/Units/ShimmeringHuman.dds</Button>
+			<fScale>0.6</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Heroes/ShimmeringHuman/mage_water.nif</NIF>
+			<KFM>Art/Units/Heroes/ShimmeringHuman/mage_water.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.9</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.05</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_UN_SPY_SURR_VOX</SelectionSound>
+			<ActionSound>AS3D_UN_SPY_SURR_VOX</ActionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- Eve (Gossamer Legion) -->
+			<Type>ART_DEF_UNIT_EVE_GOSSAMER</Type> 
+			<Button>Art/Interface/Buttons/Units/EveGossamer.dds</Button>
+			<fScale>0.6</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Heroes/EveGossamer/mage_water.nif</NIF>
+			<KFM>Art/Units/Heroes/EveGossamer/mage_water.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.9</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.05</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_UN_SPY_SURR_VOX</SelectionSound>
+			<ActionSound>AS3D_UN_SPY_SURR_VOX</ActionSound>
 		</UnitArtInfo>
 		<UnitArtInfo>  <!-- UNIT_SCALED_DRAGON -->
 			<Type>ART_DEF_UNIT_SCALED_DRAGON</Type>
@@ -36355,7 +36868,7 @@
 			<fInterfaceScale>1</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
-			<NIF>Art/Structures/Buildings/Lighthouse/Lighthouse.nif</NIF>
+			<NIF>Art/Units/Heroes/ScaledLighthouse/Lighthouse.nif</NIF>
 			<KFM>Art/animations/wolf/wolf.kfm</KFM>
 			<ShadowDef>
 				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
@@ -37392,10 +37905,134 @@
 				<AudioRunTypeEnd/>
 			</AudioRunSounds>
 		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_BLOOD_DRAGON_HUMAN -->
+			<Type>ART_DEF_UNIT_BLOOD_DRAGON_HUMAN</Type>
+			<Button>Art/Interface/Buttons/Units/BloodyHuman.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Heroes/BloodDragonHuman/BloodDragonHuman.nif</NIF>
+			<KFM>Art/Units/Swordsman/Swordsman.kfm</KFM>
+			<SHADERNIF>Art/Units/Heroes/BloodDragonHuman/BloodDragonHuman.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_BLOOD_DRAGON -->
+			<Type>ART_DEF_UNIT_BLOOD_DRAGON</Type>
+			<Button>Art/Interface/Buttons/Units/SirMarilKalameetButton.dds</Button>
+			<fScale>1.4</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<bActAsLand>1</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/heroes/BloodDragon/BloodDragon.nif</NIF>
+			<KFM>Art/animations/Wolf/Wolf.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/WolfShadow.nif</ShadowNIF>
+				<ShadowAttachNode>LionBip Spine</ShadowAttachNode>
+				<fShadowScale>0.20</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_UN_DRAGON_BREATH_IN_SELECT</SelectionSound>
+			<ActionSound>AS3D_UN_DRAGON_ROAR</ActionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_PIT_DRAGON -->
+			<Type>ART_DEF_UNIT_PIT_DRAGON</Type>
+			<Button>Art/Interface/Buttons/Units/PitDragon.dds</Button>
+			<fScale>1.4</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<bActAsLand>1</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/heroes/PitDragon/PitDragon.nif</NIF>
+			<KFM>Art/animations/Wolf/Wolf.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/WolfShadow.nif</ShadowNIF>
+				<ShadowAttachNode>LionBip Spine</ShadowAttachNode>
+				<fShadowScale>0.20</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_UN_DRAGON_BREATH_IN_SELECT</SelectionSound>
+			<ActionSound>AS3D_UN_DRAGON_ROAR</ActionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_ELDER_DRAGON -->
+			<Type>ART_DEF_UNIT_ELDER_DRAGON</Type>
+			<Button>Art/Interface/Buttons/Units/AndrewMarKlauthButton.dds</Button>
+			<fScale>1.6</fScale>
+			<fInterfaceScale>0.3</fInterfaceScale>
+			<bActAsLand>1</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/heroes/ElderDragon/ElderDragon.nif</NIF>
+			<KFM>Art/animations/Wolf/Wolf.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/WolfShadow.nif</ShadowNIF>
+				<ShadowAttachNode>LionBip Spine</ShadowAttachNode>
+				<fShadowScale>0.20</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_UN_DRAGON_BREATH_IN_SELECT</SelectionSound>
+			<ActionSound>AS3D_UN_DRAGON_ROAR</ActionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_DAWN_DRAGON -->
+			<Type>ART_DEF_UNIT_DAWN_DRAGON</Type>
+			<Button>Art/Interface/Buttons/Units/DawnDragonButton.dds</Button>
+			<fScale>1.4</fScale>
+			<fInterfaceScale>0.3</fInterfaceScale>
+			<bActAsLand>1</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/heroes/DawnDragon/DawnDragon.nif</NIF>
+			<KFM>Art/animations/Wolf/Wolf.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/WolfShadow.nif</ShadowNIF>
+				<ShadowAttachNode>LionBip Spine</ShadowAttachNode>
+				<fShadowScale>0.20</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_UN_DRAGON_BREATH_IN_SELECT</SelectionSound>
+			<ActionSound>AS3D_UN_DRAGON_ROAR</ActionSound>
+		</UnitArtInfo>
 		<UnitArtInfo> <!-- UNIT_SEED_DRAGON -->
 			<Type>ART_DEF_UNIT_SEED_DRAGON</Type>
 			<Button>Art/Interface/Buttons/Units/seeddragonbutton.dds</Button>
-			<fScale>0.5</fScale>
+			<fScale>0.7</fScale>
 			<fInterfaceScale>0.4</fInterfaceScale>
 			<bActAsLand>0</bActAsLand>
 			<bActAsAir>0</bActAsAir>
@@ -37409,6 +38046,56 @@
 			<fBattleDistance>1.2</fBattleDistance>
 			<fRangedDeathTime>0.35</fRangedDeathTime>
 			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_UN_DRAGON_BREATH_IN_SELECT</SelectionSound>
+			<ActionSound>AS3D_UN_DRAGON_ROAR</ActionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_FANG_DRAGON -->
+			<Type>ART_DEF_UNIT_FANG_DRAGON</Type>
+			<Button>Art/Interface/Buttons/Units/FangDragon.dds</Button>
+			<fScale>1.4</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<bActAsLand>1</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/heroes/FangDragon/FangDragon.nif</NIF>
+			<KFM>Art/animations/Wolf/Wolf.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/WolfShadow.nif</ShadowNIF>
+				<ShadowAttachNode>LionBip Spine</ShadowAttachNode>
+				<fShadowScale>0.20</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_UN_DRAGON_BREATH_IN_SELECT</SelectionSound>
+			<ActionSound>AS3D_UN_DRAGON_ROAR</ActionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_DRACOLICH -->
+			<Type>ART_DEF_UNIT_DRACOLICH</Type>
+			<Button>Art/Interface/Buttons/Units/SandaraBlackDragon.dds</Button>
+			<fScale>1.4</fScale>
+			<fInterfaceScale>0.4</fInterfaceScale>
+			<bActAsLand>1</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/heroes/Dracolich/Dracolich.nif</NIF>
+			<KFM>Art/animations/Wolf/Wolf.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/WolfShadow.nif</ShadowNIF>
+				<ShadowAttachNode>LionBip Spine</ShadowAttachNode>
+				<fShadowScale>0.20</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
 			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
 			<AudioRunSounds>
 				<AudioRunTypeLoop/>

@@ -81,7 +81,7 @@ public:
 	void setupGraphical();
 
 	void convert(CvUnit* pUnit);																																	// Exposed to Python
-	void kill(bool bDelay, PlayerTypes ePlayer = NO_PLAYER);														// Exposed to Python
+	void kill(bool bDelay, PlayerTypes ePlayer = NO_PLAYER, bool bPostConvert=false);														// Exposed to Python
 
 	DllExport void NotifyEntity(MissionTypes eMission);
 
@@ -780,7 +780,7 @@ public:
 	void testPromotionReady();
 
 	bool isDelayedDeath() const;
-	void startDelayedDeath();
+	void startDelayedDeath(bool bPostConvert=false);
 	bool doDelayedDeath();
 
 	bool isCombatFocus() const;
@@ -933,6 +933,7 @@ public:
 /*************************************************************************************************/
 /**	Tweak									END													**/
 /*************************************************************************************************/
+	void applyTraitFreePromotions(TraitTypes eTrait);
 
 	DllExport int getSubUnitCount() const;
 	DllExport int getSubUnitsAlive() const;
@@ -1239,12 +1240,12 @@ public:
 	int getExtraDropRange() const;
 	void setExtraDropRange(int iNewValue);
 	void changeExtraDropRange(int iChange);
-	int getCombatConversionChance() const;
+	/*int getCombatConversionChance() const;
 	void setCombatConversionChance(int iNewValue);
 	void changeCombatConversionChance(int iChange);
 	int getCombatUnitGenerationChance() const;
 	void setCombatUnitGenerationChance(int iNewValue);
-	void changeCombatUnitGenerationChance(int iChange);
+	void changeCombatUnitGenerationChance(int iChange); */
 	int getSlaveGenerationChance() const;
 	void setSlaveGenerationChance(int iNewValue);
 	void changeSlaveGenerationChance(int iChange);
@@ -1365,7 +1366,7 @@ public:
 	int getPromotionDuration(PromotionTypes eIndex) const;
 	void setPromotionDuration(PromotionTypes eIndex, int iNewValue);
 	void salvage(CvUnit* pDeadUnit);
-	void applyCityBonusEffects(bool bActivate, bool bAlterFullMap = false);
+	void applyCityBonusEffects(bool bActivate, bool bAlterFullMap = false, bool bFullMapOnly = false);
 	void ReportEventToPython(CvUnit* pUnit, char* szEvent);
 	void ReportEventToPython(CvUnit* pUnit, int iValue, char* szEvent);
 	void ReportEventToPython(CvUnit* pUnit, int iValue1, int iValue2, char* szEvent);
@@ -1376,6 +1377,11 @@ public:
 	std::list<CityBonuses> listCityBonuses();
 	void applyCityBonus(CityBonuses cbTemp, CvCity* pCheckCity, int iChange, int iDistance);
 	void changeCityBonuses(bool bApply, std::list<CityBonuses> cbCityBonus);
+	int getNumTerraformingData() const;
+	TerraformingData getTerraformingData(int iI) const;
+	std::list<TerraformingData> listTerraformingData();
+	void applyTerraformingData(TerraformingData cbTemp, CvPlot* pPlot);
+	void changeTerraformingData(bool bApply, TerraformingData cbTerraformingData);
 	int getNumAuraBonuses() const;
 	AuraBonuses getAuraBonus(int iI) const;
 	std::list<AuraBonuses> listAuraBonuses();
@@ -1429,6 +1435,8 @@ public:
 	bool canCast(int spell, bool bTestVisible, CvPlot* pTargetPlot = NULL);
 	bool canCastTargetPlot(int spell, bool bTestVisible, CvPlot* pTargetPlot = NULL) const;
 	bool canCastAnyPlot(int spell, bool bTestVisible);
+	bool canResurrect() const;
+	bool canCastResurrect(int spell, CvPlot* pTargetPlot = NULL) const;
 	bool canCreateUnit(int spell, CvPlot* pTargetPlot = NULL) const;
 	bool canAddPromotion(int spell, CvPlot* pTargetPlot = NULL);
 	bool canCastDamage(int spell, CvPlot* pTargetPlot = NULL);
@@ -1446,7 +1454,7 @@ public:
 	bool canPush(int spell);
 	bool canRemovePromotion(int spell, CvPlot* pTargetPlot = NULL);
 	//TargetedSpell 0924 blackimp
-	SpellUpgradeData getSpellData(int spell);
+	SpellUpgradeData* getSpellData(int spell);
 	int getSpellTargetRange(int spell);
 	bool isSpellImmuneTeam(int spell);
 	bool isSpellImmuneNeutral(int spell);
@@ -1461,6 +1469,7 @@ public:
 	void castAddPromotion(int spell, CvPlot* pTargetPlot = NULL);
 	void castCreateUnit(int spell, CvPlot* pTargetPlot = NULL);
 	void castConvertUnit(int spell);
+	void castResurrect(int spell, CvPlot* pTargetPlot = NULL);
 	void castDamage(int spell, CvPlot* pTargetPlot = NULL);
 	void castDispel(int spell, CvPlot* pTargetPlot = NULL);
 	void castImmobile(int spell, CvPlot* pTargetPlot = NULL);
@@ -1640,6 +1649,8 @@ public:
 /*************************************************************************************************/
 	DllExport int getRace() const;
 	void setRace(int iNewValue);
+	DllExport int getOriginalCiv() const;
+	void setOriginalCiv(int iNewValue);
 	DllExport int getGraphicalAddOnPromotion() const;
 	void setGraphicalAddOnPromotion(int iNewValue);
 	DllExport int getReligion() const;
@@ -1723,6 +1734,9 @@ public:
 /*************************************************************************************************/
 /**	Autocast								END													**/
 /*************************************************************************************************/
+	void setDeathListTarget(DeathListTypes eDeathList);
+	DeathListTypes getDeathListTarget() const;
+	
 /*************************************************************************************************/
 /**	MISSION_CLAIM_FORT/MISSION_EXPLORE_LAIR	19/06/10									Snarko	**/
 /**																								**/
@@ -1760,15 +1774,18 @@ public:
 	//Magic Rework
 	int getMagicalPower() const;
 	int getSpellMagicalPower(int spell) const;
+	int getSpellClassMagicalPower(int spellclass) const;
 	//int getDominionCapacity() const;
 	int getExtraMagicalPower() const;
 	void changeExtraMagicalPower(int iNewValue);
 	void setExtraMagicalPower(int iNewValue);
-//	int getExtraDominionCapacity() const;
+	int getMinMagicalPower() const;
+	void changeMinMagicalPower(int iNewValue);
+	void setMinMagicalPower(int iNewValue);
+	void updateMinMagicalPower();
+	//	int getExtraDominionCapacity() const;
 //	void changeExtraDominionCapacity(int iNewValue);
 //	void setExtraDominionCapacity(int iNewValue);
-//	int getSpellClassExtraPower(int i) const;
-//	void changeSpellClassExtraPower(int i, int iNewValue);
 
 protected:
 
@@ -1884,6 +1901,7 @@ protected:
 	bool m_bMadeInterception;
 	bool m_bPromotionReady;
 	bool m_bDeathDelay;
+	bool m_bDeathDelayConvert;
 	bool m_bCombatFocus;
 	bool m_bInfoBarDirty;
 	bool m_bBlockading;
@@ -2037,6 +2055,8 @@ protected:
 	std::list <int> m_pMinionUnitList;
 	int m_iNumCityBonuses;
 	std::list <CityBonuses> m_cbCityBonuses;
+	int m_iNumTerraformingData;
+	std::list <TerraformingData> m_cbTerraformingData;
 	int m_iNumAuraBonuses;
 	std::list <AuraBonuses> m_cbAuraBonuses;
 	int* m_piPromotionDuration;
@@ -2161,6 +2181,7 @@ protected:
 /**	CandyMan								END													**/
 /*************************************************************************************************/
 	int m_iRace;
+	int m_iOriginalCiv;
 	int m_iGraphicalAddOnPromotion;
 	int m_iReligion;
 	int m_iResist;
@@ -2188,8 +2209,8 @@ protected:
 /*************************************************************************************************/
 	///Magic Rework
 	int m_iExtraMagicalPower;
-//	int m_iExtraDominionCapacity;
-//	int* m_piSpellClassExtraPower;
+	int m_iMinMagicalPower;
+	//	int m_iExtraDominionCapacity;
 
 	PlayerTypes m_eOwner;
 	PlayerTypes m_eCapturingPlayer;
@@ -2220,6 +2241,19 @@ protected:
 	int* m_paiHasPromotion;
 /*************************************************************************************************/
 /**	Tweak									END													**/
+/*************************************************************************************************/
+/*************************************************************************************************/
+/**	Bugfix: bAutoAcquire recursion						2026-08-30						**/
+/**																								**/
+/**		Transient bookkeeping for setHasPromotion().  m_bInSetHasPromotion is true only while	**/
+/**		a setHasPromotion() cascade is on this unit's stack, and m_iPromotionChangeCount only	**/
+/**		has to be comparable against itself within one such cascade, so neither is written to	**/
+/**		the savegame -- the save format is unchanged.											**/
+/*************************************************************************************************/
+	bool m_bInSetHasPromotion;
+	int m_iPromotionChangeCount;
+/*************************************************************************************************/
+/**	Bugfix									END													**/
 /*************************************************************************************************/
 	int* m_paiNoBadExploreImprovement;
 
@@ -2300,7 +2334,8 @@ protected:
 /**	Immortal Respawn fix						3/5/2010								Cyth	**/
 /*************************************************************************************************/
 	bool m_bImmortDeath;
-/*************************************************************************************************/
+	DeathListTypes m_eDeathListTarget;
+	/*************************************************************************************************/
 /**	TEST											END											**/
 /*************************************************************************************************/
 

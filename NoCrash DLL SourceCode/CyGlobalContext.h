@@ -92,11 +92,14 @@ public:
 	CvVoteInfo* getVoteInfo(int i) const;
 	CvProcessInfo* getProcessInfo(int i) const;
 	CvSpecialistClassInfo* getSpecialistClassInfo(int i) const;
+	CvSpecialistArtstyleInfo* getSpecialistArtstyleInfo(int i) const;
 	CvSpecialistInfo* getSpecialistInfo(int i) const;
 	CvSpawnGroupInfo* getSpawnGroupInfo(int i) const;
 	CvAffinityInfo* getAffinityInfo(int i) const;
 	CvReligionInfo* getReligionInfo(int i) const;
 	CvCityClassInfo* getCityClassInfo(int i) const;
+	CvDeathListInfo* getDeathListInfo(int i) const;
+	CvCultInfo* getCultInfo(int i) const;
 	CvTraitClassInfo* getTraitClassInfo(int i) const;
 	CvCorporationInfo* getCorporationInfo(int i) const;
 	CvControlInfo* getControlInfo(int i) const;
@@ -233,6 +236,8 @@ public:
 	int getNumImprovementInfos() const { return GC.getNumImprovementInfos(); }
 	int getNumPlotEffectInfos() const { return GC.getNumPlotEffectInfos(); }
 	int getNumCityClassInfos() const { return GC.getNumCityClassInfos(); }
+	int getNumDeathListInfos() const { return GC.getNumDeathListInfos(); }
+	int getNumCultInfos() const { return GC.getNumCultInfos(); }
 	int getNumTraitClassInfos() const { return GC.getNumTraitClassInfos(); }
 	int getNumGoodyInfos() const { return GC.getNumGoodyInfos(); }
 	int getNumBuildInfos() const { return GC.getNumBuildInfos(); }
@@ -260,6 +265,7 @@ public:
 	int getNumTechInfos() const { return GC.getNumTechInfos(); }
 	int getNumReligionInfos() const { return GC.getNumReligionInfos(); }
 	int getNumCorporationInfos() const { return GC.getNumCorporationInfos(); }
+	int getNumSpecialistArtstyleInfos() const { return GC.getNumSpecialistArtstyleInfos(); }
 	int getNumSpecialistClassInfos() const { return GC.getNumSpecialistClassInfos(); }
 	int getNumSpecialistInfos() const { return GC.getNumSpecialistInfos(); }
 	int getNumSpawnGroupInfos() const { return GC.getNumSpawnGroupInfos(); }

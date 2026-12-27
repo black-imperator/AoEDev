@@ -459,7 +459,7 @@ public:
 
 	short* getYield();
 	DllExport int getYield(YieldTypes eIndex) const;																									// Exposed to Python
-	int calculateNatureYield(YieldTypes eIndex, TeamTypes eTeam, bool bIgnoreFeature = false) const;		// Exposed to Python
+	int calculateNatureYield(YieldTypes eIndex, TeamTypes eTeam, bool bIgnoreFeature = false, bool bClampToZero = true) const;		// Exposed to Python
 	int calculateBestNatureYield(YieldTypes eIndex, TeamTypes eTeam) const;															// Exposed to Python
 	int calculateTotalBestNatureYield(TeamTypes eTeam) const;
 /*************************************************************************************************/
@@ -546,7 +546,7 @@ public:
 	void setPlotGroup(PlayerTypes ePlayer, CvPlotGroup* pNewValue);
 	void updatePlotGroup();
 	void updatePlotGroup(PlayerTypes ePlayer, bool bRecalculate = true);
-
+	void mergeCityPlotGroup(PlayerTypes ePlayer);
 	int getVisibilityCount(TeamTypes eTeam) const;																											// Exposed to Python
 	void changeVisibilityCount(TeamTypes eTeam, int iChange, InvisibleTypes eSeeInvisible, bool bUpdatePlotGroups);							// Exposed to Python
 
@@ -753,13 +753,13 @@ public:
 	void changeHumidity(int iChange);											// Exposed to Python
 	void setHumidity(int iHumidity);											// Exposed to Python
 
-	int getNaturalTemperature() const;											// Exposed to Python
-	void changeNaturalTemperature(int iChange);									// Exposed to Python
-	void setNaturalTemperature(int iNewValue);									// Exposed to Python
+	float getNaturalTemperature() const;											// Exposed to Python
+	void changeNaturalTemperature(float iChange);									// Exposed to Python
+	void setNaturalTemperature(float iNewValue);									// Exposed to Python
 
-	int getNaturalHumidity() const;												// Exposed to Python
-	void changeNaturalHumidity(int iChange);									// Exposed to Python
-	void setNaturalHumidity(int iNewValue);										// Exposed to Python
+	float getNaturalHumidity() const;												// Exposed to Python
+	void changeNaturalHumidity(float iChange);									// Exposed to Python
+	void setNaturalHumidity(float iNewValue);										// Exposed to Python
 
 	int getTemperatureStrain() const;											// Exposed to Python
 	void changeTemperatureStrain(int iChange);									// Exposed to Python
@@ -979,8 +979,8 @@ protected:
 	short m_eNaturalClimate;
 	int m_iTemperature;
 	int m_iHumidity;
-	int m_iNaturalTemperature;
-	int m_iNaturalHumidity;
+	float m_iNaturalTemperature;
+	float m_iNaturalHumidity;
 	int m_iTemperatureStrain;
 	int m_iHumidityStrain;
 /*************************************************************************************************/

@@ -106,11 +106,11 @@ import imp    # importing module
 
 # Load spells from modules
 MLFlist = []
-MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\NormalModules\\")
-MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\FirstLoad\\")
-MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\SecondLoad\\")
-MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\ThirdLoad\\")
-MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\FourthLoad\\")
+MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\0\\")
+MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\1\\")
+MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\2\\")
+MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\3\\")
+MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\4\\")
 
 for pathToMLF in MLFlist:
 	for modules in os.listdir(pathToMLF):
@@ -154,6 +154,11 @@ def canCast(argsList):
 	pCaster, eSpell, pPlot = argsList
 	spell = gc.getSpellInfo(eSpell)
 	return eval(spell.getPyRequirement())
+
+def doGoody(argsList):
+	pUnit,eGoody,pPlot=argsList
+	goody=gc.getGoodyInfo(eGoody)
+	eval(goody.getPythonCallback())
 
 def effect(argsList):
 	pCaster, eProm = argsList
@@ -374,6 +379,45 @@ def findClearPlot(pUnit, plot,iPlayer=-1):
 		else:
 			return BestPlot
 	return BestPlot
+
+
+def findFreedCivCityPlot(plot):
+	# Like findClearPlot(-1, plot), but the chosen plot must also respect
+	# MIN_CITY_RANGE the same way CvPlayer::canFound does (no city within
+	# that many plots in the same area), because the caller founds a city
+	# there with initCity, which performs no placement checks of its own.
+	# Returns None if no such plot exists within 10 plots.
+	if plot is None or plot.isNone():
+		return None
+	getPlot		= CyMap().plot
+	iMinRange	= gc.getMIN_CITY_RANGE()
+	for iRange in xrange(1, 11):
+		lValid = []
+		for x, y in plotsInRange(plot.getX(), plot.getY(), iRange, iRange - 1):
+			pPlot = getPlot(x, y)
+			if pPlot.isNone():
+				continue
+			if pPlot.getNumUnits() > 0:
+				continue
+			if pPlot.isWater() != plot.isWater():
+				continue
+			if pPlot.isPeak() or pPlot.isCity():
+				continue
+			iArea = pPlot.getArea()
+			bTooClose = False
+			for iDX in xrange(-iMinRange, iMinRange + 1):
+				for iDY in xrange(-iMinRange, iMinRange + 1):
+					pNearPlot = getPlot(x + iDX, y + iDY)
+					if not pNearPlot.isNone() and pNearPlot.isCity() and pNearPlot.getArea() == iArea:
+						bTooClose = True
+						break
+				if bTooClose:
+					break
+			if not bTooClose:
+				lValid.append(pPlot)
+		if len(lValid) > 0:
+			return lValid[CyGame().getSorenRandNum(len(lValid), "findFreedCivCityPlot")]
+	return None
 	
 def plotsInRange( centerX, centerY, maxRange, minRange=None ):
 	if minRange is None:
@@ -863,8 +907,13 @@ def postCombatDeathMarked(pCaster, pOpponent):
 
 def postCombatDeadLands(pCaster, pOpponent):
 	pDemonPlayer = gc.getPlayer(gc.getDEMON_PLAYER())
+	pPlot2 = findClearPlot(-1, pCaster.plot())
+	if pCaster.isHasPromotion(getInfoType('PROMOTION_DRAGON')) == True:
+		if pPlot2!=-1:
+			newDracolich = pDemonPlayer.initUnit(getInfoType('UNIT_DRACOLICH'), pPlot2.getX(), pPlot2.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			newDracolich.setMadeAttack(True)
+			return
 	if(pCaster.isAlive()):
-		pPlot2 = findClearPlot(-1, pCaster.plot())
 		if pPlot2!=-1:
 			newUnit = pDemonPlayer.initUnit(pCaster.getUnitType(), pPlot2.getX(), pPlot2.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 			newUnit.setHasPromotion(getInfoType('PROMOTION_UNDEAD'), True)
@@ -1283,7 +1332,7 @@ def getHelpAdmiralJoin(argsList):
 	eSpell, pCaster = argsList
 	pPlot		= pCaster.plot()
 	iTeam		= pCaster.getTeam()
-	iAdmClass	= git("UNITCLASS_COMMANDER")
+	iAdmClass	= getInfoType("UNITCLASS_COMMANDER")
 	fCasterXP	= pCaster.getExperience()
 	pTarget		= -1
 	szHelp		= ""
@@ -1301,7 +1350,7 @@ def getHelpAdmiralJoin(argsList):
 def spellAdmiralJoin(pCaster):
 	pPlot		= pCaster.plot()
 	iTeam		= pCaster.getTeam()
-	iAdmClass	= git("UNITCLASS_COMMANDER")
+	iAdmClass	= getInfoType("UNITCLASS_COMMANDER")
 	fCasterXP	= pCaster.getExperience()
 	pTarget		= -1
 	for iUnit in xrange(pPlot.getNumUnits()):
@@ -1322,8 +1371,8 @@ def spellAdmiralJoin(pCaster):
 def reqAdmiralJoin(pCaster):
 	pPlot		= pCaster.plot()
 	iTeam		= pCaster.getTeam()
-	iAdmClass	= git("UNITCLASS_COMMANDER")
-	lBlackList	= [git("UNITCLASS_TRADESHIP"),git("UNITCLASS_WYRMFISHER"),git("UNITCLASS_WORKBOAT")]
+	iAdmClass	= getInfoType("UNITCLASS_COMMANDER")
+	lBlackList	= [getInfoType("UNITCLASS_TRADESHIP"),getInfoType("UNITCLASS_WYRMFISHER"),getInfoType("UNITCLASS_WORKBOAT")]
 	if not pCaster.getDomainType() == DomainTypes.DOMAIN_SEA:
 		return False
 	if pCaster.getUnitClassType() in lBlackList:
@@ -1764,10 +1813,26 @@ def spellEntertain(caster):
 
 def reqEscape(caster):
 	pPlayer = gc.getPlayer(caster.getOwner())
-	if pPlayer.isHuman() == False:
-		if caster.getDamage() >= 50:
-			return False
+	if not caster.isHasPromotion(gc.getInfoTypeForString("PROMOTION_CHANNELING1")) and caster.isHasPromotion(gc.getInfoTypeForString("PROMOTION_ESCAPE_BLOCK")):
+		return False
+	if not pPlayer.isHuman():
+		if caster.getDamage() >= 50: return False
 	return True
+
+def getHelpEscape(argsList):
+	ePromotion, pCaster = argsList
+	iPlayer		= pCaster.getOwner()
+	pPlayer		= gc.getPlayer(iPlayer)
+	iCiv		= pPlayer.getCivilizationType()
+	szHelp = ""
+	if pCaster == -1 or pCaster.isNone():
+		return szHelp
+	elif pCaster.isHasPromotion(gc.getInfoTypeForString("PROMOTION_ESCAPE_BLOCK")):
+		szHelp = localText.getText("TXT_KEY_ESCAPE_BLOCKED", ())
+	elif not pCaster.isHasPromotion(gc.getInfoTypeForString("PROMOTION_CHANNELING1")) and iCiv != gc.getInfoTypeForString("CIVILIZATION_AMURITES"):
+		if pCaster.getSpecialUnitType() == gc.getInfoTypeForString("SPECIALUNIT_PEOPLE") or pCaster.getUnitCombatType() in (gc.getInfoTypeForString("UNITCOMBAT_BEAST"), gc.getInfoTypeForString("UNITCOMBAT_ANIMAL")):
+			szHelp = localText.getText("TXT_KEY_ESCAPE_BLOCKED", ())
+	return szHelp
 
 def reqFeast(caster):
 	pPlot = caster.plot()
@@ -1783,7 +1848,7 @@ def reqFeast(caster):
 def spellFeast(caster):
 	pPlot = caster.plot()
 	pCity = pPlot.getPlotCity()
-	caster.changeExperience(pCity.getPopulation()-2, -1, False, False, False)
+	caster.changeExperience(pCity.getPopulation()-1, -1, False, False, False)
 	pCity.changeHurryAngerTimer(3)
 	pCity.changeCrime(-pCity.getPopulation()*5)
 	
@@ -1891,7 +1956,7 @@ def spellFeedUndead(caster):
 
 def postCombatWinUndeadEater(pCaster, pOpponent):
 	if pOpponent.isHasPromotion(getInfoType("PROMOTION_UNDEAD")):
-		pCaster.setDamage(caster.getDamage() - 20, caster.getOwner())
+		pCaster.setDamage(pCaster.getDamage() - 20, pCaster.getOwner())
 		pCaster.setHasPromotion(getInfoType('PROMOTION_UNDEAD_SOUL'),True)
 
 	
@@ -1913,16 +1978,47 @@ def spellForTheHorde(caster):
 	iPromotionHorde = getInfoType('PROMOTION_FOR_THE_HORDE')
 	iFrostling = getInfoType('PROMOTION_FROSTLING')
 
-	py = PyPlayer(gc.getORC_PLAYER())
-	for pUnit in py.getUnitList():                                                  # teleport everyone except:
-		 if not pUnit.isHasPromotion(iHero):                                        # heroes
-			if not pUnit.isHasPromotion(iFrostling):                                # frostlings
-				if not (pUnit.getImmobileTimer() > 0):                              # immobile units
-					if not pUnit.isLeashed():                                       # leashed units
-						if not pUnit.isHasPromotion(Effect["Mana Guardian"]):       # Mana Guardians
-							newUnit = pPlayer.initUnit(pUnit.getUnitType(), caster.getX(), caster.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-							newUnit.convert(pUnit)
-							newUnit.setHasPromotion(iPromotionHorde, True)
+	# The orc units are collected by ID rather than kept as handles.
+	#
+	# convert() kills the unit it copies from, which releases that unit's slot in the
+	# orc player's array. getUnitList() returns CyUnit wrappers captured before any of
+	# that happened, so from the first conversion onwards the remaining entries can
+	# refer to units that no longer exist. Touching one of those throws out of the DLL
+	# as a type boost::python cannot name, which surfaces as
+	#
+	#     RuntimeError: unidentifiable C++ exception
+	#
+	# at whichever line happened to touch the dead handle. Same failure and same cause
+	# as spellWonder. An ID stays meaningful whether or not the unit is still alive, so
+	# it is re-fetched and checked before each use.
+	iOrcPlayer = gc.getORC_PLAYER()
+	pOrcPlayer = gc.getPlayer(iOrcPlayer)
+
+	aiUnitIDs = []
+	for pUnit in PyPlayer(iOrcPlayer).getUnitList():
+		aiUnitIDs.append(pUnit.getID())
+
+	for iUnitID in aiUnitIDs:
+		pUnit = pOrcPlayer.getUnit(iUnitID)
+		if pUnit is None or pUnit.isNone():                       # already converted
+			continue
+		if pUnit.isHasPromotion(iHero):                           # heroes
+			continue
+		if pUnit.isHasPromotion(iFrostling):                      # frostlings
+			continue
+		if pUnit.getImmobileTimer() > 0:                          # immobile units
+			continue
+		if pUnit.isLeashed():                                     # leashed units
+			continue
+		if pUnit.isHasPromotion(Effect["Mana Guardian"]):         # Mana Guardians
+			continue
+
+		newUnit = pPlayer.initUnit(pUnit.getUnitType(), caster.getX(), caster.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+		if newUnit is None or newUnit.isNone():
+			# initUnit can decline, and convert() on nothing throws the same way.
+			continue
+		newUnit.convert(pUnit)
+		newUnit.setHasPromotion(iPromotionHorde, True)
 
 def reqGiftsOfNantosuelta(caster):
 	pPlayer = gc.getPlayer(caster.getOwner())
@@ -2107,6 +2203,23 @@ def reqHeraldsCall(caster):
 		if (pUnit.isAlive() and pUnit.getOwner() == caster.getOwner()):
 			return True
 	return False
+	
+def reqBasiumDeathList(caster):
+	if caster.isAlive():
+		if cf.isAngelorMane(caster)==gc.getInfoTypeForString("UNIT_MANES"):
+			return True
+	if caster.isHasPromotion(gc.getInfoTypeForString("PROMOTION_DEMON")):
+		caster.setDeathListTarget(gc.getInfoTypeForString("DEATHLIST_BASIUM_DEMON"))
+		return False
+
+def reqBasiumDemonDeathList(caster):
+	if caster.isHasPromotion(gc.getInfoTypeForString("PROMOTION_DEMON")):
+		return True
+		
+def reqNetherBladeDeathList(caster):
+	if caster.isAlive():
+		return True
+
 
 def spellHeraldsCall(caster):
 	iValor = getInfoType('PROMOTION_VALOR')
@@ -2122,6 +2235,7 @@ def spellHeraldsCall(caster):
 			pUnit.setHasPromotion(iCourage, True)
 			pUnit.setHasPromotion(iLoyalty, True)
 			pUnit.setDuration(1)
+			pUnit.setDeathListTarget(getInfoType("DEATHLIST_ANGEL_CONVERSION"))
 
 def reqHide(caster):
 	if caster.isMadeAttack():
@@ -2420,10 +2534,16 @@ def reqLichdom(caster):
 		#return False
 	if caster.isHasPromotion(getInfoType('PROMOTION_PUPPET')):
 		return False
+	if caster.isHasPromotion(getInfoType('PROMOTION_DRAGON')):
+		return False
 	if isWorldUnitClass(caster.getUnitClassType()):
 		return False
-	#pyPlayer = PyPlayer(caster.getOwner()) TODO REMOVE
 	pPlayer = gc.getPlayer(caster.getOwner())
+	eCiv = pPlayer.getCivilizationType()
+	if gc.getInfoTypeForString("MODULE_ANSCARCA")!=-1 and eCiv == gc.getInfoTypeForString("CIVILIZATION_ANSCARCA"):
+		return False
+	#pyPlayer = PyPlayer(caster.getOwner()) TODO REMOVE
+	
 	return not pPlayer.isUnitClassMaxedOut(getInfoType('UNITCLASS_LICH'),0)
 
 def reqMask(caster):
@@ -2729,10 +2849,10 @@ def spellSlaveDrive(caster):
 	iPlayer = caster.getOwner()
 	pPlayer = gc.getPlayer(iPlayer)
 	iSlaveBuilding = getInfoType('BUILDING_SLAVE_PIT')
-
-	for iCity in range(pPlayer.getNumCities()):
-		pCity = pPlayer.getCity(iCity)
-		pCity.setNumRealBuilding(iSlaveBuilding, 1)
+	(pLoopCity, iter) = pPlayer.firstCity(False)
+	while(pLoopCity):
+		pLoopCity.setNumRealBuilding(iSlaveBuilding, 1)
+		(pLoopCity, iter) = pPlayer.nextCity(iter, False)
 
 def reqFoundWyvern(caster):
 	iPlayer = caster.getOwner()
@@ -3154,12 +3274,13 @@ def spellWarpath(caster):
 	pPlayer = gc.getPlayer(caster.getOwner())
 	pTeam = gc.getTeam(pPlayer.getTeam())
 
-	for iCity in range(pPlayer.getNumCities()):
-		pCity = pPlayer.getCity(iCity)
-		if pCity.getNumBuilding(getInfoType('BUILDING_COUNCIL_OF_THE_WARCHIEF')) == 1:
-			iLoop = (pCity.getPopulation() / 3) + 3
-			for i in range(iLoop):
-				iRnd = CyGame().getSorenRandNum(60, "Bob")
+	(pLoopCity, iter) = pPlayer.firstCity(False)
+	while(pLoopCity):
+		if pLoopCity.getNumBuilding(getInfoType('BUILDING_COUNCIL_OF_THE_WARCHIEF')) == 1:
+			(pLoopCity, iter) = pPlayer.nextCity(iter, False)
+			iLoop = (pLoopCity.getPopulation() / 3) + 3
+			for i in xrange(iLoop):
+				iRnd = CyGame().getSorenRandNum(60, "Warpath")
 				iUnit = -1
 				if iRnd <= 10:
 					iUnit = getInfoType('UNITCLASS_SCOUT')
@@ -3201,8 +3322,7 @@ def spellWarpath(caster):
 					infoCiv = gc.getCivilizationInfo(pPlayer.getCivilizationType())
 					iUnit = infoCiv.getCivilizationUnits(iUnit)
 					if iUnit != -1:
-						newUnit = pPlayer.initUnit(iUnit, pCity.getX(), pCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_NORTH)
-
+						newUnit = pPlayer.initUnit(iUnit, pLoopCity.getX(), pLoopCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_NORTH)
 
 def reqRecruitMercenary(caster):
 	pPlayer = gc.getPlayer(caster.getOwner())
@@ -3419,23 +3539,22 @@ def spellRevelry(caster):
 	iPlayer = caster.getOwner()
 	pPlayer = gc.getPlayer(iPlayer)
 	pPlayer.changeGoldenAgeTurns(CyGame().goldenAgeLength() * 2)
-	for iPlayer2 in range(gc.getMAX_PLAYERS()):
-		pPlayer2 = gc.getPlayer(iPlayer2)
-		if iPlayer2 != iPlayer and pPlayer2.isAlive():
-			for iCity in range(pPlayer2.getNumCities()):
-				pCity = pPlayer2.getCity(iCity)
-				pPlot = pCity.plot()
-				if pPlot is not None and not pPlot.isNone():
-					iCulture = 0
-					for iPlayer3 in xrange(gc.getMAX_PLAYERS()):
-						if iPlayer3 != iPlayer:
-							iCulture = iCulture + pPlot.getCulture(iPlayer3)
-							if iPlayer3 != pCity.getOwner() :
-								pPlot.setCulture(iPlayer3,0,True)
-						
-					pPlot.setCulture(iPlayer,iCulture,True)
-				
-				
+	for iLoopPlayer in range(gc.getMAX_PLAYERS()):
+		pLoopPlayer = gc.getPlayer(iLoopPlayer)
+		if iLoopPlayer == iPlayer:		continue
+		if not pLoopPlayer.isAlive():	continue
+		(pLoopCity, iter) = pPlayer.firstCity(False)
+		while(pLoopCity):
+			pPlot = pLoopCity.plot()
+			iCulture = 0
+			for iloopPlayer2 in xrange(gc.getMAX_PLAYERS()):
+				if iloopPlayer2 == iPlayer:		continue
+				iCulture += pPlot.getCulture(iloopPlayer2)
+				if iloopPlayer2 == iLoopPlayer:	continue
+				pPlot.setCulture(iloopPlayer2, 0, True)
+			pPlot.setCulture(iPlayer, iCulture, True)
+			(pLoopCity, iter) = pPlayer.nextCity(iter, False)
+
 def reqRevelation(caster):
 	pPlayer = gc.getPlayer(caster.getOwner())
 	iTeam = pPlayer.getTeam()
@@ -3512,26 +3631,25 @@ def spellRiverOfBlood(pCaster):
 	iPlayer = pCaster.getOwner()
 	pPlayer = gc.getPlayer(iPlayer)
 	iTeam   = pPlayer.getTeam()
+	(pLoopCity, iter) = pPlayer.firstCity(False)
+	while(pLoopCity):
+		pLoopCity.changePopulation(2)
+		CyInterface().addMessage(iPlayer,True,25,CyTranslator().getText("TXT_KEY_MESSAGE_RIVER_OF_BLOOD_CALABIM", ()),'',1,'Art/Interface/Buttons/Spells/River of Blood.dds',ColorTypes(8),pLoopCity.getX(),pLoopCity.getY(),True,True)
+		(pLoopCity, iter) = pPlayer.nextCity(iter, False)
 	for iLoopPlayer in range(gc.getMAX_PLAYERS()):
-		pLoopPlayer = gc.getPlayer(iLoopPlayer)
-		if pLoopPlayer.isAlive():
-			iLoopTeam   = pLoopPlayer.getTeam()
-			iLoopCiv    = pLoopPlayer.getCivilizationType()
-			if iLoopPlayer == iPlayer: # if current player, pop+2
-				for iCity in range(pPlayer.getNumCities()):
-					pCity = pPlayer.getCity(iCity)
-					pCity.changePopulation(2)
-					CyInterface().addMessage(iLoopPlayer,True,25,CyTranslator().getText("TXT_KEY_MESSAGE_RIVER_OF_BLOOD_CALABIM", ()),'',1,'Art/Interface/Buttons/Spells/River of Blood.dds',ColorTypes(8),pCity.getX(),pCity.getY(),True,True)
-			elif (iLoopTeam != iTeam) and (iLoopCiv not in [Civ["Scions"],Civ["D'Tesh"],Civ["Infernal"]]): # if not immune (player's team or special civilization), lose 2 pop (lose 1 if pop is 2)
-				for iCity in range(pLoopPlayer.getNumCities()):
-					pCity = pLoopPlayer.getCity(iCity)
-					if pCity.getPopulation() > 1:
-						if pCity.getPopulation() > 2:
-							iLoss = -2
-						else:
-							iLoss = -1
-						pCity.changePopulation(iLoss)
-						CyInterface().addMessage(iLoopPlayer,True,25,CyTranslator().getText("TXT_KEY_MESSAGE_RIVER_OF_BLOOD", (iLoss, )),'',1,'Art/Interface/Buttons/Spells/River of Blood.dds',ColorTypes(7),pCity.getX(),pCity.getY(),True,True)
+		pLoopPlayer	= gc.getPlayer(iLoopPlayer)
+		if not pLoopPlayer.isAlive(): continue
+		iLoopTeam	= pLoopPlayer.getTeam()
+		iLoopCiv	= pLoopPlayer.getCivilizationType()
+		if (iLoopTeam != iTeam) and (iLoopCiv not in [Civ["Scions"],Civ["D'Tesh"],Civ["Infernal"]]): # if not immune (player's team or special civilization), lose 2 pop (lose 1 if pop is 2)
+			(pLoopCity, iter) = pLoopPlayer.firstCity(False)
+			while(pLoopCity):
+				iPopChange = max(1, (pLoopCity.getPopulation() - 2))
+				iLoss = pLoopCity.getPopulation() - iPopChange
+				pLoopCity.setPopulation(iPopChange)
+				if iLoss > 0:
+					CyInterface().addMessage(iLoopPlayer,True,25,CyTranslator().getText("TXT_KEY_MESSAGE_RIVER_OF_BLOOD", (iLoss, )),'',1,'Art/Interface/Buttons/Spells/River of Blood.dds',ColorTypes(7),pLoopCity.getX(),pLoopCity.getY(),True,True)
+				(pLoopCity, iter) = pLoopPlayer.nextCity(iter, False)
 
 def reqRoar(caster):
 	pPlayer = gc.getPlayer(caster.getOwner())
@@ -3689,7 +3807,8 @@ def reqSacrificeSlaveCualli(caster):
 	iHeroPriest = getInfoType('UNIT_MIQUIZTLI')
 	if (not caster.getUnitType() == iShadowPriest) and (not caster.getUnitType()== iHeroPriest):
 		return False
-
+	if (pPlot.isCity() and pPlot.getPlotCity().getFreeSpecialistClassCount(getInfoType('SPECIALISTCLASS_SLAVE'))>0):
+		return True
 	for i in range(pPlot.getNumUnits()):
 		pUnit = pPlot.getUnit(i)
 		if pUnit.getUnitType() == getInfoType('UNIT_SLAVE'):
@@ -3710,7 +3829,8 @@ def spellSacrificeSlaveCualli(caster):
 	bOdio = caster.getUnitType()== getInfoType('UNIT_ODIO')
 	bBrigit = caster.getUnitType()==getInfoType('UNIT_BRIGIT')
 	bSauros = pPlayer.getLeaderType()==getInfoType("LEADER_SAUROS")
-
+	if (pPlot.isCity()):
+		iLevel+=pPlot.getPlotCity().getFreeSpecialistClassCount(getInfoType('SPECIALISTCLASS_SLAVE'))/2
 	for i in range(pPlot.getNumUnits()):
 		pUnit = pPlot.getUnit(i)
 		if pUnit.getUnitType() == getInfoType('UNIT_SLAVE'):
@@ -3731,6 +3851,7 @@ def spellSacrificeSlaveCualli(caster):
 			iEmpower8 = getInfoType('PROMOTION_SACRIFICIAL_BLOOD_8')
 			iEmpowerPriest = getInfoType('PROMOTION_SACRIFICIAL_BLOOD_PRIEST')
 			iEmpowerDivine = getInfoType('PROMOTION_SACRIFICIAL_BLOOD_DIVINE')
+			iEmpowerFire = getInfoType('PROMOTION_SACRIFICIAL_BLOOD_FIRE')
 			pUnit.setHasPromotion(iEmpower1, True)
 			if(iLevel>2):
 				pUnit.setHasPromotion(iEmpower2, True)
@@ -3885,10 +4006,11 @@ def spellSanctify(caster):
 	getPlot	= CyMap().plot
 	iRange = 1 + caster.getSpellExtraRange()
 	iImprovement = pPlot.getImprovementType()
-        iCrossroad = getInfoType('UNIT_DEVILCASTER')
+	iCrossroad = getInfoType('UNIT_DEVILCASTER')
 	if iImprovement == getInfoType('IMPROVEMENT_AERON_VAULTGATE'):
 		pPlot.setImprovementType(-1)
-		pPlot.setBonusType(-1)
+		if pPlot.getBonusType(-1)!=-1 and gc.getBonusInfo(pPlot.getBonusType(-1)).getBonusClassType() == getInfoType('BONUSCLASS_MANA'):
+			pPlot.setBonusType(-1)
 		pPlayer.changeGlobalCounterContrib(-1)
                 for x,y in plotsInRange( caster.getX(), caster.getY(), iRange ):
                         pPlot = getPlot(x,y)
@@ -4550,21 +4672,29 @@ def spellTaunt(caster):
 							pUnit.setHasPromotion(iEnraged, False)
 
 def spellTeleport(caster,loc):
-	player = caster.getOwner()
-	pPlayer = gc.getPlayer(player)
-	pCity = pPlayer.getCapitalCity()
+	player		= caster.getOwner()
+	pPlayer		= gc.getPlayer(player)
+	pCity		= pPlayer.getCapitalCity()
+	iCiv		= pPlayer.getCivilizationType()
+	bOneTime	= False
+	if not caster.isHasPromotion(gc.getInfoTypeForString("PROMOTION_CHANNELING1")) and iCiv != gc.getInfoTypeForString("CIVILIZATION_AMURITES"):
+		if caster.getSpecialUnitType() == gc.getInfoTypeForString("SPECIALUNIT_PEOPLE") or caster.getUnitCombatType() in (gc.getInfoTypeForString("UNITCOMBAT_BEAST"), gc.getInfoTypeForString("UNITCOMBAT_ANIMAL")):
+			bOneTime = True
 	if loc == 'Capital':
 		if pCity.isNone():
 			pPlot = caster.getSpawnPlot()
 			if caster.canMoveInto(pPlot, False, False, True):
 				caster.setXY(pPlot.getX(), pPlot.getY(), False, True, True,False)
+				if bOneTime: caster.setHasPromotion(gc.getInfoTypeForString("PROMOTION_ESCAPE_BLOCK"), True)
 		else:
 			if (caster.getDomainType()==getInfoType("DOMAIN_SEA")and not pCity.isCoastal(10)):
 				pNearestCity = gc.getMap().findCity(pCity.getX(), pCity.getY(), -1, pCity.getTeam(), False, True, -1, -1, pCity, True)
 				if (not pNearestCity.isNone()):
 					caster.setXY(pNearestCity.getX(),pNearestCity.getY(),False,True,True,False)
+					if bOneTime: caster.setHasPromotion(gc.getInfoTypeForString("PROMOTION_ESCAPE_BLOCK"), True)
 			else:
 				caster.setXY(pCity.getX(), pCity.getY(), False, True, True,False)
+				if bOneTime: caster.setHasPromotion(gc.getInfoTypeForString("PROMOTION_ESCAPE_BLOCK"), True)
 	if loc == 'Random':
 		pBestPlot	= -1
 		iBestPlot	= -1
@@ -4928,6 +5058,7 @@ def spellWonder(caster):
 	bFavored = caster.isHasPromotion(getInfoType('PROMOTION_FAVORED_SON'))
 	iCount = CyGame().getSorenRandNum(3, "Wonder") + 3
 	pPlayer = gc.getPlayer(caster.getOwner())
+	iCasterID = caster.getID()
 	pPlot = caster.plot()
 	bCity = False
 	point = pPlot.getPoint()
@@ -4936,6 +5067,9 @@ def spellWonder(caster):
 	if pPlot.isCity():
 		bCity = True
 	for i in xrange(iCount):
+		caster = pPlayer.getUnit(iCasterID)
+		if caster.isNone():
+			return
 		iRnd = CyGame().getSorenRandNum(66, "Wonder")
 		iUnit = -1
 		if iRnd == 0:
@@ -5084,12 +5218,12 @@ def spellWonder(caster):
 		elif iRnd == 58:
 			if not bFavored or bCity == False:
 				iImprovement = pPlot.getImprovementType()
+				iBonusPenguin = pPlot.getBonusType
 				bValid = True
-				if iImprovement != -1 :
-					if gc.getImprovementInfo(iImprovement).isPermanent() :
-						bValid = False
+				if iBonusPenguin != -1 :
+					bValid = False
 				if bValid :
-					pPlot.setImprovementType(getInfoType('IMPROVEMENT_PENGUINS'))
+					pPlot.setBonusType(getInfoType('BONUS_PENGUINS'))
 					CyInterface().addMessage(caster.getOwner(),True,25,CyTranslator().getText("TXT_KEY_MESSAGE_WONDER_PENGUINS", ()),'',1,'Art/Interface/Buttons/Improvements/Penguins.dds',ColorTypes(8),pPlot.getX(),pPlot.getY(),True,True)
 			else:
 				caster.cast(getInfoType('SPELL_SWARM_OF_LOCUSTS'))
@@ -5154,6 +5288,9 @@ def spellWonder(caster):
 	rebuildGraphics()
 # FF: End Add
 
+	caster = pPlayer.getUnit(iCasterID)
+	if caster.isNone():
+		return
 	caster.setCastingLimit(iStartingCasts)
 	caster.setHasCasted(bStartingCast)
 
@@ -5416,6 +5553,28 @@ def onMoveCarcer(pCaster, pPlot):
 				if not CyGame().isHasTrophy(t):
 					CyGame().changeTrophyValue(t, 1)
 
+def onMoveDragonBones(pCaster, pPlot):
+	if pCaster.isHasPromotion(getInfoType('PROMOTION_OPALUS_MORTIS')) or pCaster.isHasPromotion(getInfoType('PROMOTION_MASTER_OF_DEATH_AND_SHADOW')) or pCaster.getUnitType() == getInfoType('UNIT_TRISTESSA') or pCaster.getUnitType() == getInfoType('UNIT_WALDRUN') or pCaster.getUnitType() == getInfoType('UNIT_BARBATOS'):
+		iPlayer		= pCaster.getOwner()
+		pPlayer		= gc.getPlayer(iPlayer)
+		pPlot2 = findClearPlot(-1, pCaster.plot())
+		if pPlot2!=-1:
+			newDracolich = pPlayer.initUnit(getInfoType('UNIT_DRACOLICH'), pPlot2.getX(), pPlot2.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			newDracolich.setMadeAttack(True)
+			pPlot.setImprovementType(-1)
+
+def onMoveSevenPines(pCaster, pPlot):
+	pOrcPlayer = gc.getPlayer(gc.getANIMAL_PLAYER())
+	pPlot2 = findClearPlot(-1, pCaster.plot())
+	if not pOrcPlayer.isHasFlag(getInfoType("FLAG_ELDER_DRAGON_FIRST")):
+		if pCaster.isHasPromotion(getInfoType('PROMOTION_DEMON')) or pCaster.isHasPromotion(getInfoType('PROMOTION_ANGEL')) and not pCaster.getUnitType() == getInfoType('UNIT_SPHENER') or pCaster.isHasPromotion(getInfoType('PROMOTION_AVATAR')) or pCaster.isHasPromotion(getInfoType('PROMOTION_ANGEL')) or pCaster.isHasPromotion(getInfoType('PROMOTION_AVATAR')) or pCaster.isHasPromotion(getInfoType('PROMOTION_FALLEN_ANGEL')) or pCaster.isHasPromotion(getInfoType('PROMOTION_ICE_DEMON')):
+			if pPlot2!=-1:
+				newDragon = pOrcPlayer.initUnit(getInfoType('UNIT_ELDER_DRAGON'), pPlot2.getX(), pPlot2.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+				newDragon.setHasPromotion(getInfoType('PROMOTION_LEASH_1'), True)
+				newDragon.setMadeAttack(True)
+				gc.getGame().setGlobalFlag(getInfoType('FLAG_ELDER_DRAGON_FIRST'),True)
+
+			
 def onMoveSironasBeacon(pCaster, pPlot):
 	# pPlayer = gc.getPlayer(pCaster.getOwner())
 	# if pPlayer.isFeatAccomplished(FeatTypes.FEAT_VISIT_SIRONAS_BEACON) == False:
@@ -5502,6 +5661,7 @@ def onMoveBradelinesWell(pCaster, pPlot):
 	return
 
 def onMoveFoxford(pCaster,pPlot):
+	if CyGame().GetWorldBuilderMode(): return
 	iPlayer			= pCaster.getOwner()
 	pPlayer			= gc.getPlayer(iPlayer)
 	git				= gc.getInfoTypeForString
@@ -7217,9 +7377,10 @@ def effectWanderingCurse(caster):
 		return
 	pPlot = caster.plot()
 	pPlot2 = findClearPlot(caster, caster.plot())
-	if pPlot2 != -1:
+	if pPlot2 != -1 and CyMap().calculatePathDistance(pPlot, pPlot2) != -1:
 		caster.setXY(pPlot2.getX(), pPlot2.getY(), False, True, True,True)
-		CyInterface().addMessage(caster.getOwner(),True,25,CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_WANDERING", ()),'AS2D_FEATUREGROWTH',1,'Art/Interface/Buttons/Promotions/Lost.dds',ColorTypes(7),pPlot.getX(),pPlot.getY(),True,True)
+		if  CyGame().getAIAutoPlay() == 0:
+			CyInterface().addMessage(caster.getOwner(),True,25,CyTranslator().getText("TXT_KEY_MESSAGE_UNIT_WANDERING", ()),'AS2D_FEATUREGROWTH',1,'Art/Interface/Buttons/Promotions/Lost.dds',ColorTypes(7),pPlot.getX(),pPlot.getY(),True,True)
 
 def effectFieldExercise(caster):
 	caster.changeExperienceTimes100(200/(caster.getLevel()*caster.getLevel()+1),-1,False,False,False)
@@ -7908,6 +8069,7 @@ def reqChin(caster):
 def spellChin(caster):
 	bCanCast = reqChin(caster)	# 2nd check in case the player settled after launching the spell or the player "cheated" by casting simultaneously Chin on 2 neighbour tiles
 	if bCanCast:
+		pPlot = caster.plot()
 		pPlot.setPlotType(PlotTypes.PLOT_PEAK, True, True)
 
 def reqWomb(caster):
@@ -7982,6 +8144,7 @@ def spellVitalize(caster,bInsideBorders=True):
 	desert = getInfoType( 'TERRAIN_DESERT' )
 	floodPlains = getInfoType('FEATURE_FLOOD_PLAINS')
 	ice = getInfoType('FEATURE_ICE')
+	Void = getInfoType('FEATURE_NON_PLANAR')
 	pPlayer = gc.getPlayer( caster.getOwner() )
 	iRange = 1 + caster.getSpellExtraRange()
 	vitalizeUpgrades = civSpecificVitalize.get( pPlayer.getCivilizationType(), baseVitalizeUpgrades )
@@ -7998,6 +8161,8 @@ def spellVitalize(caster,bInsideBorders=True):
 			if pPlot.getTerrainType() == grass and pPlot.isHills() and pPlot.isCity():
 				pPlot.setTerrainType( plains, True, True )
 			if pPlot.isWater() and pPlot.getFeatureType() == ice:
+				pPlot.setFeatureType(-1, -1)
+			if pPlot.getFeatureType() == Void:
 				pPlot.setFeatureType(-1, -1)
 			if terrain == getInfoType('TERRAIN_DESERT') and pPlot.isRiver() and pPlot.isFlatlands() and not pPlot.isCity() and pPlot.getFeatureType()==-1:
 				pPlot.setFeatureType(floodPlains,1)
@@ -8458,6 +8623,18 @@ def reqGiantSpiderUpgrade(pCaster):
 			return True
 	return False
 
+def reqIgnitePyre2(caster):
+	pPlayer = gc.getPlayer(caster.getOwner())
+	if pPlayer.isHuman() == False:
+		pPlot = caster.plot()
+		pCity = pPlot.getPlotCity()
+		if pCity.getPopulation() < 10:
+			return False
+		if pPlayer.getGold() < 350:
+			return False
+		return True
+	return True
+
 def reqIgnitePyre(caster):
 	pPlayer = gc.getPlayer(caster.getOwner())
 	if pPlayer.isHuman() == False:
@@ -8530,6 +8707,8 @@ def reqCorruptFort(pCaster):
 	iMaus3 = getInfoType('IMPROVEMENT_DTESH_MAUSOLEUM_GREATER')
 	if iPlayer != -1:
 		if iImprovement != -1:
+			if iImprovement in (iMaus1, iMaus2, iMaus3):
+				return False
 			pImprovement = gc.getImprovementInfo(iImprovement)
 			if pImprovement.isFort() and not pImprovement.isUnique():
 				if not pCaster.isHasPromotion(getInfoType('PROMOTION_MAUSOLEUM')):
@@ -8583,12 +8762,15 @@ def spellDefileCrypt(pCaster):
 	pPlot.setImprovementType(getInfoType('IMPROVEMENT_DTESH_CRYPT_DEFILED'))
 #	newUnit = pPlayer.initUnit(getInfoType('UNIT_SLAVE_UNDEAD'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
+def exploreLairBigBad2(argsList):
+	pUnit,pPlot=argsList
+	exploreLairBigBad(pUnit,pPlot)
+	return
 
 #Snarko 26-06-2010
 #Making lairs use the SDK/XML system. But not all of them...
 # Note: This one is mostly depreciated; custom function one used more often. Should probably be merged... later...
-def exploreLairBigBad(argsList):
-	pUnit, pPlot = argsList
+def exploreLairBigBad(pUnit, pPlot):
 	Manager		= CvEventInterface.getEventManager()
 	gc = CyGlobalContext()
 	getTeam 			= gc.getTeam
@@ -8757,8 +8939,7 @@ def exploreLairBigBad(argsList):
 	return
 
 
-def exploreLairPortal(argsList):
-	pUnit, pPlot	= argsList
+def exploreLairPortal(pUnit, pPlot):
 	iPlayer			= pUnit.getOwner()
 	pPlayer			= gc.getPlayer(iPlayer)
 	iUnit			= pUnit.getID()
@@ -8800,8 +8981,7 @@ def effectLairPortal(argsList):
 			pUnit.setXY(pBestPlot.getX(), pBestPlot.getY(), False, True, True,False)
 			CyInterface().addMessage(iPlayer,True,25,CyTranslator().getText("TXT_KEY_MESSAGE_EXPLORE_LAIR_PORTAL",()),'',1,'Art/Interface/Buttons/Spells/Explore Lair.dds',ColorTypes(8),pBestPlot.getX(),pBestPlot.getY(),True,True)
 
-def exploreLairDwarfVsLizard(argsList):
-	pUnit, pPlot	= argsList
+def exploreLairDwarfVsLizard(pUnit, pPlot):
 	iPlayer			= pUnit.getOwner()
 	pPlayer			= gc.getPlayer(iPlayer)
 	iUnit			= pUnit.getID()
@@ -8887,8 +9067,7 @@ def effectLairDwarfVsLizard(argsList):
 			if bPoison == True:
 				newUnitSecond.setHasPromotion(git('PROMOTION_POISONED_BLADE'), True)
 
-def exploreLairDepths(argsList):
-	pUnit, pPlot	= argsList
+def exploreLairDepths(pUnit, pPlot):
 	iPlayer			= pUnit.getOwner()
 	pPlayer			= gc.getPlayer(iPlayer)
 	iUnit			= pUnit.getID()
@@ -8930,20 +9109,17 @@ def effectLairDepths(argsList):
 			eGoody = possibleGoodies[CyGame().getSorenRandNum(len(possibleGoodies), "Lair Depth, Roll Goody")]
 			pPlayer.receiveGoody(pUnit.plot(), eGoody, pUnit)
 
-def exploreLairTreasure(argsList):
-	pUnit, pPlot = argsList
+def exploreLairTreasure(pUnit, pPlot):
 	Manager		= CvEventInterface.getEventManager()
 	placeTreasure(pUnit.getOwner(), Manager.Units["Equipment"]["Treasure"])
 	return
 
-def exploreLairGoldenAge(argsList):
-	pUnit, pPlot = argsList
+def exploreLairGoldenAge(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	pPlayer.changeGoldenAgeTurns(CyGame().goldenAgeLength())
 	return
 
-def exploreBlightedForest(argsList):
-	pUnit, pPlot	= argsList
+def exploreBlightedForest(pUnit, pPlot):
 		#TODO What if the animal civ is turned off?
 	pPlayer			= gc.getPlayer(pUnit.getOwner())
 	pTeam			= gc.getTeam(pPlayer.getTeam())
@@ -8969,71 +9145,59 @@ def exploreBlightedForest(argsList):
 		newUnit.setHasPromotion(getInfoType('PROMOTION_DISEASED'), True)
 	return
 
-def exploreLairArmageddonIncrease(argsList):
-	pUnit, pPlot = argsList
+def exploreLairArmageddonIncrease(pUnit, pPlot):
 	gc = CyGlobalContext()
 	gc.getGame().changeGlobalCounter(3)
 	
-def exploreLairArmageddonDecrease(argsList):
-	pUnit, pPlot = argsList
+def exploreLairArmageddonDecrease(pUnit, pPlot):
 	gc = CyGlobalContext()
 	gc.getGame().changeGlobalCounter(-3)
 
-def exploreLairFort(argsList):
-	pUnit, pPlot = argsList
+def exploreLairFort(pUnit, pPlot):
 	gc = CyGlobalContext()
 	getInfoType 		= gc.getInfoTypeForString
 	pPlot.setImprovementType(getInfoType("IMPROVEMENT_FORT"))
 	
-def exploreLairVitalize(argsList):
-	pUnit, pPlot = argsList
+def exploreLairVitalize(pUnit, pPlot):
 	gc = CyGlobalContext()
 	getInfoType 		= gc.getInfoTypeForString
 	spellVitalize(pUnit,False)
 	
-def exploreLairDungeon(argsList):
-	pUnit, pPlot = argsList
+def exploreLairDungeon(pUnit, pPlot):
 	gc = CyGlobalContext()
 	getInfoType 		= gc.getInfoTypeForString
 	pPlot.setImprovementType(getInfoType("IMPROVEMENT_DUNGEON"))
 
-def exploreLairGraveyard(argsList):
-	pUnit, pPlot = argsList
+def exploreLairGraveyard(pUnit, pPlot):
 	gc = CyGlobalContext()
 	getInfoType 		= gc.getInfoTypeForString
 	pPlot.setImprovementType(getInfoType("IMPROVEMENT_GRAVEYARD"))
 
-def exploreLairPopulation(argsList):
-	pUnit, pPlot = argsList
+def exploreLairPopulation(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	pCapital = pPlayer.getCapitalCity()
 	pNearestCity = CyMap().findCity(pUnit.getX(), pUnit.getY(), -1, pUnit.getTeam(), False, False, -1, -1, pCapital, False)
 	pNearestCity.changePopulation(1)
 
-def exploreLairResurrect(argsList):
-	pUnit, pPlot = argsList
+def exploreLairResurrect(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	pCapital = pPlayer.getCapitalCity()
-	if (not gc.isNoCrash()):
-		if pUnit.canCastResurrect():
-			pUnit.castResurrect()
+	if pUnit.canCastResurrect(-1):
+		pUnit.castResurrect()
 
-def exploreLairSpecterEvil(argsList):
-	pUnit, pPlot = argsList
+def exploreLairSpecterEvil(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_SPECTRE'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType('PROMOTION_PROPHECY_MARK'),True)
 	
-def exploreLairSpecterNeutral(argsList):
-	pUnit, pPlot = argsList
+def exploreLairSpecterNeutral(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_SPECTRE'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType('PROMOTION_PROPHECY_MARK'),True)
 	
-def exploreLairBhallHighPriest(argsList):
-	pUnit, pPlot = argsList
+def exploreLairBhallHighPriest(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9043,16 +9207,14 @@ def exploreLairBhallHighPriest(argsList):
 	newUnit.setHasPromotion(getInfoType('PROMOTION_FIRE3'),True)
 	newUnit1 = bPlayer.initUnit(getInfoType('UNIT_FIRE_ELEMENTAL'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairGolemDefender(argsList):
-	pUnit, pPlot = argsList
+def exploreLairGolemDefender(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_NULLSTONE_GOLEM'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit1 = bPlayer.initUnit(getInfoType('UNIT_NULLSTONE_GOLEM'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairUnblemishedShelter(argsList):
-	pUnit, pPlot = argsList
+def exploreLairUnblemishedShelter(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getANIMAL_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9069,8 +9231,7 @@ def reqUnblemishedShelter(argsList):
 	getPlot				= CyMap().plot
 	return (not CyGame().isUnitClassMaxedOut(getInfoType("UNITCLASS_PHOENIX"),0))
 	
-def exploreLairMurderhoof(argsList):
-	pUnit, pPlot = argsList
+def exploreLairMurderhoof(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getANIMAL_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9079,31 +9240,63 @@ def exploreLairMurderhoof(argsList):
 	newUnit.setHasPromotion(getInfoType('PROMOTION_HERO'),True)
 	newUnit.setHasPromotion(getInfoType('PROMOTION_COMBAT1'),True)
 
-def exploreLairSeedDragon(argsList):
-	pUnit, pPlot = argsList
+def exploreLairSeedDragon(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getANIMAL_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_SEED_DRAGON'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairScaledDragon(argsList):
-	pUnit, pPlot = argsList
+def exploreLairFangDragon(pUnit, pPlot):
+	pPlayer = gc.getPlayer(pUnit.getOwner())
+	bPlayer=gc.getPlayer(gc.getANIMAL_PLAYER())
+	pNewPlot = findClearPlot(-1, pPlot)
+	newUnit = bPlayer.initUnit(getInfoType('UNIT_FANG_DRAGON'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+
+def exploreLairBloodDragon(pUnit, pPlot):
+	pPlayer = gc.getPlayer(pUnit.getOwner())
+	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
+	pNewPlot = findClearPlot(-1, pPlot)
+	newUnit = bPlayer.initUnit(getInfoType('UNIT_BLOOD_DRAGON'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+
+def exploreLairDracoLich(pUnit, pPlot):
+	pPlayer = gc.getPlayer(pUnit.getOwner())
+	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
+	pNewPlot = findClearPlot(-1, pPlot)
+	newUnit = bPlayer.initUnit(getInfoType('UNIT_DRACOLICH'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+	newUnit.setHasPromotion(getInfoType("PROMOTION_DEMON_LAIR"),True)
+
+def exploreLairPitDragon(pUnit, pPlot):
+	pPlayer = gc.getPlayer(pUnit.getOwner())
+	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
+	pNewPlot = findClearPlot(-1, pPlot)
+	newUnit = bPlayer.initUnit(getInfoType('UNIT_PIT_DRAGON'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+	newUnit.setHasPromotion(getInfoType("PROMOTION_DEMON_LAIR"),True)
+
+def exploreLairShimmeringDragonbad(pUnit, pPlot):
+	pPlayer = gc.getPlayer(pUnit.getOwner())
+	bPlayer=gc.getPlayer(gc.getANIMAL_PLAYER())
+	pNewPlot = findClearPlot(-1, pPlot)
+	newUnit = bPlayer.initUnit(getInfoType('UNIT_SHIMMERING_DRAGON'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+	
+def exploreLairShimmeringDragon(pUnit, pPlot):
+	pPlayer = gc.getPlayer(pUnit.getOwner())
+	newUnit = pPlayer.initUnit(getInfoType('UNIT_SHIMMERING_DRAGON'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+
+def exploreLairScaledDragon(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getANIMAL_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_SCALED_DRAGON'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
 	
-def exploreLairKezef(argsList):
-	pUnit, pPlot = argsList
+def exploreLairKezef(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_KEZEF'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
 	
-def exploreLairUndeadCarnival(argsList):
-	pUnit, pPlot = argsList
+def exploreLairUndeadCarnival(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9116,36 +9309,31 @@ def exploreLairUndeadCarnival(argsList):
 	newUnit3 = bPlayer.initUnit(getInfoType('UNIT_FREAK'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit3.setHasPromotion(getInfoType('PROMOTION_UNDEAD'),True)
 	
-def exploreLairVelgyrKnight(argsList):
-	pUnit, pPlot = argsList
+def exploreLairVelgyrKnight(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_KNIGHT_VELGYR'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairClockworkGolem(argsList):
-	pUnit, pPlot = argsList
+def exploreLairClockworkGolem(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_CLOCKWORK_GOLEM'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 		
-def exploreLairVelgyrKnight2(argsList):
-	pUnit, pPlot = argsList
+def exploreLairVelgyrKnight2(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_KNIGHT_VELGYR'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 		
 	
-def exploreLairHallWarriorsEvil(argsList):
-	pUnit, pPlot = argsList
+def exploreLairHallWarriorsEvil(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_HONORED_BAND'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType('PROMOTION_ENCHANTED_BLADE'),True)
 	
-def exploreLairGatesHell(argsList):
-	pUnit, pPlot = argsList
+def exploreLairGatesHell(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9153,16 +9341,14 @@ def exploreLairGatesHell(argsList):
 	newUnit.setHasPromotion(getInfoType('PROMOTION_LEASH_1'),True)
 	pNewPlot.setImprovementType(getInfoType("IMPROVEMENT_HELLFIRE"))
 	
-def exploreLairHauntedSpawn(argsList):
-	pUnit, pPlot = argsList
+def exploreLairHauntedSpawn(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	for x, y in plotsInRange( pUnit.getX(), pUnit.getY(), 1 ):
 		getPlot	= CyMap().plot
 		pLoopPlot = getPlot(x, y)
 		pLoopPlot.setPlotEffectType(getInfoType("PLOT_EFFECT_HAUNTED_LANDS"))
 	
-def exploreLairMimicEnemy(argsList):
-	pUnit, pPlot = argsList
+def exploreLairMimicEnemy(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9171,8 +9357,7 @@ def exploreLairMimicEnemy(argsList):
 		if pUnit.isHasPromotion(id) and not gc.getPromotionInfo(id).isEquipment():
 			newUnit.setHasPromotion(id,True)
 
-def exploreLairGoblinConflictRedYellow(argsList):
-	pUnit, pPlot	= argsList
+def exploreLairGoblinConflictRedYellow(pUnit, pPlot):
 	iPlayer			= pUnit.getOwner()
 	pPlayer			= gc.getPlayer(iPlayer)
 	iUnit			= pUnit.getID()
@@ -9194,133 +9379,110 @@ def exploreLairGoblinConflictRedYellow(argsList):
 		argsList	= [AIPick,iUnit,iPlayer,2]
 		effectLairDwarfVsLizard(argsList)
 	
-def exploreLairMurisPrisoner(argsList):
-	pUnit, pPlot = argsList
+def exploreLairMurisPrisoner(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_GOBLIN_MURIS_CLAN'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairLukosPrisoner(argsList):
-	pUnit, pPlot = argsList
+def exploreLairLukosPrisoner(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_GOBLIN_LUKOS_CLAN'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairNeithPrisoner(argsList):
-	pUnit, pPlot = argsList
+def exploreLairNeithPrisoner(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_GOBLIN_NEITH_CLAN'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairScorpionPrisoner(argsList):
-	pUnit, pPlot = argsList
+def exploreLairScorpionPrisoner(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_GOBLIN_SCORPION_CLAN'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 			
-def exploreLairGoblinTroop(argsList):
-	pUnit, pPlot = argsList
+def exploreLairGoblinTroop(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_GOBLIN'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType('PROMOTION_HEROIC'),True)
 	
-def exploreLairGoblinAdept(argsList):
-	pUnit, pPlot = argsList
+def exploreLairGoblinAdept(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_ADEPT_MURIS_CLAN'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType('PROMOTION_FIRE1'),True)
 	newUnit.setHasPromotion(getInfoType('PROMOTION_CHAOS1'),True)
 
-def exploreLairCannibalCentaur(argsList):
-	pUnit, pPlot = argsList
+def exploreLairCannibalCentaur(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_CENTAUR'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType('PROMOTION_CANNIBALIZE'),True)
 
-def exploreLairClanChiefDuel(argsList):
-	pUnit, pPlot = argsList
+def exploreLairClanChiefDuel(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_CENTAUR_CLANCHIEF'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.changeDamage(70,0)
 
-def exploreLairMulyalfar(argsList):
-	pUnit, pPlot = argsList
+def exploreLairMulyalfar(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_ICE_DRUID'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.changeDamage(70,0)
 
-def exploreLairPriestWinter(argsList):
-	pUnit, pPlot = argsList
+def exploreLairPriestWinter(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_PRIEST_OF_WINTER'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.changeDamage(70,0)
 	newUnit.setHasPromotion(getInfoType("PROMOTION_IMMORTAL"),True)
 
-def exploreLairFrostlingWarrior(argsList):
-	pUnit, pPlot = argsList
+def exploreLairFrostlingWarrior(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_FROSTLING_AXEMAN'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.changeDamage(70,0)
 	newUnit.setHasPromotion(getInfoType("PROMOTION_MITHRIL_WEAPONS"),True)
 	newUnit.setHasPromotion(getInfoType("PROMOTION_MAGIC_IMMUNE"),True)
 
-def exploreLairDwarvenDruid(argsList):
-	pUnit, pPlot = argsList
+def exploreLairDwarvenDruid(pUnit, pPlot):	
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_DWARVEN_DRUID'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.changeDamage(70,0)
 
-def exploreLairBoardingParty(argsList):
-	pUnit, pPlot = argsList
+def exploreLairBoardingParty(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_BOARDING_PARTY'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairVelgyrGolem2(argsList):
-	pUnit, pPlot = argsList
+def exploreLairVelgyrGolem2(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_VELGYR_GOLEM'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairSuccubus(argsList):
-	pUnit, pPlot = argsList
+def exploreLairSuccubus(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_SUCCUBUS'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairNemed(argsList):
-	pUnit, pPlot = argsList
+def exploreLairNemed(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_NEMED'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairSeaSerpent2(argsList):
-	pUnit, pPlot = argsList
+def exploreLairSeaSerpent2(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_SEA_SERPENT'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairEinherjarVsDiseasedCorpse(argsList):
-	pUnit, pPlot = argsList
+def exploreLairEinherjarVsDiseasedCorpse(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_DISEASED_CORPSE'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit2 = bPlayer.initUnit(getInfoType('UNIT_EINHERJAR'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairEinherjar2(argsList):
-	pUnit, pPlot = argsList
+def exploreLairEinherjar2(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_EINHERJAR'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairPegasus(argsList):
-	pUnit, pPlot = argsList
+def exploreLairPegasus(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_PEGASUS'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairSlyph(argsList):
-	pUnit, pPlot = argsList
+def exploreLairSlyph(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_SLYPH'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairStag(argsList):
-	pUnit, pPlot = argsList
+def exploreLairStag(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_STAG'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairGoat(argsList):
-	pUnit, pPlot = argsList
+def exploreLairGoat(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	RndApophis = gc.getGame().getSorenRandNum(25, "Apophis")
 	if RndApophis == 21 and CyGame().getUnitCreatedCount(getInfoType('UNIT_GOAT_2')) == 0:
@@ -9334,51 +9496,43 @@ def reqAkharien(argsList):
 	if pPlayer.isHasFlag(gc.getInfoTypeForString("FLAG_AKHARIEN_LOST")):
 		return False
 	return True
-def exploreLairAkharien(argsList):
+def exploreLairAkharien(pUnit, pPlot):
 	gc.getGame().setGlobalFlag(gc.getInfoTypeForString('FLAG_AKHARIEN_LOST'),False)
 						
 
-def exploreLairDjinn2(argsList):
-	pUnit, pPlot = argsList
+def exploreLairDjinn2(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_DJINN'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairBoar(argsList):
-	pUnit, pPlot = argsList
+def exploreLairBoar(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_BOAR'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairWolf(argsList):
-	pUnit, pPlot = argsList
+def exploreLairWolf(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_WOLF'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairDomesticatedWarTortoise(argsList):
-	pUnit, pPlot = argsList
+def exploreLairDomesticatedWarTortoise(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_WAR_TORTOISE'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairKalshekk(argsList):
-	pUnit, pPlot = argsList
+def exploreLairKalshekk(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_LIZARD_PRIEST_OF_KALSHEKK'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType("PROMOTION_LIZARDMAN_MAZATL"),True)
 	
-def exploreLairOmorr(argsList):
-	pUnit, pPlot = argsList
+def exploreLairOmorr(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_LIZARD_PRIEST_OF_OMORR'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType("PROMOTION_LIZARDMAN_MAZATL"),True)
 	
-def exploreLairPirate(argsList):
-	pUnit, pPlot = argsList
+def exploreLairPirate(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_PIRATE'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairRogueAdept(argsList):
-	pUnit, pPlot = argsList
+def exploreLairRogueAdept(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9411,8 +9565,7 @@ def exploreLairRogueAdept(argsList):
 		newUnit.setHasPromotion(iSphere[0],True)
 		
 							
-def exploreLairRogueMage(argsList):
-	pUnit, pPlot = argsList
+def exploreLairRogueMage(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9445,8 +9598,7 @@ def exploreLairRogueMage(argsList):
 		newUnit.setHasPromotion(iSphere[0],True)
 		newUnit.setHasPromotion(iSphere[1],True)
 	
-def exploreLairRogueArchmage(argsList):
-	pUnit, pPlot = argsList
+def exploreLairRogueArchmage(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9480,62 +9632,54 @@ def exploreLairRogueArchmage(argsList):
 		newUnit.setHasPromotion(iSphere[1],True)
 		newUnit.setHasPromotion(iSphere[2],True)
 	
-def exploreLairAngryGoblinEasy(argsList):
-	pUnit, pPlot = argsList
+def exploreLairAngryGoblinEasy(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_GOBLIN_SCORPION_CLAN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit1 = bPlayer.initUnit(getInfoType('UNIT_GOBLIN_SCORPION_CLAN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairRedcaps(argsList):
-	pUnit, pPlot = argsList
+def exploreLairRedcaps(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_REDCAP'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit1 = bPlayer.initUnit(getInfoType('UNIT_REDCAP'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairElvenAeron(argsList):
-	pUnit, pPlot = argsList
+def exploreLairElvenAeron(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_ELVEN_AERON_WORSHIPPER'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
 
-def exploreLairCentaurAmbushEasy(argsList):
-	pUnit, pPlot = argsList
+def exploreLairCentaurAmbushEasy(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_CENTAUR'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit1 = bPlayer.initUnit(getInfoType('UNIT_CENTAUR'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairMyconid(argsList):
-	pUnit, pPlot = argsList
+def exploreLairMyconid(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_MYCONID'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairBoneGolem(argsList):
-	pUnit, pPlot = argsList
+def exploreLairBoneGolem(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_BONE_GOLEM'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairAbomination(argsList):
-	pUnit, pPlot = argsList
+def exploreLairAbomination(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_ABOMINATION'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType("PROMOTION_DEMON_LAIR"),True)
 	
-def exploreLairHellhounds(argsList):
-	pUnit, pPlot = argsList
+def exploreLairHellhounds(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9543,15 +9687,13 @@ def exploreLairHellhounds(argsList):
 	newUnit1 = bPlayer.initUnit(getInfoType('UNIT_HELLHOUND'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit2 = bPlayer.initUnit(getInfoType('UNIT_HELLHOUND'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairBlowpipe(argsList):
-	pUnit, pPlot = argsList
+def exploreLairBlowpipe(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_LIZARD_BLOWPIPE'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairAgruonnRitual(argsList):
-	pUnit, pPlot = argsList
+def exploreLairAgruonnRitual(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9560,8 +9702,7 @@ def exploreLairAgruonnRitual(argsList):
 	newUnit3 = bPlayer.initUnit(getInfoType('UNIT_LIZARD_PRIEST_OF_AGRUONN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
 	
-def exploreLairGraveleech(argsList):
-	pUnit, pPlot = argsList
+def exploreLairGraveleech(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9569,8 +9710,7 @@ def exploreLairGraveleech(argsList):
 	newUnit.setHasPromotion(getInfoType('PROMOTION_UNDEAD'),True)
 	newUnit.setHasPromotion(getInfoType('PROMOTION_GRAVELEECH'),True)
 	
-def exploreLairAngryGoblinMedium(argsList):
-	pUnit, pPlot = argsList
+def exploreLairAngryGoblinMedium(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9580,8 +9720,7 @@ def exploreLairAngryGoblinMedium(argsList):
 	newUnit3 = bPlayer.initUnit(getInfoType('UNIT_ARCHER_SCORPION_CLAN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit4 = bPlayer.initUnit(getInfoType('UNIT_ARCHER_SCORPION_CLAN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairWolfRiderAmbush(argsList):
-	pUnit, pPlot = argsList
+def exploreLairWolfRiderAmbush(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9590,8 +9729,7 @@ def exploreLairWolfRiderAmbush(argsList):
 	newUnit2 = bPlayer.initUnit(getInfoType('UNIT_WOLF_RIDER_SCORPION_CLAN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit3 = bPlayer.initUnit(getInfoType('UNIT_WOLF_RIDER_SCORPION_CLAN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairCentaurAmbushMedium(argsList):
-	pUnit, pPlot = argsList
+def exploreLairCentaurAmbushMedium(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9601,8 +9739,7 @@ def exploreLairCentaurAmbushMedium(argsList):
 	newUnit3 = bPlayer.initUnit(getInfoType('UNIT_CENTAUR_ARCHER'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit4 = bPlayer.initUnit(getInfoType('UNIT_CENTAUR_ARCHER'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairAngryGoblinHard(argsList):
-	pUnit, pPlot = argsList
+def exploreLairAngryGoblinHard(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9616,8 +9753,7 @@ def exploreLairAngryGoblinHard(argsList):
 	newUnit7 = bPlayer.initUnit(getInfoType('UNIT_CHARIOT_SCORPION_CLAN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit8 = bPlayer.initUnit(getInfoType('UNIT_CHARIOT_SCORPION_CLAN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairFrostlingAmbushHard(argsList):
-	pUnit, pPlot = argsList
+def exploreLairFrostlingAmbushHard(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9632,8 +9768,7 @@ def exploreLairFrostlingAmbushHard(argsList):
 	newUnit8 = bPlayer.initUnit(getInfoType('UNIT_FROSTLING_WOLF_RIDER'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
 	
-def exploreLairCentaurAmbushHard(argsList):
-	pUnit, pPlot = argsList
+def exploreLairCentaurAmbushHard(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9647,8 +9782,7 @@ def exploreLairCentaurAmbushHard(argsList):
 	newUnit7 = bPlayer.initUnit(getInfoType('UNIT_CENTAUR_LANCER'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit8 = bPlayer.initUnit(getInfoType('UNIT_CENTAUR_CLANCHIEF'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairOrcishBullies(argsList):
-	pUnit, pPlot = argsList
+def exploreLairOrcishBullies(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9656,63 +9790,55 @@ def exploreLairOrcishBullies(argsList):
 	newUnit1 = bPlayer.initUnit(getInfoType('UNIT_AXEMAN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit2 = bPlayer.initUnit(getInfoType('UNIT_WAR_BOSS'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairPitBeast(argsList):
-	pUnit, pPlot = argsList
+def exploreLairPitBeast(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_PIT_BEAST'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairBeastOfAgares(argsList):
-	pUnit, pPlot = argsList
+def exploreLairBeastOfAgares(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_BEAST_OF_AGARES'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType("PROMOTION_DEMON_LAIR"),True)
 
-def exploreLairCurseThirstSavant(argsList):
-	pUnit, pPlot = argsList
+def exploreLairCurseThirstSavant(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_DISCIPLE_THE_ASHEN_VEIL'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType("PROMOTION_RAGESWORD"),True)
 
-def exploreLairSuccubusAngel(argsList):
-	pUnit, pPlot = argsList
+def exploreLairSuccubusAngel(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_SUCCUBUS'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType("PROMOTION_BANESWORD_ANGEL"),True)
 
-def exploreLairSkeletonPatrian(argsList):
-	pUnit, pPlot = argsList
+def exploreLairSkeletonPatrian(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_SKELETON'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType("PROMOTION_CUIRASS_DRAGON"),True)
 
-def exploreLairNinjaFawn(argsList):
-	pUnit, pPlot = argsList
+def exploreLairNinjaFawn(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_FAWN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType("PROMOTION_TRICKY_DAGGER"),True)
 
-def exploreLairSluaghLord(argsList):
-	pUnit, pPlot = argsList
+def exploreLairSluaghLord(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_SLUAGH'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType("PROMOTION_ICXTH"),True)
 
-def exploreLairScreamingPuppet(argsList):
-	pUnit, pPlot = argsList
+def exploreLairScreamingPuppet(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9720,200 +9846,174 @@ def exploreLairScreamingPuppet(argsList):
 	newUnit.setHasPromotion(getInfoType("PROMOTION_SPIRIT_SEVER"),True)
 	newUnit.setHasPromotion(getInfoType("PROMOTION_PUPPET"),True)
 
-def exploreLairRighteousNobhead(argsList):
-	pUnit, pPlot = argsList
+def exploreLairRighteousNobhead(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_DISCIPLE_THE_ORDER'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType("PROMOTION_BANESWORD_DEMON"),True)
+	newUnit.setHasPromotion(getInfoType("PROMOTION_CRAZED"),True)
+	newUnit.setHasPromotion(getInfoType("PROMOTION_ENRAGED"),True)
 	
-def exploreLairWarrior(argsList):
-	pUnit, pPlot = argsList
+def exploreLairWarrior(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_WARRIOR'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairAxemen(argsList):
-	pUnit, pPlot = argsList
+def exploreLairAxemen(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_AXEMAN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit2 = bPlayer.initUnit(getInfoType('UNIT_AXEMAN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairOgre(argsList):
-	pUnit, pPlot = argsList
+def exploreLairOgre(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_OGRE'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairOgreChief(argsList):
-	pUnit, pPlot = argsList
+def exploreLairOgreChief(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_OGRE_WARCHIEF'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairBasilisk(argsList):
-	pUnit, pPlot = argsList
+def exploreLairBasilisk(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getANIMAL_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_BASILISK'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairNightWatch(argsList):
-	pUnit, pPlot = argsList
+def exploreLairNightWatch(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_NIGHTWATCH'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairShadow(argsList):
-	pUnit, pPlot = argsList
+def exploreLairShadow(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_SHADOW'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairShadowRider(argsList):
-	pUnit, pPlot = argsList
+def exploreLairShadowRider(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_SHADOWRIDER'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairCyklop(argsList):
-	pUnit, pPlot = argsList
+def exploreLairCyklop(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_CYKLOP'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairHillGiant(argsList):
-	pUnit, pPlot = argsList
+def exploreLairHillGiant(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_HILL_GIANT'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairFawn(argsList):
-	pUnit, pPlot = argsList
+def exploreLairFawn(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getANIMAL_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_FAWN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairPriestAgruonn(argsList):
-	pUnit, pPlot = argsList
+def exploreLairPriestAgruonn(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_LIZARD_PRIEST_OF_AGRUONN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairWraith(argsList):
-	pUnit, pPlot = argsList
+def exploreLairWraith(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_WRAITH'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType('PROMOTION_DEATH1'),True)
 
-def exploreLairAirElemental(argsList):
-	pUnit, pPlot = argsList
+def exploreLairAirElemental(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_AIR_ELEMENTAL'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairMobiusWitch(argsList):
-	pUnit, pPlot = argsList
+def exploreLairMobiusWitch(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_MOBIUS_WITCH'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairEarthElemental(argsList):
-	pUnit, pPlot = argsList
+def exploreLairEarthElemental(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_EARTH_ELEMENTAL'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairFireElemental(argsList):
-	pUnit, pPlot = argsList
+def exploreLairFireElemental(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_FIRE_ELEMENTAL'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairMistform(argsList):
-	pUnit, pPlot = argsList
+def exploreLairMistform(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_MISTFORM'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairWaterElemental(argsList):
-	pUnit, pPlot = argsList
+def exploreLairWaterElemental(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_WATER_ELEMENTAL'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairTheHive(argsList):
-	pUnit, pPlot = argsList
+def exploreLairTheHive(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_THE_HIVE'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairDjinn(argsList):
-	pUnit, pPlot = argsList
+def exploreLairDjinn(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_DJINN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairBear(argsList):
-	pUnit, pPlot = argsList
+def exploreLairBear(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getANIMAL_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_BEAR'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairGiantSpider(argsList):
-	pUnit, pPlot = argsList
+def exploreLairGiantSpider(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getANIMAL_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_GIANT_SPIDER'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairTreant(argsList):
-	pUnit, pPlot = argsList
+def exploreLairTreant(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getANIMAL_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_TREANT'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairShadowTreant(argsList):
-	pUnit, pPlot = argsList
+def exploreLairShadowTreant(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_SHADOW_TREANT'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairSkeleton(argsList):
-	pUnit, pPlot = argsList
+def exploreLairSkeleton(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_SKELETON'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairSkeletons(argsList):
-	pUnit, pPlot = argsList
+def exploreLairSkeletons(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9921,58 +10021,50 @@ def exploreLairSkeletons(argsList):
 	newUnit1 = bPlayer.initUnit(getInfoType('UNIT_SKELETON'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit2 = bPlayer.initUnit(getInfoType('UNIT_SKELETON'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairEinherjar(argsList):
-	pUnit, pPlot = argsList
+def exploreLairEinherjar(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_EINHERJAR'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairDiseasedCorpse(argsList):
-	pUnit, pPlot = argsList
+def exploreLairDiseasedCorpse(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_DISEASED_CORPSE'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairSpectre(argsList):
-	pUnit, pPlot = argsList
+def exploreLairSpectre(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_SPECTRE'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairTombWarden(argsList):
-	pUnit, pPlot = argsList
+def exploreLairTombWarden(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getANIMAL_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_TOMB_WARDEN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairLich(argsList):
-	pUnit, pPlot = argsList
+def exploreLairLich(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_LICH'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType('PROMOTION_DEATH2'),True)
 
-def exploreLairDrown(argsList):
-	pUnit, pPlot = argsList
+def exploreLairDrown(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_DROWN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairSeaSerpent(argsList):
-	pUnit, pPlot = argsList
+def exploreLairSeaSerpent(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getANIMAL_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_SEA_SERPENT'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairVampireKraken(argsList):
-	pUnit, pPlot = argsList
+def exploreLairVampireKraken(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -9980,72 +10072,61 @@ def exploreLairVampireKraken(argsList):
 	newUnit.setHasPromotion(getInfoType("PROMOTION_VAMPIRE"),True)
 	newUnit.setHasPromotion(getInfoType("PROMOTION_DEMON"),True)
 
-def exploreLairOtoloch2(argsList):
-	pUnit, pPlot = argsList
+def exploreLairOtoloch2(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_OTOLOCH_2'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setName("Kumitara, the Otoloch Whisperer")
 
-def exploreLairCondatis(argsList):
-	pUnit, pPlot = argsList
+def exploreLairCondatis(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_CONDATIS'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairTsunami(argsList):
-	pUnit, pPlot = argsList
+def exploreLairTsunami(pUnit, pPlot):
 	pUnit.cast(getInfoType("SPELL_TSUNAMI"))
 
-def exploreLairTortoise(argsList):
-	pUnit, pPlot = argsList
+def exploreLairTortoise(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getANIMAL_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_GIANT_TORTOISE'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairKraken(argsList):
-	pUnit, pPlot = argsList
+def exploreLairKraken(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getANIMAL_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_KRAKEN'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairStygianGuard(argsList):
-	pUnit, pPlot = argsList
+def exploreLairStygianGuard(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_STYGIAN_GUARD'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairChaosMarauder(argsList):
-	pUnit, pPlot = argsList
+def exploreLairChaosMarauder(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_CHAOS_MARAUDER'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairManticore(argsList):
-	pUnit, pPlot = argsList
+def exploreLairManticore(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_MANTICORE'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairMinotaur(argsList):
-	pUnit, pPlot = argsList
+def exploreLairMinotaur(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_MINOTAUR'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairTarDemon(argsList):
-	pUnit, pPlot = argsList
+def exploreLairTarDemon(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_TAR_DEMON'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairSuccubusOrgy(argsList):
-	pUnit, pPlot = argsList
+def exploreLairSuccubusOrgy(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -10054,73 +10135,63 @@ def exploreLairSuccubusOrgy(argsList):
 	newUnit3 = bPlayer.initUnit(getInfoType('UNIT_SUCCUBUS'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit4 = bPlayer.initUnit(getInfoType('UNIT_SUCCUBUS'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairBarbatos(argsList):
-	pUnit, pPlot = argsList
+def exploreLairBarbatos(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_BARBATOS'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairRottenEarthElem(argsList):
-	pUnit, pPlot = argsList
+def exploreLairRottenEarthElem(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_EARTH_ELEMENTAL'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType("PROMOTION_ROTTEN"),True)
 
-def exploreLairDeathKnight(argsList):
-	pUnit, pPlot = argsList
+def exploreLairDeathKnight(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_DEATH_KNIGHT'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairUndeadDrake(argsList):
-	pUnit, pPlot = argsList
+def exploreLairUndeadDrake(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_UNDEAD_DRAKE'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairFrostGiant(argsList):
-	pUnit, pPlot = argsList
+def exploreLairFrostGiant(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_FROST_GIANT'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairPlaguedRats(argsList):
-	pUnit, pPlot = argsList
+def exploreLairPlaguedRats(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getANIMAL_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_PLAGUED_RAT_PACK'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairIceElemental(argsList):
-	pUnit, pPlot = argsList
+def exploreLairIceElemental(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_ICE_ELEMENTAL'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairSeraph(argsList):
-	pUnit, pPlot = argsList
+def exploreLairSeraph(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_SERAPH'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreLairMechDragon(argsList):
-	pUnit, pPlot = argsList
+def exploreLairMechDragon(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_MECH_DRAGON'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType('PROMOTION_LEASH_0'),True)
 
-def exploreLairVelgyrGolem(argsList):
-	pUnit, pPlot = argsList
+def exploreLairVelgyrGolem(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -10139,25 +10210,21 @@ def exploreLairNoGoodUnitPrereq(argsList):
 		return False
 	return True
 	
-def exploreLairUrorBand(argsList):
-	pUnit, pPlot = argsList
+def exploreLairUrorBand(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('EQUIPMENT_CONTAINER'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType('PROMOTION_UROR_BAND'),True)
 
-def exploreLairSkullAsmoday(argsList):
-	pUnit, pPlot = argsList
+def exploreLairSkullAsmoday(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('EQUIPMENT_CONTAINER'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType('PROMOTION_SKULL_OF_ASMODAY'),True)
 	
-def exploreLairBreakBair(argsList):
-	pUnit, pPlot = argsList
+def exploreLairBreakBair(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	gc.getGame().setGlobalFlag(gc.getInfoTypeForString('FLAG_CONTROLED_LACUNA'),True)
 	
-def exploreLairBairMobiusWitches(argsList):
-	pUnit, pPlot = argsList
+def exploreLairBairMobiusWitches(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -10189,8 +10256,7 @@ def exploreLairBairMobiusWitches(argsList):
 	newUnit2.setHasPromotion(getInfoType('PROMOTION_DIMENSIONAL1'),True)
 	newUnit2.setHasPromotion(getInfoType('PROMOTION_DIMENSIONAL2'),True)
 
-def exploreLairBairEmrys(argsList):
-	pUnit, pPlot = argsList
+def exploreLairBairEmrys(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getDEMON_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -10218,56 +10284,46 @@ def exploreLairBairEmrys(argsList):
 	newUnit.setHasPromotion(getInfoType('PROMOTION_SHADOW3'),True)
 	newUnit.setHasPromotion(getInfoType('PROMOTION_EMRYS'),True)
 	
-def exploreLairSecondaryCommander(argsList):
-	pUnit, pPlot = argsList
+def exploreLairSecondaryCommander(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	pUnit.setHasPromotion(getInfoType('PROMOTION_SECONDARY_COMMANDER'),True)
 
-def exploreLairFriendlyFrostling(argsList):
-	pUnit, pPlot = argsList
+def exploreLairFriendlyFrostling(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_FROSTLING'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)	
 	newUnit.setHasPromotion(getInfoType('PROMOTION_AMBUSH1'),True)
 
-def exploreLairSnow(argsList):
-	pUnit, pPlot = argsList
+def exploreLairSnow(pUnit, pPlot):
 	pPlot.setTerrainType(Terrain["Tundra"], True, True)
 
-def exploreLairWintered(argsList):
-	pUnit, pPlot = argsList
+def exploreLairWintered(pUnit, pPlot):
 	pUnit.setHasPromotion(getInfoType('PROMOTION_WINTERED'),True)
 
-def exploreLairColdStrength(argsList):
-	pUnit, pPlot = argsList
+def exploreLairColdStrength(pUnit, pPlot):
 	pUnit.setHasPromotion(getInfoType('PROMOTION_COLD_STRENGTH'),True)
 
-def exploreLairBlizzard(argsList):
-	pUnit, pPlot = argsList
+def exploreLairBlizzard(pUnit, pPlot):
 	pPlot.setFeatureType(getInfoType("FEATURE_BLIZZARD"), -1)
 	
-def exploreLairFrostlingAdept(argsList):
-	pUnit, pPlot = argsList
+def exploreLairFrostlingAdept(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_FROSTLING_SHAMAN'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setHasPromotion(getInfoType('PROMOTION_ICE1'),True)
 	newUnit.setHasPromotion(getInfoType('PROMOTION_LAW1'),True)
 
-def exploreLairGoblinCommander(argsList):
-	pUnit, pPlot = argsList
+def exploreLairGoblinCommander(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	newUnit = pPlayer.initUnit(getInfoType('UNIT_MURIS_CLAN_LORD'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit.setExperienceTimes100(1000,-1)	
 	
-def exploreLairAngryFrostlingEasy(argsList):
-	pUnit, pPlot = argsList
+def exploreLairAngryFrostlingEasy(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
 	newUnit = bPlayer.initUnit(getInfoType('UNIT_FROSTLING'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit1 = bPlayer.initUnit(getInfoType('UNIT_FROSTLING'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairAngryFrostlingMedium(argsList):
-	pUnit, pPlot = argsList
+def exploreLairAngryFrostlingMedium(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -10277,8 +10333,7 @@ def exploreLairAngryFrostlingMedium(argsList):
 	newUnit3 = bPlayer.initUnit(getInfoType('UNIT_FROSTLING_ARCHER'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit4 = bPlayer.initUnit(getInfoType('UNIT_FROSTLING_ARCHER'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
-def exploreLairAngryFrostlingHard(argsList):
-	pUnit, pPlot = argsList
+def exploreLairAngryFrostlingHard(pUnit, pPlot):
 	pPlayer = gc.getPlayer(pUnit.getOwner())
 	bPlayer=gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot = findClearPlot(-1, pPlot)
@@ -10291,6 +10346,12 @@ def exploreLairAngryFrostlingHard(argsList):
 	newUnit6 = bPlayer.initUnit(getInfoType('UNIT_FROSTLING_ARCHER'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit7 = bPlayer.initUnit(getInfoType('UNIT_FROSTLING_WOLF_RIDER'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	newUnit8 = bPlayer.initUnit(getInfoType('UNIT_FROSTLING_WOLF_RIDER'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+
+def perTurnOsGabellaAlignment(pCaster):
+	pPlayer = gc.getPlayer(pCaster.getOwner())
+	if (pPlayer.getAlignment()==getInfoType("ALIGNMENT_GOOD")):
+		newUnit = pPlayer.initUnit(getInfoType('UNIT_OS_GABELLA_REDEEMED'), pCaster.getX(), pCaster.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+		newUnit.convert(pCaster)
 
 def perTurnArmaWeapon(pCaster):
 	pPlayer = gc.getPlayer(pCaster.getOwner())
@@ -10331,6 +10392,7 @@ def perTurnUrorBand(pCaster):
 		pCaster.kill(True,0)
 
 def perTurnApophis(pCaster):
+	pPlot = pCaster.plot()
 	pPlayer = gc.getPlayer(pCaster.getOwner())
 	for id in range(gc.getNumPromotionInfos()):
 		if pCaster.isHasPromotion(id) and gc.getPromotionInfo(id).isEquipment():
@@ -10343,8 +10405,12 @@ def perTurnApophis(pCaster):
 				pCaster.setName(CyTranslator().getText("TXT_KEY_UNIT_GOAT_2", ()))
 				CyInterface().addMessage(pCaster.getOwner(),True,25,CyTranslator().getText("TXT_KEY_MESSAGE_APOPHIS_REVEALED", ()),'',1,'Art/Interface/Buttons/Units/Goat.dds',ColorTypes(8),pCaster.getX(),pCaster.getY(),True,True)
 				pCaster.setHasPromotion(getInfoType('PROMOTION_APOPHIS'),True)
-
-					
+			if id == getInfoType("PROMOTION_BONE_CIRCLET"):
+				iUnit = getInfoType('UNIT_APOPHIS')
+				pCaster.changeImmortal(-100)
+				pCaster.kill(False,-1)
+				newUnit = pPlayer.initUnit(iUnit, pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+				
 def spellHauntedBreath(pCaster):
 	getPlot		= CyMap().plot
 	pCaster.changeStrBoost(1)
@@ -11519,6 +11585,32 @@ def reqCorgayleChanneling2(pCaster):
 		return False
 	return True
 #Seems fine
+def reqRealityBreak(caster):
+	pPlayer = gc.getPlayer(caster.getOwner())
+	iTeam = pPlayer.getTeam()
+	getPlot	= CyMap().plot
+	pPlot = caster.plot()
+	iRange = 1 + caster.getSpellExtraRange()
+	if pPlot.getImprovementType() == getInfoType('IMPROVEMENT_SEVEN_PINES'):
+		return False
+	for x, y in plotsInRange( caster.getX(), caster.getY(), iRange ):
+		pPlot = getPlot(x, y)
+		if not pPlot.isNone():
+			for i in xrange(pPlot.getNumUnits()):
+				pUnit = pPlot.getUnit(i)
+				if pUnit.isHasPromotion(getInfoType('PROMOTION_AVATAR')) or pUnit.isHasPromotion(getInfoType('PROMOTION_DRAGON')):
+					return True
+	return False
+def spellRealityBreak(caster):
+	pPlot = caster.plot()
+	pCity = caster.plot().getPlotCity()
+	if not pPlot.isWater():
+		pPlot.setPlotType(PlotTypes.PLOT_LAND, True, True)
+	pPlot.setFeatureType(getInfoType('FEATURE_NON_PLANAR'), -1)
+	pPlot.setBonusType(-1)
+	pCity.kill()
+	pPlot.setImprovementType(-1)
+	
 def spellBloom(caster):
 	pPlot = caster.plot()
 	iTerrain = pPlot.getTerrainType()
@@ -11531,7 +11623,62 @@ def spellBloom(caster):
 	elif iTerrain == getInfoType('TERRAIN_TAIGA'):
 		pPlot.setFeatureType(getInfoType('FEATURE_FOREST_NEW'), -1)
 	elif iTerrain == getInfoType('TERRAIN_MARSH'):
+		pPlot.setFeatureType(getInfoType('FEATURE_JUNGLE'), -1)
+
+def effectAutoBloomSeed(caster):
+	pPlot = caster.plot()
+	iFeature = pPlot.getFeatureType()
+	iForestOld = getInfoType('FEATURE_FOREST_ANCIENT')
+	iForest = getInfoType('FEATURE_FOREST')
+	iKelpOld = getInfoType('FEATURE_KELP_FOREST')
+	iJungle = getInfoType('FEATURE_JUNGLE')
+	iOasis = getInfoType('FEATURE_OASIS')
+	iVolcano = getInfoType('FEATURE_VOLCANO')
+	iReefs = getInfoType('FEATURE_REEFS')
+	iKelp = getInfoType('FEATURE_KELP')
+	iFloodPlains = getInfoType('FEATURE_FLOOD_PLAINS')
+	iForestNew = getInfoType('FEATURE_FOREST_NEW')
+
+	if iFeature == iForestOld:
+		return
+	if iFeature == iForest:
+		return
+	if iFeature == iKelpOld:
+		return
+	if iFeature == iJungle:
+		return
+	if iFeature == iOasis:
+		return
+	if iFeature == iVolcano:
+		return
+	if iFeature == iReefs:
+		return
+	if iFeature == iKelp:
+		return
+	if iFeature == iFloodPlains:
+		return
+	if iFeature == iForestNew:
+		return
+	spellBloomSeed(caster)
+
+def spellBloomSeed(caster):
+	pPlot = caster.plot()
+	iTerrain = pPlot.getTerrainType()
+	if iTerrain == getInfoType('TERRAIN_TUNDRA'):
 		pPlot.setFeatureType(getInfoType('FEATURE_FOREST_NEW'), -1)
+	elif iTerrain == getInfoType('TERRAIN_GRASS'):
+		pPlot.setFeatureType(getInfoType('FEATURE_FOREST_NEW'), -1)
+	elif iTerrain == getInfoType('TERRAIN_PLAINS'):
+		pPlot.setFeatureType(getInfoType('FEATURE_FOREST_NEW'), -1)
+	elif iTerrain == getInfoType('TERRAIN_TAIGA'):
+		pPlot.setFeatureType(getInfoType('FEATURE_FOREST_NEW'), -1)
+	elif iTerrain == getInfoType('TERRAIN_MARSH'):
+		pPlot.setFeatureType(getInfoType('FEATURE_FOREST_NEW'), -1)
+	elif iTerrain == getInfoType('TERRAIN_COAST'):
+		pPlot.setFeatureType(getInfoType('FEATURE_KELP'), -1)
+	elif iTerrain == getInfoType('TERRAIN_OCEAN'):
+		pPlot.setFeatureType(getInfoType('FEATURE_KELP'), -1)
+	
 # *******************
 # Mekara V2 Python: 2025-04-13
 #
@@ -12538,11 +12685,11 @@ def helpPlanarGate (argsList):
 
 ## Load spells from modules
 MLFlist = []
-MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\NormalModules\\")
-MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\FirstLoad\\")
-MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\SecondLoad\\")
-MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\ThirdLoad\\")
-MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\FourthLoad\\")
+MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\0\\")
+MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\1\\")
+MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\2\\")
+MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\3\\")
+MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\4\\")
 
 for pathToMLF in MLFlist:
 	for modules in os.listdir(pathToMLF):
@@ -12585,8 +12732,7 @@ def reqRestoreFP(caster):
 
 # Combining similar goodies r363
 # GOODY_MARNOK_GEAR_STASH
-def exploreGearStash(argsList):
-	pUnit, pPlot	= argsList
+def exploreGearStash(pUnit, pPlot):
 	pUnitCombat		= pUnit.getUnitCombatType()
 	pPlayer			= gc.getPlayer(pUnit.getOwner())
 	ReconUC			= getInfoType('UNITCOMBAT_RECON')
@@ -12673,6 +12819,9 @@ def reqGearStash(argsList):
 	if pUnitCombat in AllowedUC:
 		return True
 	return False
+def reqexploreLairResurrect(argsList):
+	pUnit, pPlot	= argsList
+	pUnit.canCastResurrect(-1)
 
 def reqBereguine(argsList):
 	pUnit, pPlot	= argsList
@@ -12680,8 +12829,7 @@ def reqBereguine(argsList):
 	if pPlayer.getStateReligion() !=getInfoType("RELIGION_FELLOWSHIP_OF_LEAVES"):
 		return True
 	return False
-def exploreLairBereguine(argsList):
-	pUnit, pPlot		= argsList
+def exploreLairBereguine(pUnit, pPlot):
 	pPlayer				= gc.getPlayer(pUnit.getOwner())
 	OrcPlayer			= gc.getPlayer(gc.getANIMAL_PLAYER())
 	pNewPlot			= findClearPlot(-1, pPlot)
@@ -12693,8 +12841,7 @@ def reqBocquillon(argsList):
 	if pPlayer.getStateReligion()==getInfoType("RELIGION_FELLOWSHIP_OF_LEAVES"):
 		return True
 	return False
-def exploreLairBocquillon(argsList):
-	pUnit, pPlot		= argsList
+def exploreLairBocquillon(pUnit, pPlot):
 	pPlayer				= gc.getPlayer(pUnit.getOwner())
 	OrcPlayer			= gc.getPlayer(gc.getANIMAL_PLAYER())
 	pNewPlot			= findClearPlot(-1, pPlot)
@@ -12702,8 +12849,7 @@ def exploreLairBocquillon(argsList):
 	
 
 # GOODY_MARNOK_RELEASE_PRISONER_MAJOR
-def exploreReleasePrisoner(argsList):
-	pUnit, pPlot	= argsList
+def exploreReleasePrisoner(pUnit, pPlot):
 	pPlayer			= gc.getPlayer(pUnit.getOwner())
 	PrisonersList	= []
 	PrisonersList.append('UNIT_ADVENTURER')
@@ -12724,8 +12870,7 @@ def exploreReleasePrisoner(argsList):
 	newUnit			= pPlayer.initUnit(getInfoType(Prisoner), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
 # GOODY_MARNOK_SUBTERRAN_BONUS_MINOR
-def exploreSubterranBonusMinor(argsList):
-	pUnit, pPlot	= argsList
+def exploreSubterranBonusMinor(pUnit, pPlot):
 	BonusList		= []
 	BonusList.append(getInfoType('BONUS_GOLD'))
 	BonusList.append(getInfoType('BONUS_COPPER'))
@@ -12743,8 +12888,7 @@ def reqSubterranBonusMinor(argsList):
 	return False
 
 # GOODY_MARNOK_RANDOM_MANA
-def exploreMarnokMana(argsList):
-	pUnit, pPlot	= argsList
+def exploreMarnokMana(pUnit, pPlot):
 	ManaList		= []
 	ManaList.append('_AIR')
 	ManaList.append('_BODY')
@@ -12780,8 +12924,7 @@ def reqMarnokMana(argsList):
 		
 	return False
 # GOODY_EXPLORE_LAIR_ANIMAL_BLOOD
-def exploreAnimalBlood(argsList):
-	pUnit, pPlot	= argsList
+def exploreAnimalBlood(pUnit, pPlot):
 	pPlayer			= gc.getPlayer(pUnit.getOwner())
 	iLair			= pPlot.getImprovementType()
 	BloodList		= [getInfoType('PROMOTION_BEAR_BLOOD'),getInfoType('PROMOTION_BOAR_BLOOD'),getInfoType('PROMOTION_ELEPHANT_BLOOD'),getInfoType('PROMOTION_GORILLA_BLOOD'),getInfoType('PROMOTION_GRIFFON_BLOOD'),getInfoType('PROMOTION_LION_BLOOD'),getInfoType('PROMOTION_RAPTOR_BLOOD'),getInfoType('PROMOTION_SCORPION_BLOOD'),getInfoType('PROMOTION_SPIDER_BLOOD'),getInfoType('PROMOTION_STAG_BLOOD'),getInfoType('PROMOTION_TIGER_BLOOD'),getInfoType('PROMOTION_WOLF_BLOOD')]
@@ -12798,8 +12941,7 @@ def exploreAnimalBlood(argsList):
 		pPlayer.changeGold(25+RndGold)
 			
 # GOODY_DEAL_WITH_IMP
-def exploreDealWithImp(argsList):
-	pUnit, pPlot		= argsList
+def exploreDealWithImp(pUnit, pPlot):
 	pPlayer				= gc.getPlayer(pUnit.getOwner())
 	ElementalPromo		= [('PROMOTION_FIRE1', 1),('PROMOTION_ICE1', 1),('PROMOTION_WATER1', 1),('PROMOTION_EARTH1', 1),('PROMOTION_AIR1', 1)]
 	NecromancyPromo		= [('PROMOTION_ENTROPY1', 1),('PROMOTION_DIMENSIONAL1', 1),('PROMOTION_DEATH1', 1),('PROMOTION_SHADOW1', 1),('PROMOTION_CHAOS1', 1)]
@@ -12811,8 +12953,7 @@ def exploreDealWithImp(argsList):
 	newUnit.setHasPromotion(getInfoType('PROMOTION_HIGH_MAINTENANCE'),True)
 
 # GOODY_SUCCUBUS_TRAP
-def exploreSuccubusTrap(argsList):
-	pUnit, pPlot		= argsList
+def exploreSuccubusTrap(pUnit, pPlot):
 	pNewPlot			= findClearPlot(-1, pPlot)
 	pDemonPlayer		= gc.getPlayer(gc.getDEMON_PLAYER())
 	newUnit1			= pDemonPlayer.initUnit(getInfoType('UNIT_SUCCUBUS'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
@@ -12823,8 +12964,7 @@ def exploreSuccubusTrap(argsList):
 		pUnit.changeImmobileTimer(2)
 
 # GOODY_ABANDONED_RITUAL
-def exploreAbandonedRitual(argsList):
-	pUnit, pPlot	= argsList
+def exploreAbandonedRitual(pUnit, pPlot):
 	iPlayer			= pUnit.getOwner()
 	pPlayer			= gc.getPlayer(iPlayer)
 	git				= gc.getInfoTypeForString
@@ -12855,8 +12995,7 @@ def exploreAbandonedRitual(argsList):
 			CyGame().changeGlobalCounter(iChange)
 
 # GOODY_COWARDLY_CULTIST
-def exploreCowardlyCultist(argsList):
-	pUnit, pPlot		= argsList
+def exploreCowardlyCultist(pUnit, pPlot):
 	pPlayer				= gc.getPlayer(pUnit.getOwner())
 	NecromancyPromoList	= []
 	NecromancyPromoList.append('PROMOTION_ENTROPY')
@@ -12879,8 +13018,7 @@ def exploreCowardlyCultist(argsList):
 	newUnit.setDamage(50,-1)
 
 # GOODY_SEALED_WELL
-def exploreSealedWell(argsList):
-	pUnit, pPlot		= argsList
+def exploreSealedWell(pUnit, pPlot):
 	getPlot				= CyMap().plot
 	pPlot.changePlotCounter(10 + CyGame().getSorenRandNum(70, "Could be a little evil, could be a lot of evil..."))
 
@@ -12898,8 +13036,7 @@ def reqBurnedLair(argsList):
 		return True
 	return False
 
-def exploreBurnedLair(argsList):
-	pUnit, pPlot		= argsList
+def exploreBurnedLair(pUnit, pPlot):
 	getPlot				= CyMap().plot
 	for x, y in plotsInRange(pPlot.getX(),pPlot.getY(),1,0):
 		iPlot			= getPlot(x,y)
@@ -12908,16 +13045,14 @@ def exploreBurnedLair(argsList):
 				iPlot.setImprovementType(getInfoType('IMPROVEMENT_SMOKE'))
 
 # GOODY_BOTTLE_OF_LIQUID_STONE
-def exploreLiquidStone(argsList):
-	pUnit, pPlot		= argsList
+def exploreLiquidStone(pUnit, pPlot):
 	pUnit.changeImmobileTimer(4)
 	pUnit.setHasPromotion(getInfoType('PROMOTION_STONESKIN'),True)
 	if pUnit.getUnitType() == getInfoType('UNIT_EARTH_ELEMENTAL'):
 		pUnit.changeStrBoost(1)
 
 # GOODY_NEW_CHIEFTAIN
-def exploreNewChieftain(argsList):
-	pUnit, pPlot		= argsList
+def exploreNewChieftain(pUnit, pPlot):
 	pPlayer				= gc.getPlayer(pUnit.getOwner())
 	OrcPlayer			= gc.getPlayer(gc.getORC_PLAYER())
 	newUnit				= pPlayer.initUnit(getInfoType('UNIT_AXEMAN'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
@@ -12936,8 +13071,7 @@ def reqUniqueMap(argsList):
 			return True
 	return False
 
-def exploreUniqueMap(argsList):
-	pUnit, pPlot		= argsList
+def exploreUniqueMap(pUnit, pPlot):
 	getPlot				= CyMap().plot
 	pTeam				= pUnit.getTeam()
 	iNumPlots = CyMap().numPlots()
@@ -12961,8 +13095,7 @@ def exploreUniqueMap(argsList):
 			break
 
 # GOODY_TWENTY_ONE_ARGUING_FIGURES
-def exploreArguingFigures(argsList):
-	pUnit, pPlot		= argsList
+def exploreArguingFigures(pUnit, pPlot):
 	PromotionList		= []
 	PromotionList.append('PROMOTION_AIR1')
 	PromotionList.append('PROMOTION_BODY1')
@@ -13019,8 +13152,7 @@ def reqMirror1(argsList):
 	return False
 
 
-def exploreMirror1(argsList):
-	pUnit, pPlot		= argsList
+def exploreMirror1(pUnit, pPlot):
 	BaseXP				= pUnit.getExperienceTimes100()
 	ExtraXP				= BaseXP * 0.2
 	ExtraXP				= int(ExtraXP)
@@ -13037,8 +13169,7 @@ def reqSwanmayGood(argsList):
 		return True
 	return False
 
-def exploreSwanmayGood(argsList):
-	pUnit, pPlot		= argsList
+def exploreSwanmayGood(pUnit, pPlot):
 	pPlayer				= gc.getPlayer(pUnit.getOwner())
 	newUnit				= pPlayer.initUnit(getInfoType('UNIT_SWANMAY'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
@@ -13050,14 +13181,12 @@ def reqSwanmayEvil(argsList):
 		return True
 	return False
 
-def exploreSwanmayEvil(argsList):
-	pUnit, pPlot		= argsList
+def exploreSwanmayEvil(pUnit, pPlot):
 	pPlayer				= gc.getPlayer(pUnit.getOwner())
 	pUnit.setHasPromotion(getInfoType("PROMOTION_SWANMAY_CLOAK"),True)
 	
 # GOODY_HORRORS_OF_FUTURE
-def exploreMirror2(argsList):
-	pUnit, pPlot		= argsList
+def exploreMirror2(pUnit, pPlot):
 	BaseXP				= pUnit.getExperienceTimes100()
 	ExtraXP				= BaseXP * 0.2
 	ExtraXP				= int(ExtraXP)
@@ -13067,8 +13196,7 @@ def exploreMirror2(argsList):
 	pUnit.setExperienceTimes100(NewXP, -1)
 
 # GOODY_MIRROR_MIRROR
-def exploreMirror3(argsList):
-	pUnit, pPlot		= argsList
+def exploreMirror3(pUnit, pPlot):
 	pPlayer				= gc.getPlayer(pUnit.getOwner())
 	iPlayer				= pUnit.getOwner()
 	qUnit				= pPlayer.initUnit(pUnit.getUnitType(), pUnit.getX(), pUnit.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
@@ -13107,8 +13235,7 @@ def exploreMirror3(argsList):
 		if pUnit.getUnitType() == getInfoType("UNIT_KEEPER"):
 			setKeeperLevel(qUnit,getKeeperLevel(qUnit))
 # GOODY_CAVE_IN
-def exploreCaveIn(argsList):
-	pUnit, pPlot		= argsList
+def exploreCaveIn(pUnit, pPlot):
 	pUnit.changeImmobileTimer(3)
 
 # GOODY_EARTHQUAKE
@@ -13122,8 +13249,7 @@ def reqLairEarthquake(argsList):
 				return False
 	return True
 
-def exploreEarthquake(argsList):
-	pUnit, pPlot		= argsList
+def exploreEarthquake(pUnit, pPlot):
 	getPlot				= CyMap().plot
 	for x, y in plotsInRange(pPlot.getX(),pPlot.getY(),1,0):
 		iPlot = getPlot(x,y)
@@ -13137,14 +13263,12 @@ def exploreEarthquake(argsList):
 				iPlot.setPlotType(PlotTypes.PLOT_HILLS, True, True)
 
 # GOODY_STOLEN_SUPPLIES
-def exploreStolenSupplies(argsList):
-	pUnit, pPlot		= argsList
+def exploreStolenSupplies(pUnit, pPlot):
 	pPlayer				= gc.getPlayer(pUnit.getOwner())
 	newUnit				= pPlayer.initUnit(getInfoType('UNIT_SUPPLIES'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
 # GOODY_SLAVERS
-def exploreSlavers(argsList):
-	pUnit, pPlot		= argsList
+def exploreSlavers(pUnit, pPlot):
 	pPlayer				= gc.getPlayer(pUnit.getOwner())
 	infoCiv 	= gc.getCivilizationInfo(pPlayer.getCivilizationType())
 	if pPlayer.getCivilizationType() == getInfoType('CIVILIZATION_DTESH'):
@@ -13167,6 +13291,778 @@ def exploreSlavers(argsList):
 			newUnit1	= pPlayer.initUnit(getInfoType('UNIT_SLAVE'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 			newUnit2	= pPlayer.initUnit(getInfoType('UNIT_SLAVE'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
+
+def reqLairFreeIllians(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_ILLIANS')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_ILLIANS')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeAmurites(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_AMURITES')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_AMURITES')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeAustrin(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_AUSTRIN')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_AUSTRIN')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeBalseraph(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_BALSERAPHS')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_BALSERAPHS')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeCalabim(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_CALABIM')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_CALABIM')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeAshegate(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_CALABIM')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeChislev(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_CHISLEV')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_CHISLEV')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeCualli(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_CUALLI')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_CUALLI')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeGrigori(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_GRIGORI')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_GRIGORI')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeHippus(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_HIPPUS')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_HIPPUS')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeKhazad(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_KHAZAD')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_KHAZAD')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeKuriotate(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_KURIOTATES')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_KURIOTATES')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeLanun(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_LANUN')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_LANUN')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeLegion(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_DTESH')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_DTESH')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeLjosalfar(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_LJOSALFAR')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_LJOSALFAR')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeLuchuirp(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_LUCHUIRP')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_LUCHUIRP')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeMazatl(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_MAZATL')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_MAZATL')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeMechanos(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_MECHANOS')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_MECHANOS')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeMekara(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_MEKARA_V2')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_MEKARA_V2')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeScions(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_SCIONS')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_SCIONS')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeSheaim(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_SHEAIM')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_SHEAIM')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeSidar(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_SIDAR')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_SIDAR')).isPlayable():
+		return False
+	pUnit, pPlot	= argsList
+	pPlayer=gc.getPlayer(pUnit.getOwner())
+	if pPlayer.isHasFlag(gc.getInfoTypeForString("FLAG_NETHERBLADE_FOUND")):
+		return False
+	return True
+
+def reqLairFreeSvartalfer(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_SVARTALFAR')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_SVARTALFAR')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeElohim(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_ELOHIM')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_ELOHIM')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeArchos(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_ARCHOS')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_ARCHOS')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeDoviello(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_DOVIELLO')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_DOVIELLO')).isPlayable():
+		return False
+
+	return True
+
+def reqLairFreeMalakim(argsList):
+
+	if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS):
+		return False
+	if CyGame().getNumCivActive(gc.getInfoTypeForString('CIVILIZATION_MALAKIM')) > 0:
+		return False
+	if not gc.getCivilizationInfo(gc.getInfoTypeForString('CIVILIZATION_MALAKIM')).isPlayable():
+		return False
+
+	return True
+
+#Explorelairfreeciv made by TiberiusW and Black_Imperator in July, 2026
+def  exploreLairFreeCiv(pUnit, pPlot, sCiv, sLeader): 
+
+	szBuffer = ''
+	iPlayer		= pUnit.getOwner()
+	pPlayer		= gc.getPlayer(iPlayer)
+	iNewPlayer	= getOpenPlayer()
+	# The new civ's capital is founded on this plot below, so it must obey
+	# MIN_CITY_RANGE like any other city founding.
+	pSpawnPlot	= findFreedCivCityPlot(pPlot)
+	iAI			= UnitAITypes.NO_UNITAI
+	iDirection	= DirectionTypes.DIRECTION_SOUTH
+	iGold		= 1000
+
+	# just to prevent unnecessary if ladders for ease of reading
+	if iNewPlayer == -1:	return
+	if pSpawnPlot is None:	return
+	iX			= pSpawnPlot.getX()
+	iY			= pSpawnPlot.getY()
+
+	# we can turn this part into a list of civs to spawn if you want some universal result
+	lCiv		= [gc.getInfoTypeForString(sCiv)]
+	lLeader		= [gc.getInfoTypeForString(sLeader)]
+
+	iCiv		= lCiv[0]
+	iLeader		= lLeader[0]
+
+    # Removing barbs around the plot
+	for iLoopX,iLoopY in RANGE2:
+		pClearPlot = CyMap().plot(iLoopX+iX,iLoopY+iY)
+		for i in xrange(pClearPlot.getNumUnits()):
+			pLoopUnit = pClearPlot.getUnit(i)
+			if pLoopUnit.isBarbarian() and not gc.getUnitClassInfo(pLoopUnit.getUnitClassType()).isUnique():
+				pLoopUnit.kill(False, -1)
+
+	# Spawn
+	CyGame().addPlayerAdvanced(iNewPlayer, -1, iLeader, iCiv, iPlayer)
+	iFounderTeam	= pPlayer.getTeam()
+	pFounderTeam	= gc.getTeam(iFounderTeam)
+	pNewPlayer		= gc.getPlayer(iNewPlayer)
+	iNewTeam		= pNewPlayer.getTeam()
+	pNewTeam		= gc.getTeam(iNewTeam)
+	pBhallTeam		= gc.getTeam(gc.getBARBARIAN_PLAYER())
+
+	# Set the same techs
+	iTechCount = 0
+	for iTech in xrange(gc.getNumTechInfos()):
+		if pBhallTeam.isHasTech(iTech):
+			pNewTeam.setHasTech(iTech, True, iNewPlayer, True, False)
+			iTechCount += 1
+
+	pNewPlayer.AI_changeAttitudeExtra(iPlayer, 4)
+	# You should find a better place for a city than a rando spot near UF
+	# You can use pTomb to change buildings, pop, etc
+	pTomb	= pNewPlayer.initCity(iX, iY)
+	iCulture = 450
+	iNewCityPlayer = pTomb.getOwner()
+	pTomb.changePopulation(4)
+	pTomb.changeCulture(iNewCityPlayer, iCulture, True)
+	if iLeader == gc.getInfoTypeForString("LEADER_TRISTESSA"):
+		pTomb.setName("Ashgate", False)
+
+	pNewPlayer.changeGoldenAgeTurns(CyGame().goldenAgeLength() + (iTechCount / 3))
+	pNewPlayer.changeGold(iGold)
+	# let's start with an empty list of units and populate it as we go
+	# we can use a bit more complex one, for example we can make list of lists to customize our needs
+	# [[UnitID0, Count0, XP0], [UnitID1, Count1, XP1],...]
+	# Then we can ask for specifics, for example lUnitList[0][1] will return us Count0
+	# We can even add another list of promotions if needed
+	lUnitList	= []
+	iCountSupp	= 3
+
+	# while it's not a universal list yet, let's pick a hero by hand
+	# later we can use a hardcoded list or cf.getHero(pPlayer)
+	iHeroClass = CvEventInterface.getEventManager().cf.getHero(pPlayer)
+	# we don't want Wilbowman for illians, though
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_ILLIANS"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_AURIC")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_KURIOTATES"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_GRIGORI"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_MAZATL"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_ARCHOS"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_DOVIELLO"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_LUCIAN")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_MECHANOS"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_DTESH"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_HEALER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_SCIONS"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_KORRINA")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_LANUN"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_SHEAIM"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_OS_GABELLA")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_BALSERAPHS"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_CUALLI"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_AMURITES"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_GOVANNON")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_AUSTRIN"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_HARMATT")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_BALSERAPHS"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_PERPENTACH")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_CALABIM"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_CHISLEV"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_MESKWAKI")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_HIPPUS"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_KHAZAD"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_LJOSALFAR"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_GILDEN")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_LUCHUIRP"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_BARNAXUS")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_MEKARA_V2"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_SIDAR"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_SVARTALFAR"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_MALAKIM"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_ADVENTURER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_ELOHIM"):
+		iHeroClass = gc.getInfoTypeForString("UNITCLASS_CORLINDALE")
+	if iHeroClass != -1:
+		# we can check for duplicates right here
+		if CyGame().isUnitClassMaxedOut(iHeroClass, 0) == False:
+			# for now our list of lists would contain [UnitClassID, Number of units to spawn, XP to add]
+			lUnitList.append([iHeroClass, 1, 2500])
+
+	# let's sett1e units
+	iUCMelee		= gc.getInfoTypeForString("UNITCLASS_WARRIOR")
+	iUCRanged		= gc.getInfoTypeForString("UNITCLASS_WARRIOR")
+	iUCRecon		= gc.getInfoTypeForString("UNITCLASS_SCOUT")
+	iUCAdept		= gc.getInfoTypeForString("UNITCLASS_SCOUT")
+	# If you want to spawn nonconventional civs, like D'Tesh you'll need to change Workers/Settlers here
+	iUCWorker		= gc.getInfoTypeForString("UNITCLASS_WORKER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_LANUN"):
+		iUCWorker	= gc.getInfoTypeForString("UNITCLASS_WORKBOAT")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_DTESH"):
+		iUCWorker	= gc.getInfoTypeForString("UNITCLASS_SLAVE")
+	iUCSettler		= gc.getInfoTypeForString("UNITCLASS_SETTLER")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_DTESH"):
+		iUCSettler	= gc.getInfoTypeForString("UNITCLASS_VESSEL_DTESH")
+	if iCiv == gc.getInfoTypeForString("CIVILIZATION_SCIONS"):
+		iUCSettler	= gc.getInfoTypeForString("UNITCLASS_AWAKENED")
+	# we will leave t3 as -1 for now
+	iUCDisciple		= -1
+	iUCMeleeT3		= -1
+	iUCReconT3		= -1
+	iUCAdeptT3		= -1
+	# their base count
+	iCountMelee		= 2
+	iCountRanged	= 2
+	iCountRecon		= 2
+	iCountAdept		= 2
+	iCountWorker	= 2
+	iCountSettler	= 2
+	iCountDisciple	= 0
+	# base XP, that you can chenge with extra tech
+	iXPMelee		= 2
+	iXPRanged		= 2
+	iXPRecon		= 2
+	iXPAdept		= 2
+	iXPWorker		= 0
+	iXPSettler		= 0
+	iXPDisciple		= 2
+
+	# we can check for alignment here to decide what disciple to give and what tech to check
+	if   pNewPlayer.getAlignment() == gc.getInfoTypeForString("ALIGNMENT_EVIL"):
+		iUCDisciple	= gc.getInfoTypeForString("UNITCLASS_EIDOLON")
+		iDiscipleTech	= gc.getInfoTypeForString("TECH_MALEVOLENT_DESIGNS")
+	elif pNewPlayer.getAlignment() == gc.getInfoTypeForString("ALIGNMENT_GOOD"):
+		iUCDisciple	= gc.getInfoTypeForString("UNITCLASS_PALADIN")
+		iDiscipleTech	= gc.getInfoTypeForString("TECH_RIGHTEOUSNESS")
+	else:
+		iUCDisciple	= gc.getInfoTypeForString("UNITCLASS_DRUID")
+		iDiscipleTech	= gc.getInfoTypeForString("TECH_COMMUNE_WITH_NATURE")
+
+	if pNewPlayer.isHasTech(gc.getInfoTypeForString('TECH_BRONZE_WORKING')):
+		iUCMelee		= gc.getInfoTypeForString("UNITCLASS_SPEARMAN")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_HIPPUS"):
+			iUCMelee	= gc.getInfoTypeForString("UNITCLASS_HORSEMAN")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_MEKARA"):
+			iUCMelee	= gc.getInfoTypeForString("UNITCLASS_HUNTER")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_SHEAIM"):
+			iUCMelee	= gc.getInfoTypeForString("UNITCLASS_PYRE_ZOMBIE")
+		iCountMelee		+= 4
+		iCountWorker	+= 1
+		iCountSettler	+= 1
+		iCountSupp		+= 3
+		iXPMelee		= 5
+		iXPWorker		= 4
+
+	if pNewPlayer.isHasTech(gc.getInfoTypeForString('TECH_IRON_WORKING')):
+		# let's change our melee unit for a beter one
+		iUCMelee		= gc.getInfoTypeForString("UNITCLASS_PIKEMAN")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_MEKARA"):
+			iUCMelee	= gc.getInfoTypeForString("UNITCLASS_RANGER")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_SHEAIM"):
+			iUCMelee	= gc.getInfoTypeForString("UNITCLASS_SUCCUBUS")
+		# and add a few more units
+		iCountMelee		+= 9
+		iCountWorker	+= 3
+		iCountSettler	+= 1
+		iCountSupp		+= 3
+		iXPMelee		= 10
+		iXPWorker		= 10
+
+	if pNewPlayer.isHasTech(gc.getInfoTypeForString('TECH_ARCHERY')):
+		iUCRanged		= gc.getInfoTypeForString("UNITCLASS_ARCHER")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_HIPPUS"):
+			iUCRanged	= gc.getInfoTypeForString("UNITCLASS_HORSEMAN")
+		if iLeader == gc.getInfoTypeForString("LEADER_TRISTESSA"):
+			iUCRanged	= gc.getInfoTypeForString("UNITCLASS_HORSEMAN")
+		iCountRanged	+= 4
+		iCountWorker	+= 1
+		iCountSettler	+= 1
+		iCountSupp		+= 3
+		iXPRanged		= 5
+		iXPWorker		= 10
+
+	# i'll leave other techs for you to populate
+	# remove 'pass', add stuff that you want
+	if pNewPlayer.isHasTech(gc.getInfoTypeForString('TECH_BOWYERS')):
+		iUCRanged		= gc.getInfoTypeForString("UNITCLASS_LONGBOWMAN")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_KHAZAD"):
+			iUCRanged	= gc.getInfoTypeForString("UNITCLASS_CANNON")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_HIPPUS"):
+			iUCRanged	= gc.getInfoTypeForString("UNITCLASS_HORSE_ARCHER")
+		if iLeader == gc.getInfoTypeForString("LEADER_TRISTESSA"):
+			iUCRanged	= gc.getInfoTypeForString("UNITCLASS_HORSE_ARCHER")
+		iCountRanged	+= 9
+		iCountWorker	+= 3
+		iCountSettler	+= 1
+		iCountSupp		+= 3
+		iXPRanged		= 10
+		iXPWorker		= 10
+
+	if pNewPlayer.isHasTech(gc.getInfoTypeForString('TECH_HUNTING')):
+		iUCRecon		= gc.getInfoTypeForString("UNITCLASS_HUNTER")
+		iCountRecon		+= 4
+		iCountWorker	+= 1
+		iCountSettler	+= 1
+		iCountSupp		+= 3
+		iXPRecon		= 5
+		iXPWorker		= 10
+
+	if pNewPlayer.isHasTech(gc.getInfoTypeForString('TECH_ANIMAL_HANDLING')):
+		iUCRecon		= gc.getInfoTypeForString("UNITCLASS_RANGER")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_KHAZAD"):
+			iUCRecon	= gc.getInfoTypeForString("UNITCLASS_ASSASSIN")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_HIPPUS"):
+			iUCRecon	= gc.getInfoTypeForString("UNITCLASS_HORSE_ARCHER")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_LUCHUIRP"):
+			iUCRecon	= gc.getInfoTypeForString("UNITCLASS_ASSASSIN")
+		iCountRecon		+= 9
+		iCountWorker	+= 3
+		iCountSettler	+= 1
+		iCountSupp		+= 3
+		iXPRecon		= 10
+		iXPWorker		= 10
+
+	if pNewPlayer.isHasTech(gc.getInfoTypeForString('TECH_KNOWLEDGE_OF_THE_ETHER')):
+		iUCAdept		= gc.getInfoTypeForString("UNITCLASS_ADEPT")
+		iCountAdept		+= 2
+		iCountWorker	+= 1
+		iCountSettler	+= 1
+		iCountSupp		+= 3
+		iXPAdept		= 5
+		iXPWorker		= 10
+
+	if pNewPlayer.isHasTech(gc.getInfoTypeForString('TECH_SORCERY')):
+		iUCAdept		= gc.getInfoTypeForString("UNITCLASS_MAGE")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_KHAZAD"):
+			iUCAdept	= gc.getInfoTypeForString("UNITCLASS_CANNON")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_HIPPUS"):
+			iUCAdept	= gc.getInfoTypeForString("UNITCLASS_HORSE_ARCHER")
+		iCountAdept		+= 8
+		iCountWorker	+= 3
+		iCountSettler	+= 1
+		iCountSupp		+= 3
+		iXPAdept		= 20
+		iXPWorker		= 10
+
+	if pNewPlayer.isHasTech(gc.getInfoTypeForString('TECH_SANITATION')):
+		iCountWorker	+= 2
+		iCountSettler	+= 1
+		iCountSupp		+= 3
+		iXPWorker		= 10
+
+	if pNewPlayer.isHasTech(gc.getInfoTypeForString('TECH_PRIESTHOOD')):
+		iCountWorker	+= 2
+		iCountSettler	+= 1
+		iCountSupp		+= 3
+		iXPWorker		= 10
+
+	if pNewPlayer.isHasTech(iDiscipleTech):
+		iCountDisciple += 4
+		iXPDisciple		= 50
+
+	if pNewPlayer.isHasTech(gc.getInfoTypeForString('TECH_MITHRIL_WORKING')):
+		# we need to put t3 in separate list to respect max instance count
+		iUCMeleeT3		= gc.getInfoTypeForString("UNITCLASS_PHALANX")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_HIPPUS"):
+			iUCMeleeT3	= gc.getInfoTypeForString("UNITCLASS_KNIGHT")
+		iCountMeleeT3	= 4
+		iCountMelee		+= 12
+		iCountWorker	+= 1
+		iCountSettler	+= 1
+		iCountSupp		+= 4
+		iXPMelee		= 50
+		iXPWorker		= 10
+
+	if pNewPlayer.isHasTech(gc.getInfoTypeForString('TECH_ANIMAL_MASTERY')):
+		iUCReconT3		= gc.getInfoTypeForString("UNITCLASS_BEASTMASTER")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_SCIONS"):
+			iUCReconT3	= gc.getInfoTypeForString("UNITCLASS_IMMORTAL")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_LUCHUIRP"):
+			iUCReconT3	= gc.getInfoTypeForString("UNITCLASS_IMMORTAL")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_DTESH"):
+			iUCReconT3	= gc.getInfoTypeForString("UNITCLASS_ANGEL_OF_DEATH")
+		iCountReconT3	= 4
+		iCountRecon		+= 12
+		iCountWorker	+= 3
+		iCountSettler	+= 1
+		iCountSupp		+= 4
+		iXPRecon		= 50
+		iXPWorker		= 10
+
+	if pNewPlayer.isHasTech(gc.getInfoTypeForString('TECH_STRENGTH_OF_WILL')):
+		iUCAdeptT3		= gc.getInfoTypeForString("UNITCLASS_ARCHMAGE")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_KHAZAD"):
+			iUCAdeptT3	= gc.getInfoTypeForString("UNITCLASS_KNIGHT")
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_HIPPUS"):
+			iUCAdeptT3	= gc.getInfoTypeForString("UNITCLASS_WAR_CHARIOT")
+		iCountAdeptT3	= 4
+		iCountAdept		+= 6
+		iCountMelee		+= 3
+		iCountRecon		+= 3
+		iCountWorker	+= 3
+		iCountSettler	+= 1
+		iCountSupp		+= 2
+		iXPAdept		= 50
+		iXPWorker		= 10
+
+	if pNewPlayer.isHasTech(gc.getInfoTypeForString('TECH_TAXATION')):
+		iCountSupp		+= 6
+		iXPWorker		= 10
+
+	if pNewPlayer.isHasTech(gc.getInfoTypeForString('TECH_TRADE')):
+		iCountSupp		+= 6
+		iXPWorker		= 10
+
+	# When all techs are done we can compile our list of lists
+	lUnitList.append([iUCMelee,		iCountMelee,	iXPMelee]	)
+	lUnitList.append([iUCRanged,	iCountRanged,	iXPRanged]	)
+	lUnitList.append([iUCRecon,		iCountRecon,	iXPRecon]	)
+	lUnitList.append([iUCAdept,		iCountAdept,	iXPAdept]	)
+	lUnitList.append([iUCWorker,	iCountWorker,	iXPWorker]	)
+	lUnitList.append([iUCSettler,	iCountSettler,	iXPSettler]	)
+	lUnitList.append([iUCDisciple,	iCountDisciple,	iXPDisciple])
+	if iUCMeleeT3 != -1:
+		lUnitList.append([iUCMeleeT3,	iCountMeleeT3,	iXPMelee])
+	if iUCReconT3 != -1:
+		lUnitList.append([iUCReconT3,	iCountReconT3,	iXPRecon])
+	if iUCAdeptT3 != -1:
+		lUnitList.append([iUCAdeptT3,	iCountAdeptT3,	iXPAdept])
+
+	# now let's loop through every sublist we made
+	for lUnit in lUnitList:
+		# now we need to turn UClass type into a Unit type
+		# we will check civilizationInfos.xml or the base unit if unspecified
+		# lUnit[0] is our UClass id
+		iUnit = pNewPlayer.getPlayerUnit(lUnit[0])
+		#iUnit = gc.getCivilizationInfo(iCiv).getCivilizationUnits(lUnit[0])
+		# if our unit is none in XML we'll move to the next one
+		if iUnit == -1 and lUnit[0]!=iHeroClass: continue
+		if iUnit==-1 and lUnit[0]==iHeroClass:
+			iUnit=gc.getUnitClassInfo(lUnit[0]).getDefaultUnitIndex();
+		# lUnit[1] will return us second item in the sublist - count
+		# we will loop for lUnit[1] number of times
+		for iCount in xrange(lUnit[1]):
+			newUnit = pNewPlayer.initUnit(iUnit, iX, iY, iAI, iDirection)
+			newUnit.setHasPromotion(gc.getInfoTypeForString('PROMOTION_FREE_UNIT'), True)
+			# lUnit[2] will return us third item in the sublist - xp
+			newUnit.setExperienceTimes100(lUnit[2], -1)
+			# I'm not checking for max instance, just don't overdo in tech
+
+	for iCount in xrange(iCountSupp):
+		newUnit = pNewPlayer.initUnit(gc.getInfoTypeForString("UNIT_SUPPLIES"), iX, iY, iAI, iDirection)
+
+	if pPlayer.isHuman():
+		popupInfo = CyPopupInfo()
+		popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PYTHON)
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_AMURITES"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_AMURITES",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_ARCHOS"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_ARCHOS",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_AUSTRIN"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_AUSTRIN",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_BALSERAPHS"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_BALSERAPH",()))
+		elif iLeader == gc.getInfoTypeForString("LEADER_ALEXIS"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_CALABIM",()))
+		elif iLeader == gc.getInfoTypeForString("LEADER_TRISTESSA"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_ASHGATE",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_CHISLEV"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_CHISLEV",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_CUALLI"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_CUALLI",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_DOVIELLO"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_DOVIELLO",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_ELOHIM"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_ELOHIM",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_GRIGORI"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_GRIGORI",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_HIPPUS"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_HIPPUS",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_ILLIANS"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_ILLIANS",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_KHAZAD"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_KHAZAD",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_KURIOTATES"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_KURIOTATES",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_LANUN"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_LANUN",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_DTESH"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_LEGION",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_LJOSALFAR"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_LJOSALFAR",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_LUCHUIRP"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_LUCHUIRP",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_MALAKIM"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_MALAKIM",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_MAZATL"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_MAZATL",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_MECHANOS"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_MECHANOS",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_MEKARA_V2"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_MEKARA",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_SCIONS"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_SCIONS_OF_PATRIA",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_SHEAIM"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_SHEAIM",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_SIDAR"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_SIDAR",()))
+		elif iCiv == gc.getInfoTypeForString("CIVILIZATION_SVARTALFAR"):
+			popupInfo.setText(CyTranslator().getText("TXT_KEY_GOODY_FREED_SVARTALFAR",()))
+		popupInfo.setData1(iPlayer)
+		popupInfo.setData2(iNewPlayer)
+		popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_YES", ()), "")
+		popupInfo.addPopup(iPlayer)
+
+	if pPlayer.isHuman():
+		popupInfo = CyPopupInfo()
+		popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PYTHON)
+		popupInfo.setText(CyTranslator().getText("TXT_KEY_POPUP_CONTROL_CIVILIZATION_LAIR_SPAWN",()))
+		popupInfo.setData1(iPlayer)
+		popupInfo.setData2(iNewPlayer)
+		popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_YES", ()), "")
+		popupInfo.addPythonButton(CyTranslator().getText("TXT_KEY_POPUP_NO", ()), "")
+		popupInfo.setOnClickedPythonCallback("reassignPlayer")
+		popupInfo.addPopup(iPlayer)
+
+
+
 # GOODY_ENCHANTED_MAP
 def reqEnchantedMap(argsList):
 	pUnit, pPlot		= argsList
@@ -13175,8 +14071,7 @@ def reqEnchantedMap(argsList):
 		return False
 	return True
 
-def exploreEnchantedMap(argsList):
-	pUnit, pPlot		= argsList
+def exploreEnchantedMap(pUnit, pPlot):
 	getPlot				= CyMap().plot
 	pPlayer				= gc.getPlayer(pUnit.getOwner())
 	pTeam 				= pPlayer.getTeam()
@@ -13186,8 +14081,7 @@ def exploreEnchantedMap(argsList):
 			iPlot.setRevealed(pTeam, True, False, TeamTypes.NO_TEAM)
 
 # GOODY_THE_OUTRUNEREST
-def exploreTheOutrunerest(argsList):
-	pUnit, pPlot		= argsList
+def exploreTheOutrunerest(pUnit, pPlot):
 	pOrcPlayer			= gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot			= findClearPlot(-1, pPlot)
 	newUnit1			= pOrcPlayer.initUnit(getInfoType('UNIT_CENTAUR_OUTRUNNER'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.UNITAI_EXPLORE, DirectionTypes.DIRECTION_SOUTH)
@@ -13204,8 +14098,7 @@ def exploreTheOutrunerest(argsList):
 	newUnit2.setHasPromotion(getInfoType('PROMOTION_UNSTOPPABLE'),True)
 
 # GOODY_EVASIVE_CENTAURS
-def exploreEvasiveCentaurs(argsList):
-	pUnit, pPlot		= argsList
+def exploreEvasiveCentaurs(pUnit, pPlot):
 	pOrcPlayer			= gc.getPlayer(gc.getORC_PLAYER())
 	pNewPlot			= findClearPlot(-1, pPlot)
 	newUnit1			= pOrcPlayer.initUnit(getInfoType('UNIT_CENTAUR_CLANCHIEF'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
@@ -13226,8 +14119,7 @@ def reqDealwithTribe(argsList):
 		return False
 	return True
 
-def exploreDealwithTribe(argsList):
-	pUnit, pPlot	= argsList
+def exploreDealwithTribe(pUnit, pPlot):
 	iPlayer			= pUnit.getOwner()
 	pPlayer			= gc.getPlayer(iPlayer)
 	git				= gc.getInfoTypeForString
@@ -13305,8 +14197,7 @@ def effectDealwithTribe(argsList):
 	# pPlayer.setFreePromotion(git("UNITCOMBAT_MOUNTED"),git("PROMOTION_SHOCK"),true)
 
 # GOODY_AGARES_WORSHIPERS
-def exploreAgaresWorshipers(argsList):
-	pUnit, pPlot		= argsList
+def exploreAgaresWorshipers(pUnit, pPlot):
 	pNewPlot			= findClearPlot(-1, pPlot)
 	pDemonPlayer		= gc.getPlayer(gc.getDEMON_PLAYER())
 	newUnit1			= pDemonPlayer.initUnit(getInfoType('UNIT_CENTAUR_CLANCHIEF'), pNewPlot.getX(), pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
@@ -13351,14 +14242,12 @@ def exploreAgaresWorshipers(argsList):
 		newUnit5.changeStrBoost(1)
 
 # GOODY_PET_ROC
-def explorePetRoc(argsList):
-	pUnit, pPlot		= argsList
+def explorePetRoc(pUnit, pPlot):
 	pPlayer				= gc.getPlayer(pUnit.getOwner())
 	newUnit				= pPlayer.initUnit(getInfoType('UNIT_ROC'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
 # GOODY_LIZARDMEN_BOOZE
-def exploreLizardmenBooze(argsList):
-	pUnit, pPlot		= argsList
+def exploreLizardmenBooze(pUnit, pPlot):
 	if not pUnit.isHasPromotion(getInfoType('PROMOTION_IMMUNE_DISEASE')) or pUnit.isHasPromotion(getInfoType('PROMOTION_LIZARDMAN')):
 		pUnit.doDamage(20, 100, pUnit, getInfoType('DAMAGE_POISON'), False)
 
@@ -13376,8 +14265,7 @@ def reqHiddenRuins(argsList):
 		return True
 	return False
 
-def exploreHiddenRuins(argsList):
-	pUnit, pPlot		= argsList
+def exploreHiddenRuins(pUnit, pPlot):
 	getPlot				= CyMap().plot
 	RuinCap				= 2
 	ExtraRandomRuins	= CyGame().getSorenRandNum(3, "Extra Ruins")
@@ -13408,8 +14296,7 @@ def exploreHiddenRuins(argsList):
 				break
 
 # GOODY_CITY_OF_GOLD
-def exploreCityOfGold(argsList):
-	pUnit, pPlot	= argsList
+def exploreCityOfGold(pUnit, pPlot):
 	iPlayer			= pUnit.getOwner()
 	pPlayer			= gc.getPlayer(iPlayer)
 	git				= gc.getInfoTypeForString
@@ -13475,8 +14362,7 @@ def effectCityOfGold(argsList):
 			pUnit.setHasPromotion(git('PROMOTION_PILLAGED_GOLD'),True)
 
 # GOODY_SACELLUM
-def exploreSacellum(argsList):
-	pUnit, pPlot		= argsList
+def exploreSacellum(pUnit, pPlot):
 	iPlayer				= pUnit.getOwner()
 	pPlayer				= gc.getPlayer(pUnit.getOwner())
 	iRndConflict		= CyGame().getSorenRandNum(100, "Sacellum, Chance to avoid conflict")
@@ -13511,53 +14397,52 @@ def exploreSacellum(argsList):
 def reqArcaneFlare(argsList):
 	pUnit, pPlot		= argsList
 	iPlayer				= pUnit.getOwner()
-	for i in range (CyMap().numPlots()):
-		iPlot = CyMap().plotByIndex(i)
-		if iPlot.getBonusType(-1) != -1 and iPlot.getOwner() == iPlayer:
-			if gc.getBonusInfo(iPlot.getBonusType(-1)).getBonusClassType() == getInfoType('BONUSCLASS_MANA'):
-				if iPlot.getImprovementType() == -1:
-					return True
-				else:
-					if gc.getImprovementInfo(iPlot.getImprovementType()).isUnique() == False:
-						return True
+	for iLoopPlot in range (CyMap().numPlots()):
+		pLoopPlot = CyMap().plotByIndex(iLoopPlot)
+		if pLoopPlot.getBonusType(-1) == -1:	continue
+		if pLoopPlot.getOwner() != iPlayer:		continue
+		if gc.getBonusInfo(pLoopPlot.getBonusType(-1)).getBonusClassType() != gc.getInfoTypeForString('BONUSCLASS_MANA'): continue
+		if pLoopPlot.getImprovementType() != -1:
+			if gc.getImprovementInfo(pLoopPlot.getImprovementType()).isUnique():	continue
+		return True
 	return False
 
-def exploreArcaneFlare(argsList):
-	pUnit, pPlot		= argsList
+def exploreArcaneFlare(pUnit, pPlot):
 	iPlayer				= pUnit.getOwner()
 	iRnd				= CyGame().getSorenRandNum(3, "Arcane Flare, Extra Dispel")
 	NodesDispeled		= 1 + iRnd
-	for i in range (CyMap().numPlots()):
-		iPlot = CyMap().plotByIndex(i)
-		if iPlot.getBonusType(-1) != -1 and iPlot.getOwner() == iPlayer:
-			if gc.getBonusInfo(iPlot.getBonusType(-1)).getBonusClassType() == getInfoType('BONUSCLASS_MANA'):
-				if iPlot.getImprovementType() == -1:
-					iPlot.setBonusType(getInfoType('BONUS_MANA'))
-					NodesDispeled += -1
-					if NodesDispeled == 0:
-						break
-				else:
-					if gc.getImprovementInfo(iPlot.getImprovementType()).isUnique() == False:
-						iPlot.setBonusType(getInfoType('BONUS_MANA'))
-						iPlot.setImprovementType(-1)
-						NodesDispeled += -1
-						if NodesDispeled == 0:
-							break
+	for iLoopPlot in range (CyMap().numPlots()):
+		pLoopPlot = CyMap().plotByIndex(iLoopPlot)
+		if pLoopPlot.getBonusType(-1) == -1:										continue 
+		if pLoopPlot.getOwner() != iPlayer:											continue
+		if gc.getBonusInfo(pLoopPlot.getBonusType(-1)).getBonusClassType() != gc.getInfoTypeForString('BONUSCLASS_MANA'): continue
+
+		if pLoopPlot.getImprovementType() != -1:
+			if gc.getImprovementInfo(pLoopPlot.getImprovementType()).isUnique():	continue
+			else: pLoopPlot.setImprovementType(-1)
+
+		szText		= CyTranslator().getText("TXT_KEY_GOODY_FLARE_OF_ARCANE_ENERGY",())
+		szArt		= gc.getBonusInfo(pLoopPlot.getBonusType(-1)).getButton()
+		iRed		= gc.getInfoTypeForString("COLOR_RED")
+		szSound		= 'AS2D_DISCOVERBONUS'
+		iMessage	= InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT
+		CyInterface().addMessage(iPlayer, True, 25, szText, szSound, iMessage, szArt, iRed, pLoopPlot.getX(), pLoopPlot.getY(), True, True)
+
+		pLoopPlot.setBonusType(getInfoType('BONUS_MANA'))
+		NodesDispeled += -1
+		if NodesDispeled == 0: break
 
 # GOODY_TRADE_SHIP
-def exploreTradeShip(argsList):
-	pUnit, pPlot		= argsList
+def exploreTradeShip(pUnit, pPlot):
 	pPlayer				= gc.getPlayer(pUnit.getOwner())
 	newUnit				= pPlayer.initUnit(getInfoType('UNIT_TRADESHIP'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 	
-def exploreKelp(argsList):
-	pUnit, pPlot		= argsList
+def exploreKelp(pUnit, pPlot):
 	for x, y in plotsInRange(pPlot.getX(),pPlot.getY(),1,1):
 		iPlot = CyMap().plot(x,y)
 		iPlot.setFeatureType(getInfoType("FEATURE_KELP"),0)
 	
-def exploreKelpReagents(argsList):
-	pUnit, pPlot		= argsList
+def exploreKelpReagents(pUnit, pPlot):
 	pPlot.setFeatureType(getInfoType("FEATURE_KELP"),0)
 	
 	
@@ -14120,7 +15005,13 @@ def spellDemonLairSpawn(caster):
 	pPlot = caster.plot()
 	pPlayer = gc.getPlayer(caster.getOwner())
 	if pPlayer.isBarbarian():
-		pPlot.setImprovementType(getInfoType("IMPROVEMENT_HELLFIRE"))
+		iImprovement = pPlot.getImprovementType()
+		bValid = True
+		if iImprovement != -1 :
+			if gc.getImprovementInfo(iImprovement).isPermanent():
+				bValid = False
+		if bValid :
+			pPlot.setImprovementType(getInfoType("IMPROVEMENT_HELLFIRE"))
 		caster.setHasPromotion(getInfoType('PROMOTION_LEASH_1'),True)
 
 def helpTakeEquipment(argsList):
@@ -14277,7 +15168,7 @@ def spellDropEquipment(pCaster):
 			if pPlot.getUnit(iUnit).getUnitType() == getInfoType('EQUIPMENT_CONTAINER'):
 				containerUnit = pPlot.getUnit(iUnit)
 		if containerUnit == -1:
-			containerUnit = gc.getPlayer(gc.getORC_PLAYER()).initUnit(git('EQUIPMENT_CONTAINER'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			containerUnit = gc.getPlayer(gc.getORC_PLAYER()).initUnit(getInfoType('EQUIPMENT_CONTAINER'), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 		containerUnit.setHasPromotion(lEquipmentList[0],True)
 		pCaster.setHasPromotion(lEquipmentList[0],False)
 	if len(lEquipmentList) > 1:
@@ -14390,3 +15281,76 @@ def effectOtoloch(caster):
 		if CyGame().getSorenRandNum(100, "otoloch")<5:
 			caster.setHasPromotion(gc.getInfoTypeForString("PROMOTION_LEASH_1"),True)
 			pPlot.setImprovementType(gc.getInfoTypeForString("IMPROVEMENT_SHIMMERING_PORTAL"))
+
+def reqBloodDragonSac(pCaster):
+	iLevel		= pCaster.getLevel()
+	bHero		= pCaster.isHasPromotion(gc.getInfoTypeForString("PROMOTION_HERO"))
+	iBloodCount	= 0
+
+	lBloods	= [	gc.getInfoTypeForString("PROMOTION_BEAR_BLOOD"),	gc.getInfoTypeForString("PROMOTION_BOAR_BLOOD"),		gc.getInfoTypeForString("PROMOTION_ELEPHANT_BLOOD"),
+				gc.getInfoTypeForString("PROMOTION_GORILLA_BLOOD"),	gc.getInfoTypeForString("PROMOTION_GRIFFON_BLOOD"),		gc.getInfoTypeForString("PROMOTION_LION_BLOOD"),
+				gc.getInfoTypeForString("PROMOTION_RAPTOR_BLOOD"),	gc.getInfoTypeForString("PROMOTION_SCORPION_BLOOD"),	gc.getInfoTypeForString("PROMOTION_SPIDER_BLOOD"),
+				gc.getInfoTypeForString("PROMOTION_STAG_BLOOD"),	gc.getInfoTypeForString("PROMOTION_TIGER_BLOOD"),		gc.getInfoTypeForString("PROMOTION_WOLF_BLOOD"),
+				gc.getInfoTypeForString("PROMOTION_RAT_BLOOD"),		gc.getInfoTypeForString("PROMOTION_BAT_BLOOD"),			gc.getInfoTypeForString("PROMOTION_TOAD_BLOOD") ]
+
+	if gc.getInfoTypeForString("MODULE_ANIMAL_LAIRS") != -1:
+		lBloods += [gc.getInfoTypeForString("PROMOTION_WYRM_BLOOD"), gc.getInfoTypeForString("PROMOTION_SERPENT_BLOOD")]
+
+	for iPromotion in lBloods:
+		if pCaster.isHasPromotion(iPromotion): iBloodCount += 1
+
+	if	 iLevel >= 15:				return True
+	elif iLevel >= 10 and bHero:	return True
+	elif iBloodCount >= 8:			return True
+	return False
+
+def spellBloodDragonSac(pCaster):
+	iRange	= 4 # Making it one bigger than Aura, idk if distance in plotsInRange and dll is calculated the same, TW.
+	pDragon	= -1
+	lBloodTransfusion = []
+
+	lBloods	= [	gc.getInfoTypeForString("PROMOTION_BEAR_BLOOD"),	gc.getInfoTypeForString("PROMOTION_BOAR_BLOOD"),		gc.getInfoTypeForString("PROMOTION_ELEPHANT_BLOOD"),
+				gc.getInfoTypeForString("PROMOTION_GORILLA_BLOOD"),	gc.getInfoTypeForString("PROMOTION_GRIFFON_BLOOD"),		gc.getInfoTypeForString("PROMOTION_LION_BLOOD"),
+				gc.getInfoTypeForString("PROMOTION_RAPTOR_BLOOD"),	gc.getInfoTypeForString("PROMOTION_SCORPION_BLOOD"),	gc.getInfoTypeForString("PROMOTION_SPIDER_BLOOD"),
+				gc.getInfoTypeForString("PROMOTION_STAG_BLOOD"),	gc.getInfoTypeForString("PROMOTION_TIGER_BLOOD"),		gc.getInfoTypeForString("PROMOTION_WOLF_BLOOD"),
+				gc.getInfoTypeForString("PROMOTION_RAT_BLOOD"),		gc.getInfoTypeForString("PROMOTION_BAT_BLOOD"),			gc.getInfoTypeForString("PROMOTION_TOAD_BLOOD") ]
+
+	if gc.getInfoTypeForString("MODULE_ANIMAL_LAIRS") != -1:
+		lBloods += [gc.getInfoTypeForString("PROMOTION_WYRM_BLOOD"), gc.getInfoTypeForString("PROMOTION_SERPENT_BLOOD")]
+
+	for iPromotion in lBloods:
+		if pCaster.isHasPromotion(iPromotion): lBloodTransfusion.append(iPromotion)
+
+	for x, y in plotsInRange(pCaster.getX(), pCaster.getY(), iRange):
+		pLoopPlot = CyMap().plot(x, y)
+		if pDragon != -1: break
+		for iLoopUnit in xrange(pLoopPlot.getNumUnits()):
+			pLoopUnit	= pLoopPlot.getUnit(iLoopUnit)
+			if pLoopUnit.getUnitType() != gc.getInfoTypeForString("UNIT_BLOOD_DRAGON"): continue
+			pDragon = pLoopUnit
+			break
+
+	if pDragon == -1:
+		raise IndexError("Prereqs for a dragon spell were valid, but no dragon in range was found")
+	else:
+		pPlot			= pCaster.plot()
+		iPlayer			= pCaster.getOwner()
+		pPlayer			= gc.getPlayer(iPlayer)
+		iPreviousOwner	= pDragon.getOwner()
+		newUnit = pPlayer.initUnit(gc.getInfoTypeForString("UNIT_BLOOD_DRAGON"), pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+		newUnit.convert(pDragon)
+		newUnit.changeImmobileTimer(1)
+		newUnit.setPreviousOwner(iPreviousOwner)
+		for iPromotion in lBloodTransfusion:
+			newUnit.setHasPromotion(iPromotion, True)
+#		pCaster.kill(False, -1)
+
+		szText1		= CyTranslator().getText("TXT_KEY_MESSAGE_BLOOD_DRAGON_JOINED",())
+		szText2		= CyTranslator().getText("TXT_KEY_MESSAGE_BLOOD_DRAGON_LOST",())
+		szSound		= 'AS2D_DISCOVERBONUS'
+		szArt		= 'Art/Interface/Buttons/Units/SirMarilKalameetButton.dds'	# Change to a proper icon
+		iGreen		= gc.getInfoTypeForString("COLOR_GREEN")
+		iRed		= gc.getInfoTypeForString("COLOR_RED")
+		iMessage	= InterfaceMessageTypes.MESSAGE_TYPE_MINOR_EVENT
+		CyInterface().addMessage(iPlayer, True, 25, szText1, szSound, iMessage, szArt, iGreen, pPlot.getX(), pPlot.getY(), True, True)
+		CyInterface().addMessage(iPreviousOwner, True, 25, szText2, szSound, iMessage, szArt, iRed, pPlot.getX(), pPlot.getY(), True, True)

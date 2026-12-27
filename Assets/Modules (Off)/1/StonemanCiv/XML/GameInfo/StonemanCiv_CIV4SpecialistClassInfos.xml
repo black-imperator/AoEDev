@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Soren Johnson (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Specialist -->
+<Civ4SpecialistClassInfos xmlns="x-schema:StonemanCiv_CIV4GameInfoSchema.xml">
+	<SpecialistClassInfos>
+		<SpecialistClassInfo>
+			<Type>SPECIALISTCLASS_STONEMAN_PRISTINE</Type>
+			<Description>TXT_KEY_SPECIALIST_STONEMAN_PRISTINE</Description>
+			<DefaultSpecialist>SPECIALIST_STONEMAN_PRISTINE</DefaultSpecialist>
+			<bUnique>1</bUnique>
+		</SpecialistClassInfo>
+		<SpecialistClassInfo>
+			<Type>SPECIALISTCLASS_STONEMAN</Type>
+			<Description>TXT_KEY_SPECIALIST_STONEMAN</Description>
+			<DefaultSpecialist>SPECIALIST_STONEMAN</DefaultSpecialist>
+			<bUnique>1</bUnique>
+		</SpecialistClassInfo>
+	</SpecialistClassInfos>
+</Civ4SpecialistClassInfos>

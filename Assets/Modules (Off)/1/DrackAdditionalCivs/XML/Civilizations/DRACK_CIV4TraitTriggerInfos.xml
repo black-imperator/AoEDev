@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Alex Mantzaris (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Basic Infos -->
+
+<Civ4TraitTriggerInfos xmlns="x-schema:DRACKA_CIV4CivilizationsSchema.xml">
+	<TraitTriggerInfos>
+		<TraitTriggerInfo> <!-- Build               Farm                                        Agronomist -->
+			<Type>TRAITTRIGGER_DRACK_BUILD_FARM_IMPORTANT</Type>
+			<CounterChanges>
+				<CounterChange>
+					<TraitType>TRAIT_DRACKA_AGRONOMIST</TraitType>
+					<iModifier>20</iModifier>
+				</CounterChange>
+			</CounterChanges>
+			<TraitClassType>TRAITCLASS_PERSONALITY</TraitClassType>			
+			<TraitHookType>TRAITHOOK_BUILD_IMPROVEMENT</TraitHookType>
+			<PrereqImprovementType>IMPROVEMENT_FARM</PrereqImprovementType>
+		</TraitTriggerInfo>
+		<TraitTriggerInfo> <!-- Connect             Rice 	                                  	Agronomist-->
+			<Type>TRAITTRIGGER_DRACK_CONNECT_RICE_IMPORTANT</Type>
+			<CounterChanges>
+				<CounterChange>
+					<TraitType>TRAIT_DRACKA_AGRONOMIST</TraitType>
+					<iModifier>50</iModifier>
+				</CounterChange>
+			</CounterChanges>
+			<TraitClassType>TRAITCLASS_PERSONALITY</TraitClassType>		
+			<TraitHookType>TRAITHOOK_CONNECT_RESOURCE</TraitHookType>
+			<PrereqBonusType>BONUS_RICE</PrereqBonusType>
+		</TraitTriggerInfo>
+		<TraitTriggerInfo> <!-- Connect             Corn 	                                  	Agronomist-->
+			<Type>TRAITTRIGGER_DRACK_CONNECT_CORN_IMPORTANT</Type>
+			<CounterChanges>
+				<CounterChange>
+					<TraitType>TRAIT_DRACKA_AGRONOMIST</TraitType>
+					<iModifier>50</iModifier>
+				</CounterChange>
+			</CounterChanges>
+			<TraitClassType>TRAITCLASS_PERSONALITY</TraitClassType>		
+			<TraitHookType>TRAITHOOK_CONNECT_RESOURCE</TraitHookType>
+			<PrereqBonusType>BONUS_CORN</PrereqBonusType>
+		</TraitTriggerInfo>
+		<TraitTriggerInfo> <!-- Connect             Wheat 	                                  	Agronomist-->
+			<Type>TRAITTRIGGER_DRACK_CONNECT_WHEAT_IMPORTANT</Type>
+			<CounterChanges>
+				<CounterChange>
+					<TraitType>TRAIT_DRACKA_AGRONOMIST</TraitType>
+					<iModifier>50</iModifier>
+				</CounterChange>
+			</CounterChanges>
+			<TraitClassType>TRAITCLASS_PERSONALITY</TraitClassType>		
+			<TraitHookType>TRAITHOOK_CONNECT_RESOURCE</TraitHookType>
+			<PrereqBonusType>BONUS_WHEAT</PrereqBonusType>
+		</TraitTriggerInfo>
+		<TraitTriggerInfo> <!-- Construct           Granary                                      Agronomist -->
+			<Type>TRAITTRIGGER_DRACK_CONSTRUCT_GRANARY_IMPORTANT</Type>
+			<CounterChanges>
+				<CounterChange>
+					<TraitType>TRAIT_DRACKA_AGRONOMIST</TraitType>
+					<iModifier>50</iModifier>
+				</CounterChange>
+			</CounterChanges>
+			<TraitClassType>TRAITCLASS_PERSONALITY</TraitClassType>						
+			<TraitHookType>TRAITHOOK_CONSTRUCT_BUILDING</TraitHookType>
+			<PrereqBuildingClassType>BUILDINGCLASS_GRANARY</PrereqBuildingClassType>
+		</TraitTriggerInfo>
+	</TraitTriggerInfos>
+</Civ4TraitTriggerInfos>

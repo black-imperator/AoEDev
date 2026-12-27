@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<!-- Formatted by Xienwolf -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Promotion Infos -->
+<Civ4PromotionInfos xmlns="x-schema:XMAS2026_CIV4UnitSchema.xml">
+	<PromotionInfos>
+
+		<PromotionInfo>		<!-- Santa Elven -->
+			<Type>PROMOTION_SANTA_ELVES</Type>
+			<Description>TXT_KEY_PROMOTION_ELF</Description>
+			<PromotionAllows>
+				<Promotion>PROMOTION_WOODSMAN1</Promotion>
+			</PromotionAllows>
+			<PromotionExcludes>
+				<Promotion>PROMOTION_OBSCURED_LOS</Promotion>
+			</PromotionExcludes>
+			<FeatureAttacks>
+				<FeatureAttack>
+					<FeatureType>FEATURE_FOREST</FeatureType>
+					<iFeatureAttack>10</iFeatureAttack>
+				</FeatureAttack>
+				<FeatureAttack>
+					<FeatureType>FEATURE_FOREST_ANCIENT</FeatureType>
+					<iFeatureAttack>10</iFeatureAttack>
+				</FeatureAttack>
+			</FeatureAttacks>
+			<FeatureMoveCosts>
+				<FeatureMoveCost>
+					<FeatureType>FEATURE_FOREST</FeatureType>
+					<iFeatureMoveCost>-1</iFeatureMoveCost>
+				</FeatureMoveCost>
+				<FeatureMoveCost>
+					<FeatureType>FEATURE_FOREST_NEW</FeatureType>
+					<iFeatureMoveCost>-1</iFeatureMoveCost>
+				</FeatureMoveCost>
+				<FeatureMoveCost>
+					<FeatureType>FEATURE_FOREST_ANCIENT</FeatureType>
+					<iFeatureMoveCost>-1</iFeatureMoveCost>
+				</FeatureMoveCost>
+			</FeatureMoveCosts>
+			<Button>Art/Interface/Buttons/Promotions/Races/Elf.dds</Button>
+			<bForceOverwrite>1</bForceOverwrite>
+			<bRace>1</bRace>
+			<UnitArtStyleType>UNIT_ARTSTYLE_SANTA_ELVES</UnitArtStyleType>
+			<DamageTypeResists>
+				<DamageTypeResist>
+					<DamageType>DAMAGE_COLD</DamageType>
+					<iResist>-25</iResist>
+				</DamageTypeResist>
+			</DamageTypeResists>
+		</PromotionInfo>
+	</PromotionInfos>
+</Civ4PromotionInfos>

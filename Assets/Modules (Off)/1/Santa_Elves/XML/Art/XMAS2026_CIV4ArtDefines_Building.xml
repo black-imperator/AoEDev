@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Jason Winokur (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Building art path information -->
+<Civ4ArtDefines xmlns="x-schema:XMAS2026_CIV4ArtDefinesSchema.xml">
+	<BuildingArtInfos>
+		<BuildingArtInfo> <!-- Palace -->
+			<Type>ART_DEF_BUILDING_PALACE_SANTA_ELVES</Type>
+<LSystem>LSYSTEM_3x2</LSystem>
+<bAnimated>0</bAnimated>
+<fScale>30.0</fScale>
+<fInterfaceScale>0.43</fInterfaceScale>
+<NIF>Art/Structures/Buildings/Palace Ljos/harounbarracks.nif</NIF>
+<KFM/>
+<Button>Modules/1/Santa_Elves/Art/Buildings/SantaPalace.dds</Button>
+</BuildingArtInfo>
+		<BuildingArtInfo> <!-- Forge -->
+			<Type>ART_DEF_BUILDING_SANTA_ELVES_FORGE</Type>
+<LSystem>LSYSTEM_3x2</LSystem>
+<bAnimated>0</bAnimated>
+<fScale>2.09</fScale>
+<fInterfaceScale>0.43</fInterfaceScale>
+<NIF>Art/Structures/Buildings/Factory/Factory.nif</NIF>
+<KFM/>
+<Button>Modules/1/Santa_Elves/Art/Buildings/ToyFactory.dds</Button>
+</BuildingArtInfo>
+	</BuildingArtInfos>
+</Civ4ArtDefines>

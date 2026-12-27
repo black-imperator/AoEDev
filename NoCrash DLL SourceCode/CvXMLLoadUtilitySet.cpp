@@ -910,6 +910,7 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 
 	// ModuleId Start
 	LoadGlobalClassInfo(GC.getModuleIdInfo(), "CIV4ModuleIdInfos", "GameInfo", "Civ4ModuleIdInfos/ModuleIdInfos/ModuleIdInfo", false);
+	LoadGlobalClassInfo(GC.getSpecialistArtstyleInfo(), "CIV4SpecialistArtstyleInfos", "Art", "Civ4SpecialistArtstyleInfos/SpecialistArtstyleInfos/SpecialistArtstyleInfo", false);
 	LoadGlobalClassInfo(GC.getGameSpeedInfo(), "CIV4GameSpeedInfo", "GameInfo", "Civ4GameSpeedInfo/GameSpeedInfos/GameSpeedInfo", false);
 	LoadGlobalClassInfo(GC.getTurnTimerInfo(), "CIV4TurnTimerInfo", "GameInfo", "Civ4TurnTimerInfo/TurnTimerInfos/TurnTimerInfo", false);
 	LoadGlobalClassInfo(GC.getWorldInfo(), "CIV4WorldInfo", "GameInfo", "Civ4WorldInfo/WorldInfos/WorldInfo", false);
@@ -974,6 +975,7 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	
 	// FlagSystem Start
 	LoadGlobalClassInfo(GC.getFlagInfo(), "CIV4FlagInfos", "GameInfo", "Civ4FlagInfos/FlagInfos/FlagInfo", false);
+	LoadGlobalClassInfo(GC.getCultInfo(), "CIV4CultInfos", "GameInfo", "Civ4CultInfos/CultInfos/CultInfo", false);
 	//PromotionClass
 	LoadGlobalClassInfo(GC.getPromotionClassInfo(), "CIV4PromotionClassInfos", "Units", "Civ4PromotionClassInfos/PromotionClassInfos/PromotionClassInfo", false);
 	
@@ -1071,7 +1073,8 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 
 	LoadGlobalClassInfo(GC.getUnitArtStyleTypeInfo(), "CIV4UnitArtStyleTypeInfos", "Civilizations", "Civ4UnitArtStyleTypeInfos/UnitArtStyleTypeInfos/UnitArtStyleTypeInfo", false);
 	LoadGlobalClassInfo(GC.getCivilizationInfo(), "CIV4CivilizationInfos", "Civilizations", "Civ4CivilizationInfos/CivilizationInfos/CivilizationInfo", true, &CvDLLUtilityIFaceBase::createCivilizationInfoCacheObject);
-/*************************************************************************************************/
+	LoadGlobalClassInfo(GC.getDeathListInfo(), "CIV4DeathListInfos", "GameInfo", "Civ4DeathListInfos/DeathListInfos/DeathListInfo", false);
+	/*************************************************************************************************/
 /**	StateNames								12/12/08								Jean Elcard	**/
 /**																								**/
 /**						Load the new XML file with the State Names Infos.						**/
@@ -1138,6 +1141,10 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	for (int i=0; i < GC.getNumProjectInfos(); ++i)
 	{
 		GC.getProjectInfo((ProjectTypes)i).readPass3();
+	}
+	for (int i = 0; i < GC.getNumReligionInfos(); ++i)
+	{
+		GC.getReligionInfo((ReligionTypes)i).readPass3();
 	}
 /*************************************************************************************************/
 /**	CivPlotMods								03/23/09								Jean Elcard	**/

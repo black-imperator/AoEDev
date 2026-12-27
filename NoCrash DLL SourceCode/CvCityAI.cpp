@@ -17,6 +17,9 @@
 #include "CvDLLPythonIFaceBase.h"
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvDLLFAStarIFaceBase.h"
+#include "CvSaveManifest.h"
+#include "CvSaveSizeProbe.h"
+#include "CvTaggedStream.h"
 
 
 #define BUILDINGFOCUS_FOOD					(1 << 1)
@@ -680,15 +683,22 @@ int CvCityAI::AI_specialistClassValue(SpecialistClassTypes eSpecialistClass, boo
 		{
 			int iUnitClass = GC.getSpecialistInfo(eSpecialist).getGreatPeopleUnitClass();
 			FAssert(iUnitClass != NO_UNITCLASS);
-
-			//UnitTypes eGreatPeopleUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iUnitClass);
-			UnitTypes eGreatPeopleUnit = (UnitTypes)getCityUnits(iUnitClass);
-			if (eGreatPeopleUnit != NO_UNIT)
+			if (iUnitClass == NO_UNITCLASS)
 			{
-				CvUnitInfo& kUnitInfo = GC.getUnitInfo(eGreatPeopleUnit);
-				if (kUnitInfo.getGreatWorkCulture() > 0)
+				iTempValue += 10;
+			}
+			else
+			{
+
+				//UnitTypes eGreatPeopleUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iUnitClass);
+				UnitTypes eGreatPeopleUnit = (UnitTypes)getCityUnits(iUnitClass);
+				if (eGreatPeopleUnit != NO_UNIT)
 				{
-					iTempValue += kUnitInfo.getGreatWorkCulture() / ((GET_PLAYER(getOwnerINLINE()).AI_isDoVictoryStrategy(AI_VICTORY_CULTURE, 3)) ? 200 : 350);
+					CvUnitInfo& kUnitInfo = GC.getUnitInfo(eGreatPeopleUnit);
+					if (kUnitInfo.getGreatWorkCulture() > 0)
+					{
+						iTempValue += kUnitInfo.getGreatWorkCulture() / ((GET_PLAYER(getOwnerINLINE()).AI_isDoVictoryStrategy(AI_VICTORY_CULTURE, 3)) ? 200 : 350);
+					}
 				}
 			}
 		}
@@ -699,30 +709,36 @@ int CvCityAI::AI_specialistClassValue(SpecialistClassTypes eSpecialistClass, boo
 		{
 			int iUnitClass = GC.getSpecialistInfo(eSpecialist).getGreatPeopleUnitClass();
 			FAssert(iUnitClass != NO_UNITCLASS);
-
-			//UnitTypes eGreatPeopleUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iUnitClass);
-			UnitTypes eGreatPeopleUnit = (UnitTypes)getCityUnits(iUnitClass);
-			if (eGreatPeopleUnit != NO_UNIT)
+			if (iUnitClass == NO_UNITCLASS)
 			{
-				CvUnitInfo& kUnitInfo = GC.getUnitInfo(eGreatPeopleUnit);
-				for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
+				iTempValue += 10;
+			}
+			else
+			{
+				//UnitTypes eGreatPeopleUnit = (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iUnitClass);
+				UnitTypes eGreatPeopleUnit = (UnitTypes)getCityUnits(iUnitClass);
+				if (eGreatPeopleUnit != NO_UNIT)
 				{
-					BuildingTypes eBuilding = (BuildingTypes)getCityBuildings(iI);
-					if (NO_BUILDING != eBuilding)
+					CvUnitInfo& kUnitInfo = GC.getUnitInfo(eGreatPeopleUnit);
+					for (int iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)
 					{
-						if (kUnitInfo.getBuildings(eBuilding))
+						BuildingTypes eBuilding = (BuildingTypes)getCityBuildings(iI);
+						if (NO_BUILDING != eBuilding)
 						{
-							if (GET_PLAYER(getOwnerINLINE()).canConstruct(eBuilding, false, false, true))
+							if (kUnitInfo.getBuildings(eBuilding))
 							{
-								for (int iVictory = 0; iVictory < GC.getNumVictoryInfos(); iVictory++)
+								if (GET_PLAYER(getOwnerINLINE()).canConstruct(eBuilding, false, false, true))
 								{
-									if (GC.getGame().isVictoryValid((VictoryTypes)iVictory))
+									for (int iVictory = 0; iVictory < GC.getNumVictoryInfos(); iVictory++)
 									{
-										if (GET_TEAM(getTeam()).getBuildingClassCount((BuildingClassTypes)iI) < GC.getBuildingClassInfo((BuildingClassTypes)iI).getVictoryThreshold(iVictory))
+										if (GC.getGame().isVictoryValid((VictoryTypes)iVictory))
 										{
-											//CHANGE THIS FROM 100 TO SOMETHING LOWER
-											//TEMP TESTING
-											iTempValue += 100;
+											if (GET_TEAM(getTeam()).getBuildingClassCount((BuildingClassTypes)iI) < GC.getBuildingClassInfo((BuildingClassTypes)iI).getVictoryThreshold(iVictory))
+											{
+												//CHANGE THIS FROM 100 TO SOMETHING LOWER
+												//TEMP TESTING
+												iTempValue += 100;
+											}
 										}
 									}
 								}
@@ -751,25 +767,30 @@ int CvCityAI::AI_specialistClassValue(SpecialistClassTypes eSpecialistClass, boo
 
 					int iUnitClass = GC.getSpecialistInfo(eSpecialist).getGreatPeopleUnitClass();
 					FAssert(iUnitClass != NO_UNITCLASS);
-
-					//UnitTypes eGreatPeopleUnit = (UnitTypes) pCivilizationInfo->getCivilizationUnits(iUnitClass);
-					UnitTypes eGreatPeopleUnit = (UnitTypes)getCityUnits(iUnitClass);
-					if (eGreatPeopleUnit != NO_UNIT)
+					if (iUnitClass == NO_UNITCLASS)
 					{
-						// note, for normal XML, this count will be one (there is only 1 shrine building for each religion)
-						int	shrineBuildingCount = GC.getGameINLINE().getShrineBuildingCount(eReligion);
-						for (int iI = 0; iI < shrineBuildingCount; iI++)
+						iTempValue += 10;
+					}
+					else
+					{
+						//UnitTypes eGreatPeopleUnit = (UnitTypes) pCivilizationInfo->getCivilizationUnits(iUnitClass);
+						UnitTypes eGreatPeopleUnit = (UnitTypes)getCityUnits(iUnitClass);
+						if (eGreatPeopleUnit != NO_UNIT)
 						{
-							int eBuilding = (int)GC.getGameINLINE().getShrineBuilding(iI, eReligion);
-
-							// if this unit builds this building
-							if (GC.getUnitInfo(eGreatPeopleUnit).getBuildings(eBuilding))
+							// note, for normal XML, this count will be one (there is only 1 shrine building for each religion)
+							int	shrineBuildingCount = GC.getGameINLINE().getShrineBuildingCount(eReligion);
+							for (int iI = 0; iI < shrineBuildingCount; iI++)
 							{
-								bNeedProphet = true;
-								iBestSpreadValue = std::max(iBestSpreadValue, GC.getGameINLINE().countReligionLevels(eReligion));
+								int eBuilding = (int)GC.getGameINLINE().getShrineBuilding(iI, eReligion);
+
+								// if this unit builds this building
+								if (GC.getUnitInfo(eGreatPeopleUnit).getBuildings(eBuilding))
+								{
+									bNeedProphet = true;
+									iBestSpreadValue = std::max(iBestSpreadValue, GC.getGameINLINE().countReligionLevels(eReligion));
+								}
 							}
 						}
-
 					}
 				}
 			}
@@ -6123,12 +6144,12 @@ int CvCityAI::AI_projectValue(ProjectTypes eProject)
 
 	if (GC.getProjectInfo(eProject).getHideUnits() > 0 && !GET_PLAYER(getOwner()).isHideUnits())
 	{
-		iValue += GET_TEAM(getTeam()).getAtWarCount(true) * GC.getProjectInfo(eProject).getHideUnits() /  std::max(1, GET_TEAM((TeamTypes)iI).getHideUnits());
+		iValue += GET_TEAM(getTeam()).getAtWarCount(true) * GC.getProjectInfo(eProject).getHideUnits() /  std::max(1, GET_TEAM(getTeam()).getHideUnits());
 	}
 
 	if (GC.getProjectInfo(eProject).getSeeInvisible() > 0 && !GET_PLAYER(getOwner()).isSeeInvisible())
 	{
-		iValue += GET_TEAM(getTeam()).getAtWarCount(true) * GC.getProjectInfo(eProject).getSeeInvisible() /  std::max(1, GET_TEAM((TeamTypes)iI).getSeeInvisible());
+		iValue += GET_TEAM(getTeam()).getAtWarCount(true) * GC.getProjectInfo(eProject).getSeeInvisible() /  std::max(1, GET_TEAM(getTeam()).getSeeInvisible());
 	}
 
 	if ((((GC.getProjectInfo(eProject).getSeeInvisible() > 0) && !GET_PLAYER(getOwner()).isSeeInvisible()) || ((GC.getProjectInfo(eProject).getHideUnits() > 0) && !GET_PLAYER(getOwner()).isHideUnits())) && ((GET_TEAM(getTeam()).getAnyWarPlanCount(true) > 0) || (area()->getAreaAIType(getTeam()) == AREAAI_DEFENSIVE) || (area()->getAreaAIType(getTeam()) == AREAAI_OFFENSIVE) || (area()->getAreaAIType(getTeam()) == AREAAI_MASSING) ||(area()->getAreaAIType(getTeam()) == AREAAI_ASSAULT) || GET_TEAM(getTeam()).AI_isWarPossible()))
@@ -6287,6 +6308,10 @@ int CvCityAI::AI_neededSeaWorkers()
 	iNeededSeaWorkers += GET_PLAYER(getOwnerINLINE()).countUnimprovedBonuses(pWaterArea, plot());
 
 	// Check if second water area city can reach was any unimproved bonuses
+//	if (plot()->isWater())
+//	{
+//		return iNeededSeaWorkers;
+//	}
 	pWaterArea = secondWaterArea();
 	if (pWaterArea != NULL)
 	{
@@ -10122,8 +10147,10 @@ bool CvCityAI::AI_bestSpreadUnit(bool bMissionary, bool bExecutive, int iBaseCha
 			if (isHasReligion(eReligion))
 			{
 				int iHasCount = kPlayer.getHasReligionCount(eReligion);
+				// Bugfix: the divide only happens on the <= 4 branch, which includes 0, and
+				// the assert saying it cannot be 0 does nothing in a release build.
 				FAssert(iHasCount > 0);
-				int iRoll = (iHasCount > 4) ? iBaseChance : (((100 - iBaseChance) / iHasCount) + iBaseChance);
+				int iRoll = (iHasCount > 4) ? iBaseChance : (((100 - iBaseChance) / std::max(1, iHasCount)) + iBaseChance);
 				if (kPlayer.AI_isDoStrategy(AI_STRATEGY_MISSIONARY))
 				{
 					iRoll *= (kPlayer.getStateReligion() == eReligion) ? 170 : 65;
@@ -10206,8 +10233,9 @@ bool CvCityAI::AI_bestSpreadUnit(bool bMissionary, bool bExecutive, int iBaseCha
 			if (isActiveCorporation(eCorporation))
 			{
 				int iHasCount = kPlayer.getHasCorporationCount(eCorporation);
+				// Bugfix: same shape as the religion case just above.
 				FAssert(iHasCount > 0);
-				int iRoll = (iHasCount > 4) ? iBaseChance : (((100 - iBaseChance) / iHasCount) + iBaseChance);
+				int iRoll = (iHasCount > 4) ? iBaseChance : (((100 - iBaseChance) / std::max(1, iHasCount)) + iBaseChance);
 				if (!kTeam.hasHeadquarters(eCorporation))
 				{
 					iRoll /= 8;
@@ -14388,17 +14416,51 @@ BuildingTypes CvCityAI::AI_bestAdvancedStartBuilding(int iPass)
 //
 //
 //
+// Tag numbers for this class's tagged record. APPEND ONLY: renumbering an existing
+// tag makes every save written before the change decode that field as something
+// else, silently. A retired field leaves its number unused rather than handing it on.
+namespace
+{
+	enum CityAITag
+	{
+		TAG_EMPHASIZE_AVOID_GROWTH_COUNT = 1,
+		TAG_EMPHASIZE_GREAT_PEOPLE_COUNT,
+		TAG_ASSIGN_WORK_DIRTY,
+		TAG_CHOOSE_PRODUCTION_DIRTY,
+	};
+}
 void CvCityAI::read(FDataStreamBase* pStream)
 {
 	CvCity::read(pStream);
 
 	uint uiFlag=0;
 	pStream->Read(&uiFlag);	// flags for expansion
-
-	pStream->Read(&m_iEmphasizeAvoidGrowthCount);
-	pStream->Read(&m_iEmphasizeGreatPeopleCount);
-	pStream->Read(&m_bAssignWorkDirty);
-	pStream->Read(&m_bChooseProductionDirty);
+	if (uiFlag >= 1)
+	{
+		// Tagged. Order does not matter, an unknown tag is stepped over, and a field
+		// the writer omitted keeps what reset() gave it.
+		CvTagReader kReader(pStream);
+		while (kReader.next())
+		{
+			switch (kReader.tag())
+			{
+			case TAG_EMPHASIZE_AVOID_GROWTH_COUNT: m_iEmphasizeAvoidGrowthCount = kReader.asInt(); break;
+			case TAG_EMPHASIZE_GREAT_PEOPLE_COUNT: m_iEmphasizeGreatPeopleCount = kReader.asInt(); break;
+			case TAG_ASSIGN_WORK_DIRTY: m_bAssignWorkDirty = kReader.asBool(); break;
+			case TAG_CHOOSE_PRODUCTION_DIRTY: m_bChooseProductionDirty = kReader.asBool(); break;
+			default: kReader.skip(); break;
+			}
+		}
+	}
+	else
+	{
+		// Positional, exactly as it always was. This branch is the compatibility
+		// shim; it is not new code and must not be edited.
+		pStream->Read(&m_iEmphasizeAvoidGrowthCount);
+		pStream->Read(&m_iEmphasizeGreatPeopleCount);
+		pStream->Read(&m_bAssignWorkDirty);
+		pStream->Read(&m_bChooseProductionDirty);
+	}
 
 /*************************************************************************************************/
 /**	New Tag Defs	(CityAIInfos)			11/15/08								Jean Elcard	**/
@@ -14418,7 +14480,7 @@ void CvCityAI::read(FDataStreamBase* pStream)
 	pStream->Read(&m_bForceEmphasizeCulture);
 	pStream->Read(NUM_CITY_PLOTS, m_aiBestBuildValue);
 	pStream->Read(NUM_CITY_PLOTS, (int*)m_aeBestBuild);
-	pStream->Read(GC.getNumEmphasizeInfos(), m_pbEmphasize);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_EMPHASIZE, m_pbEmphasize);
 	pStream->Read(NUM_YIELD_TYPES, m_aiSpecialYieldMultiplier);
 	pStream->Read(&m_iCachePlayerClosenessTurn);
 	pStream->Read(&m_iCachePlayerClosenessDistance);
@@ -14434,15 +14496,19 @@ void CvCityAI::read(FDataStreamBase* pStream)
 //
 void CvCityAI::write(FDataStreamBase* pStream)
 {
+	CvSaveSizeProbe::countObject("CvCityAI");
 	CvCity::write(pStream);
 
-	uint uiFlag=0;
+	uint uiFlag=1;	// 1: tagged fields (CvTaggedStream)
 	pStream->Write(uiFlag);		// flag for expansion
-
-	pStream->Write(m_iEmphasizeAvoidGrowthCount);
-	pStream->Write(m_iEmphasizeGreatPeopleCount);
-	pStream->Write(m_bAssignWorkDirty);
-	pStream->Write(m_bChooseProductionDirty);
+	{
+		CvTagWriter kWriter(pStream);
+		kWriter.write(TAG_EMPHASIZE_AVOID_GROWTH_COUNT, m_iEmphasizeAvoidGrowthCount);
+		kWriter.write(TAG_EMPHASIZE_GREAT_PEOPLE_COUNT, m_iEmphasizeGreatPeopleCount);
+		kWriter.write(TAG_ASSIGN_WORK_DIRTY, m_bAssignWorkDirty);
+		kWriter.write(TAG_CHOOSE_PRODUCTION_DIRTY, m_bChooseProductionDirty);
+		kWriter.end();
+	}
 
 /*************************************************************************************************/
 /**	New Tag Defs	(CityAIInfos)			11/15/08								Jean Elcard	**/

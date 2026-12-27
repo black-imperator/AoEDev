@@ -67,11 +67,11 @@ class CvGameUtils:
 			command[function] = []
 		# Load modules
 		MLFlist = []
-		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\NormalModules\\")
-		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\FirstLoad\\")
-		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\SecondLoad\\")
-		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\ThirdLoad\\")
-		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\FourthLoad\\")
+		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\0\\")
+		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\1\\")
+		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\2\\")
+		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\3\\")
+		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\4\\")
 
 		for pathToMLF in MLFlist:
 			for modules in os.listdir(pathToMLF):
@@ -777,7 +777,7 @@ class CvGameUtils:
 			if not CyGame().isUnitClassMaxedOut(Manager.Heroes["Class-Miquiztli"], 0): return True
 
 		elif eUnit == Manager.Heroes["Acheron"]:
-			if Manager.GameOptions["No Acheron"]: return True
+			if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_ACHERON): return True
 
 		elif eUnit == Manager.Heroes["Duin"]:
 			if Manager.GameOptions["No Duin"]: return True
@@ -856,7 +856,7 @@ class CvGameUtils:
 			if pPlayer.getLeaderType() == Manager.Leaders["Risen Emperor"]: return True
 
 		elif eBuilding == Manager.Buildings["Mercurian Gate"]:
-			if Manager.GameOptions["No Hyborem or Basium"]: return True
+			if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_HYBOREM_OR_BASIUM): return True
 			if pPlayer.getStateReligion() == Manager.Religions["Ashen Veil"]: return True
 			if pCity.isCapital() and not pCity.getCivilizationType() == Manager.Civilizations["Mercurians"]: return True
 
@@ -1728,8 +1728,10 @@ class CvGameUtils:
 			if iData1 == 1008:
 				pHeadSelectedUnit = CyInterface().getHeadSelectedUnit()
 				iUC = pHeadSelectedUnit.getUnitCombatType()
-				szUCDecription = gc.getUnitCombatInfo(iUC).getDescription()
-				return szUCDecription
+				if (iUC!=-1):
+					szUCDecription = gc.getUnitCombatInfo(iUC).getDescription()
+					return szUCDecription
+				return ""
 
 ## Religion Screen ##
 		if eWidgetType == WidgetTypes.WIDGET_HELP_RELIGION:
@@ -1970,7 +1972,7 @@ class CvGameUtils:
 				return CyGameTextMgr().parseReligionInfo(iData2, False)
 ## Building Widget Text##
 			elif iData1 == 7870:
-				return CyGameTextMgr().getBuildingHelp(iData2, False, False, False, None)
+				return CyGameTextMgr().getBuildingHelp(iData2, False, False, False, None,True)
 ## Tech Widget Text##
 			elif iData1 == 7871:
 				if iData2 == -1:

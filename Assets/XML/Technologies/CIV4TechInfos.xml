@@ -272,11 +272,11 @@
 				</Flavor>
 				<Flavor>
 					<FlavorType>FLAVOR_MILITARY</FlavorType>
-					<iFlavor>10</iFlavor>
+					<iFlavor>5</iFlavor>
 				</Flavor>
 				<Flavor>
 					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
-					<iFlavor>2</iFlavor>
+					<iFlavor>5</iFlavor>
 				</Flavor>
 			</Flavors>
 			<OrPreReqs>
@@ -286,6 +286,44 @@
 			<Sound>AS2D_TECH_DING</Sound>
 			<SoundMP>AS2D_TECH_DING</SoundMP>
 			<Button>,Art/Interface/Buttons/TechTree/Archery.dds,Art/Interface/Buttons/TechTree_Atlas.dds,4,1</Button>
+		</TechInfo>
+		<TechInfo>		<!-- Wood Working -->
+			<Type>TECH_WOOD_WORKING</Type>
+			<Description>TXT_KEY_TECH_WOOD_WORKING</Description>
+			<Strategy>TEXT_MUST_BE_WRITTEN</Strategy>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<iAIWeight>60</iAIWeight>
+			<iAITradeModifier>10</iAITradeModifier>
+			<iCost>650</iCost>
+			<iAdvancedStartCost>100</iAdvancedStartCost>
+			<Era>ERA_CLASSICAL</Era>
+			<iAsset>24</iAsset>
+			<iPower>2</iPower>
+			<bTrade>1</bTrade>
+			<bGoodyTech>1</bGoodyTech>
+			<iGridX>5</iGridX>
+			<iGridY>5</iGridY>
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_CULTURE</FlavorType>
+					<iFlavor>1</iFlavor>
+				</Flavor>
+				<Flavor>
+					<FlavorType>FLAVOR_MILITARY</FlavorType>
+					<iFlavor>5</iFlavor>
+				</Flavor>
+				<Flavor>
+					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+					<iFlavor>5</iFlavor>
+				</Flavor>
+			</Flavors>
+			<OrPreReqs>
+				<PrereqTech>TECH_ARCHERY</PrereqTech>
+			</OrPreReqs>
+			<Quote>TXT_KEY_TECH_WOOD_WORKING_QUOTE</Quote>
+			<Sound>AS2D_TECH_DING</Sound>
+			<SoundMP>AS2D_TECH_DING</SoundMP>
+			<Button>Art/Interface/Buttons/TechTree/WoodWorking.dds</Button>
 		</TechInfo>
 		<TechInfo>		<!-- Arete -->
 			<Type>TECH_ARETE</Type>
@@ -329,7 +367,7 @@
 			<Strategy>TEXT_MUST_BE_WRITTEN</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<iAIWeight>60</iAIWeight>
-			<iCost>6400</iCost>
+			<iCost>4600</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<Era>ERA_MEDIEVAL</Era>
 			<iAsset>56</iAsset>
@@ -452,7 +490,7 @@
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<iAIWeight>55</iAIWeight>
 			<iAITradeModifier>10</iAITradeModifier>
-			<iCost>2400</iCost>
+			<iCost>2100</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<Era>ERA_CLASSICAL</Era>
 			<iAsset>48</iAsset>
@@ -467,19 +505,16 @@
 				</Flavor>
 				<Flavor>
 					<FlavorType>FLAVOR_MILITARY</FlavorType>
-					<iFlavor>15</iFlavor>
+					<iFlavor>10</iFlavor>
 				</Flavor>
 				<Flavor>
 					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
-					<iFlavor>2</iFlavor>
+					<iFlavor>10</iFlavor>
 				</Flavor>
 			</Flavors>
 			<OrPreReqs>
-				<PrereqTech>TECH_ARCHERY</PrereqTech>
+				<PrereqTech>TECH_WOOD_WORKING</PrereqTech>
 			</OrPreReqs>
-			<AndPreReqs>
-				<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
-			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_BOWYERS_QUOTE</Quote>
 			<Sound>AS2D_TECH_DING</Sound>
 			<SoundMP>AS2D_TECH_DING</SoundMP>
@@ -700,6 +735,16 @@
 			<bGoodyTech>1</bGoodyTech>
 			<bBridgeBuilding>1</bBridgeBuilding>
 			<bIrrigation>1</bIrrigation>
+			<SpecialistTypeYieldChanges>
+				<SpecialistTypeYieldChange>
+					<SpecialistType>SPECIALIST_VOLUNTEER_GRIGORI</SpecialistType>
+					<SpecialistTypeYields>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+						<iYield>0</iYield>
+					</SpecialistTypeYields>
+				</SpecialistTypeYieldChange>
+			</SpecialistTypeYieldChanges>
 			<iGridX>4</iGridX>
 			<iGridY>2</iGridY>
 			<Flavors>
@@ -872,6 +917,10 @@
 			<TerrainTrades>
 				<TerrainTrade>
 					<TerrainType>TERRAIN_DESERT</TerrainType>
+					<bTerrainTrade>1</bTerrainTrade>
+				</TerrainTrade>
+				<TerrainTrade>
+					<TerrainType>TERRAIN_BURNING_SANDS</TerrainType>
 					<bTerrainTrade>1</bTerrainTrade>
 				</TerrainTrade>
 			</TerrainTrades>
@@ -2157,7 +2206,7 @@
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<iAIWeight>80</iAIWeight>
 			<iAITradeModifier>10</iAITradeModifier>
-			<iCost>8000</iCost>
+			<iCost>7700</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<Era>ERA_MEDIEVAL</Era>
 			<iAsset>56</iAsset>
@@ -2199,7 +2248,7 @@
 			<Description>TXT_KEY_TECH_MYSTICISM</Description>
 			<Strategy>TEXT_MUST_BE_WRITTEN</Strategy>
 			<Advisor>ADVISOR_RELIGION</Advisor>
-			<iAIWeight>70</iAIWeight>
+			<iAIWeight>100</iAIWeight>
 			<iCost>200</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<Era>ERA_ANCIENT</Era>
@@ -2422,6 +2471,9 @@
 			<OrPreReqs>
 				<PrereqTech>TECH_SAILING</PrereqTech>
 			</OrPreReqs>
+			<AndPreReqs>
+				<PrereqTech>TECH_WOOD_WORKING</PrereqTech>
+			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_OPTICS_QUOTE</Quote>
 			<Sound>AS2D_TECH_DING</Sound>
 			<SoundMP>AS2D_TECH_DING</SoundMP>
@@ -2546,7 +2598,7 @@
 			<Strategy>TEXT_MUST_BE_WRITTEN</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<iAIWeight>30</iAIWeight>
-			<iCost>800</iCost>
+			<iCost>950</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<Era>ERA_CLASSICAL</Era>
 			<iAsset>32</iAsset>
@@ -2587,7 +2639,7 @@
 			<Strategy>TEXT_MUST_BE_WRITTEN</Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<iAIWeight>30</iAIWeight>
-			<iCost>6400</iCost>
+			<iCost>3200</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<Era>ERA_MEDIEVAL</Era>
 			<iAsset>56</iAsset>
@@ -3366,8 +3418,8 @@
 				</Flavor>
 			</Flavors>
 			<AndPreReqs>
-				<PrereqTech>TECH_HUNTING</PrereqTech>
 				<PrereqTech>TECH_MYSTICISM</PrereqTech>
+				<PrereqTech>TECH_HUNTING</PrereqTech>
 			</AndPreReqs>
 			<Quote>TXT_KEY_TECH_WAY_OF_THE_FORESTS_QUOTE</Quote>
 			<Sound>AS2D_TECH_DING</Sound>

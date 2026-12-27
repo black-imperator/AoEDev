@@ -1,0 +1,2239 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Created with the FfH editor by Kael -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text - Units -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT> <!--  CORE CIV -->
+		<Tag>TXT_KEY_CIV_DREAM_AIFONS_DESC</Tag>
+		<English>Dream of the Aifons</English>
+		<French>Dream of the Aifons</French>
+		<German>Dream of the Aifons</German>
+		<Italian>Dream of the Aifons</Italian>
+		<Spanish>Dream of the Aifons</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_CIV_DREAM_AIFONS_SHORT_DESC</Tag>
+		<English>Dream Aifons</English>
+		<French>Dream Aifons</French>
+		<German>Dream Aifons</German>
+		<Italian>Dream Aifons</Italian>
+		<Spanish>Dream Aifons</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_CIV_DREAM_AIFONS_ADJECTIVE</Tag>
+		<English>Dreams</English>
+		<French>Dreams</French>
+		<German>Dreams</German>
+		<Italian>Dreams</Italian>
+		<Spanish>Dreams</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_CIV_DREAM_AIFONS_PEDIA</Tag>
+		<English>The great day has come!
+The promised children of Danalin have returned to us, in splendour and wreathed in gold!
+With grace and ease, they welcome us into their homes, the warm air blowing the scent of a feast through the door!
+With generosity and patience, they share the wealth of their great markets, overflowing with riches!
+With wisdom and kindness, they study in their marbled halls, slick with dripping black wax!
+With faith and diligence, they push back the darkness of your doubts and whispering thoughts!
+With strength and fervour, they peel the skin from your face, claws alight with shining blood!
+With rictus grins and toothless maws, they chase you down the halls of your childhood fears!
+The great day has come! Run and hide!
+
+
+The Dreaming: 
+
+This Entity is an anomaly in Erebus; it is not malignant or particularly intelligent, it only has a base cunning and singular desire: It wants to become real. 
+To do this, it needs others to acknowledge it and express a belief that it is a tangible thing. Only then can it accumulate more reality into itself.
+
+The Dreaming is a byproduct of Danalins' unnatural slumber, much like ringing in the ears is a byproduct of sound.
+Hastur - Danalins' tormentor - Has cultivated this byproduct into a living thing, and as it does not have a realness to itself yet, was able to slip through the corners and enter Erebus without invitation.
+
+Mortal souls, especially ones with great force of will, find themselves able to easily alter the state of the Dreaming - even destroy it, if that is their wish. 
+However, the entity can feed off this kind of attention; a strong-willed mage may lay waste to the Dreaming, but what remains will be even more real, and the mage will have unknowingly helped make matters worse.
+
+What the final results would be of the Dreaming becoming 'real' is something of an untested theory; perhaps reality and the Dreaming would merge. Or perhaps it would cause the gap between Danalin and the waking world to rupture, causing the sleeping god to break the compact and trigger a catastrophe.
+
+Little Nightmares:
+
+These are the cast-offs, the shavings, the cutting room floor debris of Danalins' shifting imagination - the pieces of dream not interesting or poignant enough to be reused or remembered in further dreams.
+Unwanted and unmissed, these broken toys, barely real, found an escape through the gap left by the Dreamings' departure to Erebus.
+
+In Erebus, these rejects were confronted by beings who were whole, who were wanted, who had purpose.
+And they felt hatred.
+
+
+Symbiosis:
+
+The Dreaming wants to become real, and the Little Nightmares need to become whole.
+The Dreaming needs actors to convince the denizens of Erebus into believing, and the Little Nightmares gain a form, a voice and a purpose in serving as barmaids, children, soldiers, whatever is imagined of them. 
+But while the Dreaming does these things purely out of instinct, the Little Nightmares are still thinking, feeling creatures; behind the charming barmaid's warm smile, cold malice lurks.
+
+Danger: 
+
+If a person were to travel through the Dreaming without acknowledging or noticing the entity, they could reach nearly to the other side without harm.
+This is harder than it sounds. Simply marching in and loudly exclaiming that none of this is real is still treating the entity as something substantial enough to confront - and once that happens, the Dreaming has no further use for them, and the actors have no reason to keep pretending.
+Only true ambivalence will protect visitors, assuming they understand they need to leave as fast as casually possible and then break into a mad dash once the exit is in sight.
+
+Ecology:
+
+As the Dreaming syphons more and more reality into itself, living things inside of it start to break down; flowers wilt, stones crumble, and flesh sloughs off bone.</English>
+		<French>The great day has come!
+The promised children of Danalin have returned to us, in splendour and wreathed in gold!
+With grace and ease, they welcome us into their homes, the warm air blowing the scent of a feast through the door!
+With generosity and patience, they share the wealth of their great markets, overflowing with riches!
+With wisdom and kindness, they study in their marbled halls, slick with dripping black wax!
+With faith and diligence, they push back the darkness of your doubts and whispering thoughts!
+With strength and fervour, they peel the skin from your face, claws alight with shining blood!
+With rictus grins and toothless maws, they chase you down the halls of your childhood fears!
+The great day has come! Run and hide!
+
+
+The Dreaming: 
+
+This Entity is an anomaly in Erebus; it is not malignant or particularly intelligent, it only has a base cunning and singular desire: It wants to become real. 
+To do this, it needs others to acknowledge it and express a belief that it is a tangible thing. Only then can it accumulate more reality into itself.
+
+The Dreaming is a byproduct of Danalins' unnatural slumber, much like ringing in the ears is a byproduct of sound.
+Hastur - Danalins' tormentor - Has cultivated this byproduct into a living thing, and as it does not have a realness to itself yet, was able to slip through the corners and enter Erebus without invitation.
+
+Mortal souls, especially ones with great force of will, find themselves able to easily alter the state of the Dreaming - even destroy it, if that is their wish. 
+However, the entity can feed off this kind of attention; a strong-willed mage may lay waste to the Dreaming, but what remains will be even more real, and the mage will have unknowingly helped make matters worse.
+
+What the final results would be of the Dreaming becoming 'real' is something of an untested theory; perhaps reality and the Dreaming would merge. Or perhaps it would cause the gap between Danalin and the waking world to rupture, causing the sleeping god to break the compact and trigger a catastrophe.
+
+Little Nightmares:
+
+These are the cast-offs, the shavings, the cutting room floor debris of Danalins' shifting imagination - the pieces of dream not interesting or poignant enough to be reused or remembered in further dreams.
+Unwanted and unmissed, these broken toys, barely real, found an escape through the gap left by the Dreamings' departure to Erebus.
+
+In Erebus, these rejects were confronted by beings who were whole, who were wanted, who had purpose.
+And they felt hatred.
+
+
+Symbiosis:
+
+The Dreaming wants to become real, and the Little Nightmares need to become whole.
+The Dreaming needs actors to convince the denizens of Erebus into believing, and the Little Nightmares gain a form, a voice and a purpose in serving as barmaids, children, soldiers, whatever is imagined of them. 
+But while the Dreaming does these things purely out of instinct, the Little Nightmares are still thinking, feeling creatures; behind the charming barmaid's warm smile, cold malice lurks.
+
+Danger: 
+
+If a person were to travel through the Dreaming without acknowledging or noticing the entity, they could reach nearly to the other side without harm.
+This is harder than it sounds. Simply marching in and loudly exclaiming that none of this is real is still treating the entity as something substantial enough to confront - and once that happens, the Dreaming has no further use for them, and the actors have no reason to keep pretending.
+Only true ambivalence will protect visitors, assuming they understand they need to leave as fast as casually possible and then break into a mad dash once the exit is in sight.
+
+Ecology:
+
+As the Dreaming syphons more and more reality into itself, living things inside of it start to break down; flowers wilt, stones crumble, and flesh sloughs off bone.</French>
+		<German>The great day has come!
+The promised children of Danalin have returned to us, in splendour and wreathed in gold!
+With grace and ease, they welcome us into their homes, the warm air blowing the scent of a feast through the door!
+With generosity and patience, they share the wealth of their great markets, overflowing with riches!
+With wisdom and kindness, they study in their marbled halls, slick with dripping black wax!
+With faith and diligence, they push back the darkness of your doubts and whispering thoughts!
+With strength and fervour, they peel the skin from your face, claws alight with shining blood!
+With rictus grins and toothless maws, they chase you down the halls of your childhood fears!
+The great day has come! Run and hide!
+
+
+The Dreaming: 
+
+This Entity is an anomaly in Erebus; it is not malignant or particularly intelligent, it only has a base cunning and singular desire: It wants to become real. 
+To do this, it needs others to acknowledge it and express a belief that it is a tangible thing. Only then can it accumulate more reality into itself.
+
+The Dreaming is a byproduct of Danalins' unnatural slumber, much like ringing in the ears is a byproduct of sound.
+Hastur - Danalins' tormentor - Has cultivated this byproduct into a living thing, and as it does not have a realness to itself yet, was able to slip through the corners and enter Erebus without invitation.
+
+Mortal souls, especially ones with great force of will, find themselves able to easily alter the state of the Dreaming - even destroy it, if that is their wish. 
+However, the entity can feed off this kind of attention; a strong-willed mage may lay waste to the Dreaming, but what remains will be even more real, and the mage will have unknowingly helped make matters worse.
+
+What the final results would be of the Dreaming becoming 'real' is something of an untested theory; perhaps reality and the Dreaming would merge. Or perhaps it would cause the gap between Danalin and the waking world to rupture, causing the sleeping god to break the compact and trigger a catastrophe.
+
+Little Nightmares:
+
+These are the cast-offs, the shavings, the cutting room floor debris of Danalins' shifting imagination - the pieces of dream not interesting or poignant enough to be reused or remembered in further dreams.
+Unwanted and unmissed, these broken toys, barely real, found an escape through the gap left by the Dreamings' departure to Erebus.
+
+In Erebus, these rejects were confronted by beings who were whole, who were wanted, who had purpose.
+And they felt hatred.
+
+
+Symbiosis:
+
+The Dreaming wants to become real, and the Little Nightmares need to become whole.
+The Dreaming needs actors to convince the denizens of Erebus into believing, and the Little Nightmares gain a form, a voice and a purpose in serving as barmaids, children, soldiers, whatever is imagined of them. 
+But while the Dreaming does these things purely out of instinct, the Little Nightmares are still thinking, feeling creatures; behind the charming barmaid's warm smile, cold malice lurks.
+
+Danger: 
+
+If a person were to travel through the Dreaming without acknowledging or noticing the entity, they could reach nearly to the other side without harm.
+This is harder than it sounds. Simply marching in and loudly exclaiming that none of this is real is still treating the entity as something substantial enough to confront - and once that happens, the Dreaming has no further use for them, and the actors have no reason to keep pretending.
+Only true ambivalence will protect visitors, assuming they understand they need to leave as fast as casually possible and then break into a mad dash once the exit is in sight.
+
+Ecology:
+
+As the Dreaming syphons more and more reality into itself, living things inside of it start to break down; flowers wilt, stones crumble, and flesh sloughs off bone.</German>
+		<Italian>The great day has come!
+The promised children of Danalin have returned to us, in splendour and wreathed in gold!
+With grace and ease, they welcome us into their homes, the warm air blowing the scent of a feast through the door!
+With generosity and patience, they share the wealth of their great markets, overflowing with riches!
+With wisdom and kindness, they study in their marbled halls, slick with dripping black wax!
+With faith and diligence, they push back the darkness of your doubts and whispering thoughts!
+With strength and fervour, they peel the skin from your face, claws alight with shining blood!
+With rictus grins and toothless maws, they chase you down the halls of your childhood fears!
+The great day has come! Run and hide!
+
+
+The Dreaming: 
+
+This Entity is an anomaly in Erebus; it is not malignant or particularly intelligent, it only has a base cunning and singular desire: It wants to become real. 
+To do this, it needs others to acknowledge it and express a belief that it is a tangible thing. Only then can it accumulate more reality into itself.
+
+The Dreaming is a byproduct of Danalins' unnatural slumber, much like ringing in the ears is a byproduct of sound.
+Hastur - Danalins' tormentor - Has cultivated this byproduct into a living thing, and as it does not have a realness to itself yet, was able to slip through the corners and enter Erebus without invitation.
+
+Mortal souls, especially ones with great force of will, find themselves able to easily alter the state of the Dreaming - even destroy it, if that is their wish. 
+However, the entity can feed off this kind of attention; a strong-willed mage may lay waste to the Dreaming, but what remains will be even more real, and the mage will have unknowingly helped make matters worse.
+
+What the final results would be of the Dreaming becoming 'real' is something of an untested theory; perhaps reality and the Dreaming would merge. Or perhaps it would cause the gap between Danalin and the waking world to rupture, causing the sleeping god to break the compact and trigger a catastrophe.
+
+Little Nightmares:
+
+These are the cast-offs, the shavings, the cutting room floor debris of Danalins' shifting imagination - the pieces of dream not interesting or poignant enough to be reused or remembered in further dreams.
+Unwanted and unmissed, these broken toys, barely real, found an escape through the gap left by the Dreamings' departure to Erebus.
+
+In Erebus, these rejects were confronted by beings who were whole, who were wanted, who had purpose.
+And they felt hatred.
+
+
+Symbiosis:
+
+The Dreaming wants to become real, and the Little Nightmares need to become whole.
+The Dreaming needs actors to convince the denizens of Erebus into believing, and the Little Nightmares gain a form, a voice and a purpose in serving as barmaids, children, soldiers, whatever is imagined of them. 
+But while the Dreaming does these things purely out of instinct, the Little Nightmares are still thinking, feeling creatures; behind the charming barmaid's warm smile, cold malice lurks.
+
+Danger: 
+
+If a person were to travel through the Dreaming without acknowledging or noticing the entity, they could reach nearly to the other side without harm.
+This is harder than it sounds. Simply marching in and loudly exclaiming that none of this is real is still treating the entity as something substantial enough to confront - and once that happens, the Dreaming has no further use for them, and the actors have no reason to keep pretending.
+Only true ambivalence will protect visitors, assuming they understand they need to leave as fast as casually possible and then break into a mad dash once the exit is in sight.
+
+Ecology:
+
+As the Dreaming syphons more and more reality into itself, living things inside of it start to break down; flowers wilt, stones crumble, and flesh sloughs off bone.</Italian>
+		<Spanish>The great day has come!
+The promised children of Danalin have returned to us, in splendour and wreathed in gold!
+With grace and ease, they welcome us into their homes, the warm air blowing the scent of a feast through the door!
+With generosity and patience, they share the wealth of their great markets, overflowing with riches!
+With wisdom and kindness, they study in their marbled halls, slick with dripping black wax!
+With faith and diligence, they push back the darkness of your doubts and whispering thoughts!
+With strength and fervour, they peel the skin from your face, claws alight with shining blood!
+With rictus grins and toothless maws, they chase you down the halls of your childhood fears!
+The great day has come! Run and hide!
+
+
+The Dreaming: 
+
+This Entity is an anomaly in Erebus; it is not malignant or particularly intelligent, it only has a base cunning and singular desire: It wants to become real. 
+To do this, it needs others to acknowledge it and express a belief that it is a tangible thing. Only then can it accumulate more reality into itself.
+
+The Dreaming is a byproduct of Danalins' unnatural slumber, much like ringing in the ears is a byproduct of sound.
+Hastur - Danalins' tormentor - Has cultivated this byproduct into a living thing, and as it does not have a realness to itself yet, was able to slip through the corners and enter Erebus without invitation.
+
+Mortal souls, especially ones with great force of will, find themselves able to easily alter the state of the Dreaming - even destroy it, if that is their wish. 
+However, the entity can feed off this kind of attention; a strong-willed mage may lay waste to the Dreaming, but what remains will be even more real, and the mage will have unknowingly helped make matters worse.
+
+What the final results would be of the Dreaming becoming 'real' is something of an untested theory; perhaps reality and the Dreaming would merge. Or perhaps it would cause the gap between Danalin and the waking world to rupture, causing the sleeping god to break the compact and trigger a catastrophe.
+
+Little Nightmares:
+
+These are the cast-offs, the shavings, the cutting room floor debris of Danalins' shifting imagination - the pieces of dream not interesting or poignant enough to be reused or remembered in further dreams.
+Unwanted and unmissed, these broken toys, barely real, found an escape through the gap left by the Dreamings' departure to Erebus.
+
+In Erebus, these rejects were confronted by beings who were whole, who were wanted, who had purpose.
+And they felt hatred.
+
+
+Symbiosis:
+
+The Dreaming wants to become real, and the Little Nightmares need to become whole.
+The Dreaming needs actors to convince the denizens of Erebus into believing, and the Little Nightmares gain a form, a voice and a purpose in serving as barmaids, children, soldiers, whatever is imagined of them. 
+But while the Dreaming does these things purely out of instinct, the Little Nightmares are still thinking, feeling creatures; behind the charming barmaid's warm smile, cold malice lurks.
+
+Danger: 
+
+If a person were to travel through the Dreaming without acknowledging or noticing the entity, they could reach nearly to the other side without harm.
+This is harder than it sounds. Simply marching in and loudly exclaiming that none of this is real is still treating the entity as something substantial enough to confront - and once that happens, the Dreaming has no further use for them, and the actors have no reason to keep pretending.
+Only true ambivalence will protect visitors, assuming they understand they need to leave as fast as casually possible and then break into a mad dash once the exit is in sight.
+
+Ecology:
+
+As the Dreaming syphons more and more reality into itself, living things inside of it start to break down; flowers wilt, stones crumble, and flesh sloughs off bone.</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_CIV_DREAM_AIFONS_STRATEGY</Tag>
+		<English>Complexity: Advanced
+The Dreaming Aifons are an aberration; nothing they do is normal.
+
+[ICON_BULLET]Military: The Dream Aifons appear as hidden nationality monsters outside of their Dreaming Plot Effect, and as angelic beings who inject culture into nearby neutral or hostile cities when standing on tiles with Dreaming.
+This means that to capture a city, the Aifons must either culture flip it or spread Dreaming adjacent to it so they can attack!
+[ICON_BULLET]Culture: Dream cities have terrible hammer production, especially if settled in the open ocean. Instead, they start with the unique civic [LINK=CIVIC_MELDING]Melding[\LINK], which allows them to spend their culture on production to complete units or structures.
+[ICON_BULLET]Oceanic: Born of Danalin's troubled dreams, these false Aifons can walk across water, fight better on water, and have better yields at sea than on land.
+[ICON_BULLET]Corruption: The Dreaming plot effect spreads inside their culture, which causes ALL units to gain waterwalking while they are on a Dreaming tile. Dreaming also gives Aifons a minor stat bonus inside of it and slightly hurts other units. It can be dispelled with Metamagic.
+[ICON_BULLET]Improvements: The Aifons have several unique improvements; on land, they have the Haven improvement, which is worse than other improvements but can exploit resources and gives culture directly to cities, and at sea is the fishing replacement, the Undersea Warrens.
+In the open ocean, the Pearlstone Communes and Coral Fortresses can be built for commerce and defence, respectively.
+[ICON_BULLET]Crime:  Crime is your biggest enemy, with no unhealth in cities and ocean tiles giving lots of food,  losing control of crime in a dreaming city is extremely dangerous and will quickly lead to a total collapse of the dream. Especially with each [LINK=BUILDING_NIGHTMARES]Population point[\LINK] producing extra crime from unhappy pops.
+[ICON_BULLET]Victory: The Dream of the Aifons has access to a unique version of the Alter of Luonnotar, strengthening the city it is built in, giving XP to disciple units, and providing units with the [LINK=PROMOTION_DOOMGIVER]Doomgiver[\LINK] promotion.
+[ICON_BULLET]Magic: The Dream Aifons do not have arcane units besides Hemah. Instead, they get the insatiable Empty, a disciple mimic unit who is unable to gain experience from combat but can steal promotions, including spellcasting.</English>
+		<French>Complexity: Advanced
+The Dreaming Aifons are an aberration; nothing they do is normal.
+
+[ICON_BULLET]Military: The Dream Aifons appear as hidden nationality monsters outside of their Dreaming Plot Effect, and as angelic beings who inject culture into nearby neutral or hostile cities when standing on tiles with Dreaming.
+This means that to capture a city, the Aifons must either culture flip it or spread Dreaming adjacent to it so they can attack!
+[ICON_BULLET]Culture: Dream cities have terrible hammer production, especially if settled in the open ocean. Instead, they start with the unique civic [LINK=CIVIC_MELDING]Melding[\LINK], which allows them to spend their culture on production to complete units or structures.
+[ICON_BULLET]Oceanic: Born of Danalin's troubled dreams, these false Aifons can walk across water, fight better on water, and have better yields at sea than on land.
+[ICON_BULLET]Corruption: The Dreaming plot effect spreads inside their culture, which causes ALL units to gain waterwalking while they are on a Dreaming tile. Dreaming also gives Aifons a minor stat bonus inside of it and slightly hurts other units. It can be dispelled with Metamagic.
+[ICON_BULLET]Improvements: The Aifons have several unique improvements; on land, they have the Haven improvement, which is worse than other improvements but can exploit resources and gives culture directly to cities, and at sea is the fishing replacement, the Undersea Warrens.
+In the open ocean, the Pearlstone Communes and Coral Fortresses can be built for commerce and defence, respectively.
+[ICON_BULLET]Crime:  Crime is your biggest enemy, with no unhealth in cities and ocean tiles giving lots of food,  losing control of crime in a dreaming city is extremely dangerous and will quickly lead to a total collapse of the dream. Especially with each [LINK=BUILDING_NIGHTMARES]Population point[\LINK] producing extra crime from unhappy pops.
+[ICON_BULLET]Victory: The Dream of the Aifons has access to a unique version of the Alter of Luonnotar, strengthening the city it is built in, giving XP to disciple units, and providing units with the [LINK=PROMOTION_DOOMGIVER]Doomgiver[\LINK] promotion.
+[ICON_BULLET]Magic: The Dream Aifons do not have arcane units besides Hemah. Instead, they get the insatiable Empty, a disciple mimic unit who is unable to gain experience from combat but can steal promotions, including spellcasting.</French>
+		<German>Complexity: Advanced
+The Dreaming Aifons are an aberration; nothing they do is normal.
+
+[ICON_BULLET]Military: The Dream Aifons appear as hidden nationality monsters outside of their Dreaming Plot Effect, and as angelic beings who inject culture into nearby neutral or hostile cities when standing on tiles with Dreaming.
+This means that to capture a city, the Aifons must either culture flip it or spread Dreaming adjacent to it so they can attack!
+[ICON_BULLET]Culture: Dream cities have terrible hammer production, especially if settled in the open ocean. Instead, they start with the unique civic [LINK=CIVIC_MELDING]Melding[\LINK], which allows them to spend their culture on production to complete units or structures.
+[ICON_BULLET]Oceanic: Born of Danalin's troubled dreams, these false Aifons can walk across water, fight better on water, and have better yields at sea than on land.
+[ICON_BULLET]Corruption: The Dreaming plot effect spreads inside their culture, which causes ALL units to gain waterwalking while they are on a Dreaming tile. Dreaming also gives Aifons a minor stat bonus inside of it and slightly hurts other units. It can be dispelled with Metamagic.
+[ICON_BULLET]Improvements: The Aifons have several unique improvements; on land, they have the Haven improvement, which is worse than other improvements but can exploit resources and gives culture directly to cities, and at sea is the fishing replacement, the Undersea Warrens.
+In the open ocean, the Pearlstone Communes and Coral Fortresses can be built for commerce and defence, respectively.
+[ICON_BULLET]Crime:  Crime is your biggest enemy, with no unhealth in cities and ocean tiles giving lots of food,  losing control of crime in a dreaming city is extremely dangerous and will quickly lead to a total collapse of the dream. Especially with each [LINK=BUILDING_NIGHTMARES]Population point[\LINK] producing extra crime from unhappy pops.
+[ICON_BULLET]Victory: The Dream of the Aifons has access to a unique version of the Alter of Luonnotar, strengthening the city it is built in, giving XP to disciple units, and providing units with the [LINK=PROMOTION_DOOMGIVER]Doomgiver[\LINK] promotion.
+[ICON_BULLET]Magic: The Dream Aifons do not have arcane units besides Hemah. Instead, they get the insatiable Empty, a disciple mimic unit who is unable to gain experience from combat but can steal promotions, including spellcasting.</German>
+		<Italian>Complexity: Advanced
+The Dreaming Aifons are an aberration; nothing they do is normal.
+
+[ICON_BULLET]Military: The Dream Aifons appear as hidden nationality monsters outside of their Dreaming Plot Effect, and as angelic beings who inject culture into nearby neutral or hostile cities when standing on tiles with Dreaming.
+This means that to capture a city, the Aifons must either culture flip it or spread Dreaming adjacent to it so they can attack!
+[ICON_BULLET]Culture: Dream cities have terrible hammer production, especially if settled in the open ocean. Instead, they start with the unique civic [LINK=CIVIC_MELDING]Melding[\LINK], which allows them to spend their culture on production to complete units or structures.
+[ICON_BULLET]Oceanic: Born of Danalin's troubled dreams, these false Aifons can walk across water, fight better on water, and have better yields at sea than on land.
+[ICON_BULLET]Corruption: The Dreaming plot effect spreads inside their culture, which causes ALL units to gain waterwalking while they are on a Dreaming tile. Dreaming also gives Aifons a minor stat bonus inside of it and slightly hurts other units. It can be dispelled with Metamagic.
+[ICON_BULLET]Improvements: The Aifons have several unique improvements; on land, they have the Haven improvement, which is worse than other improvements but can exploit resources and gives culture directly to cities, and at sea is the fishing replacement, the Undersea Warrens.
+In the open ocean, the Pearlstone Communes and Coral Fortresses can be built for commerce and defence, respectively.
+[ICON_BULLET]Crime:  Crime is your biggest enemy, with no unhealth in cities and ocean tiles giving lots of food,  losing control of crime in a dreaming city is extremely dangerous and will quickly lead to a total collapse of the dream. Especially with each [LINK=BUILDING_NIGHTMARES]Population point[\LINK] producing extra crime from unhappy pops.
+[ICON_BULLET]Victory: The Dream of the Aifons has access to a unique version of the Alter of Luonnotar, strengthening the city it is built in, giving XP to disciple units, and providing units with the [LINK=PROMOTION_DOOMGIVER]Doomgiver[\LINK] promotion.
+[ICON_BULLET]Magic: The Dream Aifons do not have arcane units besides Hemah. Instead, they get the insatiable Empty, a disciple mimic unit who is unable to gain experience from combat but can steal promotions, including spellcasting.</Italian>
+		<Spanish>Complexity: Advanced
+The Dreaming Aifons are an aberration; nothing they do is normal.
+
+[ICON_BULLET]Military: The Dream Aifons appear as hidden nationality monsters outside of their Dreaming Plot Effect, and as angelic beings who inject culture into nearby neutral or hostile cities when standing on tiles with Dreaming.
+This means that to capture a city, the Aifons must either culture flip it or spread Dreaming adjacent to it so they can attack!
+[ICON_BULLET]Culture: Dream cities have terrible hammer production, especially if settled in the open ocean. Instead, they start with the unique civic [LINK=CIVIC_MELDING]Melding[\LINK], which allows them to spend their culture on production to complete units or structures.
+[ICON_BULLET]Oceanic: Born of Danalin's troubled dreams, these false Aifons can walk across water, fight better on water, and have better yields at sea than on land.
+[ICON_BULLET]Corruption: The Dreaming plot effect spreads inside their culture, which causes ALL units to gain waterwalking while they are on a Dreaming tile. Dreaming also gives Aifons a minor stat bonus inside of it and slightly hurts other units. It can be dispelled with Metamagic.
+[ICON_BULLET]Improvements: The Aifons have several unique improvements; on land, they have the Haven improvement, which is worse than other improvements but can exploit resources and gives culture directly to cities, and at sea is the fishing replacement, the Undersea Warrens.
+In the open ocean, the Pearlstone Communes and Coral Fortresses can be built for commerce and defence, respectively.
+[ICON_BULLET]Crime:  Crime is your biggest enemy, with no unhealth in cities and ocean tiles giving lots of food,  losing control of crime in a dreaming city is extremely dangerous and will quickly lead to a total collapse of the dream. Especially with each [LINK=BUILDING_NIGHTMARES]Population point[\LINK] producing extra crime from unhappy pops.
+[ICON_BULLET]Victory: The Dream of the Aifons has access to a unique version of the Alter of Luonnotar, strengthening the city it is built in, giving XP to disciple units, and providing units with the [LINK=PROMOTION_DOOMGIVER]Doomgiver[\LINK] promotion.
+[ICON_BULLET]Magic: The Dream Aifons do not have arcane units besides Hemah. Instead, they get the insatiable Empty, a disciple mimic unit who is unable to gain experience from combat but can steal promotions, including spellcasting.</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_TRAIT_DREAM</Tag>
+		<English>Dreams</English>
+		<French>Dreams</French>
+		<German>Dreams</German>
+		<Italian>Dreams</Italian>
+		<Spanish>Dreams</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_TRAIT_DREAM_SHORT</Tag>
+		<English>Dreams</English>
+		<French>Dreams</French>
+		<German>Dreams</German>
+		<Italian>Dreams</Italian>
+		<Spanish>Dreams</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_TRAITCLASS_DREAM</Tag>
+		<English>Dreams</English>
+		<French>Dreams</French>
+		<German>Dreams</German>
+		<Italian>Dreams</Italian>
+		<Spanish>Dreams</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_PROMOTION_SEAFOLK_VS</Tag>
+		<English>Seafolk</English>
+		<French>Seafolk</French>
+		<German>Seafolk</German>
+		<Italian>Seafolk</Italian>
+		<Spanish>Seafolk</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_TRAITCLASS_REAL_VS</Tag>
+		<English>Redeemer of the Broken</English>
+		<French>Redeemer of the Broken</French>
+		<German>Redeemer of the Broken</German>
+		<Italian>Redeemer of the Broken</Italian>
+		<Spanish>Redeemer of the Broken</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_TRAIT_REAL_VS_SHORT</Tag>
+		<English>RL</English>
+		<French>RL</French>
+		<German>RL</German>
+		<Italian>RL</Italian>
+		<Spanish>RL</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_TRAITCLASS_REAL_VS_PEDIA</Tag>
+		<English>Freed from Hastur's obsessions, Condatis leads the Dreamlings into the waking world.</English>
+		<French>Freed from Hastur's obsessions, Condatis leads the Dreamlings into the waking world.</French>
+		<German>Freed from Hastur's obsessions, Condatis leads the Dreamlings into the waking world.</German>
+		<Italian>Freed from Hastur's obsessions, Condatis leads the Dreamlings into the waking world.</Italian>
+		<Spanish>Freed from Hastur's obsessions, Condatis leads the Dreamlings into the waking world.</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_FEATURE_DREAMWORLD</Tag>
+		<English>The Dreaming</English>
+		<French>The Dreaming</French>
+		<German>The Dreaming</German>
+		<Italian>The Dreaming</Italian>
+		<Spanish>The Dreaming</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_LEADER_MIRROR</Tag>
+		<English>The Mirror</English>
+		<French>The Mirror</French>
+		<German>The Mirror</German>
+		<Italian>The Mirror</Italian>
+		<Spanish>The Mirror</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_LEADER_MIRROR_PEDIA</Tag>
+		<English>As the summer's hazzy rays shine through the flowing curtains, a newlywed couple are resting on their nuptial bed, surrounded by gifts from well-wishers and loved ones after a long day of celebration. 
+
+Gillibrand gently cupped his new wife's face in his palm. "I have been dreaming about this day ever since I met you.  And it is more perfect than I could have hoped." He smiled, "You are my world, dear Mellisen, my cherryblossom, you are more real to me... more real to me than life itself!" He said with a laugh.
+Mellisen's eyes widened, and then softened into the creases of a face used to smiling. "Oh, darling, to hear you say that is the greatest wedding gift I could have ever asked for...  And here I am, come empty-handed, unable to repay this gift. 'cept perhaps with a kiss?" she said, shyly.
+
+Mellisen began to lean forward, rosey cheeked and with flowing blonde hair, and so too did Gillibrand, eyes closed, lips puckered in expectation, with a face pocked from acne scarring and hair slicked back by barksap resin.
+
+With her smile frozen on her face, a vertical seam formed on the nuptial bride's nose and chin, then widened, and finally split open to allow the fleshy innards to spill out as the cold, black scales pushed out from beneath.
+The maw of the thing called Mellisen swung open with a soft hiss as teeth clattered together like baleen.
+
+Gillibrand felt a sudden chill; the summer's warmth had gone, and the light dimmed behind his eyelids. 
+With a sense of unease, he decided to take a peek at his childhood friend.
+The room before him was unrecognisable...
+The curtains, rotten and sagging, concealed a backdrop of swirling fog, and the room itself was covered in mollusc and tubeworm tendrils, filling the space with the sickening 'plip plip of mucus dripping down onto the dessicated floor.
+The form before him quickly swelled and bulged, its jagged dorsal fins splicing open the back of his beloved, dwarfing the room behind it.
+A cold, rancid breath washed over him as rows of fangs began to fill his vision.
+
+Time appeared to slow.
+Gillibrand stared into the eyes of his new bride, black as coal and hot with hatred. 
+"Silly me... I really thought I could be happy..." Gillibrand mused, as the dreamling's fangs penetrated his flesh, and the pain began to blossom across his shoulder and neck, he thought:"...and it was such a good dream... I would have liked to have had a little more time... Well, I guess it's time for me to wake up."
+With a wet krunch and sickening pop, Gillibrand's skull and spine tore free from the torso, blood spraying over the honeymoon bed, now just a pile of corpses, as his limbs spasmed and jolted against the far corner of the dank room.
+
+
+Back at the traders' camp, the keen of a whale echoes out through the gloomy fog.
+Yormund, the caravan master,  jolted up as if someone had stabbed him, and began fumbling with his sword belt and then hastily kicking the logs out of the campfire, "I knew this was no normal damned fog," he swore, "Pack up your crap, we are leaving! Now!"
+"What are you talking about? We cant go, Gilibrand is not back from foraging yet!" exclaimed Millisen.
+"And he won't be back!" Snarled Yormund, "Something will come out of that thicket wearing your little boyfriend's face, but it won't be who you're hoping for. He's already gone, and we should be too! Now hurry!"</English>
+		<French>As the summer's hazzy rays shine through the flowing curtains, a newlywed couple are resting on their nuptial bed, surrounded by gifts from well-wishers and loved ones after a long day of celebration. 
+
+Gillibrand gently cupped his new wife's face in his palm. "I have been dreaming about this day ever since I met you.  And it is more perfect than I could have hoped." He smiled, "You are my world, dear Mellisen, my cherryblossom, you are more real to me... more real to me than life itself!" He said with a laugh.
+Mellisen's eyes widened, and then softened into the creases of a face used to smiling. "Oh, darling, to hear you say that is the greatest wedding gift I could have ever asked for...  And here I am, come empty-handed, unable to repay this gift. 'cept perhaps with a kiss?" she said, shyly.
+
+Mellisen began to lean forward, rosey cheeked and with flowing blonde hair, and so too did Gillibrand, eyes closed, lips puckered in expectation, with a face pocked from acne scarring and hair slicked back by barksap resin.
+
+With her smile frozen on her face, a vertical seam formed on the nuptial bride's nose and chin, then widened, and finally split open to allow the fleshy innards to spill out as the cold, black scales pushed out from beneath.
+The maw of the thing called Mellisen swung open with a soft hiss as teeth clattered together like baleen.
+
+Gillibrand felt a sudden chill; the summer's warmth had gone, and the light dimmed behind his eyelids. 
+With a sense of unease, he decided to take a peek at his childhood friend.
+The room before him was unrecognisable...
+The curtains, rotten and sagging, concealed a backdrop of swirling fog, and the room itself was covered in mollusc and tubeworm tendrils, filling the space with the sickening 'plip plip of mucus dripping down onto the dessicated floor.
+The form before him quickly swelled and bulged, its jagged dorsal fins splicing open the back of his beloved, dwarfing the room behind it.
+A cold, rancid breath washed over him as rows of fangs began to fill his vision.
+
+Time appeared to slow.
+Gillibrand stared into the eyes of his new bride, black as coal and hot with hatred. 
+"Silly me... I really thought I could be happy..." Gillibrand mused, as the dreamling's fangs penetrated his flesh, and the pain began to blossom across his shoulder and neck, he thought:"...and it was such a good dream... I would have liked to have had a little more time... Well, I guess it's time for me to wake up."
+With a wet krunch and sickening pop, Gillibrand's skull and spine tore free from the torso, blood spraying over the honeymoon bed, now just a pile of corpses, as his limbs spasmed and jolted against the far corner of the dank room.
+
+
+Back at the traders' camp, the keen of a whale echoes out through the gloomy fog.
+Yormund, the caravan master,  jolted up as if someone had stabbed him, and began fumbling with his sword belt and then hastily kicking the logs out of the campfire, "I knew this was no normal damned fog," he swore, "Pack up your crap, we are leaving! Now!"
+"What are you talking about? We cant go, Gilibrand is not back from foraging yet!" exclaimed Millisen.
+"And he won't be back!" Snarled Yormund, "Something will come out of that thicket wearing your little boyfriend's face, but it won't be who you're hoping for. He's already gone, and we should be too! Now hurry!"</French>
+		<German>As the summer's hazzy rays shine through the flowing curtains, a newlywed couple are resting on their nuptial bed, surrounded by gifts from well-wishers and loved ones after a long day of celebration. 
+
+Gillibrand gently cupped his new wife's face in his palm. "I have been dreaming about this day ever since I met you.  And it is more perfect than I could have hoped." He smiled, "You are my world, dear Mellisen, my cherryblossom, you are more real to me... more real to me than life itself!" He said with a laugh.
+Mellisen's eyes widened, and then softened into the creases of a face used to smiling. "Oh, darling, to hear you say that is the greatest wedding gift I could have ever asked for...  And here I am, come empty-handed, unable to repay this gift. 'cept perhaps with a kiss?" she said, shyly.
+
+Mellisen began to lean forward, rosey cheeked and with flowing blonde hair, and so too did Gillibrand, eyes closed, lips puckered in expectation, with a face pocked from acne scarring and hair slicked back by barksap resin.
+
+With her smile frozen on her face, a vertical seam formed on the nuptial bride's nose and chin, then widened, and finally split open to allow the fleshy innards to spill out as the cold, black scales pushed out from beneath.
+The maw of the thing called Mellisen swung open with a soft hiss as teeth clattered together like baleen.
+
+Gillibrand felt a sudden chill; the summer's warmth had gone, and the light dimmed behind his eyelids. 
+With a sense of unease, he decided to take a peek at his childhood friend.
+The room before him was unrecognisable...
+The curtains, rotten and sagging, concealed a backdrop of swirling fog, and the room itself was covered in mollusc and tubeworm tendrils, filling the space with the sickening 'plip plip of mucus dripping down onto the dessicated floor.
+The form before him quickly swelled and bulged, its jagged dorsal fins splicing open the back of his beloved, dwarfing the room behind it.
+A cold, rancid breath washed over him as rows of fangs began to fill his vision.
+
+Time appeared to slow.
+Gillibrand stared into the eyes of his new bride, black as coal and hot with hatred. 
+"Silly me... I really thought I could be happy..." Gillibrand mused, as the dreamling's fangs penetrated his flesh, and the pain began to blossom across his shoulder and neck, he thought:"...and it was such a good dream... I would have liked to have had a little more time... Well, I guess it's time for me to wake up."
+With a wet krunch and sickening pop, Gillibrand's skull and spine tore free from the torso, blood spraying over the honeymoon bed, now just a pile of corpses, as his limbs spasmed and jolted against the far corner of the dank room.
+
+
+Back at the traders' camp, the keen of a whale echoes out through the gloomy fog.
+Yormund, the caravan master,  jolted up as if someone had stabbed him, and began fumbling with his sword belt and then hastily kicking the logs out of the campfire, "I knew this was no normal damned fog," he swore, "Pack up your crap, we are leaving! Now!"
+"What are you talking about? We cant go, Gilibrand is not back from foraging yet!" exclaimed Millisen.
+"And he won't be back!" Snarled Yormund, "Something will come out of that thicket wearing your little boyfriend's face, but it won't be who you're hoping for. He's already gone, and we should be too! Now hurry!"</German>
+		<Italian>As the summer's hazzy rays shine through the flowing curtains, a newlywed couple are resting on their nuptial bed, surrounded by gifts from well-wishers and loved ones after a long day of celebration. 
+
+Gillibrand gently cupped his new wife's face in his palm. "I have been dreaming about this day ever since I met you.  And it is more perfect than I could have hoped." He smiled, "You are my world, dear Mellisen, my cherryblossom, you are more real to me... more real to me than life itself!" He said with a laugh.
+Mellisen's eyes widened, and then softened into the creases of a face used to smiling. "Oh, darling, to hear you say that is the greatest wedding gift I could have ever asked for...  And here I am, come empty-handed, unable to repay this gift. 'cept perhaps with a kiss?" she said, shyly.
+
+Mellisen began to lean forward, rosey cheeked and with flowing blonde hair, and so too did Gillibrand, eyes closed, lips puckered in expectation, with a face pocked from acne scarring and hair slicked back by barksap resin.
+
+With her smile frozen on her face, a vertical seam formed on the nuptial bride's nose and chin, then widened, and finally split open to allow the fleshy innards to spill out as the cold, black scales pushed out from beneath.
+The maw of the thing called Mellisen swung open with a soft hiss as teeth clattered together like baleen.
+
+Gillibrand felt a sudden chill; the summer's warmth had gone, and the light dimmed behind his eyelids. 
+With a sense of unease, he decided to take a peek at his childhood friend.
+The room before him was unrecognisable...
+The curtains, rotten and sagging, concealed a backdrop of swirling fog, and the room itself was covered in mollusc and tubeworm tendrils, filling the space with the sickening 'plip plip of mucus dripping down onto the dessicated floor.
+The form before him quickly swelled and bulged, its jagged dorsal fins splicing open the back of his beloved, dwarfing the room behind it.
+A cold, rancid breath washed over him as rows of fangs began to fill his vision.
+
+Time appeared to slow.
+Gillibrand stared into the eyes of his new bride, black as coal and hot with hatred. 
+"Silly me... I really thought I could be happy..." Gillibrand mused, as the dreamling's fangs penetrated his flesh, and the pain began to blossom across his shoulder and neck, he thought:"...and it was such a good dream... I would have liked to have had a little more time... Well, I guess it's time for me to wake up."
+With a wet krunch and sickening pop, Gillibrand's skull and spine tore free from the torso, blood spraying over the honeymoon bed, now just a pile of corpses, as his limbs spasmed and jolted against the far corner of the dank room.
+
+
+Back at the traders' camp, the keen of a whale echoes out through the gloomy fog.
+Yormund, the caravan master,  jolted up as if someone had stabbed him, and began fumbling with his sword belt and then hastily kicking the logs out of the campfire, "I knew this was no normal damned fog," he swore, "Pack up your crap, we are leaving! Now!"
+"What are you talking about? We cant go, Gilibrand is not back from foraging yet!" exclaimed Millisen.
+"And he won't be back!" Snarled Yormund, "Something will come out of that thicket wearing your little boyfriend's face, but it won't be who you're hoping for. He's already gone, and we should be too! Now hurry!"</Italian>
+		<Spanish>As the summer's hazzy rays shine through the flowing curtains, a newlywed couple are resting on their nuptial bed, surrounded by gifts from well-wishers and loved ones after a long day of celebration. 
+
+Gillibrand gently cupped his new wife's face in his palm. "I have been dreaming about this day ever since I met you.  And it is more perfect than I could have hoped." He smiled, "You are my world, dear Mellisen, my cherryblossom, you are more real to me... more real to me than life itself!" He said with a laugh.
+Mellisen's eyes widened, and then softened into the creases of a face used to smiling. "Oh, darling, to hear you say that is the greatest wedding gift I could have ever asked for...  And here I am, come empty-handed, unable to repay this gift. 'cept perhaps with a kiss?" she said, shyly.
+
+Mellisen began to lean forward, rosey cheeked and with flowing blonde hair, and so too did Gillibrand, eyes closed, lips puckered in expectation, with a face pocked from acne scarring and hair slicked back by barksap resin.
+
+With her smile frozen on her face, a vertical seam formed on the nuptial bride's nose and chin, then widened, and finally split open to allow the fleshy innards to spill out as the cold, black scales pushed out from beneath.
+The maw of the thing called Mellisen swung open with a soft hiss as teeth clattered together like baleen.
+
+Gillibrand felt a sudden chill; the summer's warmth had gone, and the light dimmed behind his eyelids. 
+With a sense of unease, he decided to take a peek at his childhood friend.
+The room before him was unrecognisable...
+The curtains, rotten and sagging, concealed a backdrop of swirling fog, and the room itself was covered in mollusc and tubeworm tendrils, filling the space with the sickening 'plip plip of mucus dripping down onto the dessicated floor.
+The form before him quickly swelled and bulged, its jagged dorsal fins splicing open the back of his beloved, dwarfing the room behind it.
+A cold, rancid breath washed over him as rows of fangs began to fill his vision.
+
+Time appeared to slow.
+Gillibrand stared into the eyes of his new bride, black as coal and hot with hatred. 
+"Silly me... I really thought I could be happy..." Gillibrand mused, as the dreamling's fangs penetrated his flesh, and the pain began to blossom across his shoulder and neck, he thought:"...and it was such a good dream... I would have liked to have had a little more time... Well, I guess it's time for me to wake up."
+With a wet krunch and sickening pop, Gillibrand's skull and spine tore free from the torso, blood spraying over the honeymoon bed, now just a pile of corpses, as his limbs spasmed and jolted against the far corner of the dank room.
+
+
+Back at the traders' camp, the keen of a whale echoes out through the gloomy fog.
+Yormund, the caravan master,  jolted up as if someone had stabbed him, and began fumbling with his sword belt and then hastily kicking the logs out of the campfire, "I knew this was no normal damned fog," he swore, "Pack up your crap, we are leaving! Now!"
+"What are you talking about? We cant go, Gilibrand is not back from foraging yet!" exclaimed Millisen.
+"And he won't be back!" Snarled Yormund, "Something will come out of that thicket wearing your little boyfriend's face, but it won't be who you're hoping for. He's already gone, and we should be too! Now hurry!"</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_LEADER_HASTUR</Tag>
+		<English>Hastur</English>
+		<French>Hastur</French>
+		<German>Hastur</German>
+		<Italian>Hastur</Italian>
+		<Spanish>Hastur</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_LEADER_DREAM_CONDATIS</Tag>
+		<English>Condatis, Twin-Soul</English>
+		<French>Condatis, Twin-Soul</French>
+		<German>Condatis, Twin-Soul</German>
+		<Italian>Condatis, Twin-Soul</Italian>
+		<Spanish>Condatis, Twin-Soul</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_LEADER_DREAM_CONDATIS_PEDIA</Tag>
+		<English>Condatis heard the sound of waves.
+
+Not small waves, not ripples on the shoreline hissing onto the sand.
+No, this was the great crashing boom of water smashing into a lighthouse on a storm-swept isle, grand and terrible.
+
+She always heard the ocean, whether or not she was anywhere near the coast; it was always there - sometimes close, sometimes far, but ever present.
+Condatis had noticed that whenever the waves grew louder, her husband would seem to find urgent missions for her, far from the sea, and the sound of waves grew distant.
+
+Then, a change; the sound of waves began to come not from the sea, but from across the land, and as they grew louder, Hastur's missions would come more frequently and send her farther and farther away.
+But still, the sound of waves grew louder, as if they were drawn to Condatis.
+
+
+Now the waves roared in her ears; whatever it was, it had found her!
+She drew her weapon and fell into a battle stance - Whatever it was, it would not harm her beloved Hastur!
+She dove around the corner and faced... herself?
+The women stared at her with wide eyes... and then lunged with weapons drawn!
+Condatis raised her own to meet them as the sound of waves crashed around her.
+
+"You dare to take my form, dreamling!?" they said in unison.
+
+Back-and-forth blows were traded, strikes that shattered marble floors and crumbled statues, as the duo continued their frightful dance.
+
+"Too strong to be a dream! ...What are you??" Echoed the warriors.
+
+Condatis leapt over the great dining table, as it was smashed to floatsam behind her, and counter-attacked with a surging wall of water that swept everything in the stone halls away.
+
+All except this stranger, unmoved and glowering up at her.
+
+"ENOUGH!" The combined roar blew out the dining hall windows as the angels both unfurled their wings, blasting out their full radiance.
+Condatis held for a moment, but then she was swept up in the surging tide and flung into the wall behind her.
+
+Everything was cloudy as Condatis struggled to gasp air back into her lungs and regain her footing.
+When she looked up, the stranger was uncomfortably close to her face, as if to inspect a piece of craftsmanship.
+"You are a fraud," The stranger said with bemusement, "But a mere mimic would not be able to do THAT. There is something more at work here."
+
+As if on cue, Hastur the Lord of Nightmares came bursting into the hall's entranceway. 
+"CONDATIS! WHAT ARE YOU DOING... In... here?" Hastur started with a snarl that quickly trailed off, his gaze going from one Condatis to the other.
+
+The stranger looked back at her and then at Hastur.
+"Oh... So this is how you handle rejection, 'dear husband'?" The woman spat the last word out like a curse, "You know, you're supposed to find someone who looks like me, not a literal copy, you perverse creature!"
+
+As the stranger poised to strike, Condatis dove in front to deflect the blow, crying out: "I am Condatis! Archangel of the Seas, and you will not harm my husband!"
+
+"Maybe you are of me, perhaps a fragment, no doubt stolen,"  said her mirror, glaring towards Hastur pointedly, "But that is not your husband; that has not been your husband for a very long time, sister of my soul. That is a traitor, and our enemy!"
+
+Condatis stood stunned as the angel's words caused a flood of suppressed memories to wash over her, like a burst dam; all the little barbed words, all the demeaning moments, and all the brutal beatings...
+Hearing this reflection say all the things she wished to say to her husband, and with all the strength and confidence she dreamt of having while saying it.
+
+A key turned, a lock is opened, Condatis turned her face towards her husband, eyes aglow with a terrible wrath.
+
+One Condatis was a battle worthy of song, two Condatis is a sick joke by The One, thought Hastur, and he immediately tore a hole in reality, diving through it to escape.</English>
+		<French>Condatis heard the sound of waves.
+
+Not small waves, not ripples on the shoreline hissing onto the sand.
+No, this was the great crashing boom of water smashing into a lighthouse on a storm-swept isle, grand and terrible.
+
+She always heard the ocean, whether or not she was anywhere near the coast; it was always there - sometimes close, sometimes far, but ever present.
+Condatis had noticed that whenever the waves grew louder, her husband would seem to find urgent missions for her, far from the sea, and the sound of waves grew distant.
+
+Then, a change; the sound of waves began to come not from the sea, but from across the land, and as they grew louder, Hastur's missions would come more frequently and send her farther and farther away.
+But still, the sound of waves grew louder, as if they were drawn to Condatis.
+
+
+Now the waves roared in her ears; whatever it was, it had found her!
+She drew her weapon and fell into a battle stance - Whatever it was, it would not harm her beloved Hastur!
+She dove around the corner and faced... herself?
+The women stared at her with wide eyes... and then lunged with weapons drawn!
+Condatis raised her own to meet them as the sound of waves crashed around her.
+
+"You dare to take my form, dreamling!?" they said in unison.
+
+Back-and-forth blows were traded, strikes that shattered marble floors and crumbled statues, as the duo continued their frightful dance.
+
+"Too strong to be a dream! ...What are you??" Echoed the warriors.
+
+Condatis leapt over the great dining table, as it was smashed to floatsam behind her, and counter-attacked with a surging wall of water that swept everything in the stone halls away.
+
+All except this stranger, unmoved and glowering up at her.
+
+"ENOUGH!" The combined roar blew out the dining hall windows as the angels both unfurled their wings, blasting out their full radiance.
+Condatis held for a moment, but then she was swept up in the surging tide and flung into the wall behind her.
+
+Everything was cloudy as Condatis struggled to gasp air back into her lungs and regain her footing.
+When she looked up, the stranger was uncomfortably close to her face, as if to inspect a piece of craftsmanship.
+"You are a fraud," The stranger said with bemusement, "But a mere mimic would not be able to do THAT. There is something more at work here."
+
+As if on cue, Hastur the Lord of Nightmares came bursting into the hall's entranceway. 
+"CONDATIS! WHAT ARE YOU DOING... In... here?" Hastur started with a snarl that quickly trailed off, his gaze going from one Condatis to the other.
+
+The stranger looked back at her and then at Hastur.
+"Oh... So this is how you handle rejection, 'dear husband'?" The woman spat the last word out like a curse, "You know, you're supposed to find someone who looks like me, not a literal copy, you perverse creature!"
+
+As the stranger poised to strike, Condatis dove in front to deflect the blow, crying out: "I am Condatis! Archangel of the Seas, and you will not harm my husband!"
+
+"Maybe you are of me, perhaps a fragment, no doubt stolen,"  said her mirror, glaring towards Hastur pointedly, "But that is not your husband; that has not been your husband for a very long time, sister of my soul. That is a traitor, and our enemy!"
+
+Condatis stood stunned as the angel's words caused a flood of suppressed memories to wash over her, like a burst dam; all the little barbed words, all the demeaning moments, and all the brutal beatings...
+Hearing this reflection say all the things she wished to say to her husband, and with all the strength and confidence she dreamt of having while saying it.
+
+A key turned, a lock is opened, Condatis turned her face towards her husband, eyes aglow with a terrible wrath.
+
+One Condatis was a battle worthy of song, two Condatis is a sick joke by The One, thought Hastur, and he immediately tore a hole in reality, diving through it to escape.</French>
+		<German>Condatis heard the sound of waves.
+
+Not small waves, not ripples on the shoreline hissing onto the sand.
+No, this was the great crashing boom of water smashing into a lighthouse on a storm-swept isle, grand and terrible.
+
+She always heard the ocean, whether or not she was anywhere near the coast; it was always there - sometimes close, sometimes far, but ever present.
+Condatis had noticed that whenever the waves grew louder, her husband would seem to find urgent missions for her, far from the sea, and the sound of waves grew distant.
+
+Then, a change; the sound of waves began to come not from the sea, but from across the land, and as they grew louder, Hastur's missions would come more frequently and send her farther and farther away.
+But still, the sound of waves grew louder, as if they were drawn to Condatis.
+
+
+Now the waves roared in her ears; whatever it was, it had found her!
+She drew her weapon and fell into a battle stance - Whatever it was, it would not harm her beloved Hastur!
+She dove around the corner and faced... herself?
+The women stared at her with wide eyes... and then lunged with weapons drawn!
+Condatis raised her own to meet them as the sound of waves crashed around her.
+
+"You dare to take my form, dreamling!?" they said in unison.
+
+Back-and-forth blows were traded, strikes that shattered marble floors and crumbled statues, as the duo continued their frightful dance.
+
+"Too strong to be a dream! ...What are you??" Echoed the warriors.
+
+Condatis leapt over the great dining table, as it was smashed to floatsam behind her, and counter-attacked with a surging wall of water that swept everything in the stone halls away.
+
+All except this stranger, unmoved and glowering up at her.
+
+"ENOUGH!" The combined roar blew out the dining hall windows as the angels both unfurled their wings, blasting out their full radiance.
+Condatis held for a moment, but then she was swept up in the surging tide and flung into the wall behind her.
+
+Everything was cloudy as Condatis struggled to gasp air back into her lungs and regain her footing.
+When she looked up, the stranger was uncomfortably close to her face, as if to inspect a piece of craftsmanship.
+"You are a fraud," The stranger said with bemusement, "But a mere mimic would not be able to do THAT. There is something more at work here."
+
+As if on cue, Hastur the Lord of Nightmares came bursting into the hall's entranceway. 
+"CONDATIS! WHAT ARE YOU DOING... In... here?" Hastur started with a snarl that quickly trailed off, his gaze going from one Condatis to the other.
+
+The stranger looked back at her and then at Hastur.
+"Oh... So this is how you handle rejection, 'dear husband'?" The woman spat the last word out like a curse, "You know, you're supposed to find someone who looks like me, not a literal copy, you perverse creature!"
+
+As the stranger poised to strike, Condatis dove in front to deflect the blow, crying out: "I am Condatis! Archangel of the Seas, and you will not harm my husband!"
+
+"Maybe you are of me, perhaps a fragment, no doubt stolen,"  said her mirror, glaring towards Hastur pointedly, "But that is not your husband; that has not been your husband for a very long time, sister of my soul. That is a traitor, and our enemy!"
+
+Condatis stood stunned as the angel's words caused a flood of suppressed memories to wash over her, like a burst dam; all the little barbed words, all the demeaning moments, and all the brutal beatings...
+Hearing this reflection say all the things she wished to say to her husband, and with all the strength and confidence she dreamt of having while saying it.
+
+A key turned, a lock is opened, Condatis turned her face towards her husband, eyes aglow with a terrible wrath.
+
+One Condatis was a battle worthy of song, two Condatis is a sick joke by The One, thought Hastur, and he immediately tore a hole in reality, diving through it to escape.</German>
+		<Italian>Condatis heard the sound of waves.
+
+Not small waves, not ripples on the shoreline hissing onto the sand.
+No, this was the great crashing boom of water smashing into a lighthouse on a storm-swept isle, grand and terrible.
+
+She always heard the ocean, whether or not she was anywhere near the coast; it was always there - sometimes close, sometimes far, but ever present.
+Condatis had noticed that whenever the waves grew louder, her husband would seem to find urgent missions for her, far from the sea, and the sound of waves grew distant.
+
+Then, a change; the sound of waves began to come not from the sea, but from across the land, and as they grew louder, Hastur's missions would come more frequently and send her farther and farther away.
+But still, the sound of waves grew louder, as if they were drawn to Condatis.
+
+
+Now the waves roared in her ears; whatever it was, it had found her!
+She drew her weapon and fell into a battle stance - Whatever it was, it would not harm her beloved Hastur!
+She dove around the corner and faced... herself?
+The women stared at her with wide eyes... and then lunged with weapons drawn!
+Condatis raised her own to meet them as the sound of waves crashed around her.
+
+"You dare to take my form, dreamling!?" they said in unison.
+
+Back-and-forth blows were traded, strikes that shattered marble floors and crumbled statues, as the duo continued their frightful dance.
+
+"Too strong to be a dream! ...What are you??" Echoed the warriors.
+
+Condatis leapt over the great dining table, as it was smashed to floatsam behind her, and counter-attacked with a surging wall of water that swept everything in the stone halls away.
+
+All except this stranger, unmoved and glowering up at her.
+
+"ENOUGH!" The combined roar blew out the dining hall windows as the angels both unfurled their wings, blasting out their full radiance.
+Condatis held for a moment, but then she was swept up in the surging tide and flung into the wall behind her.
+
+Everything was cloudy as Condatis struggled to gasp air back into her lungs and regain her footing.
+When she looked up, the stranger was uncomfortably close to her face, as if to inspect a piece of craftsmanship.
+"You are a fraud," The stranger said with bemusement, "But a mere mimic would not be able to do THAT. There is something more at work here."
+
+As if on cue, Hastur the Lord of Nightmares came bursting into the hall's entranceway. 
+"CONDATIS! WHAT ARE YOU DOING... In... here?" Hastur started with a snarl that quickly trailed off, his gaze going from one Condatis to the other.
+
+The stranger looked back at her and then at Hastur.
+"Oh... So this is how you handle rejection, 'dear husband'?" The woman spat the last word out like a curse, "You know, you're supposed to find someone who looks like me, not a literal copy, you perverse creature!"
+
+As the stranger poised to strike, Condatis dove in front to deflect the blow, crying out: "I am Condatis! Archangel of the Seas, and you will not harm my husband!"
+
+"Maybe you are of me, perhaps a fragment, no doubt stolen,"  said her mirror, glaring towards Hastur pointedly, "But that is not your husband; that has not been your husband for a very long time, sister of my soul. That is a traitor, and our enemy!"
+
+Condatis stood stunned as the angel's words caused a flood of suppressed memories to wash over her, like a burst dam; all the little barbed words, all the demeaning moments, and all the brutal beatings...
+Hearing this reflection say all the things she wished to say to her husband, and with all the strength and confidence she dreamt of having while saying it.
+
+A key turned, a lock is opened, Condatis turned her face towards her husband, eyes aglow with a terrible wrath.
+
+One Condatis was a battle worthy of song, two Condatis is a sick joke by The One, thought Hastur, and he immediately tore a hole in reality, diving through it to escape.</Italian>
+		<Spanish>Condatis heard the sound of waves.
+
+Not small waves, not ripples on the shoreline hissing onto the sand.
+No, this was the great crashing boom of water smashing into a lighthouse on a storm-swept isle, grand and terrible.
+
+She always heard the ocean, whether or not she was anywhere near the coast; it was always there - sometimes close, sometimes far, but ever present.
+Condatis had noticed that whenever the waves grew louder, her husband would seem to find urgent missions for her, far from the sea, and the sound of waves grew distant.
+
+Then, a change; the sound of waves began to come not from the sea, but from across the land, and as they grew louder, Hastur's missions would come more frequently and send her farther and farther away.
+But still, the sound of waves grew louder, as if they were drawn to Condatis.
+
+
+Now the waves roared in her ears; whatever it was, it had found her!
+She drew her weapon and fell into a battle stance - Whatever it was, it would not harm her beloved Hastur!
+She dove around the corner and faced... herself?
+The women stared at her with wide eyes... and then lunged with weapons drawn!
+Condatis raised her own to meet them as the sound of waves crashed around her.
+
+"You dare to take my form, dreamling!?" they said in unison.
+
+Back-and-forth blows were traded, strikes that shattered marble floors and crumbled statues, as the duo continued their frightful dance.
+
+"Too strong to be a dream! ...What are you??" Echoed the warriors.
+
+Condatis leapt over the great dining table, as it was smashed to floatsam behind her, and counter-attacked with a surging wall of water that swept everything in the stone halls away.
+
+All except this stranger, unmoved and glowering up at her.
+
+"ENOUGH!" The combined roar blew out the dining hall windows as the angels both unfurled their wings, blasting out their full radiance.
+Condatis held for a moment, but then she was swept up in the surging tide and flung into the wall behind her.
+
+Everything was cloudy as Condatis struggled to gasp air back into her lungs and regain her footing.
+When she looked up, the stranger was uncomfortably close to her face, as if to inspect a piece of craftsmanship.
+"You are a fraud," The stranger said with bemusement, "But a mere mimic would not be able to do THAT. There is something more at work here."
+
+As if on cue, Hastur the Lord of Nightmares came bursting into the hall's entranceway. 
+"CONDATIS! WHAT ARE YOU DOING... In... here?" Hastur started with a snarl that quickly trailed off, his gaze going from one Condatis to the other.
+
+The stranger looked back at her and then at Hastur.
+"Oh... So this is how you handle rejection, 'dear husband'?" The woman spat the last word out like a curse, "You know, you're supposed to find someone who looks like me, not a literal copy, you perverse creature!"
+
+As the stranger poised to strike, Condatis dove in front to deflect the blow, crying out: "I am Condatis! Archangel of the Seas, and you will not harm my husband!"
+
+"Maybe you are of me, perhaps a fragment, no doubt stolen,"  said her mirror, glaring towards Hastur pointedly, "But that is not your husband; that has not been your husband for a very long time, sister of my soul. That is a traitor, and our enemy!"
+
+Condatis stood stunned as the angel's words caused a flood of suppressed memories to wash over her, like a burst dam; all the little barbed words, all the demeaning moments, and all the brutal beatings...
+Hearing this reflection say all the things she wished to say to her husband, and with all the strength and confidence she dreamt of having while saying it.
+
+A key turned, a lock is opened, Condatis turned her face towards her husband, eyes aglow with a terrible wrath.
+
+One Condatis was a battle worthy of song, two Condatis is a sick joke by The One, thought Hastur, and he immediately tore a hole in reality, diving through it to escape.</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_PROMOTION_NIGHTMARE_AIFON</Tag>
+		<English>Nightmare Revealed</English>
+		<French>Nightmare Revealed</French>
+		<German>Nightmare Revealed</German>
+		<Italian>Nightmare Revealed</Italian>
+		<Spanish>Nightmare Revealed</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_PROMOTION_NIGHTMARE_AIFON_MASK</Tag>
+		<English>Nightmare Revealed (Help me!)</English>
+		<French>Nightmare Revealed (Help me!)</French>
+		<German>Nightmare Revealed (Help me!)</German>
+		<Italian>Nightmare Revealed (Help me!)</Italian>
+		<Spanish>Nightmare Revealed (Help me!)</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_PROMOTION_DREAM_AIFON</Tag>
+		<English>Dreaming</English>
+		<French>Dreaming</French>
+		<German>Dreaming</German>
+		<Italian>Dreaming</Italian>
+		<Spanish>Dreaming</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_PROMOTION_DREAM</Tag>
+		<English>Dream</English>
+		<French>Dream</French>
+		<German>Dream</German>
+		<Italian>Dream</Italian>
+		<Spanish>Dream</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILD_SEA_HAVEN</Tag>
+		<English>Build a [LINK=IMPROVEMENT_SEA_COTTAGE]Pearlstone Commune[\LINK],</English>
+		<French>Build a [LINK=IMPROVEMENT_SEA_COTTAGE]Pearlstone Commune[\LINK],</French>
+		<German>Build a [LINK=IMPROVEMENT_SEA_COTTAGE]Pearlstone Commune[\LINK],</German>
+		<Italian>Build a [LINK=IMPROVEMENT_SEA_COTTAGE]Pearlstone Commune[\LINK],</Italian>
+		<Spanish>Build a [LINK=IMPROVEMENT_SEA_COTTAGE]Pearlstone Commune[\LINK],</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_IMPROVEMENT_SEA_COTTAGE</Tag>
+		<English>Pearlstone Commune (I)</English>
+		<French>Pearlstone Commune (I)</French>
+		<German>Pearlstone Commune (I)</German>
+		<Italian>Pearlstone Commune (I)</Italian>
+		<Spanish>Pearlstone Commune (I)</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_IMPROVEMENT_SEA_HAMLET</Tag>
+		<English>Sea Trench Mansions (II)</English>
+		<French>Sea Trench Mansions (II)</French>
+		<German>Sea Trench Mansions (II)</German>
+		<Italian>Sea Trench Mansions (II)</Italian>
+		<Spanish>Sea Trench Mansions (II)</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_IMPROVEMENT_SEA_VILLAGE</Tag>
+		<English>Undersea Paradise (III)</English>
+		<French>Undersea Paradise (III)</French>
+		<German>Undersea Paradise (III)</German>
+		<Italian>Undersea Paradise (III)</Italian>
+		<Spanish>Undersea Paradise (III)</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_IMPROVEMENT_SEA_TOWN</Tag>
+		<English>Abyssal Metropolis (IV)</English>
+		<French>Abyssal Metropolis (IV)</French>
+		<German>Abyssal Metropolis (IV)</German>
+		<Italian>Abyssal Metropolis (IV)</Italian>
+		<Spanish>Abyssal Metropolis (IV)</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_IMPROVEMENT_SEA_COTTAGE_PEDIA</Tag>
+		<English>Resting on the edge of a deep oceanic trench, nestled among the coral and shimmering fish scales, is a dreamlike domain of underwater homes.
+Each one is suspended in a sphere of air trapped among thickly woven nets of kelp, with soft green glowlights hanging above the open doorways... like the maw of an angler fish.
+
+ It appears almost real, as long as you don't look too close...If you do, shapes and corners seem to blend into each other in impossible ways, and delicate details become clutter and contradictions.</English>
+		<French>Resting on the edge of a deep oceanic trench, nestled among the coral and shimmering fish scales, is a dreamlike domain of underwater homes.
+Each one is suspended in a sphere of air trapped among thickly woven nets of kelp, with soft green glowlights hanging above the open doorways... like the maw of an angler fish.
+
+ It appears almost real, as long as you don't look too close...If you do, shapes and corners seem to blend into each other in impossible ways, and delicate details become clutter and contradictions.</French>
+		<German>Resting on the edge of a deep oceanic trench, nestled among the coral and shimmering fish scales, is a dreamlike domain of underwater homes.
+Each one is suspended in a sphere of air trapped among thickly woven nets of kelp, with soft green glowlights hanging above the open doorways... like the maw of an angler fish.
+
+ It appears almost real, as long as you don't look too close...If you do, shapes and corners seem to blend into each other in impossible ways, and delicate details become clutter and contradictions.</German>
+		<Italian>Resting on the edge of a deep oceanic trench, nestled among the coral and shimmering fish scales, is a dreamlike domain of underwater homes.
+Each one is suspended in a sphere of air trapped among thickly woven nets of kelp, with softgreen glowlights hanging above the open doorways... like the maw of an angler fish.
+
+ It appears almost real, as long as you don't look too close...If you do, shapes and corners seem to blend into each other in impossible ways, and delicate details become clutter and contradictions.</Italian>
+		<Spanish>Resting on the edge of a deep oceanic trench, nestled among the coral and shimmering fish scales, is a dreamlike domain of underwater homes.
+Each one is suspended in a sphere of air trapped among thickly woven nets of kelp, with soft green glowlights hanging above the open doorways... like the maw of an angler fish.
+
+ It appears almost real, as long as you don't look too close...If you do, shapes and corners seem to blend into each other in impossible ways, and delicate details become clutter and contradictions.</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_DREAM_OF_JOY</Tag>
+		<English>Dream of Joy</English>
+		<French>Dream of Joy</French>
+		<German>Dream of Joy</German>
+		<Italian>Dream of Joy</Italian>
+		<Spanish>Dream of Joy</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_PALACE_DREAM</Tag>
+		<English>Heart of the Dream</English>
+		<French>Heart of the Dream</French>
+		<German>Heart of the Dream</German>
+		<Italian>Heart of the Dream</Italian>
+		<Spanish>Heart of the Dream</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_UNIT_DREAM_CONDATIS</Tag>
+		<English>Condatis</English>
+		<French>Condatis</French>
+		<German>Condatis</German>
+		<Italian>Condatis</Italian>
+		<Spanish>Condatis</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_UNIT_DREAM_CONDATIS_PEDIA</Tag>
+		<English>I am Condatis, the Archangel of Danalin, Angel of Water... 
+
+
+
+I lead the fight against Oghma's forces, who have invaded Danalin's vault while he sleeps...
+...Sleeps...
+
+
+
+My beloved husband is Hastur, Lord of Inspiration, Archangel of Mammon, and my guiding light...
+...No... Who am...
+
+
+
+Together, we created the Euphoria, a realm that rivals those created by the gods. It is the realm of dreams, where our children, the Aifons, grow and play. Sometimes my children leave the dreaming to go on adventures, returning later to recuperate from all the stress of the waking world. It is ruled by my husband, and I as their dutiful queen...
+...So many teeth... Little beasts...Get away!
+
+
+
+I follow the kind word of Danalin, He Who Drowns. I lead the sermons every dreamwake, as we offer up the youngest to the dark pools...
+...A dashing sailor... ....Far away... ...This cant...I must...
+
+...Listen to my husband.</English>
+		<French>I am Condatis, the Archangel of Danalin, Angel of Water... 
+
+
+
+I lead the fight against Oghma's forces, who have invaded Danalin's vault while he sleeps...
+...Sleeps...
+
+
+
+My beloved husband is Hastur, Lord of Inspiration, Archangel of Mammon, and my guiding light...
+...No... Who am...
+
+
+
+Together, we created the Euphoria, a realm that rivals those created by the gods. It is the realm of dreams, where our children, the Aifons, grow and play. Sometimes my children leave the dreaming to go on adventures, returning later to recuperate from all the stress of the waking world. It is ruled by my husband, and I as their dutiful queen...
+...So many teeth... Little beasts...Get away!
+
+
+
+I follow the kind word of Danalin, He Who Drowns. I lead the sermons every dreamwake, as we offer up the youngest to the dark pools...
+...A dashing sailor... ....Far away... ...This cant...I must...
+
+...Listen to my husband.</French>
+		<German>I am Condatis, the Archangel of Danalin, Angel of Water... 
+
+
+
+I lead the fight against Oghma's forces, who have invaded Danalin's vault while he sleeps...
+...Sleeps...
+
+
+
+My beloved husband is Hastur, Lord of Inspiration, Archangel of Mammon, and my guiding light...
+...No... Who am...
+
+
+
+Together, we created the Euphoria, a realm that rivals those created by the gods. It is the realm of dreams, where our children, the Aifons, grow and play. Sometimes my children leave the dreaming to go on adventures, returning later to recuperate from all the stress of the waking world. It is ruled by my husband, and I as their dutiful queen...
+...So many teeth... Little beasts...Get away!
+
+
+
+I follow the kind word of Danalin, He Who Drowns. I lead the sermons every dreamwake, as we offer up the youngest to the dark pools...
+...A dashing sailor... ....Far away... ...This cant...I must...
+
+...Listen to my husband.</German>
+		<Italian>I am Condatis, the Archangel of Danalin, Angel of Water... 
+
+
+
+I lead the fight against Oghma's forces, who have invaded Danalin's vault while he sleeps...
+...Sleeps...
+
+
+
+My beloved husband is Hastur, Lord of Inspiration, Archangel of Mammon, and my guiding light...
+...No... Who am...
+
+
+
+Together, we created the Euphoria, a realm that rivals those created by the gods. It is the realm of dreams, where our children, the Aifons, grow and play. Sometimes my children leave the dreaming to go on adventures, returning later to recuperate from all the stress of the waking world. It is ruled by my husband, and I as their dutiful queen...
+...So many teeth... Little beasts...Get away!
+
+
+
+I follow the kind word of Danalin, He Who Drowns. I lead the sermons every dreamwake, as we offer up the youngest to the dark pools...
+...A dashing sailor... ....Far away... ...This cant...I must...
+
+...Listen to my husband.</Italian>
+		<Spanish>I am Condatis, the Archangel of Danalin, Angel of Water... 
+
+
+
+I lead the fight against Oghma's forces, who have invaded Danalin's vault while he sleeps...
+...Sleeps...
+
+
+
+My beloved husband is Hastur, Lord of Inspiration, Archangel of Mammon, and my guiding light...
+...No... Who am...
+
+
+
+Together, we created the Euphoria, a realm that rivals those created by the gods. It is the realm of dreams, where our children, the Aifons, grow and play. Sometimes my children leave the dreaming to go on adventures, returning later to recuperate from all the stress of the waking world. It is ruled by my husband, and I as their dutiful queen...
+...So many teeth... Little beasts...Get away!
+
+
+
+I follow the kind word of Danalin, He Who Drowns. I lead the sermons every dreamwake, as we offer up the youngest to the dark pools...
+...A dashing sailor... ....Far away... ...This cant...I must...
+
+...Listen to my husband.</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_UNIT_DREAM_CONDATIS_STRATEGY</Tag>
+		<English>Condatis sits at the heart of the dreaming, she is the closest thing there is to real in this realm of smoke and mirrors.
+
+Though she does not know it, Hastur strains with all his will to keep the light within her from burning the fog away.
+Every day, his grip slips just that little bit further... and with his desperation comes cruelty.
+
+All it would take is the slightest nudge to tip things over the edge, perhaps a new face... or a familiar one...?</English>
+		<French>Condatis sits at the heart of the dreaming, she is the closest thing there is to real in this realm of smoke and mirrors.
+
+Though she does not know it, Hastur strains with all his will to keep the light within her from burning the fog away.
+Every day, his grip slips just that little bit further... and with his desperation comes cruelty.
+
+All it would take is the slightest nudge to tip things over the edge, perhaps a new face... or a familiar one...?</French>
+		<German>Condatis sits at the heart of the dreaming, she is the closest thing there is to real in this realm of smoke and mirrors.
+
+Though she does not know it, Hastur strains with all his will to keep the light within her from burning the fog away.
+Every day, his grip slips just that little bit further... and with his desperation comes cruelty.
+
+All it would take is the slightest nudge to tip things over the edge, perhaps a new face... or a familiar one...?</German>
+		<Italian>Condatis sits at the heart of the dreaming, she is the closest thing there is to real in this realm of smoke and mirrors.
+
+Though she does not know it, Hastur strains with all his will to keep the light within her from burning the fog away.
+Every day, his grip slips just that little bit further... and with his desperation comes cruelty.
+
+All it would take is the slightest nudge to tip things over the edge, perhaps a new face... or a familiar one...?</Italian>
+		<Spanish>Condatis sits at the heart of the dreaming, she is the closest thing there is to real in this realm of smoke and mirrors.
+
+Though she does not know it, Hastur strains with all his will to keep the light within her from burning the fog away.
+Every day, his grip slips just that little bit further... and with his desperation comes cruelty.
+
+All it would take is the slightest nudge to tip things over the edge, perhaps a new face... or a familiar one...?</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_PROMOTION_TWIN_SOUL_VS</Tag>
+		<English>Twin-Soul</English>
+		<French>Twin-Soul</French>
+		<German>Twin-Soul</German>
+		<Italian>Twin-Soul</Italian>
+		<Spanish>Twin-Soul</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_PROMOTION_MERGED_VS</Tag>
+		<English>Condatis As One</English>
+		<French>Condatis As One</French>
+		<German>Condatis As One</German>
+		<Italian>Condatis As One</Italian>
+		<Spanish>Condatis As One</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_UNIT_UNDINE</Tag>
+		<English>Undines</English>
+		<French>Undines</French>
+		<German>Undines</German>
+		<Italian>Undines</Italian>
+		<Spanish>Undines</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_UNIT_UNDINE_PEDIA</Tag>
+		<English>These beautiful water nymphs dwell in remote ponds.  The good ones are extremely shy and 
+hide for those who pass by their pools.  Many of the Undines have gone mad and try to lure men into 
+their pools for a lethal, watery kis</English>
+		<French>These beautiful water nymphs dwell in remote ponds.  The good ones are extremely shy and 
+hide for those who pass by their pools.  Many of the Undines have gone mad and try to lure men into 
+their pools for a lethal, watery kis</French>
+		<German>These beautiful water nymphs dwell in remote ponds.  The good ones are extremely shy and 
+hide for those who pass by their pools.  Many of the Undines have gone mad and try to lure men into 
+their pools for a lethal, watery kis</German>
+		<Italian>These beautiful water nymphs dwell in remote ponds.  The good ones are extremely shy and 
+hide for those who pass by their pools.  Many of the Undines have gone mad and try to lure men into 
+their pools for a lethal, watery kis</Italian>
+		<Spanish>These beautiful water nymphs dwell in remote ponds.  The good ones are extremely shy and 
+hide for those who pass by their pools.  Many of the Undines have gone mad and try to lure men into 
+their pools for a lethal, watery kis</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_UNIT_UNDINE_STRATEGY</Tag>
+		<English>Able to gift waterwalking to neutral or hostile targets, luring them into the waves where they will suffer heavy penalties from [LINK=PROMOTION_ICANTSWIM]I cant swim![\LINK]</English>
+		<French>Able to gift waterwalking to neutral or hostile targets, luring them into the waves where they will suffer heavy penalties from [LINK=PROMOTION_ICANTSWIM]I cant swim![\LINK]</French>
+		<German>Able to gift waterwalking to neutral or hostile targets, luring them into the waves where they will suffer heavy penalties from [LINK=PROMOTION_ICANTSWIM]I cant swim![\LINK]</German>
+		<Italian>Able to gift waterwalking to neutral or hostile targets, luring them into the waves where they will suffer heavy penalties from [LINK=PROMOTION_ICANTSWIM]I cant swim![\LINK]</Italian>
+		<Spanish>Able to gift waterwalking to neutral or hostile targets, luring them into the waves where they will suffer heavy penalties from [LINK=PROMOTION_ICANTSWIM]I cant swim![\LINK]</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_PROMOTION_SIREN_VS</Tag>
+		<English>Siren</English>
+		<French>Siren</French>
+		<German>Siren</German>
+		<Italian>Siren</Italian>
+		<Spanish>Siren</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_SPELL_SIRENS_CALL</Tag>
+		<English>Call of the Siren</English>
+		<French>Call of the Siren</French>
+		<German>Call of the Siren</German>
+		<Italian>Call of the Siren</Italian>
+		<Spanish>Call of the Siren</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_SPELL_SIRENS_CALL_HELP</Tag>
+		<English>[ICON_BULLET]Lure your enemies into the waves and attack them as they drown!</English>
+		<French>[ICON_BULLET]Lure your enemies into the waves and attack them as they drown!</French>
+		<German>[ICON_BULLET]Lure your enemies into the waves and attack them as they drown!</German>
+		<Italian>[ICON_BULLET]Lure your enemies into the waves and attack them as they drown!</Italian>
+		<Spanish>[ICON_BULLET]Lure your enemies into the waves and attack them as they drown!</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_PROMOTION_SLEEPWALKING</Tag>
+		<English>Sleepwalking</English>
+		<French>Sleepwalking</French>
+		<German>Sleepwalking</German>
+		<Italian>Sleepwalking</Italian>
+		<Spanish>Sleepwalking</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_PROMOTION_ICANTSWIM</Tag>
+		<English>I Cant Swim!</English>
+		<French>I Cant Swim!</French>
+		<German>I Cant Swim!</German>
+		<Italian>I Cant Swim!</Italian>
+		<Spanish>I Cant Swim!</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_SPELL_FEAROFISOLATION</Tag>
+		<English>Fear of Isolation</English>
+		<French>Fear of Isolation</French>
+		<German>Fear of Isolation</German>
+		<Italian>Fear of Isolation</Italian>
+		<Spanish>Fear of Isolation</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_SPELL_FEAROFISOLATION_HELP</Tag>
+		<English>[ICON_BULLET]Causes a single neutral or enemy unit to be disguised as one of the horrors of the dream, marking them for attack.</English>
+		<French>[ICON_BULLET]Causes a single neutral or enemy unit to be disguised as one of the horrors of the dream, marking them for attack.</French>
+		<German>[ICON_BULLET]Causes a single neutral or enemy unit to be disguised as one of the horrors of the dream, marking them for attack.</German>
+		<Italian>[ICON_BULLET]Causes a single neutral or enemy unit to be disguised as one of the horrors of the dream, marking them for attack.</Italian>
+		<Spanish>[ICON_BULLET]Causes a single neutral or enemy unit to be disguised as one of the horrors of the dream, marking them for attack.</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_UNIT_NIGHTMAREHAG</Tag>
+		<English>Nightmare Hag</English>
+		<French>Nightmare Hag</French>
+		<German>Nightmare Hag</German>
+		<Italian>Nightmare Hag</Italian>
+		<Spanish>Nightmare Hag</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_UNIT_NIGHTMAREHAG_PEDIA</Tag>
+		<English>Born of an unfinished thought, the Little Nightmares obsess over the complete forms in Erebus.
+
+Sneaking in darkness out of the cosy denial of the Dreaming, these creatures, collectively known as Nightmare Hags, skulk around villages and fairs, consumed by envious hatred for the intentional.
+
+Unguided by the Dreaming, these mishappen will act out their base impulses on any living being they can get claws into, unmaking them in a gory spectacle of screams and gurgling laughter.</English>
+		<French>Born of an unfinished thought, the Little Nightmares obsess over the complete forms in Erebus.
+
+Sneaking in darkness out of the cosy denial of the Dreaming, these creatures, collectively known as Nightmare Hags, skulk around villages and fairs, consumed by envious hatred for the intentional.
+
+Unguided by the Dreaming, these mishappen will act out their base impulses on any living being they can get claws into, unmaking them in a gory spectacle of screams and gurgling laughter.</French>
+		<German>Born of an unfinished thought, the Little Nightmares obsess over the complete forms in Erebus.
+
+Sneaking in darkness out of the cosy denial of the Dreaming, these creatures, collectively known as Nightmare Hags, skulk around villages and fairs, consumed by envious hatred for the intentional.
+
+Unguided by the Dreaming, these mishappen will act out their base impulses on any living being they can get claws into, unmaking them in a gory spectacle of screams and gurgling laughter.</German>
+		<Italian>Born of an unfinished thought, the Little Nightmares obsess over the complete forms in Erebus.
+
+Sneaking in darkness out of the cosy denial of the Dreaming, these creatures, collectively known as Nightmare Hags, skulk around villages and fairs, consumed by envious hatred for the intentional.
+
+Unguided by the Dreaming, these mishappen will act out their base impulses on any living being they can get claws into, unmaking them in a gory spectacle of screams and gurgling laughter.</Italian>
+		<Spanish>Born of an unfinished thought, the Little Nightmares obsess over the complete forms in Erebus.
+
+Sneaking in darkness out of the cosy denial of the Dreaming, these creatures, collectively known as Nightmare Hags, skulk around villages and fairs, consumed by envious hatred for the intentional.
+
+Unguided by the Dreaming, these mishappen will act out their base impulses on any living being they can get claws into, unmaking them in a gory spectacle of screams and gurgling laughter.</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_UNIT_NIGHTMAREHAG_STRATEGY</Tag>
+		<English>Nightmare Hags are able to use the spell [LINK=SPELL_FEAROFISOLATION]Fear of Isolation[\LINK] to single another unit out as a hidden nationality unit, leaving them in danger of friend or foe alike.</English>
+		<French>Nightmare Hags are able to use the spell [LINK=SPELL_FEAROFISOLATION]Fear of Isolation[\LINK] to single another unit out as a hidden nationality unit, leaving them in danger of friend or foe alike.</French>
+		<German>Nightmare Hags are able to use the spell [LINK=SPELL_FEAROFISOLATION]Fear of Isolation[\LINK] to single another unit out as a hidden nationality unit, leaving them in danger of friend or foe alike.</German>
+		<Italian>Nightmare Hags are able to use the spell [LINK=SPELL_FEAROFISOLATION]Fear of Isolation[\LINK] to single another unit out as a hidden nationality unit, leaving them in danger of friend or foe alike.</Italian>
+		<Spanish>Nightmare Hags are able to use the spell [LINK=SPELL_FEAROFISOLATION]Fear of Isolation[\LINK] to single another unit out as a hidden nationality unit, leaving them in danger of friend or foe alike.</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_PROMOTION_HATEFUL_GLARE</Tag>
+		<English>Hateful Glare</English>
+		<French>Hateful Glare</French>
+		<German>Hateful Glare</German>
+		<Italian>Hateful Glare</Italian>
+		<Spanish>Hateful Glare</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_UNIT_WORKER_DREAM_AIFON</Tag>
+		<English>Faceless</English>
+		<French>Faceless</French>
+		<German>Faceless</German>
+		<Italian>Faceless</Italian>
+		<Spanish>Faceless</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_UNIT_WORKER_DREAM_AIFON_PEDIA</Tag>
+		<English>When we dream, we focus on what is right in front of us, in clear and detailed hallucinations. But what about the scenery? The crowd passing by on the street, the servant dusting the bookshelves or the children playing in the street, they have no clear or memorable form; they are just there. </English>
+		<French>When we dream, we focus on what is right in front of us, in clear and detailed hallucinations. But what about the scenery? The crowd passing by on the street, the servant dusting the bookshelves or the children playing in the street, they have no clear or memorable form; they are just there.</French>
+		<German>When we dream, we focus on what is right in front of us, in clear and detailed hallucinations. But what about the scenery? The crowd passing by on the street, the servant dusting the bookshelves or the children playing in the street, they have no clear or memorable form; they are just there.</German>
+		<Italian>When we dream, we focus on what is right in front of us, in clear and detailed hallucinations. But what about the scenery? The crowd passing by on the street, the servant dusting the bookshelves or the children playing in the street, they have no clear or memorable form; they are just there.</Italian>
+		<Spanish>When we dream, we focus on what is right in front of us, in clear and detailed hallucinations. But what about the scenery? The crowd passing by on the street, the servant dusting the bookshelves or the children playing in the street, they have no clear or memorable form; they are just there.</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_UNIT_EMPTY</Tag>
+		<English>The Empty</English>
+		<French>The Empty</French>
+		<German>The Empty</German>
+		<Italian>The Empty</Italian>
+		<Spanish>The Empty</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_UNIT_EMPTY_PEDIA</Tag>
+		<English>Incapable of creating, The Empty instead claim ownership of every new idea they are exposed to, often by strangling the original inventor and burying them in a shallow ditch.
+
+They say to be one with your god, you must be like an empty vessel.
+If this were true, then The Empty would be the chosen prophets of Danalin.
+Instead, The Empty are more like a bottomless pit of insecurity, yearning for admiration and love from a parent who doesn't even know they exist.
+
+Never stopping, never satisfied, never learning how to be their own person.
+Wasting whatever innate talents they may actually possess.
+</English>
+		<French>Incapable of creating, The Empty instead claim ownership of every new idea they are exposed to, often by strangling the original inventor and burying them in a shallow ditch.
+
+They say to be one with your god, you must be like an empty vessel.
+If this were true, then The Empty would be the chosen prophets of Danalin.
+Instead, The Empty are more like a bottomless pit of insecurity, yearning for admiration and love from a parent who doesn't even know they exist.
+
+Never stopping, never satisfied, never learning how to be their own person.
+Wasting whatever innate talents they may actually possess.
+</French>
+		<German>Incapable of creating, The Empty instead claim ownership of every new idea they are exposed to, often by strangling the original inventor and burying them in a shallow ditch.
+
+They say to be one with your god, you must be like an empty vessel.
+If this were true, then The Empty would be the chosen prophets of Danalin.
+Instead, The Empty are more like a bottomless pit of insecurity, yearning for admiration and love from a parent who doesn't even know they exist.
+
+Never stopping, never satisfied, never learning how to be their own person.
+Wasting whatever innate talents they may actually possess.
+</German>
+		<Italian>Incapable of creating, The Empty instead claim ownership of every new idea they are exposed to, often by strangling the original inventor and burying them in a shallow ditch.
+
+They say to be one with your god, you must be like an empty vessel.
+If this were true, then The Empty would be the chosen prophets of Danalin.
+Instead, The Empty are more like a bottomless pit of insecurity, yearning for admiration and love from a parent who doesn't even know they exist.
+
+Never stopping, never satisfied, never learning how to be their own person.
+Wasting whatever innate talents they may actually possess.
+</Italian>
+		<Spanish>Incapable of creating, The Empty instead claim ownership of every new idea they are exposed to, often by strangling the original inventor and burying them in a shallow ditch.
+
+They say to be one with your god, you must be like an empty vessel.
+If this were true, then The Empty would be the chosen prophets of Danalin.
+Instead, The Empty are more like a bottomless pit of insecurity, yearning for admiration and love from a parent who doesn't even know they exist.
+
+Never stopping, never satisfied, never learning how to be their own person.
+Wasting whatever innate talents they may actually possess.
+</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_UNIT_EMPTY_STRATEGY</Tag>
+		<English>The Empty possesses the powerful mimic effect, allowing it to steal promotions from defeated units.
+However, they are wretched beings, unable to learn or grow on their own. 
+Because of this, they gain no experience from combat and have a pathetic starting strength.
+If you can feed them kills, however, then they may become something truly obscene. </English>
+		<French>The Empty possesses the powerful mimic effect, allowing it to steal promotions from defeated units.
+However, they are wretched beings, unable to learn or grow on their own. 
+Because of this, they gain no experience from combat and have a pathetic starting strength.
+If you can feed them kills, however, then they may become something truly obscene.</French>
+		<German>The Empty possesses the powerful mimic effect, allowing it to steal promotions from defeated units.
+However, they are wretched beings, unable to learn or grow on their own. 
+Because of this, they gain no experience from combat and have a pathetic starting strength.
+If you can feed them kills, however, then they may become something truly obscene.</German>
+		<Italian>The Empty possesses the powerful mimic effect, allowing it to steal promotions from defeated units.
+However, they are wretched beings, unable to learn or grow on their own. 
+Because of this, they gain no experience from combat and have a pathetic starting strength.
+If you can feed them kills, however, then they may become something truly obscene.</Italian>
+		<Spanish>The Empty possesses the powerful mimic effect, allowing it to steal promotions from defeated units.
+However, they are wretched beings, unable to learn or grow on their own. 
+Because of this, they gain no experience from combat and have a pathetic starting strength.
+If you can feed them kills, however, then they may become something truly obscene.</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_UNIT_SAVEROUS_BLESSED</Tag>
+		<English>Saverous, the Blessed</English>
+		<French>Saverous, the Blessed</French>
+		<German>Saverous, the Blessed</German>
+		<Italian>Saverous, the Blessed</Italian>
+		<Spanish>Saverous, the Blessed</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_UNIT_SAVEROUS_BLESSED_PEDIA</Tag>
+		<English>Saverous is the favoured commander of the Bright One and High Justicar of the Order of the Sleeping God, tasked with emancipation of criminals from their corporal forms.
+
+Hastur finds this Saverous mildly bothersome, as the Dreamling imitates the person, not the demon controlling them, which can lead to strange outbursts of "kindness" and "compassion".
+
+Still,  a Dreamling the size of a small hillgiant serves as a useful deterrent.</English>
+		<French>Saverous is the favoured commander of the Bright One and High Justicar of the Order of the Sleeping God, tasked with emancipation of criminals from their corporal forms.
+
+Hastur finds this Saverous mildly bothersome, as the Dreamling imitates the person, not the demon controlling them, which can lead to strange outbursts of "kindness" and "compassion".
+
+Still,  a Dreamling the size of a small hillgiant serves as a useful deterrent.</French>
+		<German>Saverous is the favoured commander of the Bright One and High Justicar of the Order of the Sleeping God, tasked with emancipation of criminals from their corporal forms.
+
+Hastur finds this Saverous mildly bothersome, as the Dreamling imitates the person, not the demon controlling them, which can lead to strange outbursts of "kindness" and "compassion".
+
+Still,  a Dreamling the size of a small hillgiant serves as a useful deterrent.</German>
+		<Italian>Saverous is the favoured commander of the Bright One and High Justicar of the Order of the Sleeping God, tasked with emancipation of criminals from their corporal forms.
+
+Hastur finds this Saverous mildly bothersome, as the Dreamling imitates the person, not the demon controlling them, which can lead to strange outbursts of "kindness" and "compassion".
+
+Still,  a Dreamling the size of a small hillgiant serves as a useful deterrent.</Italian>
+		<Spanish>Saverous is the favoured commander of the Bright One and High Justicar of the Order of the Sleeping God, tasked with emancipation of criminals from their corporal forms.
+
+Hastur finds this Saverous mildly bothersome, as the Dreamling imitates the person, not the demon controlling them, which can lead to strange outbursts of "kindness" and "compassion".
+
+Still,  a Dreamling the size of a small hillgiant serves as a useful deterrent.</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_WET_DREAM</Tag>
+		<English>Dream of Love</English>
+		<French>Dream of Love</French>
+		<German>Dream of Love</German>
+		<Italian>Dream of Love</Italian>
+		<Spanish>Dream of Love</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_DREAM_OF_CARE</Tag>
+		<English>Dream of Care</English>
+		<French>Dream of Care</French>
+		<German>Dream of Care</German>
+		<Italian>Dream of Care</Italian>
+		<Spanish>Dream of Care</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_DREAM_OF_THE_FEAST</Tag>
+		<English>Dream of the Feast</English>
+		<French>Dream of the Feast</French>
+		<German>Dream of the Feast</German>
+		<Italian>Dream of the Feast</Italian>
+		<Spanish>Dream of the Feast</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_DREAM_OF_PLENTY</Tag>
+		<English>Dream of Plenty</English>
+		<French>Dream of Plenty</French>
+		<German>Dream of Plenty</German>
+		<Italian>Dream of Plenty</Italian>
+		<Spanish>Dream of Plenty</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_DREAM_OF_THE_HUNT</Tag>
+		<English>Dream of the Hunt</English>
+		<French>Dream of the Hunt</French>
+		<German>Dream of the Hunt</German>
+		<Italian>Dream of the Hunt</Italian>
+		<Spanish>Dream of the Hunt</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_DREAM_OF_COLORS</Tag>
+		<English>Dream of Colors</English>
+		<French>Dream of Colors</French>
+		<German>Dream of Colors</German>
+		<Italian>Dream of Colors</Italian>
+		<Spanish>Dream of Colors</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_CRIME_SHATTERED_DREAM</Tag>
+		<English>The Dream Is Shattered</English>
+		<French>The Dream Is Shattered</French>
+		<German>The Dream Is Shattered</German>
+		<Italian>The Dream Is Shattered</Italian>
+		<Spanish>The Dream Is Shattered</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_CRIME_CRACKS_IN_THE_DREAM</Tag>
+		<English>Cracks In The Dream</English>
+		<French>Cracks In The Dream</French>
+		<German>Cracks In The Dream</German>
+		<Italian>Cracks In The Dream</Italian>
+		<Spanish>Cracks In The Dream</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_CRIME_BREAKING_DREAM</Tag>
+		<English>The Dream Is Breaking Apart</English>
+		<French>The Dream Is Breaking Apart</French>
+		<German>The Dream Is Breaking Apart</German>
+		<Italian>The Dream Is Breaking Apart</Italian>
+		<Spanish>The Dream Is Breaking Apart</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_CRIME_HOLES_IN_THE_DREAM</Tag>
+		<English>Holes Appear In The Dream</English>
+		<French>Holes Appear In The Dream</French>
+		<German>Holes Appear In The Dream</German>
+		<Italian>Holes Appear In The Dream</Italian>
+		<Spanish>Holes Appear In The Dream</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_NIGHTMARES</Tag>
+		<English>Little Nightmares</English>
+		<French>Little Nightmares</French>
+		<German>Little Nightmares</German>
+		<Italian>Little Nightmares</Italian>
+		<Spanish>Little Nightmares</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_NIGHTMARES_PEDIA</Tag>
+		<English>The Dream Aifons are impulsively self-sabotaging if left to their own devices, dooming themselves to unmake whatever happiness they may have made for themselves in service to a bottomless greed.</English>
+		<French>The Dream Aifons are impulsively self-sabotaging if left to their own devices, dooming themselves to unmake whatever happiness they may have made for themselves in service to a bottomless greed.</French>
+		<German>The Dream Aifons are impulsively self-sabotaging if left to their own devices, dooming themselves to unmake whatever happiness they may have made for themselves in service to a bottomless greed.</German>
+		<Italian>The Dream Aifons are impulsively self-sabotaging if left to their own devices, dooming themselves to unmake whatever happiness they may have made for themselves in service to a bottomless greed.</Italian>
+		<Spanish>The Dream Aifons are impulsively self-sabotaging if left to their own devices, dooming themselves to unmake whatever happiness they may have made for themselves in service to a bottomless greed.</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_SPELL_GLIMPSE_UNSEEN</Tag>
+		<English>Glimpse of the Unseen</English>
+		<French>Glimpse of the Unseen</French>
+		<German>Glimpse of the Unseen</German>
+		<Italian>Glimpse of the Unseen</Italian>
+		<Spanish>Glimpse of the Unseen</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_SPELL_GLIMPSE_UNSEEN_PEDIA</Tag>
+		<English>Lo! The promised day has come!
+Lo! The cheering, jeering faces laugh!
+Lo! the sun has peeled back its skin!
+Lo! the King of Nightmare nears!</English>
+		<French>Lo! The promised day has come!
+Lo! The cheering, jeering faces laugh!
+Lo! the sun has peeled back its skin!
+Lo! the King of Nightmare nears!</French>
+		<German>Lo! The promised day has come!
+Lo! The cheering, jeering faces laugh!
+Lo! the sun has peeled back its skin!
+Lo! the King of Nightmare nears!</German>
+		<Italian>Lo! The promised day has come!
+Lo! The cheering, jeering faces laugh!
+Lo! the sun has peeled back its skin!
+Lo! the King of Nightmare nears!</Italian>
+		<Spanish>Lo! The promised day has come!
+Lo! The cheering, jeering faces laugh!
+Lo! the sun has peeled back its skin!
+Lo! the King of Nightmare nears!</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_SPELL_GLIMPSE_UNSEEN_STRATEGY</Tag>
+		<English>Use Glimpse of the Unseen to drown the world in chaos for 5 turns, giving the Aifons a valuable window to stabilise in a war, or cripple a stronger foe who is surrounded by other factions!</English>
+		<French>Use Glimpse of the Unseen to drown the world in chaos for 5 turns, giving the Aifons a valuable window to stabilise in a war, or cripple a stronger foe who is surrounded by other factions!</French>
+		<German>Use Glimpse of the Unseen to drown the world in chaos for 5 turns, giving the Aifons a valuable window to stabilise in a war, or cripple a stronger foe who is surrounded by other factions!</German>
+		<Italian>Use Glimpse of the Unseen to drown the world in chaos for 5 turns, giving the Aifons a valuable window to stabilise in a war, or cripple a stronger foe who is surrounded by other factions!</Italian>
+		<Spanish>Use Glimpse of the Unseen to drown the world in chaos for 5 turns, giving the Aifons a valuable window to stabilise in a war, or cripple a stronger foe who is surrounded by other factions!</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_SPELL_GLIMPSE_UNSEEN_HELP</Tag>
+		<English>[ICON_BULLET]All non-Aifon units gain [LINK=PROMOTION_ENRAGED_AIFON]Delirium [\LINK] for 5 turns. This causes units to perceive Erebus through the lens of their deepest nightmare.
+(Causes Hidden Nationality, warped perception and a 2% chance to Enrage for the duration.)</English>
+		<French>[ICON_BULLET]All non-Aifon units gain [LINK=PROMOTION_ENRAGED_AIFON]Delirium [\LINK] for 5 turns. This causes units to perceive Erebus through the lens of their deepest nightmare.
+(Causes Hidden Nationality, warped perception and a 2% chance to Enrage for the duration.)</French>
+		<German>[ICON_BULLET]All non-Aifon units gain [LINK=PROMOTION_ENRAGED_AIFON]Delirium [\LINK] for 5 turns. This causes units to perceive Erebus through the lens of their deepest nightmare.
+(Causes Hidden Nationality, warped perception and a 2% chance to Enrage for the duration.)</German>
+		<Italian>[ICON_BULLET]All non-Aifon units gain [LINK=PROMOTION_ENRAGED_AIFON]Delirium [\LINK] for 5 turns. This causes units to perceive Erebus through the lens of their deepest nightmare.
+(Causes Hidden Nationality, warped perception and a 2% chance to Enrage for the duration.)</Italian>
+		<Spanish>[ICON_BULLET]All non-Aifon units gain [LINK=PROMOTION_ENRAGED_AIFON]Delirium [\LINK] for 5 turns. This causes units to perceive Erebus through the lens of their deepest nightmare.
+(Causes Hidden Nationality, warped perception and a 2% chance to Enrage for the duration.)</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_PROMOTION_ENRAGED_AIFON</Tag>
+		<English>Glimpse of the Unseen (Delirium)</English>
+		<French>Glimpse of the Unseen (Delirium)</French>
+		<German>Glimpse of the Unseen (Delirium)</German>
+		<Italian>Glimpse of the Unseen (Delirium)</Italian>
+		<Spanish>Glimpse of the Unseen (Delirium)</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_ALTAR_OF_THE_DREAMING_PEDIA</Tag>
+		<English>The Dreaming is attempting to subsume reality; False prophets help the waking world slip further into the unreal.
+
+First beast, then man, then angel, then all.</English>
+		<French>The Dreaming is attempting to subsume reality; False prophets help the waking world slip further into the unreal.
+
+First beast, then man, then angel, then all.</French>
+		<German>The Dreaming is attempting to subsume reality; False prophets help the waking world slip further into the unreal.
+
+First beast, then man, then angel, then all.</German>
+		<Italian>The Dreaming is attempting to subsume reality; False prophets help the waking world slip further into the unreal.
+
+First beast, then man, then angel, then all.</Italian>
+The Dreaming is attempting to subsume reality; False prophets help the waking world slip further into the unreal.
+
+First beast, then man, then angel, then all.	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_ALTAR_OF_THE_DREAMING_STRATEGY</Tag>
+		<English>Use great prophets to build 1-6 of these buildings, then construct the final stage as everyone tries to kill you!</English>
+		<French>Use great prophets to build 1-6 of these buildings, then construct the final stage as everyone tries to kill you!</French>
+		<German>Use great prophets to build 1-6 of these buildings, then construct the final stage as everyone tries to kill you!</German>
+		<Italian>Use great prophets to build 1-6 of these buildings, then construct the final stage as everyone tries to kill you!</Italian>
+		<Spanish>Use great prophets to build 1-6 of these buildings, then construct the final stage as everyone tries to kill you!</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_ALTAR_OF_THE_DREAMING</Tag>
+		<English>The Charybdis (Shimmering)</English>
+		<French>The Charybdis (Shimmering)</French>
+		<German>The Charybdis (Shimmering)</German>
+		<Italian>The Charybdis (Shimmering)</Italian>
+		<Spanish>The Charybdis (Shimmering)</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_ALTAR_OF_THE_DREAMING2</Tag>
+		<English>The Charybdis (Ripple)</English>
+		<French>The Charybdis (Ripple)</French>
+		<German>The Charybdis (Ripple)</German>
+		<Italian>The Charybdis (Ripple)</Italian>
+		<Spanish>The Charybdis (Ripple)</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_ALTAR_OF_THE_DREAMING3</Tag>
+		<English>The Charybdis (Whirlpool)</English>
+		<French>The Charybdis (Whirlpool)</French>
+		<German>The Charybdis (Whirlpool)</German>
+		<Italian>The Charybdis (Whirlpool)</Italian>
+		<Spanish>The Charybdis (Whirlpool)</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_ALTAR_OF_THE_DREAMING4</Tag>
+		<English>The Charybdis (Cyclone)</English>
+		<French>The Charybdis (Cyclone)</French>
+		<German>The Charybdis (Cyclone)</German>
+		<Italian>The Charybdis (Cyclone)</Italian>
+		<Spanish>The Charybdis (Cyclone)</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_ALTAR_OF_THE_DREAMING5</Tag>
+		<English>The Charybdis (Drowning Gyre)</English>
+		<French>The Charybdis (Drowning Gyre)</French>
+		<German>The Charybdis (Drowning Gyre)</German>
+		<Italian>The Charybdis (Drowning Gyre)</Italian>
+		<Spanish>The Charybdis (Drowning Gyre)</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_ALTAR_OF_THE_DREAMING6</Tag>
+		<English>The Charybdis (Warping Maelstrom)</English>
+		<French>The Charybdis (Warping Maelstrom)</French>
+		<German>The Charybdis (Warping Maelstrom)</German>
+		<Italian>The Charybdis (Warping Maelstrom)</Italian>
+		<Spanish>The Charybdis (Warping Maelstrom)</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_BUILDING_ALTAR_OF_THE_DREAMING7</Tag>
+		<English>The Charybdis (Subsuming Depths)</English>
+		<French>The Charybdis (Subsuming Depths)</French>
+		<German>The Charybdis (Subsuming Depths)</German>
+		<Italian>The Charybdis (Subsuming Depths)</Italian>
+		<Spanish>The Charybdis (Subsuming Depths)</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_CIVIC_MELDING</Tag>
+		<English>Melding</English>
+		<French>Melding</French>
+		<German>Melding</German>
+		<Italian>Melding</Italian>
+		<Spanish>Melding</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_EVENTTRIGGER_DREAM_CONDATIS</Tag>
+		<English>Condatis, Twin-Soul has driven Hastur from the Dreaming! She now leads in his place!</English>
+		<French>Condatis, Twin-Soul has driven Hastur from the Dreaming! She now leads in his place!</French>
+		<German>Condatis, Twin-Soul has driven Hastur from the Dreaming! She now leads in his place!</German>
+		<Italian>Condatis, Twin-Soul has driven Hastur from the Dreaming! She now leads in his place!</Italian>
+		<Spanish>Condatis, Twin-Soul has driven Hastur from the Dreaming! She now leads in his place!</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_EVENT_DREAM_CONDATIS_MEETING</Tag>
+		<English>Condatis heard the sound of waves.
+
+Not small waves, not ripples on the shoreline hissing onto the sand.
+No, this was the great crashing boom of water smashing into a lighthouse on a storm-swept isle, grand and terrible.
+
+She always heard the ocean, whether or not she was anywhere near the coast; it was always there - sometimes close, sometimes far, but ever present.
+Condatis had noticed that whenever the waves grew louder, her husband would seem to find urgent missions for her, far from the sea, and the sound of waves grew distant.
+
+Then, a change; the sound of waves began to come not from the sea, but from across the land, and as they grew louder, Hastur's missions would come more frequently and send her farther and farther away.
+But still, the sound of waves grew louder, as if they were drawn to Condatis.
+
+
+Now the waves roared in her ears; whatever it was, it had found her!
+She drew her weapon and fell into a battle stance - Whatever it was, it would not harm her beloved Hastur!
+She dove around the corner and faced... herself?
+The women stared at her with wide eyes... and then lunged with weapons drawn!
+Condatis raised her own to meet them as the sound of waves crashed around her.
+
+"You dare to take my form, dreamling!?" they said in unison.
+
+Back-and-forth blows were traded, strikes that shattered marble floors and crumbled statues, as the duo continued their frightful dance.
+
+"Too strong to be a dream! ...What are you??" Echoed the warriors.
+
+Condatis leapt over the great dining table, as it was smashed to floatsam behind her, and counter-attacked with a surging wall of water that swept everything in the stone halls away.
+
+All except this stranger, unmoved and glowering up at her.
+
+"ENOUGH!" The combined roar blew out the dining hall windows as the angels both unfurled their wings, blasting out their full radiance.
+Condatis held for a moment, but then she was swept up in the surging tide and flung into the wall behind her.
+
+Everything was cloudy as Condatis struggled to gasp air back into her lungs and regain her footing.
+When she looked up, the stranger was uncomfortably close to her face, as if to inspect a piece of craftsmanship.
+"You are a fraud," The stranger said with bemusement, "But a mere mimic would not be able to do THAT. There is something more at work here."
+
+As if on cue, Hastur the Lord of Nightmares came bursting into the hall's entranceway. 
+"CONDATIS! WHAT ARE YOU DOING... In... here?" Hastur started with a snarl that quickly trailed off, his gaze going from one Condatis to the other.
+
+The stranger looked back at her and then at Hastur.
+"Oh... So this is how you handle rejection, 'dear husband'?" The woman spat the last word out like a curse, "You know, you're supposed to find someone who looks like me, not a literal copy, you perverse creature!"
+
+As the stranger poised to strike, Condatis dove in front to deflect the blow, crying out: "I am Condatis! Archangel of the Seas, and you will not harm my husband!"
+
+"Maybe you are of me, perhaps a fragment, no doubt stolen,"  said her mirror, glaring towards Hastur pointedly, "But that is not your husband; that has not been your husband for a very long time, sister of my soul. That is a traitor, and our enemy!"
+
+Condatis stood stunned as the angel's words caused a flood of suppressed memories to wash over her, like a burst dam; all the little barbed words, all the demeaning moments, and all the brutal beatings...
+Hearing this reflection say all the things she wished to say to her husband, and with all the strength and confidence she dreamt of having while saying it.
+
+A key turned, a lock is opened, Condatis turned her face towards her husband, eyes aglow with a terrible wrath.
+
+One Condatis was a battle worthy of song, two Condatis is a sick joke by The One, thought Hastur, and he immediately tore a hole in reality, diving through it to escape.</English>
+		<French>Condatis heard the sound of waves.
+
+Not small waves, not ripples on the shoreline hissing onto the sand.
+No, this was the great crashing boom of water smashing into a lighthouse on a storm-swept isle, grand and terrible.
+
+She always heard the ocean, whether or not she was anywhere near the coast; it was always there - sometimes close, sometimes far, but ever present.
+Condatis had noticed that whenever the waves grew louder, her husband would seem to find urgent missions for her, far from the sea, and the sound of waves grew distant.
+
+Then, a change; the sound of waves began to come not from the sea, but from across the land, and as they grew louder, Hastur's missions would come more frequently and send her farther and farther away.
+But still, the sound of waves grew louder, as if they were drawn to Condatis.
+
+
+Now the waves roared in her ears; whatever it was, it had found her!
+She drew her weapon and fell into a battle stance - Whatever it was, it would not harm her beloved Hastur!
+She dove around the corner and faced... herself?
+The women stared at her with wide eyes... and then lunged with weapons drawn!
+Condatis raised her own to meet them as the sound of waves crashed around her.
+
+"You dare to take my form, dreamling!?" they said in unison.
+
+Back-and-forth blows were traded, strikes that shattered marble floors and crumbled statues, as the duo continued their frightful dance.
+
+"Too strong to be a dream! ...What are you??" Echoed the warriors.
+
+Condatis leapt over the great dining table, as it was smashed to floatsam behind her, and counter-attacked with a surging wall of water that swept everything in the stone halls away.
+
+All except this stranger, unmoved and glowering up at her.
+
+"ENOUGH!" The combined roar blew out the dining hall windows as the angels both unfurled their wings, blasting out their full radiance.
+Condatis held for a moment, but then she was swept up in the surging tide and flung into the wall behind her.
+
+Everything was cloudy as Condatis struggled to gasp air back into her lungs and regain her footing.
+When she looked up, the stranger was uncomfortably close to her face, as if to inspect a piece of craftsmanship.
+"You are a fraud," The stranger said with bemusement, "But a mere mimic would not be able to do THAT. There is something more at work here."
+
+As if on cue, Hastur the Lord of Nightmares came bursting into the hall's entranceway. 
+"CONDATIS! WHAT ARE YOU DOING... In... here?" Hastur started with a snarl that quickly trailed off, his gaze going from one Condatis to the other.
+
+The stranger looked back at her and then at Hastur.
+"Oh... So this is how you handle rejection, 'dear husband'?" The woman spat the last word out like a curse, "You know, you're supposed to find someone who looks like me, not a literal copy, you perverse creature!"
+
+As the stranger poised to strike, Condatis dove in front to deflect the blow, crying out: "I am Condatis! Archangel of the Seas, and you will not harm my husband!"
+
+"Maybe you are of me, perhaps a fragment, no doubt stolen,"  said her mirror, glaring towards Hastur pointedly, "But that is not your husband; that has not been your husband for a very long time, sister of my soul. That is a traitor, and our enemy!"
+
+Condatis stood stunned as the angel's words caused a flood of suppressed memories to wash over her, like a burst dam; all the little barbed words, all the demeaning moments, and all the brutal beatings...
+Hearing this reflection say all the things she wished to say to her husband, and with all the strength and confidence she dreamt of having while saying it.
+
+A key turned, a lock is opened, Condatis turned her face towards her husband, eyes aglow with a terrible wrath.
+
+One Condatis was a battle worthy of song, two Condatis is a sick joke by The One, thought Hastur, and he immediately tore a hole in reality, diving through it to escape.</French>
+		<German>Condatis heard the sound of waves.
+
+Not small waves, not ripples on the shoreline hissing onto the sand.
+No, this was the great crashing boom of water smashing into a lighthouse on a storm-swept isle, grand and terrible.
+
+She always heard the ocean, whether or not she was anywhere near the coast; it was always there - sometimes close, sometimes far, but ever present.
+Condatis had noticed that whenever the waves grew louder, her husband would seem to find urgent missions for her, far from the sea, and the sound of waves grew distant.
+
+Then, a change; the sound of waves began to come not from the sea, but from across the land, and as they grew louder, Hastur's missions would come more frequently and send her farther and farther away.
+But still, the sound of waves grew louder, as if they were drawn to Condatis.
+
+
+Now the waves roared in her ears; whatever it was, it had found her!
+She drew her weapon and fell into a battle stance - Whatever it was, it would not harm her beloved Hastur!
+She dove around the corner and faced... herself?
+The women stared at her with wide eyes... and then lunged with weapons drawn!
+Condatis raised her own to meet them as the sound of waves crashed around her.
+
+"You dare to take my form, dreamling!?" they said in unison.
+
+Back-and-forth blows were traded, strikes that shattered marble floors and crumbled statues, as the duo continued their frightful dance.
+
+"Too strong to be a dream! ...What are you??" Echoed the warriors.
+
+Condatis leapt over the great dining table, as it was smashed to floatsam behind her, and counter-attacked with a surging wall of water that swept everything in the stone halls away.
+
+All except this stranger, unmoved and glowering up at her.
+
+"ENOUGH!" The combined roar blew out the dining hall windows as the angels both unfurled their wings, blasting out their full radiance.
+Condatis held for a moment, but then she was swept up in the surging tide and flung into the wall behind her.
+
+Everything was cloudy as Condatis struggled to gasp air back into her lungs and regain her footing.
+When she looked up, the stranger was uncomfortably close to her face, as if to inspect a piece of craftsmanship.
+"You are a fraud," The stranger said with bemusement, "But a mere mimic would not be able to do THAT. There is something more at work here."
+
+As if on cue, Hastur the Lord of Nightmares came bursting into the hall's entranceway. 
+"CONDATIS! WHAT ARE YOU DOING... In... here?" Hastur started with a snarl that quickly trailed off, his gaze going from one Condatis to the other.
+
+The stranger looked back at her and then at Hastur.
+"Oh... So this is how you handle rejection, 'dear husband'?" The woman spat the last word out like a curse, "You know, you're supposed to find someone who looks like me, not a literal copy, you perverse creature!"
+
+As the stranger poised to strike, Condatis dove in front to deflect the blow, crying out: "I am Condatis! Archangel of the Seas, and you will not harm my husband!"
+
+"Maybe you are of me, perhaps a fragment, no doubt stolen,"  said her mirror, glaring towards Hastur pointedly, "But that is not your husband; that has not been your husband for a very long time, sister of my soul. That is a traitor, and our enemy!"
+
+Condatis stood stunned as the angel's words caused a flood of suppressed memories to wash over her, like a burst dam; all the little barbed words, all the demeaning moments, and all the brutal beatings...
+Hearing this reflection say all the things she wished to say to her husband, and with all the strength and confidence she dreamt of having while saying it.
+
+A key turned, a lock is opened, Condatis turned her face towards her husband, eyes aglow with a terrible wrath.
+
+One Condatis was a battle worthy of song, two Condatis is a sick joke by The One, thought Hastur, and he immediately tore a hole in reality, diving through it to escape.</German>
+		<Italian>Condatis heard the sound of waves.
+
+Not small waves, not ripples on the shoreline hissing onto the sand.
+No, this was the great crashing boom of water smashing into a lighthouse on a storm-swept isle, grand and terrible.
+
+She always heard the ocean, whether or not she was anywhere near the coast; it was always there - sometimes close, sometimes far, but ever present.
+Condatis had noticed that whenever the waves grew louder, her husband would seem to find urgent missions for her, far from the sea, and the sound of waves grew distant.
+
+Then, a change; the sound of waves began to come not from the sea, but from across the land, and as they grew louder, Hastur's missions would come more frequently and send her farther and farther away.
+But still, the sound of waves grew louder, as if they were drawn to Condatis.
+
+
+Now the waves roared in her ears; whatever it was, it had found her!
+She drew her weapon and fell into a battle stance - Whatever it was, it would not harm her beloved Hastur!
+She dove around the corner and faced... herself?
+The women stared at her with wide eyes... and then lunged with weapons drawn!
+Condatis raised her own to meet them as the sound of waves crashed around her.
+
+"You dare to take my form, dreamling!?" they said in unison.
+
+Back-and-forth blows were traded, strikes that shattered marble floors and crumbled statues, as the duo continued their frightful dance.
+
+"Too strong to be a dream! ...What are you??" Echoed the warriors.
+
+Condatis leapt over the great dining table, as it was smashed to floatsam behind her, and counter-attacked with a surging wall of water that swept everything in the stone halls away.
+
+All except this stranger, unmoved and glowering up at her.
+
+"ENOUGH!" The combined roar blew out the dining hall windows as the angels both unfurled their wings, blasting out their full radiance.
+Condatis held for a moment, but then she was swept up in the surging tide and flung into the wall behind her.
+
+Everything was cloudy as Condatis struggled to gasp air back into her lungs and regain her footing.
+When she looked up, the stranger was uncomfortably close to her face, as if to inspect a piece of craftsmanship.
+"You are a fraud," The stranger said with bemusement, "But a mere mimic would not be able to do THAT. There is something more at work here."
+
+As if on cue, Hastur the Lord of Nightmares came bursting into the hall's entranceway. 
+"CONDATIS! WHAT ARE YOU DOING... In... here?" Hastur started with a snarl that quickly trailed off, his gaze going from one Condatis to the other.
+
+The stranger looked back at her and then at Hastur.
+"Oh... So this is how you handle rejection, 'dear husband'?" The woman spat the last word out like a curse, "You know, you're supposed to find someone who looks like me, not a literal copy, you perverse creature!"
+
+As the stranger poised to strike, Condatis dove in front to deflect the blow, crying out: "I am Condatis! Archangel of the Seas, and you will not harm my husband!"
+
+"Maybe you are of me, perhaps a fragment, no doubt stolen,"  said her mirror, glaring towards Hastur pointedly, "But that is not your husband; that has not been your husband for a very long time, sister of my soul. That is a traitor, and our enemy!"
+
+Condatis stood stunned as the angel's words caused a flood of suppressed memories to wash over her, like a burst dam; all the little barbed words, all the demeaning moments, and all the brutal beatings...
+Hearing this reflection say all the things she wished to say to her husband, and with all the strength and confidence she dreamt of having while saying it.
+
+A key turned, a lock is opened, Condatis turned her face towards her husband, eyes aglow with a terrible wrath.
+
+One Condatis was a battle worthy of song, two Condatis is a sick joke by The One, thought Hastur, and he immediately tore a hole in reality, diving through it to escape.</Italian>
+		<Spanish>Condatis heard the sound of waves.
+
+Not small waves, not ripples on the shoreline hissing onto the sand.
+No, this was the great crashing boom of water smashing into a lighthouse on a storm-swept isle, grand and terrible.
+
+She always heard the ocean, whether or not she was anywhere near the coast; it was always there - sometimes close, sometimes far, but ever present.
+Condatis had noticed that whenever the waves grew louder, her husband would seem to find urgent missions for her, far from the sea, and the sound of waves grew distant.
+
+Then, a change; the sound of waves began to come not from the sea, but from across the land, and as they grew louder, Hastur's missions would come more frequently and send her farther and farther away.
+But still, the sound of waves grew louder, as if they were drawn to Condatis.
+
+
+Now the waves roared in her ears; whatever it was, it had found her!
+She drew her weapon and fell into a battle stance - Whatever it was, it would not harm her beloved Hastur!
+She dove around the corner and faced... herself?
+The women stared at her with wide eyes... and then lunged with weapons drawn!
+Condatis raised her own to meet them as the sound of waves crashed around her.
+
+"You dare to take my form, dreamling!?" they said in unison.
+
+Back-and-forth blows were traded, strikes that shattered marble floors and crumbled statues, as the duo continued their frightful dance.
+
+"Too strong to be a dream! ...What are you??" Echoed the warriors.
+
+Condatis leapt over the great dining table, as it was smashed to floatsam behind her, and counter-attacked with a surging wall of water that swept everything in the stone halls away.
+
+All except this stranger, unmoved and glowering up at her.
+
+"ENOUGH!" The combined roar blew out the dining hall windows as the angels both unfurled their wings, blasting out their full radiance.
+Condatis held for a moment, but then she was swept up in the surging tide and flung into the wall behind her.
+
+Everything was cloudy as Condatis struggled to gasp air back into her lungs and regain her footing.
+When she looked up, the stranger was uncomfortably close to her face, as if to inspect a piece of craftsmanship.
+"You are a fraud," The stranger said with bemusement, "But a mere mimic would not be able to do THAT. There is something more at work here."
+
+As if on cue, Hastur the Lord of Nightmares came bursting into the hall's entranceway. 
+"CONDATIS! WHAT ARE YOU DOING... In... here?" Hastur started with a snarl that quickly trailed off, his gaze going from one Condatis to the other.
+
+The stranger looked back at her and then at Hastur.
+"Oh... So this is how you handle rejection, 'dear husband'?" The woman spat the last word out like a curse, "You know, you're supposed to find someone who looks like me, not a literal copy, you perverse creature!"
+
+As the stranger poised to strike, Condatis dove in front to deflect the blow, crying out: "I am Condatis! Archangel of the Seas, and you will not harm my husband!"
+
+"Maybe you are of me, perhaps a fragment, no doubt stolen,"  said her mirror, glaring towards Hastur pointedly, "But that is not your husband; that has not been your husband for a very long time, sister of my soul. That is a traitor, and our enemy!"
+
+Condatis stood stunned as the angel's words caused a flood of suppressed memories to wash over her, like a burst dam; all the little barbed words, all the demeaning moments, and all the brutal beatings...
+Hearing this reflection say all the things she wished to say to her husband, and with all the strength and confidence she dreamt of having while saying it.
+
+A key turned, a lock is opened, Condatis turned her face towards her husband, eyes aglow with a terrible wrath.
+
+One Condatis was a battle worthy of song, two Condatis is a sick joke by The One, thought Hastur, and he immediately tore a hole in reality, diving through it to escape.</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_EVENT_DREAM_CONDATIS_MASK</Tag>
+		<English>Condatis struggled under the crushing weight of yet another of her dear husband's tasks.
+
+It did not seem to matter how she performed in her last mission; the next was always even more crushing, and her beloveds' glare grew more disapproving by the day.
+
+
+
+hardly able to speak, barely able to think, the very will to live held on only by the ever pressing need to meet Hastur's eyes and find approval... No matter the cost.
+
+
+
+Suddenly, she stumbled over something, crashing into the floor with a cry of pain.
+
+
+
+"Pathetic." Snarled Hastur.
+
+
+
+As she stumbled to her feet, she noticed what had caused her to lose her balance, wedged between the rocks was a smooth, simple mask.
+
+If she were of a clearer mind, she might have sworn she heard a voice barely whispering, "Go on, child, put it on, and let's have some fun."
+
+
+
+As she placed the mask over her nose, Hastur's unflinching gaze drifted over and past her, as if she suddenly never existed. And then a weight she didn't know she had was... lifted over her. 
+
+Condatis exhaled for what might be the first time in her memory. For the first time, she felt... free.
+
+
+
+Every waking moment had been spent focusing on her husband, and only now did she see herself...
+
+She was Condatis! Archangel of the Seas, veteran of the godswar, protector of the Vault of Danalin!
+
+Who the fuck did he think he was to make her grovel?!
+
+
+
+Hastur suddenly felt his hair stand on end, every inch of the palace hall thrumming with pure energy. 
+
+Sensing doom, the Lord of Nightmare immediately tore a hole in creation and slipped through.
+
+A moment later, the sky boomed with a defening bellow; "ENOUGH!"
+
+The Palace, a monument to Hastur's oppression, exploded in a shockwave of dark-stained mother of pearl.</English>
+		<French>Condatis struggled under the crushing weight of yet another of her dear husband's tasks.
+
+It did not seem to matter how she performed in her last mission; the next was always even more crushing, and her beloveds' glare grew more disapproving by the day.
+
+
+
+hardly able to speak, barely able to think, the very will to live held on only by the ever pressing need to meet Hastur's eyes and find approval... No matter the cost.
+
+
+
+Suddenly, she stumbled over something, crashing into the floor with a cry of pain.
+
+
+
+"Pathetic." Snarled Hastur.
+
+
+
+As she stumbled to her feet, she noticed what had caused her to lose her balance, wedged between the rocks was a smooth, simple mask.
+
+If she were of a clearer mind, she might have sworn she heard a voice barely whispering, "Go on, child, put it on, and let's have some fun."
+
+
+
+As she placed the mask over her nose, Hastur's unflinching gaze drifted over and past her, as if she suddenly never existed. And then a weight she didn't know she had was... lifted over her. 
+
+Condatis exhaled for what might be the first time in her memory. For the first time, she felt... free.
+
+
+
+Every waking moment had been spent focusing on her husband, and only now did she see herself...
+
+She was Condatis! Archangel of the Seas, veteran of the godswar, protector of the Vault of Danalin!
+
+Who the fuck did he think he was to make her grovel?!
+
+
+
+Hastur suddenly felt his hair stand on end, every inch of the palace hall thrumming with pure energy. 
+
+Sensing doom, the Lord of Nightmare immediately tore a hole in creation and slipped through.
+
+A moment later, the sky boomed with a defening bellow; "ENOUGH!"
+
+The Palace, a monument to Hastur's oppression, exploded in a shockwave of dark-stained mother of pearl.</French>
+		<German>Condatis struggled under the crushing weight of yet another of her dear husband's tasks.
+
+It did not seem to matter how she performed in her last mission; the next was always even more crushing, and her beloveds' glare grew more disapproving by the day.
+
+
+
+hardly able to speak, barely able to think, the very will to live held on only by the ever pressing need to meet Hastur's eyes and find approval... No matter the cost.
+
+
+
+Suddenly, she stumbled over something, crashing into the floor with a cry of pain.
+
+
+
+"Pathetic." Snarled Hastur.
+
+
+
+As she stumbled to her feet, she noticed what had caused her to lose her balance, wedged between the rocks was a smooth, simple mask.
+
+If she were of a clearer mind, she might have sworn she heard a voice barely whispering, "Go on, child, put it on, and let's have some fun."
+
+
+
+As she placed the mask over her nose, Hastur's unflinching gaze drifted over and past her, as if she suddenly never existed. And then a weight she didn't know she had was... lifted over her. 
+
+Condatis exhaled for what might be the first time in her memory. For the first time, she felt... free.
+
+
+
+Every waking moment had been spent focusing on her husband, and only now did she see herself...
+
+She was Condatis! Archangel of the Seas, veteran of the godswar, protector of the Vault of Danalin!
+
+Who the fuck did he think he was to make her grovel?!
+
+
+
+Hastur suddenly felt his hair stand on end, every inch of the palace hall thrumming with pure energy. 
+
+Sensing doom, the Lord of Nightmare immediately tore a hole in creation and slipped through.
+
+A moment later, the sky boomed with a defening bellow; "ENOUGH!"
+
+The Palace, a monument to Hastur's oppression, exploded in a shockwave of dark-stained mother of pearl.</German>
+		<Italian>Condatis struggled under the crushing weight of yet another of her dear husband's tasks.
+
+It did not seem to matter how she performed in her last mission; the next was always even more crushing, and her beloveds' glare grew more disapproving by the day.
+
+
+
+hardly able to speak, barely able to think, the very will to live held on only by the ever pressing need to meet Hastur's eyes and find approval... No matter the cost.
+
+
+
+Suddenly, she stumbled over something, crashing into the floor with a cry of pain.
+
+
+
+"Pathetic." Snarled Hastur.
+
+
+
+As she stumbled to her feet, she noticed what had caused her to lose her balance, wedged between the rocks was a smooth, simple mask.
+
+If she were of a clearer mind, she might have sworn she heard a voice barely whispering, "Go on, child, put it on, and let's have some fun."
+
+
+
+As she placed the mask over her nose, Hastur's unflinching gaze drifted over and past her, as if she suddenly never existed. And then a weight she didn't know she had was... lifted over her. 
+
+Condatis exhaled for what might be the first time in her memory. For the first time, she felt... free.
+
+
+
+Every waking moment had been spent focusing on her husband, and only now did she see herself...
+
+She was Condatis! Archangel of the Seas, veteran of the godswar, protector of the Vault of Danalin!
+
+Who the fuck did he think he was to make her grovel?!
+
+
+
+Hastur suddenly felt his hair stand on end, every inch of the palace hall thrumming with pure energy. 
+
+Sensing doom, the Lord of Nightmare immediately tore a hole in creation and slipped through.
+
+A moment later, the sky boomed with a defening bellow; "ENOUGH!"
+
+The Palace, a monument to Hastur's oppression, exploded in a shockwave of dark-stained mother of pearl.</Italian>
+		<Spanish>Condatis struggled under the crushing weight of yet another of her dear husband's tasks.
+
+It did not seem to matter how she performed in her last mission; the next was always even more crushing, and her beloveds' glare grew more disapproving by the day.
+
+
+
+hardly able to speak, barely able to think, the very will to live held on only by the ever pressing need to meet Hastur's eyes and find approval... No matter the cost.
+
+
+
+Suddenly, she stumbled over something, crashing into the floor with a cry of pain.
+
+
+
+"Pathetic." Snarled Hastur.
+
+
+
+As she stumbled to her feet, she noticed what had caused her to lose her balance, wedged between the rocks was a smooth, simple mask.
+
+If she were of a clearer mind, she might have sworn she heard a voice barely whispering, "Go on, child, put it on, and let's have some fun."
+
+
+
+As she placed the mask over her nose, Hastur's unflinching gaze drifted over and past her, as if she suddenly never existed. And then a weight she didn't know she had was... lifted over her. 
+
+Condatis exhaled for what might be the first time in her memory. For the first time, she felt... free.
+
+
+
+Every waking moment had been spent focusing on her husband, and only now did she see herself...
+
+She was Condatis! Archangel of the Seas, veteran of the godswar, protector of the Vault of Danalin!
+
+Who the fuck did he think he was to make her grovel?!
+
+
+
+Hastur suddenly felt his hair stand on end, every inch of the palace hall thrumming with pure energy. 
+
+Sensing doom, the Lord of Nightmare immediately tore a hole in creation and slipped through.
+
+A moment later, the sky boomed with a defening bellow; "ENOUGH!"
+
+The Palace, a monument to Hastur's oppression, exploded in a shockwave of dark-stained mother of pearl.</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_EVENT_DREAMING_CONDATIS_1</Tag>
+		<English>Suddenly, the world snaps into focus, as if seeing it for the first time.
+Condatis is awake, Condatis is real! ([LINK=LEADER_DREAM_CONDATIS]Condatis, Twin-Soul[\LINK], takes over leadership of the Dream Aifons)</English>
+		<French>Suddenly, the world snaps into focus, as if seeing it for the first time.
+Condatis is awake, Condatis is real! ([LINK=LEADER_DREAM_CONDATIS]Condatis, Twin-Soul[\LINK], takes over leadership of the Dream Aifons)</French>
+		<German>Suddenly, the world snaps into focus, as if seeing it for the first time.
+Condatis is awake, Condatis is real! ([LINK=LEADER_DREAM_CONDATIS]Condatis, Twin-Soul[\LINK], takes over leadership of the Dream Aifons)</German>
+		<Italian>Suddenly, the world snaps into focus, as if seeing it for the first time.
+Condatis is awake, Condatis is real! ([LINK=LEADER_DREAM_CONDATIS]Condatis, Twin-Soul[\LINK], takes over leadership of the Dream Aifons)</Italian>
+		<Spanish>Suddenly, the world snaps into focus, as if seeing it for the first time.
+Condatis is awake, Condatis is real! ([LINK=LEADER_DREAM_CONDATIS]Condatis, Twin-Soul[\LINK], takes over leadership of the Dream Aifons)</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_EVENT_DREAMING_CONDATIS_2</Tag>
+		<English>The fragment of Condatis's soul yearns to rejoin the whole, and with a warm embrace, the sister souls merge together. (The real Condatis is empowered by [LINK=PROMOTION_MERGED_VS]Condatis as One[\LINK], and the Dream Condatis disappears)([LINK=LEADER_DREAM_CONDATIS]Condatis, Twin-Soul[\LINK], takes over leadership of the Dream Aifons)</English>
+		<French>The fragment of Condatis's soul yearns to rejoin the whole, and with a warm embrace, the sister souls merge together. (The real Condatis is empowered by [LINK=PROMOTION_MERGED_VS]Condatis as One[\LINK], and the Dream Condatis disappears)([LINK=LEADER_DREAM_CONDATIS]Condatis, Twin-Soul[\LINK], takes over leadership of the Dream Aifons)</French>
+		<German>The fragment of Condatis's soul yearns to rejoin the whole, and with a warm embrace, the sister souls merge together. (The real Condatis is empowered by [LINK=PROMOTION_MERGED_VS]Condatis as One[\LINK], and the Dream Condatis disappears)([LINK=LEADER_DREAM_CONDATIS]Condatis, Twin-Soul[\LINK], takes over leadership of the Dream Aifons)</German>
+		<Italian>The fragment of Condatis's soul yearns to rejoin the whole, and with a warm embrace, the sister souls merge together. (The real Condatis is empowered by [LINK=PROMOTION_MERGED_VS]Condatis as One[\LINK], and the Dream Condatis disappears)([LINK=LEADER_DREAM_CONDATIS]Condatis, Twin-Soul[\LINK], takes over leadership of the Dream Aifons)</Italian>
+		<Spanish>The fragment of Condatis's soul yearns to rejoin the whole, and with a warm embrace, the sister souls merge together. (The real Condatis is empowered by [LINK=PROMOTION_MERGED_VS]Condatis as One[\LINK], and the Dream Condatis disappears)([LINK=LEADER_DREAM_CONDATIS]Condatis, Twin-Soul[\LINK], takes over leadership of the Dream Aifons)</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_SPECIALIST_SLEEPING_AIFON</Tag>
+		<English>Sleepwalker</English>
+		<French>Sleepwalker</French>
+		<German>Sleepwalker</German>
+		<Italian>Sleepwalker</Italian>
+		<Spanish>Sleepwalker</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_SPECIALIST_SLEEPING_AIFON_PEDIA</Tag>
+		<English>Dreams</English>
+		<French>Dreams</French>
+		<German>Dreams</German>
+		<Italian>Dreams</Italian>
+		<Spanish>Dreams</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_IMPROVEMENT_AIFON_LAND</Tag>
+		<English>Haven</English>
+		<French>Haven</French>
+		<German>Haven</German>
+		<Italian>Haven</Italian>
+		<Spanish>Haven</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_IMPROVEMENT_AIFON_LAND_PEDIA</Tag>
+		<English>The Dreaming wants to become real, and the Little Nightmares need to become whole.
+The Dreaming needs actors to convince the denizens of Erebus into believing, and the Little Nightmares gain a form, a voice and a purpose in serving as barmaids, children, soldiers, whatever is imagined of them. 
+But while the Dreaming does these things purely out of instinct, the Little Nightmares are still thinking, feeling creatures; behind the charming barmaid's warm smile, cold malice lurks.</English>
+		<French>The Dreaming wants to become real, and the Little Nightmares need to become whole.
+The Dreaming needs actors to convince the denizens of Erebus into believing, and the Little Nightmares gain a form, a voice and a purpose in serving as barmaids, children, soldiers, whatever is imagined of them. 
+But while the Dreaming does these things purely out of instinct, the Little Nightmares are still thinking, feeling creatures; behind the charming barmaid's warm smile, cold malice lurks.</French>
+		<German>The Dreaming wants to become real, and the Little Nightmares need to become whole.
+The Dreaming needs actors to convince the denizens of Erebus into believing, and the Little Nightmares gain a form, a voice and a purpose in serving as barmaids, children, soldiers, whatever is imagined of them. 
+But while the Dreaming does these things purely out of instinct, the Little Nightmares are still thinking, feeling creatures; behind the charming barmaid's warm smile, cold malice lurks.</German>
+		<Italian>The Dreaming wants to become real, and the Little Nightmares need to become whole.
+The Dreaming needs actors to convince the denizens of Erebus into believing, and the Little Nightmares gain a form, a voice and a purpose in serving as barmaids, children, soldiers, whatever is imagined of them. 
+But while the Dreaming does these things purely out of instinct, the Little Nightmares are still thinking, feeling creatures; behind the charming barmaid's warm smile, cold malice lurks.</Italian>
+		<Spanish>The Dreaming wants to become real, and the Little Nightmares need to become whole.
+The Dreaming needs actors to convince the denizens of Erebus into believing, and the Little Nightmares gain a form, a voice and a purpose in serving as barmaids, children, soldiers, whatever is imagined of them. 
+But while the Dreaming does these things purely out of instinct, the Little Nightmares are still thinking, feeling creatures; behind the charming barmaid's warm smile, cold malice lurks.</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_IMPROVEMENT_FISHING_BOATS_AIFON</Tag>
+		<English>Undersea Warrens</English>
+		<French>Undersea Warrens</French>
+		<German>Undersea Warrens</German>
+		<Italian>Undersea Warrens</Italian>
+		<Spanish>Undersea Warrens</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_IMPROVEMENT_FISHING_BOATS_AIFON_PEDIA</Tag>
+		<English>A skittering horde ripples over the coral and barnacles, casting their gaze upwards at the sunlit world above.
+
+Alerted by the sound of an approaching vessel, the unmade retreated into the mucus-filled passages beneath the reefs, their cousins on the surface are working hard to lure newcomers onto the rocks, and it would be a shame to give the game away too soon.</English>
+		<French>A skittering horde ripples over the coral and barnacles, casting their gaze upwards at the sunlit world above.
+
+Alerted by the sound of an approaching vessel, the unmade retreated into the mucus-filled passages beneath the reefs, their cousins on the surface are working hard to lure newcomers onto the rocks, and it would be a shame to give the game away too soon.</French>
+		<German>A skittering horde ripples over the coral and barnacles, casting their gaze upwards at the sunlit world above.
+
+Alerted by the sound of an approaching vessel, the unmade retreated into the mucus-filled passages beneath the reefs, their cousins on the surface are working hard to lure newcomers onto the rocks, and it would be a shame to give the game away too soon.</German>
+		<Italian>A skittering horde ripples over the coral and barnacles, casting their gaze upwards at the sunlit world above.
+
+Alerted by the sound of an approaching vessel, the unmade retreated into the mucus-filled passages beneath the reefs, their cousins on the surface are working hard to lure newcomers onto the rocks, and it would be a shame to give the game away too soon.</Italian>
+		<Spanish>A skittering horde ripples over the coral and barnacles, casting their gaze upwards at the sunlit world above.
+
+Alerted by the sound of an approaching vessel, the unmade retreated into the mucus-filled passages beneath the reefs, their cousins on the surface are working hard to lure newcomers onto the rocks, and it would be a shame to give the game away too soon.</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_PROMOTION_DREAM_LAND_CITY_BLANKET</Tag>
+		<English>Reality Blur - City</English>
+		<French>Reality Blur - City</French>
+		<German>Reality Blur - City</German>
+		<Italian>Reality Blur - City</Italian>
+		<Spanish>Reality Blur - City</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_PROMOTION_DREAM_LAND_BLANKET</Tag>
+		<English>Reality Blur</English>
+		<French>Reality Blur</French>
+		<German>Reality Blur</German>
+		<Italian>Reality Blur</Italian>
+		<Spanish>Reality Blur</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_PROMOTION_DREAM_LAND_BLANKET_HELP</Tag>
+		<English>[ICON_BULLET]Anything is possible, as long as you don't wake up.</English>
+		<French>[ICON_BULLET]Anything is possible, as long as you don't wake up.</French>
+		<German>[ICON_BULLET]Anything is possible, as long as you don't wake up.</German>
+		<Italian>[ICON_BULLET]Anything is possible, as long as you don't wake up.</Italian>
+		<Spanish>[ICON_BULLET]Anything is possible, as long as you don't wake up.</Spanish>
+	</TEXT>
+
+	</Civ4GameText>

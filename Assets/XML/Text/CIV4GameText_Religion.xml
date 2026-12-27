@@ -293,4 +293,20 @@
 		<Italian>State Religion allows access to:[PARAGRAPH:1][TAB][LINK=IMPROVEMENT_POLAR_NEXUS]Polar Nexus[\LINK](Improvement)[NEWLINE]While the White Hand is your state religion every tile in your empire will slowly turn into [LINK=TERRAIN_GLACIER]Fimbulwinter[\LINK] terrain.</Italian>
 		<Spanish>State Religion allows access to:[PARAGRAPH:1][TAB][LINK=IMPROVEMENT_POLAR_NEXUS]Polar Nexus[\LINK](Improvement)[NEWLINE]While the White Hand is your state religion every tile in your empire will slowly turn into [LINK=TERRAIN_GLACIER]Fimbulwinter[\LINK] terrain.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_JOT_SPREAD_STATE</Tag>
+		<English>Spread the Word</English>
+		<French>Spread the Word</French>
+		<German>Spread the Word</German>
+		<Italian>Spread the Word</Italian>
+		<Spanish>Spread the Word</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_JOT_SPREAD_STATE_PEDIA</Tag>
+		<English>All will know the love and grace of our god, by force if necessary.</English>
+		<French>All will know the love and grace of our god, by force if necessary.</French>
+		<German>All will know the love and grace of our god, by force if necessary.</German>
+		<Italian>All will know the love and grace of our god, by force if necessary.</Italian>
+		<Spanish>All will know the love and grace of our god, by force if necessary.</Spanish>
+	</TEXT>
 </Civ4GameText>

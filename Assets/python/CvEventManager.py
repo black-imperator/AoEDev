@@ -428,11 +428,11 @@ class CvEventManager:
 
 		# Load modules
 		MLFlist = []
-		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\NormalModules\\")
-		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\FirstLoad\\")
-		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\SecondLoad\\")
-		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\ThirdLoad\\")
-		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\LoadOrderVitalModules\\FourthLoad\\")
+		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\0\\")
+		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\1\\")
+		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\2\\")
+		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\3\\")
+		MLFlist.append(CvPath.assetsPath[2] + "\\Modules\\4\\")
 
 		print "Module List:"
 		for pathToMLF in MLFlist:
@@ -690,67 +690,10 @@ class CvEventManager:
 				pPlayer.setHasTrait((iTrait),True)
 
 		elif iData1 == 101:
-			iButtonId	= iData2
-			iPlayer		= iData3
-			iElection	= iData4
-			gc			= CyGlobalContext()
-			git			= gc.getInfoTypeForString
-			pPlayer		= gc.getPlayer(iPlayer)
-			iRnd		= CyGame().getSorenRandNum(100, "Republic Election")
-			iShift		= iButtonId
-			if iRnd < 20 and iButtonId != 2: # 20% to fail if someone is supported
-				CyInterface().addMessage(iPlayer,True,25,CyTranslator().getText("TXT_KEY_EVENT_REPUBLIC_ELECTION_OPPOSITION_PARTY_WINS", ()),'',3,'Art/Interface/Buttons/Civics/Republic.dds',git("COLOR_RED"),pPlayer.getCapitalCity().getX(),pPlayer.getCapitalCity().getY(),True,True)
-				return
-			lRepublicTraits		= [git("TRAIT_AGGRESSIVE_REPUBLIC"),git("TRAIT_DEFENDER_REPUBLIC"),git("TRAIT_FINANCIAL_REPUBLIC"),git("TRAIT_EXPANSIVE_REPUBLIC"),git("TRAIT_SPIRITUAL_REPUBLIC"),git("TRAIT_ORGANIZED_REPUBLIC"),git("TRAIT_INDUSTRIOUS_REPUBLIC"),git("TRAIT_PHILOSOPHICAL_REPUBLIC")]
-			lTraits				= [git("TRAIT_AGGRESSIVE"),git("TRAIT_DEFENDER"),git("TRAIT_FINANCIAL"),git("TRAIT_EXPANSIVE"),git("TRAIT_SPIRITUAL"),git("TRAIT_ORGANIZED"),git("TRAIT_INDUSTRIOUS"),git("TRAIT_PHILOSOPHICAL")]
-			lRepublicTraitsText = ["TXT_KEY_EVENT_REPUBLIC_ELECTION_HAWK_WINS","TXT_KEY_EVENT_REPUBLIC_ELECTION_DOVE_WINS","TXT_KEY_EVENT_REPUBLIC_ELECTION_LANDOWNER_WINS","TXT_KEY_EVENT_REPUBLIC_ELECTION_PEASANT_WINS","TXT_KEY_EVENT_REPUBLIC_ELECTION_CHURCH_WINS","TXT_KEY_EVENT_REPUBLIC_ELECTION_STATE_WINS","TXT_KEY_EVENT_REPUBLIC_ELECTION_LABOR_WINS","TXT_KEY_EVENT_REPUBLIC_ELECTION_ACADEMIA_WINS"]
-			lRepublicAltText	= ["TXT_KEY_EVENT_REPUBLIC_ELECTION_HAWK_WINS_ALREADY_AGGRESSIVE","TXT_KEY_EVENT_REPUBLIC_ELECTION_DOVE_WINS_ALREADY_DEFENSIVE","TXT_KEY_EVENT_REPUBLIC_ELECTION_LANDOWNER_WINS_ALREADY_FINANCIAL","TXT_KEY_EVENT_REPUBLIC_ELECTION_PEASANT_WINS_ALREADY_EXPANSIVE","TXT_KEY_EVENT_REPUBLIC_ELECTION_CHURCH_WINS_ALREADY_SPIRITUAL","TXT_KEY_EVENT_REPUBLIC_ELECTION_STATE_WINS_ALREADY_ORGANIZED","TXT_KEY_EVENT_REPUBLIC_ELECTION_LABOR_WINS_ALREADY_INDUSTRIOUS","TXT_KEY_EVENT_REPUBLIC_ELECTION_ACADEMIA_WINS_ALREADY_PHILOSOPHICAL"]
-			if iRnd < 50 and iButtonId == 2: # 50/50 for every party to win if no one is supported
-				iShift = 0
-			elif iButtonId == 2:
-				iShift = 1
-			iElectionIndex = iElection * 2 + iShift # Based on Election Type and Button pressed: Hawk = 0, Dove = 1, Landowner = 2, Pesants = 3, Church = 4, State = 5, Labor = 6, Academia = 7
-			bRepeatTrait = 0
-			iTrait = lTraits[iElectionIndex]
-			iRepublicTrait = lRepublicTraits[iElectionIndex]
-			if pPlayer.hasTrait(iTrait) or pPlayer.hasTrait(iRepublicTrait):
-				bRepeatTrait = 1
-			if bRepeatTrait == 0: # Trait Rewards
-				if not gc.isNoCrash():
-					pPlayer.setHasTrait((iRepublicTrait),True,-1,True,True)
-				else:
-					pPlayer.setHasTrait((iRepublicTrait),True)
-				CyInterface().addMessage(iPlayer,True,25,CyTranslator().getText(lRepublicTraitsText[iElectionIndex], ()),'',3,'Art/Interface/Buttons/Civics/Republic.dds',git("COLOR_GREEN"),pPlayer.getCapitalCity().getX(),pPlayer.getCapitalCity().getY(),True,True)
-			else: # Alt Rewards
-				if iElectionIndex == 0: # Hawk wins
-					pPlayer.initUnit(git('UNIT_COMMANDER'), pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-				if iElectionIndex == 1: # Dove wins
-					for iLoopPlayer in range(gc.getMAX_CIV_PLAYERS()):
-						loopPlayer = gc.getPlayer(iLoopPlayer)
-						if loopPlayer.isAlive():
-							if loopPlayer.getTeam() != pPlayer.getTeam():
-								loopPlayer.AI_changeAttitudeExtra(iPlayer, 3)
-								pPlayer.AI_changeAttitudeExtra(iLoopPlayer, 3)
-				if iElectionIndex == 2: # Landowner wins
-					pPlayer.initUnit(git('UNIT_MERCHANT'), pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-				if iElectionIndex == 3: # Pesants win
-					(loopCity, iter) = pPlayer.firstCity(False)
-					while(loopCity):
-						loopCity.changeHappinessTimer(30)
-						loopCity.changeEspionageHealthCounter(-5)
-						(loopCity, iter) = pPlayer.nextCity(iter, False)
-				if iElectionIndex == 4: # Church wins
-					pPlayer.initUnit(git('UNIT_PROPHET'), pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-				if iElectionIndex == 5: # State wins
-					pPlayer.changeGoldenAgeTurns(CyGame().goldenAgeLength())
-				if iElectionIndex == 6: # Labor wins
-					pPlayer.initUnit(git('UNIT_ENGINEER'), pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-				if iElectionIndex == 7: # Academia wins
-					pPlayer.initUnit(git('UNIT_SCIENTIST'), pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-				CyInterface().addMessage(iPlayer,True,25,CyTranslator().getText(lRepublicAltText[iElectionIndex], ()),'',3,'Art/Interface/Buttons/Civics/Republic.dds',git("COLOR_GREEN"),pPlayer.getCapitalCity().getX(),pPlayer.getCapitalCity().getY(),True,True)
+			cf.doRepublicElection(iData2, iData3, iData4)
 
 		elif iData1 == 102:
-			iPlayer = iData2
+			iPlayer = iData3
 			pPlayer = gc.getPlayer(iPlayer)
 			git				= gc.getInfoTypeForString
 			pBestPlot = -1
@@ -782,7 +725,8 @@ class CvEventManager:
 				iTeam = pPlayer.getTeam()
 				signText = CvUtil.convertToStr(CyTranslator().getText("TXT_KEY_EQUIPMENT_GODSLAYER", ()))
 				pBestPlot.setRevealed(iTeam, True, False, TeamTypes.NO_TEAM)
-				CyCamera().JustLookAtPlot(pBestPlot)
+				if iPlayer == game.getActivePlayer():
+					CyCamera().JustLookAtPlot(pBestPlot)
 				CyEngine().addSign(pBestPlot, iPlayer, signText)
 
 		elif iData1 == 103:
@@ -1172,11 +1116,20 @@ class CvEventManager:
 								loopPlayer.AI_changeAttitudeExtra(iPlayer, 3)
 								pPlayer.AI_changeAttitudeExtra(iLoopPlayer, 3)
 				elif iLeader == 1: # Coyote
-					pPlayer.initUnit(git('UNIT_ARTIST'), pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+					iRewardUnit = pPlayer.getPlayerUnit(git('UNITCLASS_ARTIST'))
+					if iRewardUnit == -1:
+						iRewardUnit = git('UNIT_ARTIST')
+					pPlayer.initUnit(iRewardUnit, pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 				elif iLeader == 2: # Bear
-					pPlayer.initUnit(git('UNIT_ENGINEER'), pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+					iRewardUnit = pPlayer.getPlayerUnit(git('UNITCLASS_ENGINEER'))
+					if iRewardUnit == -1:
+						iRewardUnit = git('UNIT_ENGINEER')
+					pPlayer.initUnit(iRewardUnit, pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 				elif iLeader == 3: # Serpent
-					pPlayer.initUnit(git('UNIT_COMMANDER'), pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+					iRewardUnit = pPlayer.getPlayerUnit(git('UNITCLASS_COMMANDER'))
+					if iRewardUnit == -1:
+						iRewardUnit = git('UNIT_COMMANDER')
+					pPlayer.initUnit(iRewardUnit, pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 				elif iLeader == 4: # Tortoise
 					pPlayer.changeGoldenAgeTurns(CyGame().goldenAgeLength())
 
@@ -1244,14 +1197,15 @@ class CvEventManager:
 			pPlot			= pUnit.plot()
 			if iButtonId == 1:
 				return
-			if iImprovement == git("IMPROVEMENT_BROKEN_SEPULCHER"):
-				pUnit.setHasPromotion(git('PROMOTION_GELA'), False)
-				for iCity in xrange(pPlayer.getNumCities()):
-					pCity = pPlayer.getCity(iCity)
+			if iImprovement == gc.getInfoTypeForString("IMPROVEMENT_BROKEN_SEPULCHER"):
+				pUnit.setHasPromotion(gc.getInfoTypeForString('PROMOTION_GELA'), False)
+				(pLoopCity, iter) = pPlayer.firstCity(False)
+				while(pLoopCity):
 					if CyGame().getSorenRandNum(100,"effect Gela, Broken Sepulcher") <= 60:
-						newUnit = pPlayer.initUnit(git('UNIT_MANES'), pCity.getX(), pCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-					if pCity.getPopulation() > 2:
-						pCity.changePopulation(-2)
+						newUnit = pPlayer.initUnit(gc.getInfoTypeForString('UNIT_MANES'), pLoopCity.getX(), pLoopCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+					iPopChange = max(1, (pLoopCity.getPopulation() - 2))
+					pLoopCity.setPopulation(iPopChange)
+					(pLoopCity, iter) = pPlayer.nextCity(iter, False)
 				CyInterface().addMessage(iPlayer,True,25,CyTranslator().getText("TXT_KEY_MESSAGE_GELA_BROKEN",()),'AS2D_FEATUREGROWTH',3,'Art/Interface/Buttons/Improvements/brokensepulcher.dds',ColorTypes(7),pUnit.getX(),pUnit.getY(),True,True)
 			elif iImprovement == git("IMPROVEMENT_MIRROR_OF_HEAVEN"):
 				pUnit.setHasPromotion(git('PROMOTION_GELA'), False)
@@ -1288,18 +1242,22 @@ class CvEventManager:
 				iRnd = CyGame().getSorenRandNum(100, "effect Gela, Pool of Tears, Plague") <= 20
 				if iRnd <= 20 or (pPlayer.getStateReligion() != git('RELIGION_FELLOWSHIP_OF_LEAVES') and iRnd <= 50):
 					CyInterface().addMessage(iPlayer,True,25,CyTranslator().getText("TXT_KEY_MESSAGE_TEARS_GELA_PLAGUE",()),'AS2D_FEATUREGROWTH',3,'Art/Interface/Buttons/Improvements/pooloftears.dds',ColorTypes(8),pUnit.getX(),pUnit.getY(),True,True)
-					for iPlayer2 in range(gc.getMAX_PLAYERS()):
-						pPlayer2 = gc.getPlayer(iPlayer2)
-						if pPlayer2.getCivilizationType() != git('CIVILIZATION_INFERNAL'):
-							for iCity in xrange(pPlayer2.getNumCities()):
-								pCity = pPlayer.getCity(iCity)
-								i = CyGame().getSorenRandNum(5, "Blight")
-								i += pCity.getPopulation() - 2
-								i -= pCity.totalGoodBuildingHealth()
-								pCity.changeEspionageHealthCounter(i)
-							for iUnit in xrange(pPlayer2.getNumUnits()):
-								pUnit2 = pPlayer.getUnit(iUnit)
-								pUnit2.doDamageNoCaster(40, 100, git('DAMAGE_DEATH'), False)
+					for iLoopPlayer in range(gc.getMAX_PLAYERS()):
+						pLoopPlayer = gc.getPlayer(iLoopPlayer)
+						if pLoopPlayer.getCivilizationType() != git('CIVILIZATION_INFERNAL'):
+							(pLoopCity, iter) = pLoopPlayer.firstCity(False)
+							while(pLoopCity):
+								iBlight = CyGame().getSorenRandNum(5, "Gela - PoT, City")
+								iBlight += pLoopCity.getPopulation() - 2
+								iBlight -= pLoopCity.totalGoodBuildingHealth()
+								pLoopCity.changeEspionageHealthCounter(iBlight)
+								(pLoopCity, iter) = pLoopPlayer.nextCity(iter, False)
+							for iUnit in xrange(pLoopPlayer.getNumUnits()):
+								pLoopUnit	= pLoopPlayer.getUnit(iUnit)
+								if not pLoopUnit.isAlive(): continue
+								iDeathCap	= CyGame().getSorenRandNum(2, "Gela - PoT, Unit") + 99
+								iDamage		= CyGame().getSorenRandNum(20, "Gela - PoT, Unit 2") + 20
+								pLoopUnit.doDamageNoCaster(iDamage, iDeathCap, git('DAMAGE_DEATH'), False)
 			elif iImprovement == git("IMPROVEMENT_PYRE_OF_THE_SERAPHIC"):
 				pUnit.setHasPromotion(git('PROMOTION_GELA'), False)
 				pPlot.setImprovementType(-1)
@@ -1351,26 +1309,30 @@ class CvEventManager:
 			git				= gc.getInfoTypeForString
 			pPlayer			= gc.getPlayer(iPlayer)
 			pUnit			= pPlayer.getUnit(iUnit)
-			pPlot			= pUnit.plot()
-			iRnd			= CyGame().getSorenRandNum(100,"OrphanedGoblin effect")
-			if iButtonId == 0:
-				pUnit.setHasPromotion(git('PROMOTION_ORC_SLAYING'), True)
-				pUnit.setHasPromotion(git('PROMOTION_CRAZED'), True)
-				pPlayer.changeBroadAlignment(-5)
-			elif iButtonId == 1:
-				pUnit.setHasPromotion(git('PROMOTION_GOBLIN'), True)
-			elif iButtonId == 2:
-				pNewPlot = findClearPlot(-1, pPlot)
-				if pNewPlot != -1:
-					if iRnd < 50:
-						pGoblinPlayer = gc.getPlayer(gc.getORC_PLAYER())
-					else:
-						pGoblinPlayer = pPlayer
-					newUnit = pGoblinPlayer.initUnit(git('UNIT_GOBLIN'), pNewPlot.getX(),pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-					newUnit.setHasPromotion(git('PROMOTION_WEAK'), True)
-			else:
-				pUnit.changeExperience(-1,-1,False,False,False)
-				newUnit = pPlayer.initUnit(git('UNIT_GOBLIN'), pPlot.getX(),pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			# The unit may have died before the choice was resolved (the popup
+			# stores only its id); getUnit() then returns a null CyUnit whose
+			# plot() is None.  Do nothing rather than raise.
+			if not pUnit.isNone():
+				pPlot			= pUnit.plot()
+				iRnd			= CyGame().getSorenRandNum(100,"OrphanedGoblin effect")
+				if iButtonId == 0:
+					pUnit.setHasPromotion(git('PROMOTION_ORC_SLAYING'), True)
+					pUnit.setHasPromotion(git('PROMOTION_CRAZED'), True)
+					pPlayer.changeBroadAlignment(-5)
+				elif iButtonId == 1:
+					pUnit.setHasPromotion(git('PROMOTION_GOBLIN'), True)
+				elif iButtonId == 2:
+					pNewPlot = findClearPlot(-1, pPlot)
+					if pNewPlot != -1:
+						if iRnd < 50:
+							pGoblinPlayer = gc.getPlayer(gc.getORC_PLAYER())
+						else:
+							pGoblinPlayer = pPlayer
+						newUnit = pGoblinPlayer.initUnit(git('UNIT_GOBLIN'), pNewPlot.getX(),pNewPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+						newUnit.setHasPromotion(git('PROMOTION_WEAK'), True)
+				else:
+					pUnit.changeExperience(-1,-1,False,False,False)
+					newUnit = pPlayer.initUnit(git('UNIT_GOBLIN'), pPlot.getX(),pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
 		elif iData1 == 121:
 			gc = CyGlobalContext()
@@ -1605,6 +1567,15 @@ class CvEventManager:
 		if self.LoadedData == False:
 			self.loadData(bLoad)
 
+	def refreshGameOptions(self):
+		' Re-read the game options for the game being started or loaded '
+		# loadData runs once per session, so without this every game after the
+		# first keeps the first game's options. Update the dict in place:
+		# CustomFunctions, CvGameUtils and CvTechChooser hold references to it.
+		self.Tools.initGameOptionDict()
+		self.GameOptions.clear()
+		self.GameOptions.update(self.Tools.getGameOptionDict())
+
 	def loadData(self, bLoad = False):
 		' Loading data and initializing variables '
 		self.Tools 			= FoxTools.FoxTools()
@@ -1669,6 +1640,7 @@ class CvEventManager:
 	def onLoadGame(self, argsList):
 		CvAdvisorUtils.resetNoLiberateCities()
 		self.verifyLoaded(True)
+		self.refreshGameOptions()
 		gc = CyGlobalContext()
 		# Reminders
 		self.reminders = []
@@ -1694,6 +1666,7 @@ class CvEventManager:
 		'Called at the start of the game'
 		# Loading Debug data and Initializing dictionaries
 		self.verifyLoaded()
+		self.refreshGameOptions()
 		gc	= CyGlobalContext()
 		cf	= self.cf
 
@@ -1763,6 +1736,12 @@ class CvEventManager:
 		'Called at the beginning of the end of each turn'
 		iGameTurn = argsList[0]
 		cf	= self.cf
+
+		# One banner per game turn, so everything logged after it can be read as
+		# belonging to that turn. This used to sit in onBeginPlayerTurn, which runs once
+		# per living player, so PythonDbg.log carried the same turn number forty-odd
+		# times in a row and nothing said which player any of it was about.
+		CvUtil.pyPrint("=========== Game turn %d ===========" % (iGameTurn,))
 
 		cs.doTurn()
 		cf.doFFTurn(iGameTurn)
@@ -1856,8 +1835,10 @@ class CvEventManager:
 		bAI					= self.Tools.isAI(iPlayer)
 		eCiv				= pPlayer.getCivilizationType()
 
-		print ("GameTurn: "+str(iGameTurn))
-
+		# The turn number is announced once, by onBeginGameTurn. This ran per player, so
+		# it repeated the same number once for every living civ and still never said
+		# which one was acting. Anything logged from here on that matters should name
+		# its own player instead.
 		if bAI and not CyGame().getWBMapScript():			cf.warScript(iPlayer)
 		if pPlayer.isCivic(self.Civics["Crusade"]):			cf.doCrusade(iPlayer)
 		if pPlayer.isCivic(self.Civics["Republic"]):		cf.doRepublic(iPlayer, iGameTurn)
@@ -1872,6 +1853,7 @@ class CvEventManager:
 		elif eCiv == self.Civilizations["Mercurians"]:		cf.doTurnMercurians(iPlayer)
 
 		if pPlayer.hasTrait(self.Traits["Insane"]):			cf.doInsane(iPlayer)
+		if pPlayer.hasTrait(gc.getInfoTypeForString("TRAIT_POSSESSED")):			cf.doPossessed(iPlayer)
 		if pPlayer.hasTrait(self.Traits["Adaptive"]):		cf.doAdaptive(iPlayer, iGameTurn)
 
 		## Reminders
@@ -2604,6 +2586,9 @@ class CvEventManager:
 
 		cf.unitCreatedTraits(pUnit)
 
+		if iUnitType == gc.getInfoTypeForString("UNIT_RATHUS"):
+			gc.getGame().setGlobalFlag(gc.getInfoTypeForString('FLAG_NETHERBLADE_FOUND'),True)
+			
 		if iUnitType == self.Units["Scorpion Clan"]["Whelp"]: pUnit =	cf.unitCreatedWelp(pUnit)
 		if iUnitCombat == self.UnitCombats["Adept"]:					cf.unitCreatedAdept(pUnit)
 
@@ -3477,7 +3462,9 @@ class CvEventManager:
 		if (pPlayer.hasTrait(self.Traits["Scorched Earth"])):	cf.razeScorcedEarth(pCity)
 		if   eNewOwnerCiv == self.Civilizations["Scions"]:		cf.razeScions(pCity)
 		elif eNewOwnerCiv == self.Civilizations["D'Tesh"]:		cf.razeDtesh(pCity)
-
+		
+		if pCity.getName()=="Ashgate":
+			pPlot.setImprovementType(gc.getInfoTypeForString("IMPROVEMENT_WELL_OF_ASHES"))
 		if CyGame().getWBMapScript():
 			sf.onCityRazed(pCity, iPlayer)
 
@@ -3504,7 +3491,11 @@ class CvEventManager:
 		eLeader		= pPlayer.getLeaderType()
 		iCiv		= pPlayer.getCivilizationType()
 		iPop		= pCity.getPopulation()
-
+		
+		if gc.getInfoTypeForString("MODULE_IMPORTANT_LEADERS") != -1:
+			if pPlayer.hasTrait(gc.getInfoTypeForString("TRAIT_TYRANT")):
+				pCity.setNumRealBuilding(gc.getInfoTypeForString("BUILDING_TYRANT"), 1)
+				
 		if eLeader == gc.getInfoTypeForString("LEADER_SAUROS"):
 			if   iCiv == self.Civilizations["Clan of Embers"]:
 				pCity.setCityClass(gc.getInfoTypeForString("CITYCLASS_SAUROS_CLAN"))

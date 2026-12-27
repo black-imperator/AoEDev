@@ -47,7 +47,7 @@
 			<UnitClass>UNITCLASS_SETTLER</UnitClass>							<!--Spawns UnitClass, if BarbarianCivilization is not stated - unit spawned for player, please use PythonCallback for unit spawn!-->
 			<BarbarianCivilization>CIVILIZATION_ORC</BarbarianCivilization>		<!--Used to state Civ of created via XML unit, please use PythonCallback for unit spawn!-->
 			<bAnyPromotion>0</bAnyPromotion>									<!--If 0 promotion above can only be applied to unit with valid UnitCombat, if 1 to any unit-->
-			<PythonCallback>exploreGearStash</PythonCallback>					<!--Function called after lair is triggered, Args (pUnit, pPlot)-->
+			<PythonCallback>exploreGearStash(pUnit,pPlot)</PythonCallback>					<!--Function called after lair is triggered, Args (pUnit, pPlot)-->
 			<PythonPrereq>reqGearStash</PythonPrereq>							<!--Function called before lair is added to valid ones, if True is returned function passed prereq, if False - result is not valid, Args (pUnit, pPlot)-->
 			<PrereqEra>ERA_CLASSICAL</PrereqEra>								<!--Era prereq, mostly redundant, there are better ways to do it with GoodyClass and PythonPrereq-->
 			<PrereqAlignment>ALIGNMENT_EVIL</PrereqAlignment>					<!--Alignment prereq-->
@@ -191,14 +191,14 @@
 			<Description>TXT_KEY_GOODY_BARBARIANS</Description>
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairWarrior</PythonCallback>
+			<PythonCallback>exploreLairWarrior(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Barb Strong-->
 			<Type>GOODY_BARBARIANS_STRONG</Type>
 			<Description>TXT_KEY_GOODY_BARBARIANS</Description>
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairAxemen</PythonCallback>
+			<PythonCallback>exploreLairAxemen(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--DecreaseCounter			Thematic Results Demonic	Good Minor	  -->
 			<Type>GOODY_EXPLORE_LAIR_DECREASE_COUNTER</Type>
@@ -213,7 +213,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairArmageddonDecrease</PythonCallback>
+			<PythonCallback>exploreLairArmageddonDecrease(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>	
 		<GoodyInfo>	<!-- Deal with Imp -->
 			<Type>GOODY_DEAL_WITH_IMP</Type>
@@ -228,7 +228,24 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreDealWithImp</PythonCallback>
+			<PythonCallback>exploreDealWithImp(pUnit,pPlot)</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Defiler Rod		Good Minor	-->
+			<Type>GOODY_DEFILER_ROD</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_DEMONIC_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>150</iWeight>
+			<Description>TXT_KEY_GOODY_DEFILER_ROD</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>90</iDestroyLairChance>
+			<bBad>0</bBad>
+			<PromotionAdds>
+				<Promotion>PROMOTION_DEFILER_ROD</Promotion>
+			</PromotionAdds>
 		</GoodyInfo>
 		<GoodyInfo> <!--Urn Rotting Flesh		 Unique-->
 			<Type>GOODY_EXPLORE_LAIR_ITEM_URN_ROTTING_FLESH_6</Type>
@@ -262,7 +279,52 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>50</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairPitBeast</PythonCallback>
+			<PythonCallback>exploreLairPitBeast(pUnit,pPlot)</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Angelsbane	Bad Minor	-->
+			<Type>GOODY_BANESWORD_ANGEL</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_DEMONIC_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>250</iWeight>
+			<Description>TXT_KEY_GOODY_BANESWORD_ANGEL</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>40</iDestroyLairChance>
+			<PythonCallback>exploreLairSuccubusAngel(pUnit,pPlot)</PythonCallback>
+			<bBad>1</bBad>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Demonsbane	Bad Minor	-->
+			<Type>GOODY_BANESWORD_DEMON</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_LIVING_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>250</iWeight>
+			<Description>TXT_KEY_GOODY_BANESWORD_DEMON</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>40</iDestroyLairChance>
+			<PythonCallback>exploreLairRighteousNobhead(pUnit,pPlot)</PythonCallback>
+			<bBad>1</bBad>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Curse-Thirst Blade		Bad Minor	-->
+			<Type>GOODY_RAGEBLADE</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_DEMONIC_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>250</iWeight>
+			<Description>TXT_KEY_GOODY_RAGESWORD</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>40</iDestroyLairChance>
+			<PythonCallback>exploreLairCurseThirstSavant(pUnit,pPlot)</PythonCallback>
+			<bBad>1</bBad>
 		</GoodyInfo>
 		<GoodyInfo> <!--IncreaseCounter-->
 			<Type>GOODY_EXPLORE_LAIR_INCREASE_COUNTER</Type>
@@ -277,7 +339,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairArmageddonIncrease</PythonCallback>
+			<PythonCallback>exploreLairArmageddonIncrease(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>	
 		<GoodyInfo>	<!-- Abandoned Ritual 		Thematic Results Demonic	Good Moderate	-->
 			<Type>GOODY_ABANDONED_RITUAL</Type>
@@ -292,7 +354,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>100</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreAbandonedRitual</PythonCallback>
+			<PythonCallback>exploreAbandonedRitual(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Cowardly Cultist -->
 			<Type>GOODY_COWARDLY_CULTIST</Type>
@@ -307,7 +369,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreCowardlyCultist</PythonCallback>
+			<PythonCallback>exploreCowardlyCultist(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Hellhounds				Thematic Results Demonic 	Bad  Moderate -->
 			<Type>GOODY_MARNOK_HELLHOUNDS</Type>
@@ -322,7 +384,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>50</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairHellhounds</PythonCallback>
+			<PythonCallback>exploreLairHellhounds(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Deal Succubus Trap -->
 			<Type>GOODY_SUCCUBUS_TRAP</Type>
@@ -337,7 +399,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreSuccubusTrap</PythonCallback>
+			<PythonCallback>exploreSuccubusTrap(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Possessed				Thematic Results Demonic 	Bad  Major    -->
 			<Type>GOODY_MARNOK_POSSESSED</Type>
@@ -371,7 +433,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairGatesHell</PythonCallback>
+			<PythonCallback>exploreLairGatesHell(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--BeastAgares-->
 			<Type>GOODY_MARNOK_BEAST_AGARES</Type>
@@ -386,7 +448,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>50</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairBeastOfAgares</PythonCallback>
+			<PythonCallback>exploreLairBeastOfAgares(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Map 					Thematic Results Generic 	Good Minor    -->
 			<Type>GOODY_MARNOK_MAP</Type>
@@ -409,6 +471,92 @@
 			<bBad>0</bBad>
 			<iMaxTurnsElapsed>100</iMaxTurnsElapsed>
 		</GoodyInfo>
+		<GoodyInfo>	<!-- Bards Harp	Good Minor	-->
+			<Type>GOODY_BARD_HARP</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_GENERIC_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>150</iWeight>
+			<Description>TXT_KEY_GOODY_BARD_HARP</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>90</iDestroyLairChance>
+			<bBad>0</bBad>
+			<PromotionAdds>
+				<Promotion>PROMOTION_BARD_HARP</Promotion>
+			</PromotionAdds>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Smiths Hammer	Good Minor	-->
+			<Type>GOODY_SMITHS_HAMMER</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_GENERIC_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>150</iWeight>
+			<Description>TXT_KEY_GOODY_SMITHS_HAMMER</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>90</iDestroyLairChance>
+			<bBad>0</bBad>
+			<PromotionAdds>
+				<Promotion>PROMOTION_SMITHS_HAMMER</Promotion>
+			</PromotionAdds>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Lord's Broach		Good Minor	-->
+			<Type>GOODY_LORD_BROACH</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_GENERIC_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>150</iWeight>
+			<Description>TXT_KEY_GOODY_LORD_BROACH</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>90</iDestroyLairChance>
+			<bBad>0</bBad>
+			<PromotionAdds>
+				<Promotion>PROMOTION_LORD_BROACH</Promotion>
+			</PromotionAdds>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Austrin	 -->
+			<Type>GOODY_FREE_AUSTRIN</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_GENERIC_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>10</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_MAP</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>0</bBad>
+			<PythonPrereq>reqLairFreeAustrin</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_AUSTRIN','LEADER_DEIRDRA')</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Foxmen Feather Charm		Good Minor	-->
+			<Type>GOODY_FOXMEN_FEATHER</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_GENERIC_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>150</iWeight>
+			<Description>TXT_KEY_GOODY_FOXMEN_FEATHER</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>90</iDestroyLairChance>
+			<bBad>0</bBad>
+			<PromotionAdds>
+				<Promotion>PROMOTION_FOXFEATHER</Promotion>
+			</PromotionAdds>
+			<iExperience>10</iExperience>
+		</GoodyInfo>
 		<GoodyInfo> <!--Gear Stash-->
 			<Type>GOODY_MARNOK_GEAR_STASH</Type>
 			<GoodyClasses>
@@ -422,7 +570,7 @@
 			<Description>TXT_KEY_MESSAGE_EXPLORE_LAIR_GEAR_STASH</Description>
 			<Sound>AS2D_GOODY_SETTLER</Sound>
 			<bBad>0</bBad>
-			<PythonCallback>exploreGearStash</PythonCallback>
+			<PythonCallback>exploreGearStash(pUnit,pPlot)</PythonCallback>
 			<PythonPrereq>reqGearStash</PythonPrereq>
 		</GoodyInfo>
 		<GoodyInfo> <!--Experience-->
@@ -473,7 +621,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>70</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairTreasure</PythonCallback>
+			<PythonCallback>exploreLairTreasure(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Urn Rotting Flesh		 Unique-->
 			<Type>GOODY_EXPLORE_LAIR_ITEM_URN_ROTTING_FLESH_5</Type>
@@ -665,7 +813,7 @@
 			<Sound></Sound>
 			<iDestroyLairChance>65</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairPortal</PythonCallback>
+			<PythonCallback>exploreLairPortal(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Depths-->
 			<Type>GOODY_EXPLORE_LAIR_DEPTHS</Type>
@@ -680,7 +828,7 @@
 			<Sound></Sound>
 			<iDestroyLairChance>65</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairDepths</PythonCallback>
+			<PythonCallback>exploreLairDepths(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--IronWeapons-->
 			<Type>GOODY_EXPLORE_LAIR_IRON_WEAPONS</Type>
@@ -715,7 +863,7 @@
 			<Description>TXT_KEY_MESSAGE_EXPLORE_FORT</Description>
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>0</iDestroyLairChance>
-			<PythonCallback>exploreLairFort</PythonCallback>
+			<PythonCallback>exploreLairFort(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>	
 		<GoodyInfo> <!--Dungeon-->
 			<Type>GOODY_EXPLORE_LAIR_DUNGEON</Type>
@@ -729,7 +877,7 @@
 			<Description>TXT_KEY_MESSAGE_EXPLORE_DUNGEON</Description>
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>0</iDestroyLairChance>
-			<PythonCallback>exploreLairDungeon</PythonCallback>
+			<PythonCallback>exploreLairDungeon(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>	
 		<GoodyInfo> <!--Graveyard-->
 			<Type>GOODY_EXPLORE_LAIR_GRAVEYARD</Type>
@@ -743,7 +891,7 @@
 			<Description>TXT_KEY_MESSAGE_EXPLORE_GRAVEYARD</Description>
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>0</iDestroyLairChance>
-			<PythonCallback>exploreLairGraveyard</PythonCallback>
+			<PythonCallback>exploreLairGraveyard(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>	
 		<GoodyInfo>	<!--CommanderSecondary-->
 			<Type>GOODY_EXPLORE_LAIR_COMMANDER_SECONDARY</Type>
@@ -757,7 +905,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_COMMANDER_SECONDARY</Description>
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
-			<PythonCallback>exploreLairSecondaryCommander</PythonCallback>
+			<PythonCallback>exploreLairSecondaryCommander(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Minotaur				Thematic Results Generic 	Bad  Moderate -->
 			<Type>GOODY_MINOTAUR</Type>
@@ -772,7 +920,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairMinotaur</PythonCallback>
+			<PythonCallback>exploreLairMinotaur(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Sealed Well -->
 			<Type>GOODY_SEALED_WELL</Type>
@@ -787,7 +935,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreSealedWell</PythonCallback>
+			<PythonCallback>exploreSealedWell(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Tech					Thematic Results Generic 	Good Major	   -->
 			<Type>GOODY_MARNOK_TECH</Type>
@@ -856,7 +1004,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>100</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairGoldenAge</PythonCallback>
+			<PythonCallback>exploreLairGoldenAge(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Heroic-->
 			<Type>GOODY_EXPLORE_LAIR_HEROIC</Type>
@@ -904,407 +1052,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairBigBad</PythonCallback>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Banana Field 			Thematic Results Living		Good Minor	-->
-			<Type>GOODY_BANANA_FIELD</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_LIVING_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>100</iWeight>
-			<Description>TXT_KEY_GOODY_BANANA_FIELD</Description>
-			<Sound>AS2D_GOODY_GOLD</Sound>
-			<iDestroyLairChance>90</iDestroyLairChance>
-			<bBad>0</bBad>
-			<BonusType>BONUS_BANANA</BonusType>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Herambo's BananaScythe		Good Minor	-->
-			<Type>GOODY_BANANA_SCYTHE</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_LIZARD_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>100</iWeight>
-			<bUnique>1</bUnique>
-			<Description>TXT_KEY_GOODY_BANANA_SCYTHE</Description>
-			<Sound>AS2D_GOODY_GOLD</Sound>
-			<iDestroyLairChance>90</iDestroyLairChance>
-			<bBad>0</bBad>
-			<PromotionAdds>
-				<Promotion>PROMOTION_BANANA_SCYTHE</Promotion>
-			</PromotionAdds>
-			<BonusType>BONUS_BANANA</BonusType>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Grognar's Hunt		Good Minor	-->
-			<Type>GOODY_GROGNAR_HAMMER</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_BANDIT_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>150</iWeight>
-			<bUnique>1</bUnique>
-			<Description>TXT_KEY_GOODY_GROGNARS_HUNT</Description>
-			<Sound>AS2D_GOODY_GOLD</Sound>
-			<iDestroyLairChance>90</iDestroyLairChance>
-			<bBad>0</bBad>
-			<PromotionAdds>
-				<Promotion>PROMOTION_GROGNAR_HAMMER</Promotion>
-			</PromotionAdds>
-			<BonusType>BONUS_FUR</BonusType>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Foxmen Feather Charm		Good Minor	-->
-			<Type>GOODY_FOXMEN_FEATHER</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_GENERIC_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>150</iWeight>
-			<Description>TXT_KEY_GOODY_FOXMEN_FEATHER</Description>
-			<Sound>AS2D_GOODY_GOLD</Sound>
-			<iDestroyLairChance>90</iDestroyLairChance>
-			<bBad>0</bBad>
-			<PromotionAdds>
-				<Promotion>PROMOTION_FOXFEATHER</Promotion>
-			</PromotionAdds>
-			<iExperience>10</iExperience>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Defiler Rod		Good Minor	-->
-			<Type>GOODY_DEFILER_ROD</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_DEMONIC_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>150</iWeight>
-			<Description>TXT_KEY_GOODY_DEFILER_ROD</Description>
-			<Sound>AS2D_GOODY_GOLD</Sound>
-			<iDestroyLairChance>90</iDestroyLairChance>
-			<bBad>0</bBad>
-			<PromotionAdds>
-				<Promotion>PROMOTION_DEFILER_ROD</Promotion>
-			</PromotionAdds>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Guiding Light Lantern		Good Minor	-->
-			<Type>GOODY_GUIDING_LIGHT_LANTERN</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_MAGIC_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>150</iWeight>
-			<Description>TXT_KEY_GOODY_GUIDING_LIGHT_LANTERN</Description>
-			<Sound>AS2D_GOODY_GOLD</Sound>
-			<iDestroyLairChance>90</iDestroyLairChance>
-			<bBad>0</bBad>
-			<PromotionAdds>
-				<Promotion>PROMOTION_GUIDE_LANTERN</Promotion>
-			</PromotionAdds>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Winter's Grasp		Good Minor	-->
-			<Type>GOODY_WINTERS_GRASP</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_FROSTLING_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>150</iWeight>
-			<Description>TXT_KEY_GOODY_WINTERS_GRASP</Description>
-			<Sound>AS2D_GOODY_GOLD</Sound>
-			<iDestroyLairChance>90</iDestroyLairChance>
-			<bBad>0</bBad>
-			<PromotionAdds>
-				<Promotion>PROMOTION_WINTER_GRASP</Promotion>
-			</PromotionAdds>
-			<bUnique>1</bUnique>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Cut Throat's Cloak		Good Minor	-->
-			<Type>GOODY_HIDDEN_CLOAK</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_BANDIT_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>150</iWeight>
-			<Description>TXT_KEY_GOODY_HIDDEN_CLOAK</Description>
-			<Sound>AS2D_GOODY_GOLD</Sound>
-			<iDestroyLairChance>90</iDestroyLairChance>
-			<bBad>0</bBad>
-			<PromotionAdds>
-				<Promotion>PROMOTION_HIDDEN_CLOAK</Promotion>
-			</PromotionAdds>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Performer's Cloak		Good Minor	-->
-			<Type>GOODY_EVADE_CLOAK</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_LIVING_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>150</iWeight>
-			<Description>TXT_KEY_GOODY_EVADE_CLOAK</Description>
-			<Sound>AS2D_GOODY_GOLD</Sound>
-			<iDestroyLairChance>90</iDestroyLairChance>
-			<bBad>0</bBad>
-			<PromotionAdds>
-				<Promotion>PROMOTION_EVADE_CLOAK</Promotion>
-			</PromotionAdds>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Lord's Broach		Good Minor	-->
-			<Type>GOODY_LORD_BROACH</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_GENERIC_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>150</iWeight>
-			<Description>TXT_KEY_GOODY_LORD_BROACH</Description>
-			<Sound>AS2D_GOODY_GOLD</Sound>
-			<iDestroyLairChance>90</iDestroyLairChance>
-			<bBad>0</bBad>
-			<PromotionAdds>
-				<Promotion>PROMOTION_LORD_BROACH</Promotion>
-			</PromotionAdds>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Curse-Thirst Blade		Bad Minor	-->
-			<Type>GOODY_RAGEBLADE</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_DEMONIC_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>250</iWeight>
-			<Description>TXT_KEY_GOODY_RAGEBLADE</Description>
-			<Sound>AS2D_GOODY_HOSTILE</Sound>
-			<iDestroyLairChance>40</iDestroyLairChance>
-			<PythonCallback>exploreLairCurseThirstSavant</PythonCallback>
-			<bBad>0</bBad>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Boots of Waterwalking		Good Minor	-->
-			<Type>GOODY_WATER_BOOTS</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_WATER_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>150</iWeight>
-			<Description>TXT_KEY_GOODY_WATER_BOOTS</Description>
-			<Sound>AS2D_GOODY_GOLD</Sound>
-			<iDestroyLairChance>90</iDestroyLairChance>
-			<bBad>0</bBad>
-			<PromotionAdds>
-				<Promotion>PROMOTION_WATER_BOOTS</Promotion>
-			</PromotionAdds>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Angelsbane	Bad Minor	-->
-			<Type>GOODY_BANESWORD_ANGEL</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_DEMONIC_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>250</iWeight>
-			<Description>TXT_KEY_GOODY_BANESWORD_ANGEL</Description>
-			<Sound>AS2D_GOODY_HOSTILE</Sound>
-			<iDestroyLairChance>40</iDestroyLairChance>
-			<PythonCallback>exploreLairSuccubusAngel</PythonCallback>
-			<bBad>1</bBad>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Demonsbane	Bad Minor	-->
-			<Type>GOODY_BANESWORD_DEMON</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_LIVING_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>250</iWeight>
-			<Description>TXT_KEY_GOODY_BANESWORD_DEMON</Description>
-			<Sound>AS2D_GOODY_HOSTILE</Sound>
-			<iDestroyLairChance>40</iDestroyLairChance>
-			<PythonCallback>exploreLairRighteousNobhead</PythonCallback>
-			<bBad>1</bBad>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Elementals Bane Conjurers		Good Minor	-->
-			<Type>GOODY_BANESWORD_ELEMENTAL</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_MAGIC_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>150</iWeight>
-			<Description>TXT_KEY_GOODY_BANESWORD_ELEMENTAL</Description>
-			<Sound>AS2D_GOODY_GOLD</Sound>
-			<iDestroyLairChance>90</iDestroyLairChance>
-			<bBad>0</bBad>
-			<PromotionAdds>
-				<Promotion>PROMOTION_BANESWORD_ELEMENTAL</Promotion>
-			</PromotionAdds>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Spirit Sever	Bad Minor	-->
-			<Type>GOODY_SPIRIT_SEVER</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_SPIRIT_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>250</iWeight>
-			<Description>TXT_KEY_GOODY_SPIRIT_SEVER</Description>
-			<Sound>AS2D_GOODY_HOSTILE</Sound>
-			<iDestroyLairChance>40</iDestroyLairChance>
-			<PythonCallback>exploreLairScreamingPuppet</PythonCallback>
-			<bBad>1</bBad>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Bards Harp	Good Minor	-->
-			<Type>GOODY_BARD_HARP</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_GENERIC_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>150</iWeight>
-			<Description>TXT_KEY_GOODY_BARD_HARP</Description>
-			<Sound>AS2D_GOODY_GOLD</Sound>
-			<iDestroyLairChance>90</iDestroyLairChance>
-			<bBad>0</bBad>
-			<PromotionAdds>
-				<Promotion>PROMOTION_BARD_HARP</Promotion>
-			</PromotionAdds>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Smiths Hammer	Good Minor	-->
-			<Type>GOODY_SMITHS_HAMMER</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_GENERIC_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>150</iWeight>
-			<Description>TXT_KEY_GOODY_SMITHS_HAMMER</Description>
-			<Sound>AS2D_GOODY_GOLD</Sound>
-			<iDestroyLairChance>90</iDestroyLairChance>
-			<bBad>0</bBad>
-			<PromotionAdds>
-				<Promotion>PROMOTION_SMITHS_HAMMER</Promotion>
-			</PromotionAdds>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Sideclaw Kamas	Bad Minor	-->
-			<Type>GOODY_TRICKY_DAGGER</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_NATURE_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>250</iWeight>
-			<Description>TXT_KEY_GOODY_TRICKY_DAGGER</Description>
-			<Sound>AS2D_GOODY_HOSTILE</Sound>
-			<iDestroyLairChance>40</iDestroyLairChance>
-			<PythonCallback>exploreLairNinjaFawn</PythonCallback>
-			<bBad>1</bBad>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Casualty Axe	Good Minor	-->
-			<Type>GOODY_CASUALTY_AXE</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_ORC_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>150</iWeight>
-			<Description>TXT_KEY_GOODY_CASUALTY_AXE</Description>
-			<Sound>AS2D_GOODY_GOLD</Sound>
-			<iDestroyLairChance>90</iDestroyLairChance>
-			<bBad>0</bBad>
-			<PromotionAdds>
-				<Promotion>PROMOTION_CASUALTY_AXE</Promotion>
-			</PromotionAdds>
-			<bUnique>1</bUnique>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Dragon Shield	Good Minor	-->
-			<Type>GOODY_SHIELD_DRAGON</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_LIZARD_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>150</iWeight>
-			<Description>TXT_KEY_GOODY_SHIELD_DRAGON</Description>
-			<Sound>AS2D_GOODY_GOLD</Sound>
-			<iDestroyLairChance>90</iDestroyLairChance>
-			<bBad>0</bBad>
-			<PromotionAdds>
-				<Promotion>PROMOTION_SHIELD_DRAGON</Promotion>
-			</PromotionAdds>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Icxth	Bad Minor	-->
-			<Type>GOODY_ICXTH</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_FROSTLING_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>250</iWeight>
-			<Description>TXT_KEY_GOODY_ICXTH</Description>
-			<Sound>AS2D_GOODY_HOSTILE</Sound>
-			<iDestroyLairChance>40</iDestroyLairChance>
-			<PythonCallback>exploreLairSluaghLord</PythonCallback>
-			<bBad>1</bBad>
-			<bUnique>1</bUnique>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Dragonlord Cuirass	Good Minor	-->
-			<Type>GOODY_CUIRASS_DRAGON</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_MAGIC_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>250</iWeight>
-			<Description>TXT_KEY_GOODY_CUIRASS_DRAGON</Description>
-			<Sound>AS2D_GOODY_HOSTILE</Sound>
-			<iDestroyLairChance>90</iDestroyLairChance>
-			<bBad>1</bBad>
-			<PythonCallback>exploreLairSkeletonPatrian</PythonCallback>
-		</GoodyInfo>
-		<GoodyInfo>	<!-- Pondering Hat	Good Minor	-->
-			<Type>GOODY_PONDER_HAT</Type>
-			<GoodyClasses>
-				<GoodyClass>
-					<GoodyClassType>GOODYCLASS_MAGIC_MINOR</GoodyClassType>
-					<bGoodyClass>1</bGoodyClass>
-				</GoodyClass>
-			</GoodyClasses>
-			<iWeight>150</iWeight>
-			<Description>TXT_KEY_GOODY_PONDER_HAT</Description>
-			<Sound>AS2D_GOODY_GOLD</Sound>
-			<iDestroyLairChance>90</iDestroyLairChance>
-			<bBad>0</bBad>
-			<PromotionAdds>
-				<Promotion>PROMOTION_PONDER_HAT</Promotion>
-			</PromotionAdds>
+			<PythonCallback>exploreLairBigBad(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Urn Rotting Flesh		 Unique-->
 			<Type>GOODY_EXPLORE_LAIR_ITEM_URN_ROTTING_FLESH_4</Type>
@@ -1324,6 +1072,38 @@
 			<bAnyPromotion>1</bAnyPromotion>
 			<bUnique>1</bUnique>
 			<bBad>0</bBad>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Banana Field 	Thematic Results Living	Good Minor	-->
+			<Type>GOODY_BANANA_FIELD</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_LIVING_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>100</iWeight>
+			<Description>TXT_KEY_GOODY_BANANA_FIELD</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>90</iDestroyLairChance>
+			<bBad>0</bBad>
+			<BonusType>BONUS_BANANA</BonusType>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Performer's Cloak		Good Minor	-->
+			<Type>GOODY_EVADE_CLOAK</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_LIVING_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>150</iWeight>
+			<Description>TXT_KEY_GOODY_EVADE_CLOAK</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>90</iDestroyLairChance>
+			<bBad>0</bBad>
+			<PromotionAdds>
+				<Promotion>PROMOTION_EVADE_CLOAK</Promotion>
+			</PromotionAdds>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Rose Water Pool		Thematic Results Living		Bad  Minor  -->
 			<Type>GOODY_ROSE_WATER_POOL</Type>
@@ -1355,7 +1135,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreBurnedLair</PythonCallback>
+			<PythonCallback>exploreBurnedLair(pUnit,pPlot)</PythonCallback>
 			<PythonPrereq>reqBurnedLair</PythonPrereq>
 		</GoodyInfo>
 		<GoodyInfo> <!--Assassin				Thematic Results Living		Good Moderate -->
@@ -1440,7 +1220,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairPopulation</PythonCallback>
+			<PythonCallback>exploreLairPopulation(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>	
 		<GoodyInfo>	<!-- Bottle of Liquid Stone Thematic Results Living		Bad Moderate -->
 			<Type>GOODY_BOTTLE_OF_LIQUID_STONE</Type>
@@ -1455,7 +1235,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLiquidStone</PythonCallback>
+			<PythonCallback>exploreLiquidStone(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Random GP, 				Thematic Results Living, 	Good Major-->
 			<Type>GOODY_MARNOK_RELEASE_PRISONER_MAJOR</Type>
@@ -1470,7 +1250,7 @@
 			<Sound>AS2D_GOODY_SETTLER</Sound>
 			<iDestroyLairChance>100</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreReleasePrisoner</PythonCallback>
+			<PythonCallback>exploreReleasePrisoner(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Unblemished shelter	Thematic Results Living		Bad Major -->
 			<Type>GOODY_UNBLEMISHED_SHELTER</Type>
@@ -1485,7 +1265,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairUnblemishedShelter</PythonCallback>
+			<PythonCallback>exploreLairUnblemishedShelter(pUnit,pPlot)</PythonCallback>
 			<PythonPrereq>reqUnblemishedShelter</PythonPrereq>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- New Chieftain 			Thematic Results Orcish	 	Good Minor -->
@@ -1501,7 +1281,25 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreNewChieftain</PythonCallback>
+			<PythonCallback>exploreNewChieftain(pUnit,pPlot)</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Casualty Axe	Good Minor	-->
+			<Type>GOODY_CASUALTY_AXE</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_ORC_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>150</iWeight>
+			<Description>TXT_KEY_GOODY_CASUALTY_AXE</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>90</iDestroyLairChance>
+			<bBad>0</bBad>
+			<PromotionAdds>
+				<Promotion>PROMOTION_CASUALTY_AXE</Promotion>
+			</PromotionAdds>
+			<bUnique>1</bUnique>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Unique Map -->
 			<Type>GOODY_UNIQUE_MAP</Type>
@@ -1516,7 +1314,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreUniqueMap</PythonCallback>
+			<PythonCallback>exploreUniqueMap(pUnit,pPlot)</PythonCallback>
 			<PythonPrereq>reqUniqueMap</PythonPrereq>
 		</GoodyInfo>
 		<GoodyInfo> <!--Barb Weak				Thematic Results Orcish	 	Bad  Minor	   -->
@@ -1532,7 +1330,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairWarrior</PythonCallback>
+			<PythonCallback>exploreLairWarrior(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Through Fire			Thematic Results Orcish		Good Moderate -->
 			<Type>GOODY_THROUGH_FIRE</Type>
@@ -1565,7 +1363,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>50</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairAxemen</PythonCallback>
+			<PythonCallback>exploreLairAxemen(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Ogre-->
 			<Type>GOODY_MARNOK_OGRE</Type>
@@ -1580,7 +1378,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairOgre</PythonCallback>
+			<PythonCallback>exploreLairOgre(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Diseased-->
 			<Type>GOODY_MARNOK_DISEASED</Type>
@@ -1613,7 +1411,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairOgreChief</PythonCallback>
+			<PythonCallback>exploreLairOgreChief(pUnit,pPlot)</PythonCallback>
 			<PrereqEra>ERA_CLASSICAL</PrereqEra>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Sense of Allegiance	Thematic Results Spirit		Good Minor -->
@@ -1647,7 +1445,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreArguingFigures</PythonCallback>
+			<PythonCallback>exploreArguingFigures(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Enraged					Thematic Results Spirit  	Bad  Minor    -->
 			<Type>GOODY_MARNOK_ENRAGED</Type>
@@ -1665,6 +1463,21 @@
 				<Promotion>PROMOTION_ENRAGED</Promotion>
 			</PromotionAdds>
 			<bAnyPromotion>1</bAnyPromotion>
+			<bBad>1</bBad>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Spirit Sever	Bad Minor	-->
+			<Type>GOODY_SPIRIT_SEVER</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_SPIRIT_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>250</iWeight>
+			<Description>TXT_KEY_GOODY_SPIRIT_SEVER</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>40</iDestroyLairChance>
+			<PythonCallback>exploreLairScreamingPuppet(pUnit,pPlot)</PythonCallback>
 			<bBad>1</bBad>
 		</GoodyInfo>
 		<GoodyInfo> <!--Enervated-->
@@ -1717,7 +1530,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreMirror1</PythonCallback>
+			<PythonCallback>exploreMirror1(pUnit,pPlot)</PythonCallback>
 			<PythonPrereq>reqMirror1</PythonPrereq>
 		</GoodyInfo>
 		<GoodyInfo> <!--Crazed					Thematic Results Spirit  	Bad  Moderate -->
@@ -1751,7 +1564,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreMirror2</PythonCallback>
+			<PythonCallback>exploreMirror2(pUnit,pPlot)</PythonCallback>
 			<PythonPrereq>reqMirror1</PythonPrereq>
 		</GoodyInfo>
 		<GoodyInfo> <!--Immortal				Thematic Results Spirit  	Good Major    -->
@@ -1787,7 +1600,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>100</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreMirror3</PythonCallback>
+			<PythonCallback>exploreMirror3(pUnit,pPlot)</PythonCallback>
 			<PythonPrereq>reqMirror1</PythonPrereq>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Swanmay Good -->
@@ -1803,7 +1616,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>100</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreSwanmayGood</PythonCallback>
+			<PythonCallback>exploreSwanmayGood(pUnit,pPlot)</PythonCallback>
 			<PythonPrereq>reqSwanmayGood</PythonPrereq>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Swanmay Evil -->
@@ -1819,7 +1632,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>100</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreSwanmayEvil</PythonCallback>
+			<PythonCallback>exploreSwanmayEvil(pUnit,pPlot)</PythonCallback>
 			<PythonPrereq>reqSwanmayEvil</PythonPrereq>
 		</GoodyInfo>
 		<GoodyInfo> <!--Subterran resources, Thematic Results Subterran, 	Good Minor--> 
@@ -1836,9 +1649,26 @@
 			<iGold>10</iGold>
 			<iGoldRand1>10</iGoldRand1>
 			<iGoldRand2>10</iGoldRand2>
-			<PythonCallback>exploreSubterranBonusMinor</PythonCallback>
+			<PythonCallback>exploreSubterranBonusMinor(pUnit,pPlot)</PythonCallback>
 			<PythonPrereq>reqSubterranBonusMinor</PythonPrereq>
 			<bBad>0</bBad>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Grigori	 -->
+			<Type>GOODY_FREE_GRIGORI</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_SUBTERRAN_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_SETTLER</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>0</bBad>
+			<PythonPrereq>reqLairFreeGrigori</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_GRIGORI','LEADER_CASSIEL')</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Cave In			 Thematic Results Subterran		Bad  Minor -->
 			<Type>GOODY_CAVE_IN</Type>
@@ -1853,7 +1683,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreCaveIn</PythonCallback>
+			<PythonCallback>exploreCaveIn(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Iron					Thematic Results Subterran	Good Moderate -->
 			<Type>GOODY_MARNOK_BONUS_IRON</Type>
@@ -1885,7 +1715,7 @@
 			<Sound></Sound>
 			<iDestroyLairChance>65</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairDwarfVsLizard</PythonCallback>
+			<PythonCallback>exploreLairDwarfVsLizard(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Earthquake			Thematic Results Subterran	Bad  Moderate -->
 			<Type>GOODY_EARTHQUAKE</Type>
@@ -1903,7 +1733,7 @@
 			<DamageType>DAMAGE_PHYSICAL</DamageType>
 			<iDamageLimit>50</iDamageLimit>
 			<bBad>1</bBad>
-			<PythonCallback>exploreEarthquake</PythonCallback>
+			<PythonCallback>exploreEarthquake(pUnit,pPlot)</PythonCallback>
 			<PythonPrereq>reqLairEarthquake</PythonPrereq>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Basilisk	 -->
@@ -1919,7 +1749,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairBasilisk</PythonCallback>
+			<PythonCallback>exploreLairBasilisk(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Mithril					Thematic Results Subterran  Good Major	  -->
 			<Type>GOODY_MARNOK_BONUS_MITHRIL</Type>
@@ -1953,7 +1783,7 @@
 			<iGoldRand1>10</iGoldRand1>
 			<iGoldRand2>10</iGoldRand2>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairDwarvenDruid</PythonCallback>
+			<PythonCallback>exploreLairDwarvenDruid(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Myconid					Thematic Results Subterran  Bad  Major    -->
 			<Type>GOODY_EXPLORE_LAIR_MYCONID</Type>
@@ -1968,7 +1798,7 @@
 			<Sound></Sound>
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairMyconid</PythonCallback>
+			<PythonCallback>exploreLairMyconid(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Redcaps-->
 			<Type>GOODY_EXPLORE_LAIR_REDCAPS</Type>
@@ -1983,7 +1813,7 @@
 			<Sound></Sound>
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairRedcaps</PythonCallback>
+			<PythonCallback>exploreLairRedcaps(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--BoardingParty			Lair	 Results Bandit		Good Minor	  -->
 			<Type>GOODY_EXPLORE_LAIR_BOARDING_PARTY</Type>
@@ -1997,7 +1827,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_BOARDING_PARTY</Description>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairBoardingParty</PythonCallback>
+			<PythonCallback>exploreLairBoardingParty(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Stolen Supplies -->
 			<Type>GOODY_STOLEN_SUPPLIES</Type>
@@ -2012,7 +1842,24 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreStolenSupplies</PythonCallback>
+			<PythonCallback>exploreStolenSupplies(pUnit,pPlot)</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Cut Throat's Cloak		Good Minor	-->
+			<Type>GOODY_HIDDEN_CLOAK</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_BANDIT_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>150</iWeight>
+			<Description>TXT_KEY_GOODY_HIDDEN_CLOAK</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>90</iDestroyLairChance>
+			<bBad>0</bBad>
+			<PromotionAdds>
+				<Promotion>PROMOTION_HIDDEN_CLOAK</Promotion>
+			</PromotionAdds>
 		</GoodyInfo>
 		<GoodyInfo> <!--Urn Rotting Flesh		 Unique-->
 			<Type>GOODY_EXPLORE_LAIR_ITEM_URN_ROTTING_FLESH_3</Type>
@@ -2046,7 +1893,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreSlavers</PythonCallback>
+			<PythonCallback>exploreSlavers(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Nightwatch				Lair	 Results Bandit     Bad  Moderate -->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_NIGHTWATCH</Type>
@@ -2060,7 +1907,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SPAWN_NIGHTWATCH</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairNightWatch</PythonCallback>
+			<PythonCallback>exploreLairNightWatch(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Enchanting Map			Lair	 Results Bandit		Good Major -->
 			<Type>GOODY_ENCHANTED_MAP</Type>
@@ -2075,7 +1922,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreEnchantedMap</PythonCallback>
+			<PythonCallback>exploreEnchantedMap(pUnit,pPlot)</PythonCallback>
 			<PythonPrereq>reqEnchantedMap</PythonPrereq>
 		</GoodyInfo>
 		<GoodyInfo> <!--Shadow					Lair	 Results Bandit     Bad  Major    -->
@@ -2090,7 +1937,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SPAWN_NIGHTWATCH</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairShadow</PythonCallback>
+			<PythonCallback>exploreLairShadow(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Shadowrider-->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_SHADOWRIDER</Type>
@@ -2104,7 +1951,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SPAWN_NIGHTWATCH</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairShadowRider</PythonCallback>
+			<PythonCallback>exploreLairShadowRider(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--CannibalCentaur			Lair	 Results Centaur	Good Minor	  -->
 			<Type>GOODY_EXPLORE_LAIR_CANNIBAL_CENTAUR</Type>
@@ -2118,7 +1965,24 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_CANNIBAL_CENTAUR</Description>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairCannibalCentaur</PythonCallback>
+			<PythonCallback>exploreLairCannibalCentaur(pUnit,pPlot)</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Kuriotates	 -->
+			<Type>GOODY_FREE_KURIOTATES</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_CENTAUR_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_SETTLER</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>0</bBad>
+			<PythonPrereq>reqLairFreeKuriotate</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_KURIOTATES','LEADER_CARDITH')</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--CentaurAmbushEasy		Lair	 Results Centaur	Bad  Minor	  -->
 			<Type>GOODY_EXPLORE_LAIR_CENTAUR_AMBUSH_EASY</Type>
@@ -2132,7 +1996,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_CENTAUR_AMBUSH</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairCentaurAmbushEasy</PythonCallback>
+			<PythonCallback>exploreLairCentaurAmbushEasy(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- The Outrunerest -->
 			<Type>GOODY_THE_OUTRUNEREST</Type>
@@ -2147,7 +2011,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreTheOutrunerest</PythonCallback>
+			<PythonCallback>exploreTheOutrunerest(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--CentaurAmbushMedium		Lair	 Results Centaur	Bad  Moderate -->
 			<Type>GOODY_EXPLORE_LAIR_CENTAUR_AMBUSH_MEDIUM</Type>
@@ -2161,7 +2025,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_CENTAUR_AMBUSH</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairCentaurAmbushMedium</PythonCallback>
+			<PythonCallback>exploreLairCentaurAmbushMedium(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Evasive Centaurs -->
 			<Type>GOODY_EVASIVE_CENTAURS</Type>
@@ -2176,7 +2040,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreEvasiveCentaurs</PythonCallback>
+			<PythonCallback>exploreEvasiveCentaurs(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--ClanChiefDuel			Lair	 Results Centaur	Good Major	  -->
 			<Type>GOODY_EXPLORE_LAIR_CLANCHIEFDUEL</Type>
@@ -2190,7 +2054,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_CLANCHIEFDUEL</Description>
 			<iDestroyLairChance>100</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairClanChiefDuel</PythonCallback>
+			<PythonCallback>exploreLairClanChiefDuel(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Deal with Centaurs Tribe -->
 			<Type>GOODY_DEAL_WITH_CENTAURS_TRIBE</Type>
@@ -2205,7 +2069,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>100</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreDealwithTribe</PythonCallback>
+			<PythonCallback>exploreDealwithTribe(pUnit,pPlot)</PythonCallback>
 			<PythonPrereq>reqDealwithTribe</PythonPrereq>
 		</GoodyInfo>
 		<GoodyInfo> <!--CentaurAmbushHard		Lair	 Results Centaur	Bad  Major    -->
@@ -2220,7 +2084,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_CENTAUR_AMBUSH</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairCentaurAmbushHard</PythonCallback>
+			<PythonCallback>exploreLairCentaurAmbushHard(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Agares Worshipers -->
 			<Type>GOODY_AGARES_WORSHIPERS</Type>
@@ -2235,7 +2099,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreAgaresWorshipers</PythonCallback>
+			<PythonCallback>exploreAgaresWorshipers(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--FriendlyFrostling		Lair	 Results Frostling 	Good  Minor    -->	
 			<Type>GOODY_FRIENDLY_FROSTLING</Type>
@@ -2250,7 +2114,25 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairFriendlyFrostling</PythonCallback>
+			<PythonCallback>exploreLairFriendlyFrostling(pUnit,pPlot)</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Winter's Grasp		Good Minor	-->
+			<Type>GOODY_WINTERS_GRASP</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_FROSTLING_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>150</iWeight>
+			<Description>TXT_KEY_GOODY_WINTERS_GRASP</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>90</iDestroyLairChance>
+			<bBad>0</bBad>
+			<PromotionAdds>
+				<Promotion>PROMOTION_WINTER_GRASP</Promotion>
+			</PromotionAdds>
+			<bUnique>1</bUnique>
 		</GoodyInfo>
 		<GoodyInfo> <!--Snow-->	
 			<Type>GOODY_SNOW</Type>
@@ -2265,7 +2147,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairSnow</PythonCallback>
+			<PythonCallback>exploreLairSnow(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--AngryFrostlingEasy		Lair	 Results Frostling 	Bad  Minor    -->	
 			<Type>GOODY_ANGRY_FROSTLING_EASY</Type>
@@ -2280,7 +2162,23 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairAngryFrostlingEasy</PythonCallback>
+			<PythonCallback>exploreLairAngryFrostlingEasy(pUnit,pPlot)</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Icxth	Bad Minor	-->
+			<Type>GOODY_ICXTH</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_FROSTLING_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>250</iWeight>
+			<Description>TXT_KEY_GOODY_ICXTH</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>40</iDestroyLairChance>
+			<PythonCallback>exploreLairSluaghLord(pUnit,pPlot)</PythonCallback>
+			<bBad>1</bBad>
+			<bUnique>1</bUnique>
 		</GoodyInfo>
 		<GoodyInfo> <!--Wintered -->	
 			<Type>GOODY_WINTERED</Type>
@@ -2295,7 +2193,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairWintered</PythonCallback>
+			<PythonCallback>exploreLairWintered(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Cold Strength		Lair	 Results Frostling 	Good  Moderate    -->	
 			<Type>GOODY_COLD_STRENGTH</Type>
@@ -2310,7 +2208,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairColdStrength</PythonCallback>
+			<PythonCallback>exploreLairColdStrength(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Frozen Pop-->	
 			<Type>GOODY_FROZEN_POP</Type>
@@ -2325,7 +2223,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairPopulation</PythonCallback>
+			<PythonCallback>exploreLairPopulation(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--AngryFrostlingMedium		Lair	 Results Frostling 	Bad  Moderate    -->	
 			<Type>GOODY_ANGRY_FROSTLING_MEDIUM</Type>
@@ -2340,7 +2238,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairAngryFrostlingMedium</PythonCallback>
+			<PythonCallback>exploreLairAngryFrostlingMedium(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Blizzard -->	
 			<Type>GOODY_BLIZZARD</Type>
@@ -2355,7 +2253,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairBlizzard</PythonCallback>
+			<PythonCallback>exploreLairBlizzard(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Frostling Adept		Lair	 Results Frostling 	Good  Major    -->	
 			<Type>GOODY_FROSTLING_ADEPT</Type>
@@ -2370,7 +2268,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairFrostlingAdept</PythonCallback>
+			<PythonCallback>exploreLairFrostlingAdept(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--GoblinCommander-->	
 			<Type>GOODY_GOBLIN_COMMANDER</Type>
@@ -2385,7 +2283,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairGoblinCommander</PythonCallback>
+			<PythonCallback>exploreLairGoblinCommander(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--AngryFrostlingHard		Lair	 Results Frostling 	Bad  Major    -->	
 			<Type>GOODY_ANGRY_FROSTLING_HARD</Type>
@@ -2400,7 +2298,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairAngryFrostlingHard</PythonCallback>
+			<PythonCallback>exploreLairAngryFrostlingHard(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--FrostGiant -->	
 			<Type>GOODY_FROST_GIANT</Type>
@@ -2415,7 +2313,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairFrostGiant</PythonCallback>
+			<PythonCallback>exploreLairFrostGiant(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Cyclop					Lair	 Results Giant	 	Bad  Minor    -->	
 			<Type>GOODY_CYKLOP</Type>
@@ -2430,7 +2328,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairCyklop</PythonCallback>
+			<PythonCallback>exploreLairCyklop(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--HillGiant-->	
 			<Type>GOODY_MARNOK_HILLGIANT</Type>
@@ -2445,7 +2343,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairHillGiant</PythonCallback>
+			<PythonCallback>exploreLairHillGiant(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Pet Roc			Lair	 Results Giant		Good Moderate -->
 			<Type>GOODY_PET_ROC</Type>
@@ -2460,7 +2358,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>explorePetRoc</PythonCallback>
+			<PythonCallback>explorePetRoc(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Kezef		Unique	lair	Results Giant		Bad Major -->
 			<Type>GOODY_EXPLORE_LAIR_KEZEF</Type>
@@ -2476,7 +2374,7 @@
 			<iDestroyLairChance>75</iDestroyLairChance>
 			<bUnique>1</bUnique>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairKezef</PythonCallback>
+			<PythonCallback>exploreLairKezef(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Wolf					Lair	 Results Goblin		Good Minor	  -->
 			<Type>GOODY_EXPLORE_LAIR_WOLF</Type>
@@ -2490,7 +2388,24 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_WOLF</Description>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairWolf</PythonCallback>
+			<PythonCallback>exploreLairWolf(pUnit,pPlot)</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Chislev	 -->
+			<Type>GOODY_FREE_CHISLEV</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_GOBLIN_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_SCOUT</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>0</bBad>
+			<PythonPrereq>reqLairFreeChislev</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_CHISLEV','LEADER_CHISLEV')</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--GoblinAdept-->
 			<Type>GOODY_EXPLORE_GOBLIN_ADEPT</Type>
@@ -2505,7 +2420,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairGoblinAdept</PythonCallback>
+			<PythonCallback>exploreLairGoblinAdept(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--GoblinTroop-->
 			<Type>GOODY_EXPLORE_GOBLIN_TROOP</Type>
@@ -2520,7 +2435,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairGoblinTroop</PythonCallback>
+			<PythonCallback>exploreLairGoblinTroop(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--MurisPrisoner-->
 			<Type>GOODY_EXPLORE_MURIS_PRISONER</Type>
@@ -2535,7 +2450,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairMurisPrisoner</PythonCallback>
+			<PythonCallback>exploreLairMurisPrisoner(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--LukosPrisoner-->
 			<Type>GOODY_EXPLORE_LUKOS_PRISONER</Type>
@@ -2550,7 +2465,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairLukosPrisoner</PythonCallback>
+			<PythonCallback>exploreLairLukosPrisoner(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--NeithPrisoner-->
 			<Type>GOODY_EXPLORE_NEITH_PRISONER</Type>
@@ -2565,7 +2480,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairNeithPrisoner</PythonCallback>
+			<PythonCallback>exploreLairNeithPrisoner(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--ScorpionPrisoner-->
 			<Type>GOODY_EXPLORE_SCORPION_PRISONER</Type>
@@ -2580,7 +2495,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairScorpionPrisoner</PythonCallback>
+			<PythonCallback>exploreLairScorpionPrisoner(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--PoisonBladeGoblin-->
 			<Type>GOODY_GOBLIN_POISONED_BLADE</Type>
@@ -2648,7 +2563,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairFawn</PythonCallback>
+			<PythonCallback>exploreLairFawn(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--AngryGoblinsEasy-->
 			<Type>GOODY_EXPLORE_ANGRY_GOBLIN_EASY</Type>
@@ -2663,7 +2578,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairAngryGoblinEasy</PythonCallback>
+			<PythonCallback>exploreLairAngryGoblinEasy(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Boar					Lair	 Results Goblin		Good Moderate -->
 			<Type>GOODY_EXPLORE_LAIR_BOAR</Type>
@@ -2677,7 +2592,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_BOAR</Description>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairBoar</PythonCallback>
+			<PythonCallback>exploreLairBoar(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--GoblinConflictRedYellow-->
 			<Type>GOODY_EXPLORE_LAIR_GOBLIN_CONFLICT_RED_YELLOW</Type>
@@ -2692,7 +2607,7 @@
 			<Sound></Sound>
 			<iDestroyLairChance>65</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairGoblinConflictRedYellow</PythonCallback>
+			<PythonCallback>exploreLairGoblinConflictRedYellow(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--AngryGoblinsModerate  	Lair	 Results Goblin		Bad  Moderate -->
 			<Type>GOODY_EXPLORE_ANGRY_GOBLIN_MEDIUM</Type>
@@ -2707,7 +2622,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairAngryGoblinMedium</PythonCallback>
+			<PythonCallback>exploreLairAngryGoblinMedium(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--OrcishBullies-->
 			<Type>GOODY_EXPLORE_ORCISH_BULLIES</Type>
@@ -2722,7 +2637,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairOrcishBullies</PythonCallback>
+			<PythonCallback>exploreLairOrcishBullies(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--WolfRiderAmbush-->
 			<Type>GOODY_EXPLORE_WOLF_RIDER_AMBUSH</Type>
@@ -2737,7 +2652,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairWolfRiderAmbush</PythonCallback>
+			<PythonCallback>exploreLairWolfRiderAmbush(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--AngryGoblinsHard		Lair	 Results Goblin		Bad  Major	  -->
 			<Type>GOODY_EXPLORE_ANGRY_GOBLIN_HARD</Type>
@@ -2752,7 +2667,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairAngryGoblinHard</PythonCallback>
+			<PythonCallback>exploreLairAngryGoblinHard(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Lizardmen Gear			Lair	 Results Lizard		Good Minor -->
 			<Type>GOODY_LIZARDMEN_GEAR</Type>
@@ -2772,6 +2687,42 @@
 			</PromotionAdds>
 			<bAnyPromotion>1</bAnyPromotion>
 		</GoodyInfo>
+		<GoodyInfo>	<!-- Dragon Shield	Good Minor	-->
+			<Type>GOODY_SHIELD_DRAGON</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_LIZARD_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>150</iWeight>
+			<Description>TXT_KEY_GOODY_SHIELD_DRAGON</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>90</iDestroyLairChance>
+			<bBad>0</bBad>
+			<PromotionAdds>
+				<Promotion>PROMOTION_SHIELD_DRAGON</Promotion>
+			</PromotionAdds>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Herambo's BananaScythe		Good Minor	-->
+			<Type>GOODY_BANANA_SCYTHE</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_LIZARD_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>100</iWeight>
+			<bUnique>1</bUnique>
+			<Description>TXT_KEY_GOODY_BANANA_SCYTHE</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>90</iDestroyLairChance>
+			<bBad>0</bBad>
+			<PromotionAdds>
+				<Promotion>PROMOTION_BANANA_SCYTHE</Promotion>
+			</PromotionAdds>
+			<BonusType>BONUS_BANANA</BonusType>
+		</GoodyInfo>
 		<GoodyInfo>	<!-- Lizardmen Booze -->
 			<Type>GOODY_LIZARDMEN_BOOZE</Type>
 			<GoodyClasses>
@@ -2789,7 +2740,7 @@
 				<Promotion>PROMOTION_POISON_RESISTANCE</Promotion>
 			</PromotionAdds>
 			<bAnyPromotion>1</bAnyPromotion>
-			<PythonCallback>exploreLizardmenBooze</PythonCallback>
+			<PythonCallback>exploreLizardmenBooze(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Lizardman				Lair	 Results Lizard     Bad  Minor	  -->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_LIZARDMAN</Type>
@@ -2808,6 +2759,23 @@
 			<iBarbarianUnitProb>30</iBarbarianUnitProb>
 			<iMinBarbarians>1</iMinBarbarians>
 		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Cualli	 -->
+			<Type>GOODY_FREE_CUALLI</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_LIZARD_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>1</bBad>
+			<PythonPrereq>reqLairFreeCualli</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_CUALLI','LEADER_KOLSEHVAHN')</PythonCallback>
+		</GoodyInfo>
 		<GoodyInfo> <!--Blowpipe-->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_BLOWPIPE</Type>
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_BLOWPIPE</Description>
@@ -2820,7 +2788,7 @@
 				</GoodyClass>
 			</GoodyClasses>
 			<iWeight>500</iWeight>
-			<PythonCallback>exploreLairBlowpipe</PythonCallback>
+			<PythonCallback>exploreLairBlowpipe(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--KalshekkPriest			Lair	 Results Lizard     Good Moderate -->
 			<Type>GOODY_EXPLORE_LAIR_KALSHEKK</Type>
@@ -2834,7 +2802,7 @@
 				</GoodyClass>
 			</GoodyClasses>
 			<iWeight>500</iWeight>
-			<PythonCallback>exploreLairKalshekk</PythonCallback>
+			<PythonCallback>exploreLairKalshekk(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--OmorrPriest-->
 			<Type>GOODY_EXPLORE_LAIR_OMORR</Type>
@@ -2848,7 +2816,7 @@
 				</GoodyClass>
 			</GoodyClasses>
 			<iWeight>500</iWeight>
-			<PythonCallback>exploreLairOmorr</PythonCallback>
+			<PythonCallback>exploreLairOmorr(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--AgruonnPriest			Lair	 Results Lizard     Bad  Moderate -->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_AGRUONN</Type>
@@ -2862,7 +2830,7 @@
 				</GoodyClass>
 			</GoodyClasses>
 			<iWeight>100</iWeight>
-			<PythonCallback>exploreLairPriestAgruonn</PythonCallback>
+			<PythonCallback>exploreLairPriestAgruonn(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Hidden Ruins			Lair 	 Results Lizard		Good Major -->
 			<Type>GOODY_HIDDEN_RUINS</Type>
@@ -2877,7 +2845,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreHiddenRuins</PythonCallback>
+			<PythonCallback>exploreHiddenRuins(pUnit,pPlot)</PythonCallback>
 			<PythonPrereq>reqHiddenRuins</PythonPrereq>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- City of Gold -->
@@ -2893,7 +2861,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>100</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreCityOfGold</PythonCallback>
+			<PythonCallback>exploreCityOfGold(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--AgruonnRitual			Lair	 Results Lizard     Bad  Major -->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_AGRUONN_RITUAL</Type>
@@ -2907,7 +2875,7 @@
 				</GoodyClass>
 			</GoodyClasses>
 			<iWeight>500</iWeight>
-			<PythonCallback>exploreLairAgruonnRitual</PythonCallback>
+			<PythonCallback>exploreLairAgruonnRitual(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Sacellum -->
 			<Type>GOODY_SACELLUM</Type>
@@ -2922,7 +2890,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreSacellum</PythonCallback>
+			<PythonCallback>exploreSacellum(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--EnchantedBlade			Lair	 Results Magic	 	Good Minor    -->
 			<Type>GOODY_MARNOK_ENCHANTED_BLADE</Type>
@@ -2940,6 +2908,89 @@
 				<Promotion>PROMOTION_ENCHANTED_BLADE</Promotion>
 			</PromotionAdds>
 			<bBad>0</bBad>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Elementals Bane Conjurers		Good Minor	-->
+			<Type>GOODY_BANESWORD_ELEMENTAL</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_MAGIC_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>150</iWeight>
+			<Description>TXT_KEY_GOODY_BANESWORD_ELEMENTAL</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>90</iDestroyLairChance>
+			<bBad>0</bBad>
+			<PromotionAdds>
+				<Promotion>PROMOTION_BANESWORD_ELEMENTAL</Promotion>
+			</PromotionAdds>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Guiding Light Lantern		Good Minor	-->
+			<Type>GOODY_GUIDING_LIGHT_LANTERN</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_MAGIC_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>150</iWeight>
+			<Description>TXT_KEY_GOODY_GUIDING_LIGHT_LANTERN</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>90</iDestroyLairChance>
+			<bBad>0</bBad>
+			<PromotionAdds>
+				<Promotion>PROMOTION_GUIDE_LANTERN</Promotion>
+			</PromotionAdds>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Dragonlord Cuirass	Good Minor	-->
+			<Type>GOODY_CUIRASS_DRAGON</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_MAGIC_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>250</iWeight>
+			<Description>TXT_KEY_GOODY_CUIRASS_DRAGON</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>90</iDestroyLairChance>
+			<bBad>1</bBad>
+			<PythonCallback>exploreLairSkeletonPatrian(pUnit,pPlot)</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Pondering Hat	Good Minor	-->
+			<Type>GOODY_PONDER_HAT</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_MAGIC_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>150</iWeight>
+			<Description>TXT_KEY_GOODY_PONDER_HAT</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>90</iDestroyLairChance>
+			<bBad>0</bBad>
+			<PromotionAdds>
+				<Promotion>PROMOTION_PONDER_HAT</Promotion>
+			</PromotionAdds>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Discover the Amurites	 -->
+			<Type>GOODY_FREE_AMURITES</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_MAGIC_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_SCOUT</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>0</bBad>
+			<PythonPrereq>reqLairFreeAmurites</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_AMURITES','LEADER_DAIN')</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--SpellStaff-->
 			<Type>GOODY_MARNOK_SPELLSTAFF</Type>
@@ -3138,7 +3189,7 @@
 			<bAnyPromotion>1</bAnyPromotion>
 			<iHealing>100</iHealing>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairRogueAdept</PythonCallback>
+			<PythonCallback>exploreLairRogueAdept(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--PotionInvisibility		Lair	 Results Magic 		Good Moderate -->
 			<Type>GOODY_EXPLORE_LAIR_ITEM_POTION_OF_INVISIBILITY</Type>
@@ -3227,7 +3278,7 @@
 			<bAnyPromotion>1</bAnyPromotion>
 			<iHealing>100</iHealing>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairRogueMage</PythonCallback>
+			<PythonCallback>exploreLairRogueMage(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!-- Flare of Arcane Energy -->
 			<Type>GOODY_FLARE_OF_ARCANE_ENERGY</Type>
@@ -3242,7 +3293,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreArcaneFlare</PythonCallback>
+			<PythonCallback>exploreArcaneFlare(pUnit,pPlot)</PythonCallback>
 			<PythonPrereq>reqArcaneFlare</PythonPrereq>
 		</GoodyInfo>
 		<GoodyInfo> <!--Random Mana, 					 Results Magic, 	Good Major -->
@@ -3257,7 +3308,7 @@
 			<Description>TXT_KEY_GOODY_MARNOK_MANA</Description>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreMarnokMana</PythonCallback>
+			<PythonCallback>exploreMarnokMana(pUnit,pPlot)</PythonCallback>
 			<PythonPrereq>reqMarnokMana</PythonPrereq>
 		</GoodyInfo>
 		<GoodyInfo> <!--JadeTorc-->
@@ -3452,7 +3503,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_BOTTLED_DJINN</Description>
 			<Sound>AS2D_GOODY_SETTLER</Sound>
 			<iDestroyLairChance>100</iDestroyLairChance>
-			<PythonCallback>exploreLairDjinn2</PythonCallback>
+			<PythonCallback>exploreLairDjinn2(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--ArmaWeapon-->
 			<Type>GOODY_ARMA_WEAPON</Type>
@@ -3501,7 +3552,7 @@
 			<Sound>AS2D_GOODY_SETTLER</Sound>
 			<iDestroyLairChance>100</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairGoat</PythonCallback>
+			<PythonCallback>exploreLairGoat(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>		
 		<GoodyInfo> <!--AphelionAmulet	 Unique-->
 			<Type>GOODY_EXPLORE_LAIR_ITEM_APHELION_AMULET</Type>
@@ -3540,7 +3591,7 @@
 			</PromotionAdds>
 			<bAnyPromotion>1</bAnyPromotion>
 			<bUnique>1</bUnique>
-				<PythonCallback>exploreLairAkharien</PythonCallback>
+				<PythonCallback>exploreLairAkharien(pUnit,pPlot)</PythonCallback>
 			<bBad>0</bBad>
 		</GoodyInfo>		
 		<GoodyInfo> <!--Heartstone		 Unique-->
@@ -3596,7 +3647,7 @@
 			<bAnyPromotion>1</bAnyPromotion>
 			<bUnique>1</bUnique>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairSkullAsmoday</PythonCallback>
+			<PythonCallback>exploreLairSkullAsmoday(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--MaskFaeryl 		 Unique-->
 			<Type>GOODY_EXPLORE_LAIR_ITEM_MASK_FAERYL</Type>
@@ -3650,7 +3701,7 @@
 			<iDestroyLairChance>0</iDestroyLairChance>
 			<bUnique>1</bUnique>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairTheHive</PythonCallback>
+			<PythonCallback>exploreLairTheHive(pUnit,pPlot)</PythonCallback>
 			<PrereqEra>ERA_CLASSICAL</PrereqEra>
 		</GoodyInfo>
 		<GoodyInfo>	<!--MimicEnemy-->
@@ -3666,7 +3717,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairMimicEnemy</PythonCallback>
+			<PythonCallback>exploreLairMimicEnemy(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--BottledDjinn2-->
 			<Type>GOODY_EXPLORE_LAIR_BOTTLED_DJINN_2</Type>
@@ -3681,7 +3732,7 @@
 			<Sound>AS2D_GOODY_SETTLER</Sound>
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairDjinn</PythonCallback>
+			<PythonCallback>exploreLairDjinn(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--RogueArchmage-->
 			<Type>GOODY_MARNOK_ROGUE_ARCHMAGE</Type>
@@ -3698,7 +3749,7 @@
 			<bAnyPromotion>1</bAnyPromotion>
 			<iHealing>100</iHealing>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairRogueArchmage</PythonCallback>
+			<PythonCallback>exploreLairRogueArchmage(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Vitalize				Lair	 Results Nature		Good Minor	  -->
 			<Type>GOODY_EXPLORE_LAIR_VITALIZE</Type>
@@ -3713,7 +3764,41 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairVitalize</PythonCallback>
+			<PythonCallback>exploreLairVitalize(pUnit,pPlot)</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Sideclaw Kamas	Bad Minor	-->
+			<Type>GOODY_TRICKY_DAGGER</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_NATURE_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>200</iWeight>
+			<Description>TXT_KEY_GOODY_TRICKY_DAGGER</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>80</iDestroyLairChance>
+			<PythonCallback>exploreLairNinjaFawn(pUnit,pPlot)</PythonCallback>
+			<bBad>1</bBad>
+		</GoodyInfo>
+		<GoodyInfo>	<!-- Grognar's Hunt		Good Minor	-->
+			<Type>GOODY_GROGNAR_HAMMER</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_NATURE_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>150</iWeight>
+			<bUnique>1</bUnique>
+			<Description>TXT_KEY_GOODY_GROGNARS_HUNT</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>90</iDestroyLairChance>
+			<bBad>0</bBad>
+			<PromotionAdds>
+				<Promotion>PROMOTION_GROGNAR_HAMMER</Promotion>
+			</PromotionAdds>
+			<BonusType>BONUS_FUR</BonusType>
 		</GoodyInfo>
 		<GoodyInfo> <!--Random Blood-->
 			<Type>GOODY_EXPLORE_LAIR_ANIMAL_BLOOD</Type>
@@ -3728,7 +3813,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_ANIMAL_BLOOD</Description>
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
-			<PythonCallback>exploreAnimalBlood</PythonCallback>
+			<PythonCallback>exploreAnimalBlood(pUnit,pPlot)</PythonCallback>
 			<bBad>0</bBad>
 			<iHealing>-10</iHealing>
 			<DamageType>DAMAGE_PHYSICAL</DamageType>
@@ -3747,7 +3832,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairBear</PythonCallback>
+			<PythonCallback>exploreLairBear(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Reagents				Lair     Results Nature		Good Moderate -->
 			<Type>GOODY_MARNOK_BONUS_REAGENTS</Type>
@@ -3779,7 +3864,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>75</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreBlightedForest</PythonCallback>
+			<PythonCallback>exploreBlightedForest(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Stag-->
 			<Type>GOODY_EXPLORE_LAIR_STAG</Type>
@@ -3793,7 +3878,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_STAG</Description>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairStag</PythonCallback>
+			<PythonCallback>exploreLairStag(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Pegasus-->
 			<Type>GOODY_EXPLORE_LAIR_PEGASUS</Type>
@@ -3807,7 +3892,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_PEGASUS</Description>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairPegasus</PythonCallback>
+			<PythonCallback>exploreLairPegasus(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Pixies 				  -->
 			<Type>GOODY_EXPLORE_LAIR_PIXIES</Type>
@@ -3838,7 +3923,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SLYPH</Description>
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
-			<PythonCallback>exploreLairSlyph</PythonCallback>
+			<PythonCallback>exploreLairSlyph(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Spider					Lair	 Results Nature		Bad  Moderate -->
 			<Type>GOODY_MARNOK_SPIDER</Type>
@@ -3853,7 +3938,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>50</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairGiantSpider</PythonCallback>
+			<PythonCallback>exploreLairGiantSpider(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--GreatHunter 			Lair	 Results Nature     Good Major	  -->
 			<Type>GOODY_EXPLORE_LAIR_GREAT_HUNTER</Type>
@@ -3885,7 +3970,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<PythonPrereq>reqBocquillon</PythonPrereq>
-			<PythonCallback>exploreLairBocquillon</PythonCallback>
+			<PythonCallback>exploreLairBocquillon(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Treant					Lair     Results Nature		Bad  Major    -->
 			<Type>GOODY_MARNOK_TREANT</Type>
@@ -3900,7 +3985,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairTreant</PythonCallback>
+			<PythonCallback>exploreLairTreant(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--ShadowTreant-->
 			<Type>GOODY_EXPLORE_LAIR_SHADOW_TREANT</Type>
@@ -3915,7 +4000,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairShadowTreant</PythonCallback>
+			<PythonCallback>exploreLairShadowTreant(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Bereguine-->
 			<Type>GOODY_EXPLORE_LAIR_BEREGUINE</Type>
@@ -3931,7 +4016,7 @@
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
 			<PythonPrereq>reqBereguine</PythonPrereq>
-			<PythonCallback>exploreLairBereguine</PythonCallback>
+			<PythonCallback>exploreLairBereguine(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Murderhoof		Unique-->
 			<Type>GOODY_EXPLORE_LAIR_MURDERHOOF</Type>
@@ -3947,7 +4032,7 @@
 			<iDestroyLairChance>75</iDestroyLairChance>
 			<bUnique>1</bUnique>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairMurderhoof</PythonCallback>
+			<PythonCallback>exploreLairMurderhoof(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--SeedDragon		Unique-->
 			<Type>GOODY_EXPLORE_LAIR_SEEDDRAGON</Type>
@@ -3963,7 +4048,112 @@
 			<iDestroyLairChance>75</iDestroyLairChance>
 			<bUnique>1</bUnique>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairSeedDragon</PythonCallback>
+			<PythonCallback>exploreLairSeedDragon(pUnit,pPlot)</PythonCallback>
+			<PrereqEra>ERA_CLASSICAL</PrereqEra>
+		</GoodyInfo>
+		<GoodyInfo> <!--FangDragon		Unique-->
+			<Type>GOODY_EXPLORE_LAIR_FANGDRAGON</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_SUBTERRAN_MAJOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>10</iWeight>
+			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_FANG_DRAGON</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>75</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>1</bBad>
+			<PythonCallback>exploreLairFangDragon(pUnit,pPlot)</PythonCallback>
+			<PrereqEra>ERA_CLASSICAL</PrereqEra>
+		</GoodyInfo>
+		<GoodyInfo> <!--BloodDragon		Unique-->
+			<Type>GOODY_EXPLORE_LAIR_BLOODDRAGON</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_MAGIC_MAJOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>10</iWeight>
+			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_BLOOD_DRAGON</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>75</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>1</bBad>
+			<PythonCallback>exploreLairBloodDragon(pUnit,pPlot)</PythonCallback>
+			<PrereqEra>ERA_CLASSICAL</PrereqEra>
+		</GoodyInfo>
+		<GoodyInfo> <!--Dracolich		Unique-->
+			<Type>GOODY_EXPLORE_LAIR_DRACOLICH</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_UNDEAD_MAJOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>10</iWeight>
+			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_DRACOLICH</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>75</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>1</bBad>
+			<PythonCallback>exploreLairDracoLich(pUnit,pPlot)</PythonCallback>
+			<PrereqEra>ERA_CLASSICAL</PrereqEra>
+		</GoodyInfo>
+		<GoodyInfo> <!--PitDragon		Unique-->
+			<Type>GOODY_EXPLORE_LAIR_PITDRAGON</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_DEMONIC_MAJOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>10</iWeight>
+			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_PIT_DRAGON</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>75</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>1</bBad>
+			<PythonCallback>exploreLairPitDragon(pUnit,pPlot)</PythonCallback>
+			<PrereqEra>ERA_CLASSICAL</PrereqEra>
+		</GoodyInfo>
+		<GoodyInfo> <!--ShimmeringDragon		Unique-->
+			<Type>GOODY_EXPLORE_LAIR_SHIMMERINGDRAGON</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_LIVING_MAJOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>10</iWeight>
+			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SHIMMERING_DRAGON</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>75</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>0</bBad>
+			<PrereqAlignment>ALIGNMENT_GOOD</PrereqAlignment>
+			<PythonCallback>exploreLairShimmeringDragon(pUnit,pPlot)</PythonCallback>
+			<PrereqEra>ERA_CLASSICAL</PrereqEra>
+		</GoodyInfo>
+		<GoodyInfo> <!--ShimmeringDragon bad		Unique-->
+			<Type>GOODY_EXPLORE_LAIR_SHIMMERINGDRAGON_BAD</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_LIVING_MAJOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>10</iWeight>
+			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SHIMMERING_DRAGON_BAD</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>75</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>1</bBad>
+			<PrereqAlignment>ALIGNMENT_EVIL</PrereqAlignment>
+			<PythonCallback>exploreLairShimmeringDragonbad(pUnit,pPlot)</PythonCallback>
+			<PrereqEra>ERA_CLASSICAL</PrereqEra>
 		</GoodyInfo>
 		<GoodyInfo> <!--Elven Aeron-->
 			<Type>GOODY_EXPLORE_LAIR_ELVEN_AERON</Type>
@@ -3978,7 +4168,7 @@
 			<Sound></Sound>
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairElvenAeron</PythonCallback>
+			<PythonCallback>exploreLairElvenAeron(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--GraveLowGold			Lair	 Results Undead     Good Minor    -->
 			<Type>GOODY_GRAVE_LOW_GOLD</Type>
@@ -4025,7 +4215,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairArmageddonDecrease</PythonCallback>
+			<PythonCallback>exploreLairArmageddonDecrease(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>	
 		<GoodyInfo>	<!--BearBloodUndead-->
 			<Type>GOODY_EXPLORE_LAIR_BEAR_BLOOD_UNDEAD</Type>
@@ -4077,7 +4267,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>50</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairSkeleton</PythonCallback>
+			<PythonCallback>exploreLairSkeleton(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Skeletons-->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_SKELETON</Type>
@@ -4091,7 +4281,7 @@
 			<bBad>1</bBad>
 			<iWeight>333</iWeight>
 			<iDestroyLairChance>60</iDestroyLairChance>
-			<PythonCallback>exploreLairSkeletons</PythonCallback>
+			<PythonCallback>exploreLairSkeletons(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Plagued Rats-->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_PLAGUED_RATS</Type>
@@ -4105,7 +4295,7 @@
 			<bBad>1</bBad>
 			<iWeight>150</iWeight>
 			<iDestroyLairChance>60</iDestroyLairChance>
-			<PythonCallback>exploreLairPlaguedRats</PythonCallback>
+			<PythonCallback>exploreLairPlaguedRats(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--GraveHighGold			Lair	 Results Undead		Good Moderate -->
 			<Type>GOODY_GRAVE_HIGH_GOLD</Type>
@@ -4225,7 +4415,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairHallWarriorsEvil</PythonCallback>
+			<PythonCallback>exploreLairHallWarriorsEvil(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--PaladinTombGood-->
 			<Type>GOODY_EXPLORE_PALADIN_TOMB_GOOD</Type>
@@ -4241,7 +4431,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairEinherjar2</PythonCallback>
+			<PythonCallback>exploreLairEinherjar2(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--PaladinTombNeutral-->
 			<Type>GOODY_EXPLORE_PALADIN_TOMB_NEUTRAL</Type>
@@ -4275,7 +4465,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairEinherjarVsDiseasedCorpse</PythonCallback>
+			<PythonCallback>exploreLairEinherjarVsDiseasedCorpse(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--SpectreGood-->
 			<Type>GOODY_EXPLORE_SPECTRE_GOOD</Type>
@@ -4291,7 +4481,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairArmageddonDecrease</PythonCallback>
+			<PythonCallback>exploreLairArmageddonDecrease(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--SpecterEvil-->
 			<Type>GOODY_EXPLORE_SPECTER_EVIL</Type>
@@ -4307,7 +4497,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairSpecterEvil</PythonCallback>
+			<PythonCallback>exploreLairSpecterEvil(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--UndeadBeakers-->
 			<Type>GOODY_UNDEAD_BEAKERS_HIGH</Type>
@@ -4355,7 +4545,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairDiseasedCorpse</PythonCallback>
+			<PythonCallback>exploreLairDiseasedCorpse(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Spectre-->
 			<Type>GOODY_GRAVE_SPECTRE</Type>
@@ -4370,7 +4560,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>50</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairSpectre</PythonCallback>
+			<PythonCallback>exploreLairSpectre(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Tomb Warden-->
 			<Type>GOODY_GRAVE_TOMB_WARDEN</Type>
@@ -4385,7 +4575,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>50</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairTombWarden</PythonCallback>
+			<PythonCallback>exploreLairTombWarden(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--SpectreNeutral-->
 			<Type>GOODY_EXPLORE_SPECTRE_NEUTRAL</Type>
@@ -4401,7 +4591,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairSpecterNeutral</PythonCallback>
+			<PythonCallback>exploreLairSpecterNeutral(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--PrescientGraveNegative-->
 			<Type>GOODY_PRESCIENT_GRAVE_2</Type>
@@ -4438,7 +4628,7 @@
 			</PromotionAdds>
 		</GoodyInfo>
 			<!-- Resurrect (Disabled for now, does nothing) -->
-		<!-- <GoodyInfo>
+	 <GoodyInfo>
 			<Type>GOODY_EXPLORE_RESURRECT</Type>
 			<GoodyClasses>
 				<GoodyClass>
@@ -4451,8 +4641,9 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairResurrect</PythonCallback>
-		</GoodyInfo> -->
+			<PythonPrereq>reqexploreLairResurrect</PythonPrereq>							<!--Function called before lair is added to valid ones, if True is returned function passed prereq, if False - result is not valid, Args (pUnit, pPlot)-->
+			<PythonCallback>exploreLairResurrect(pUnit,pPlot)</PythonCallback>
+		</GoodyInfo>
 		<GoodyInfo> <!--TaintedLandEvil-->
 			<Type>GOODY_TAINTED_LANDS_EVIL</Type>
 			<GoodyClasses>
@@ -4484,7 +4675,7 @@
 			<iExperience>20</iExperience>
 			<bBad>0</bBad>
 			<BarbarianCivilization>NONE</BarbarianCivilization>
-			<PythonCallback>exploreLairArmageddonDecrease</PythonCallback>
+			<PythonCallback>exploreLairArmageddonDecrease(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--RingofUnlife-->
 			<Type>GOODY_EXPLORE_LAIR_ITEM_RING_OF_UNLIFE</Type>
@@ -4552,7 +4743,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>80</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairLich</PythonCallback>
+			<PythonCallback>exploreLairLich(pUnit,pPlot)</PythonCallback>
 			<PrereqEra>ERA_CLASSICAL</PrereqEra>
 		</GoodyInfo>
 		<GoodyInfo> <!--Graveleech-->
@@ -4568,7 +4759,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairGraveleech</PythonCallback>
+			<PythonCallback>exploreLairGraveleech(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Abomination-->
 			<Type>GOODY_EXPLORE_LAIR_ABOMINATION</Type>
@@ -4583,7 +4774,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairAbomination</PythonCallback>
+			<PythonCallback>exploreLairAbomination(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--bonegolem-->
 			<Type>GOODY_EXPLORE_LAIR_BONEGOLEM</Type>
@@ -4598,7 +4789,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairBoneGolem</PythonCallback>
+			<PythonCallback>exploreLairBoneGolem(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--HauntedLandSpawn-->
 			<Type>GOODY_EXPLORE_LAIR_HAUNTED_SPAWN</Type>
@@ -4613,7 +4804,7 @@
 			<Sound>AS2D_GOODY_GOLD</Sound>
 			<iDestroyLairChance>40</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairHauntedSpawn</PythonCallback>
+			<PythonCallback>exploreLairHauntedSpawn(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--FairWinds				Lair	 Results Water		Good Minor	  -->
 			<Type>GOODY_EXPLORE_LAIR_FAIR_WINDS</Type>
@@ -4632,6 +4823,23 @@
 			</PromotionAdds>
 			<bBad>0</bBad>
 		</GoodyInfo>
+		<GoodyInfo>	<!-- Boots of Waterwalking		Good Minor	-->
+			<Type>GOODY_WATER_BOOTS</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_WATER_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>150</iWeight>
+			<Description>TXT_KEY_GOODY_WATER_BOOTS</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>90</iDestroyLairChance>
+			<bBad>0</bBad>
+			<PromotionAdds>
+				<Promotion>PROMOTION_WATER_BOOTS</Promotion>
+			</PromotionAdds>
+		</GoodyInfo>
 		<GoodyInfo>	<!-- Trade Ship -->
 			<Type>GOODY_TRADE_SHIP</Type>
 			<GoodyClasses>
@@ -4645,7 +4853,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreTradeShip</PythonCallback>
+			<PythonCallback>exploreTradeShip(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Drown					Lair	 Results Water      Bad  Minor	  -->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_DROWN</Type>
@@ -4659,7 +4867,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SPAWN_DROWN</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairDrown</PythonCallback>
+			<PythonCallback>exploreLairDrown(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Clam					Lair	 Results Water		Good Moderate -->
 			<Type>GOODY_BONUS_CLAM</Type>
@@ -4729,7 +4937,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SPAWN_SEA_SERPENT</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-					<PythonCallback>exploreLairSeaSerpent</PythonCallback>
+					<PythonCallback>exploreLairSeaSerpent(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Tortoise-->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_TORTOISE</Type>
@@ -4743,7 +4951,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SPAWN_TORTOISE</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-				<PythonCallback>exploreLairTortoise</PythonCallback>
+				<PythonCallback>exploreLairTortoise(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Kraken-->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_KRAKEN</Type>
@@ -4757,7 +4965,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SPAWN_KRAKEN</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairKraken</PythonCallback>
+			<PythonCallback>exploreLairKraken(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Stygian Guard-->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_STYGIAN</Type>
@@ -4771,7 +4979,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SPAWN_DROWN</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairStygianGuard</PythonCallback>
+			<PythonCallback>exploreLairStygianGuard(pUnit,pPlot)</PythonCallback>
 
 		</GoodyInfo>
 		<GoodyInfo> <!--Pirate-->
@@ -4786,7 +4994,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SPAWN_PIRATE</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairPirate</PythonCallback>
+			<PythonCallback>exploreLairPirate(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--SeaSerpentFriend		Lair	 Results Water		Good Major    -->
 			<Type>GOODY_EXPLORE_LAIR_PRISONER_SEA_SERPENT</Type>
@@ -4800,7 +5008,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_PRISONER_SEA_SERPENT</Description>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairSeaSerpent2</PythonCallback>
+			<PythonCallback>exploreLairSeaSerpent2(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Scaled Dragon		Unique-->
 			<Type>GOODY_EXPLORE_LAIR_SCALEDDRAGON</Type>
@@ -4815,12 +5023,13 @@
 				</GoodyClass>
 			</GoodyClasses>
 			<iWeight>10</iWeight>
-			<Description>TXT_KEY_UNIT_SCALED_DRAGON_CREATION</Description>
+			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SCALED_DRAGON</Description>
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>75</iDestroyLairChance>
 			<bUnique>1</bUnique>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairScaledDragon</PythonCallback>
+			<PythonCallback>exploreLairScaledDragon(pUnit,pPlot)</PythonCallback>
+			<PrereqEra>ERA_CLASSICAL</PrereqEra>
 		</GoodyInfo>
 		<GoodyInfo> <!--WarTortoiseAlly-->
 			<Type>GOODY_EXPLORE_LAIR_DOMESTICATED_WAR_TORTOISE</Type>
@@ -4834,7 +5043,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_DOMESTICATED_WAR_TORTOISE</Description>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairDomesticatedWarTortoise</PythonCallback>
+			<PythonCallback>exploreLairDomesticatedWarTortoise(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Fish				lair	 Results Shimmering	Good -->
 			<Type>GOODY_BONUS_FISH_BEAKY</Type>
@@ -4863,7 +5072,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreKelp</PythonCallback>
+			<PythonCallback>exploreKelp(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Reagents -->
 			<Type>GOODY_BONUS_REAGENTS_SHIMMERING</Type>
@@ -4877,7 +5086,7 @@
 			<Description>TXT_KEY_MESSAGE_EXPLORE_LAIR_BONUS_REAGENTS_SHIMMERING</Description>
 			<iDestroyLairChance>100</iDestroyLairChance>
 			<BonusType>BONUS_REAGENTS</BonusType>
-			<PythonCallback>exploreKelpReagents</PythonCallback>
+			<PythonCallback>exploreKelpReagents(pUnit,pPlot)</PythonCallback>
 			<bBad>0</bBad>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Otoloch			Unique-->
@@ -4894,7 +5103,7 @@
 			<iDestroyLairChance>100</iDestroyLairChance>
 			<bBad>0</bBad>
 			<bUnique>1</bUnique>
-			<PythonCallback>exploreLairOtoloch2</PythonCallback>
+			<PythonCallback>exploreLairOtoloch2(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Condatis			Unique-->
 			<Type>GOODY_EXPLORE_LAIR_CONDATIS</Type>
@@ -4910,7 +5119,7 @@
 			<iDestroyLairChance>200</iDestroyLairChance>
 			<bBad>0</bBad>
 			<bUnique>1</bUnique>
-			<PythonCallback>exploreLairCondatis</PythonCallback>
+			<PythonCallback>exploreLairCondatis(pUnit,pPlot)</PythonCallback>
 			<PrereqEra>ERA_CLASSICAL</PrereqEra>
 		</GoodyInfo>
 		<GoodyInfo> <!--VampireKraken				Lair	 Results Shimmering      Bad  -->
@@ -4925,7 +5134,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SPAWN_VAMPIRE_KRAKEN</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-					<PythonCallback>exploreLairVampireKraken</PythonCallback>
+					<PythonCallback>exploreLairVampireKraken(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Tsunami-->
 			<Type>GOODY_EXPLORE_LAIR_TSUNAMI</Type>
@@ -4939,7 +5148,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_TSUNAMI</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-					<PythonCallback>exploreLairTsunami</PythonCallback>
+					<PythonCallback>exploreLairTsunami(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Enraged -->
 			<Type>GOODY_EXPLORE_LAIR_ENRAGED</Type>
@@ -4992,7 +5201,7 @@
 			<bAnyPromotion>1</bAnyPromotion>
 			<bUnique>1</bUnique>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairUrorBand</PythonCallback>
+			<PythonCallback>exploreLairUrorBand(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Tapestry House Curator Unique-->
 			<Type>GOODY_EXPLORE_LAIR_TAPESTRY_HOUSE_CURATOR</Type>
@@ -5027,7 +5236,7 @@
 			<iDestroyLairChance>100</iDestroyLairChance>
 			<bBad>0</bBad>
 			<bUnique>1</bUnique>
-			<PythonCallback>exploreLairNemed</PythonCallback>
+			<PythonCallback>exploreLairNemed(pUnit,pPlot)</PythonCallback>
 			<PythonPrereq>exploreLairNoSheaimPrereq</PythonPrereq>
 		</GoodyInfo>
 		<GoodyInfo>	<!--BoredSuccubus-->
@@ -5044,7 +5253,7 @@
 			<iDestroyLairChance>100</iDestroyLairChance>
 			<bBad>0</bBad>
 			<bUnique>0</bUnique>
-			<PythonCallback>exploreLairSuccubus</PythonCallback>
+			<PythonCallback>exploreLairSuccubus(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--BreakBair         Unique-->
 			<Type>GOODY_EXPLORE_LAIR_ITEM_BREAK_BAIR</Type>
@@ -5064,7 +5273,7 @@
 			</PromotionAdds>
 			<bUnique>1</bUnique>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairBreakBair</PythonCallback>
+			<PythonCallback>exploreLairBreakBair(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--ChaosMarauder			ULair	 Results Bair       Bad           -->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_CHAOS_MARAUDER</Type>
@@ -5078,7 +5287,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SPAWN_CHAOS_MARAUDER</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairChaosMarauder</PythonCallback>
+			<PythonCallback>exploreLairChaosMarauder(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Manticore-->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_MANTICORE</Type>
@@ -5092,7 +5301,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SPAWN_MANTICORE</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairManticore</PythonCallback>
+			<PythonCallback>exploreLairManticore(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Minotaur-->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_MINOTAUR</Type>
@@ -5106,7 +5315,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_BAIR_MINOTAUR</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairMinotaur</PythonCallback>
+			<PythonCallback>exploreLairMinotaur(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--TarDemon-->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_TAR_DEMON</Type>
@@ -5120,7 +5329,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_BAIR_TAR_DEMON</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairTarDemon</PythonCallback>
+			<PythonCallback>exploreLairTarDemon(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--SuccubusOrgy-->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_SUCCUBUS_ORGY</Type>
@@ -5134,7 +5343,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_BAIR_SUCCUBUS_ORGY</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairSuccubusOrgy</PythonCallback>
+			<PythonCallback>exploreLairSuccubusOrgy(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--Emrys-->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_EMRYS</Type>
@@ -5148,7 +5357,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_BAIR_EMRYS</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairBairEmrys</PythonCallback>
+			<PythonCallback>exploreLairBairEmrys(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--MobiusWitches-->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_MOBIUS_WITCHES</Type>
@@ -5162,7 +5371,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SPAWN_MOBIUS_WITCHES</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairBairMobiusWitches</PythonCallback>
+			<PythonCallback>exploreLairBairMobiusWitches(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Barbatos 		 Unique ULair	 Results Sepulcher  Bad   	      -->
 			<Type>GOODY_BARBATOS</Type>
@@ -5178,7 +5387,7 @@
 			<iDestroyLairChance>0</iDestroyLairChance>
 			<bUnique>1</bUnique>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairBarbatos</PythonCallback>
+			<PythonCallback>exploreLairBarbatos(pUnit,pPlot)</PythonCallback>
 			<PrereqEra>ERA_CLASSICAL</PrereqEra>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Rotten Earth Elem -->
@@ -5194,7 +5403,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>0</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairRottenEarthElem</PythonCallback>
+			<PythonCallback>exploreLairRottenEarthElem(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Death Knight -->
 			<Type>GOODY_DEATH_KNIGHT</Type>
@@ -5209,7 +5418,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>0</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairDeathKnight</PythonCallback>
+			<PythonCallback>exploreLairDeathKnight(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Drake -->
 			<Type>GOODY_UNDEAD_DRAKE</Type>
@@ -5224,7 +5433,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>0</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairUndeadDrake</PythonCallback>
+			<PythonCallback>exploreLairUndeadDrake(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Mulyalfar		 		ULair	 Results Letum		Good 		  -->
 			<Type>GOODY_EXPLORE_LAIR_MULYALFAR</Type>
@@ -5239,7 +5448,7 @@
 			<Sound>AS2D_GOODY_SETTLER</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairMulyalfar</PythonCallback>
+			<PythonCallback>exploreLairMulyalfar(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Priest of winter -->
 			<Type>GOODY_EXPLORE_LAIR_PRIEST_WINTER</Type>
@@ -5254,7 +5463,7 @@
 			<Sound>AS2D_GOODY_SETTLER</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairPriestWinter</PythonCallback>
+			<PythonCallback>exploreLairPriestWinter(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Frostling Warrior -->
 			<Type>GOODY_EXPLORE_LAIR_FROSTLING_WARRIOR</Type>
@@ -5269,7 +5478,7 @@
 			<Sound>AS2D_GOODY_SETTLER</Sound>
 			<iDestroyLairChance>90</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairFrostlingWarrior</PythonCallback>
+			<PythonCallback>exploreLairFrostlingWarrior(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--FrostGiant				ULair	 Results Letum      Bad           -->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_FROST_GIANT</Type>
@@ -5283,7 +5492,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SPAWN_FROST_GIANT</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairFrostGiant</PythonCallback>
+			<PythonCallback>exploreLairFrostGiant(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--IceElemental-->
 			<Type>GOODY_EXPLORE_LAIR_SPAWN_ICE_ELEMENTAL</Type>
@@ -5297,7 +5506,7 @@
 			<Description>TXT_KEY_GOODY_EXPLORE_LAIR_SPAWN_ICE_ELEMENTAL</Description>
 			<iDestroyLairChance>60</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairIceElemental</PythonCallback>
+			<PythonCallback>exploreLairIceElemental(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--FrostlingAmbush-->
 			<Type>GOODY_EXPLORE_LAIR_FROSTLING_AMBUSH</Type>
@@ -5312,7 +5521,7 @@
 			<Sound>AS2D_GOODY_SETTLER</Sound>
 			<iDestroyLairChance>30</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairFrostlingAmbushHard</PythonCallback>
+			<PythonCallback>exploreLairFrostlingAmbushHard(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Seraph		 			ULair	 Results Pyre		Bad 		  -->
 			<Type>GOODY_EXPLORE_LAIR_SERAPH</Type>
@@ -5327,7 +5536,7 @@
 			<Sound>AS2D_GOODY_SETTLER</Sound>
 			<iDestroyLairChance>30</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairSeraph</PythonCallback>
+			<PythonCallback>exploreLairSeraph(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--BhallHighPriest-->
 			<Type>GOODY_EXPLORE_LAIR_BHALL_HIGH_PRIEST</Type>
@@ -5342,7 +5551,7 @@
 			<Sound>AS2D_GOODY_SETTLER</Sound>
 			<iDestroyLairChance>30</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairBhallHighPriest</PythonCallback>
+			<PythonCallback>exploreLairBhallHighPriest(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo> <!--MaskAlexis		 Unique ULair	 Results Patria		Good 		  -->
 			<Type>GOODY_EXPLORE_LAIR_ITEM_MASK_ALEXIS</Type>
@@ -5376,7 +5585,24 @@
 			<Sound>AS2D_GOODY_SETTLER</Sound>
 			<iDestroyLairChance>30</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairGolemDefender</PythonCallback>
+			<PythonCallback>exploreLairGolemDefender(pUnit,pPlot)</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Balseraph	 -->
+			<Type>GOODY_FREE_BALSERAPH</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_EYES</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>1</bBad>
+			<PythonPrereq>reqLairFreeBalseraph</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_BALSERAPHS','LEADER_PERPENTACH')</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--UndeadCarnival-->
 			<Type>GOODY_EXPLORE_LAIR_UNDEAD_CARNIVAL</Type>
@@ -5391,7 +5617,7 @@
 			<Sound>AS2D_GOODY_SETTLER</Sound>
 			<iDestroyLairChance>30</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairUndeadCarnival</PythonCallback>
+			<PythonCallback>exploreLairUndeadCarnival(pUnit,pPlot)</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Velgyr Golem2 			ULair	 Results ClockWork  Good   	      -->
 			<Type>GOODY_VELGYR_GOLEM_2</Type>
@@ -5406,7 +5632,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>0</iDestroyLairChance>
 			<bBad>0</bBad>
-			<PythonCallback>exploreLairVelgyrGolem2</PythonCallback>
+			<PythonCallback>exploreLairVelgyrGolem2(pUnit,pPlot)</PythonCallback>
 			<PrereqEra>ERA_CLASSICAL</PrereqEra>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Velgyr Knight2-->
@@ -5423,8 +5649,25 @@
 			<iDestroyLairChance>0</iDestroyLairChance>
 			<bBad>0</bBad>
 			<BarbarianCivilization>CIVILIZATION_DEMON</BarbarianCivilization>
-			<PythonCallback>exploreLairVelgyrKnight2</PythonCallback>
+			<PythonCallback>exploreLairVelgyrKnight2(pUnit,pPlot)</PythonCallback>
 			<PrereqEra>ERA_CLASSICAL</PrereqEra>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Mechanos	 -->
+			<Type>GOODY_FREE_MECHANOS</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_CLOCKWORK</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_SETTLER</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>0</bBad>
+			<PythonPrereq>reqLairFreeMechanos</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_MECHANOS','LEADER_MAER')</PythonCallback>
 		</GoodyInfo>
 		<GoodyInfo>	<!--ClockWork Dragon Unique ULair	 Results ClockWork  Bad   	      -->
 			<Type>GOODY_CLOCKWORK_DRAGON</Type>
@@ -5440,7 +5683,7 @@
 			<iDestroyLairChance>0</iDestroyLairChance>
 			<bUnique>1</bUnique>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairMechDragon</PythonCallback>
+			<PythonCallback>exploreLairMechDragon(pUnit,pPlot)</PythonCallback>
 			<PrereqEra>ERA_CLASSICAL</PrereqEra>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Velgyr Golem-->
@@ -5456,7 +5699,7 @@
 			<Sound>AS2D_GOODY_HOSTILE</Sound>
 			<iDestroyLairChance>0</iDestroyLairChance>
 			<bBad>1</bBad>
-			<PythonCallback>exploreLairVelgyrGolem</PythonCallback>
+			<PythonCallback>exploreLairVelgyrGolem(pUnit,pPlot)</PythonCallback>
 			<PrereqEra>ERA_CLASSICAL</PrereqEra>
 		</GoodyInfo>
 		<GoodyInfo>	<!--Velgyr Knight-->
@@ -5473,7 +5716,7 @@
 			<iDestroyLairChance>0</iDestroyLairChance>
 			<bBad>1</bBad>
 			<BarbarianCivilization>CIVILIZATION_DEMON</BarbarianCivilization>
-			<PythonCallback>exploreLairVelgyrKnight</PythonCallback>
+			<PythonCallback>exploreLairVelgyrKnight(pUnit,pPlot)</PythonCallback>
 			<PrereqEra>ERA_CLASSICAL</PrereqEra>
 		</GoodyInfo>
 		<GoodyInfo>	<!--ClockWork Golem-->
@@ -5490,8 +5733,263 @@
 			<iDestroyLairChance>0</iDestroyLairChance>
 			<bBad>1</bBad>
 			<BarbarianCivilization>CIVILIZATION_DEMON</BarbarianCivilization>
-			<PythonCallback>exploreLairClockworkGolem</PythonCallback>
+			<PythonCallback>exploreLairClockworkGolem(pUnit,pPlot)</PythonCallback>
 			<PrereqEra>ERA_CLASSICAL</PrereqEra>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Illians	 - LAIR CIVILIZATION SPAWNS -->
+			<Type>GOODY_FREE_ILLIANS</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_ILLIANS</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>1</bBad>
+			<PythonPrereq>reqLairFreeIllians</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_ILLIANS','LEADER_AURIC')</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Calabim	 -->
+			<Type>GOODY_FREE_CALABIM</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_VAMPIRES</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>1</bBad>
+			<PythonPrereq>reqLairFreeCalabim</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_CALABIM','LEADER_ALEXIS')</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover Ashgate	 -->
+			<Type>GOODY_FREE_ASHGATE</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_VAMPIRES</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>1</bBad>
+			<PythonPrereq>reqLairFreeAshegate</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_CALABIM','LEADER_TRISTESSA')</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Hippus	 -->
+			<Type>GOODY_FREE_HIPPUS</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_HORSELORDS</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_SCOUT</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>0</bBad>
+			<PythonPrereq>reqLairFreeHippus</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_HIPPUS','LEADER_RHOANNA')</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Khazad	 -->
+			<Type>GOODY_FREE_KHAZAD</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_DWARVES</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>0</bBad>
+			<PythonPrereq>reqLairFreeKhazad</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_KHAZAD','LEADER_ARTURUS')</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Lanun	 -->
+			<Type>GOODY_FREE_LANUN</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_PIRATES</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_GOLD</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>0</bBad>
+			<PythonPrereq>reqLairFreeLanun</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_LANUN','LEADER_FALAMAR')</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Legion	 -->
+			<Type>GOODY_FREE_THE_LEGION</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_LEGION</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>0</bBad>
+			<PythonPrereq>reqLairFreeLegion</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_DTESH','LEADER_DTESH')</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Ljosalfer	 -->
+			<Type>GOODY_FREE_LJOSALFAR</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_ELVEN_COURT</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_SCOUT</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>0</bBad>
+			<PythonPrereq>reqLairFreeLjosalfar</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_LJOSALFAR','LEADER_THESSA')</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Luchuirp	 -->
+			<Type>GOODY_FREE_LUCHUIRP</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_DWARVES</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_WORKER</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>0</bBad>
+			<PythonPrereq>reqLairFreeLuchuirp</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_LUCHUIRP','LEADER_BEERI')</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Mazatl	 -->
+			<Type>GOODY_FREE_MAZATL</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_VOLCANO</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_WORKER</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>0</bBad>
+			<PythonPrereq>reqLairFreeMazatl</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_MAZATL','LEADER_MAZATL')</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Mekara	 -->
+			<Type>GOODY_FREE_MEKARA</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_DEPRAVED</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>1</bBad>
+			<PythonPrereq>reqLairFreeMekara</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_MEKARA_V2','LEADER_IRAM')</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Scions	 -->
+			<Type>GOODY_FREE_SCIONS</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_FALSE_PATRIA</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_HEAL</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>0</bBad>
+			<PythonPrereq>reqLairFreeScions</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_SCIONS','LEADER_KORINNA')</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Sheaim	 -->
+			<Type>GOODY_FREE_SHEAIM</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_WORLDENDERS</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>1</bBad>
+			<PythonPrereq>reqLairFreeSheaim</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_SHEAIM','LEADER_OS-GABELLA')</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Sidar	 -->
+			<Type>GOODY_FREE_SIDAR</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_FADED</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_SCOUT</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>0</bBad>
+			<PythonPrereq>reqLairFreeSidar</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_SIDAR','LEADER_SANDALPHON')</PythonCallback>
+		</GoodyInfo>
+		<GoodyInfo>	<!--Discover the Svartalfer	 -->
+			<Type>GOODY_FREE_SVARTALFER</Type>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_ELVEN_COURT</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>30</iWeight>
+			<Description>TXT_KEY_GOODY_GLOBAL_FREED_CIV</Description>
+			<Sound>AS2D_GOODY_HOSTILE</Sound>
+			<iDestroyLairChance>100</iDestroyLairChance>
+			<bUnique>1</bUnique>
+			<bBad>1</bBad>
+			<PythonPrereq>reqLairFreeSvartalfer</PythonPrereq>
+			<PythonCallback>exploreLairFreeCiv(pUnit, pPlot,'CIVILIZATION_SVARTALFAR','LEADER_FAERYL')</PythonCallback>
 		</GoodyInfo>
 	</GoodyInfos>
 </Civ4GoodyInfo>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<!-- Stoneman Building Text -->
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_BARB_EMERGE</Tag>
+		<English>Rumors spread that savages in a distant land have organized under one leader.</English>
+		<French>Rumors spread that savages in a distant land have organized under one leader.</French>
+		<German>Rumors spread that savages in a distant land have organized under one leader.</German>
+		<Italian>Rumors spread that savages in a distant land have organized under one leader.</Italian>
+		<Spanish>Rumors spread that savages in a distant land have organized under one leader.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_BARB_EMERGE_CIVILIZATION_CUALLI</Tag>
+		<English>Rumors say that the lizardmen of a distant land have suddenly become organized, raising massive armies and building stone temples to unknown gods.</English>
+		<French>Rumors say that the lizardmen of a distant land have suddenly become organized, raising massive armies and building stone temples to unknown gods.</French>
+		<German>Rumors say that the lizardmen of a distant land have suddenly become organized, raising massive armies and building stone temples to unknown gods.</German>
+		<Italian>Rumors say that the lizardmen of a distant land have suddenly become organized, raising massive armies and building stone temples to unknown gods.</Italian>
+		<Spanish>Rumors say that the lizardmen of a distant land have suddenly become organized, raising massive armies and building stone temples to unknown gods.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_BARB_EMERGE_CIVILIZATION_BEZERI</Tag>
+		<English>Rumors say that tribes of lizardmen and toadmen have begun working together to build a kingdom of underwater cities in a distant land.</English>
+		<French>Rumors say that tribes of lizardmen and toadmen have begun working together to build a kingdom of underwater cities in a distant land.</French>
+		<German>Rumors say that tribes of lizardmen and toadmen have begun working together to build a kingdom of underwater cities in a distant land.</German>
+		<Italian>Rumors say that tribes of lizardmen and toadmen have begun working together to build a kingdom of underwater cities in a distant land.</Italian>
+		<Spanish>Rumors say that tribes of lizardmen and toadmen have begun working together to build a kingdom of underwater cities in a distant land.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_BARB_EMERGE_CIVILIZATION_CLAN_OF_EMBERS</Tag>
+		<English>Rumors say that the disorganized orcs of a distant land have organized under a charismatic warlord. Forests are being cut down for roads, farms are being built over empty wilds, and disparate raiders now march as a single army.</English>
+		<French>Rumors say that the disorganized orcs of a distant land have organized under a charismatic warlord. Forests are being cut down for roads, farms are being built over empty wilds, and disparate raiders now march as a single army.</French>
+		<German>Rumors say that the disorganized orcs of a distant land have organized under a charismatic warlord. Forests are being cut down for roads, farms are being built over empty wilds, and disparate raiders now march as a single army.</German>
+		<Italian>Rumors say that the disorganized orcs of a distant land have organized under a charismatic warlord. Forests are being cut down for roads, farms are being built over empty wilds, and disparate raiders now march as a single army.</Italian>
+		<Spanish>Rumors say that the disorganized orcs of a distant land have organized under a charismatic warlord. Forests are being cut down for roads, farms are being built over empty wilds, and disparate raiders now march as a single army.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_BARB_EMERGE_CIVILIZATION_DOVIELLO</Tag>
+		<English>Rumors say that savage men in a distant land have become nothing more than walking beasts. They run with packs of wolves and ride bears into battle. Towns and villages burn wherever they roam.</English>
+		<French>Rumors say that savage men in a distant land have become nothing more than walking beasts. They run with packs of wolves and ride bears into battle. Towns and villages burn wherever they roam.</French>
+		<German>Rumors say that savage men in a distant land have become nothing more than walking beasts. They run with packs of wolves and ride bears into battle. Towns and villages burn wherever they roam.</German>
+		<Italian>Rumors say that savage men in a distant land have become nothing more than walking beasts. They run with packs of wolves and ride bears into battle. Towns and villages burn wherever they roam.</Italian>
+		<Spanish>Rumors say that savage men in a distant land have become nothing more than walking beasts. They run with packs of wolves and ride bears into battle. Towns and villages burn wherever they roam.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_BARB_EMERGE_CIVILIZATION_ARCHOS</Tag>
+		<English>Rumors say that savage men in a distant land have begun worshipping spiders. At night, their bodies change and morph, growing spider-like limbs and fangs.</English>
+		<French>Rumors say that savage men in a distant land have begun worshipping spiders. At night, their bodies change and morph, growing spider-like limbs and fangs.</French>
+		<German>Rumors say that savage men in a distant land have begun worshipping spiders. At night, their bodies change and morph, growing spider-like limbs and fangs.</German>
+		<Italian>Rumors say that savage men in a distant land have begun worshipping spiders. At night, their bodies change and morph, growing spider-like limbs and fangs.</Italian>
+		<Spanish>Rumors say that savage men in a distant land have begun worshipping spiders. At night, their bodies change and morph, growing spider-like limbs and fangs.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_BARB_EMERGE_CIVILIZATION_CHISLEV</Tag>
+		<English>Rumors say that several tribes of men united against the orcs, goblins, and lizardmen, forming their own nation in the brutal wildlands.</English>
+		<French>Rumors say that several tribes of men united against the orcs, goblins, and lizardmen, forming their own nation in the brutal wildlands.</French>
+		<German>Rumors say that several tribes of men united against the orcs, goblins, and lizardmen, forming their own nation in the brutal wildlands.</German>
+		<Italian>Rumors say that several tribes of men united against the orcs, goblins, and lizardmen, forming their own nation in the brutal wildlands.</Italian>
+		<Spanish>Rumors say that several tribes of men united against the orcs, goblins, and lizardmen, forming their own nation in the brutal wildlands.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_BARB_EMERGE_CIVILIZATION_JOTNAR</Tag>
+		<English>Rumors say that the giants of a distant land have gathered together to form a great city. They work as one, guided by the stern hand of traditions long-forgotten by the other races of Erebus.</English>
+		<French>Rumors say that the giants of a distant land have gathered together to form a great city. They work as one, guided by the stern hand of traditions long-forgotten by the other races of Erebus.</French>
+		<German>Rumors say that the giants of a distant land have gathered together to form a great city. They work as one, guided by the stern hand of traditions long-forgotten by the other races of Erebus.</German>
+		<Italian>Rumors say that the giants of a distant land have gathered together to form a great city. They work as one, guided by the stern hand of traditions long-forgotten by the other races of Erebus.</Italian>
+		<Spanish>Rumors say that the giants of a distant land have gathered together to form a great city. They work as one, guided by the stern hand of traditions long-forgotten by the other races of Erebus.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_BARB_EMERGE_CIVILIZATION_GOBLIN</Tag>
+		<English>Rumors say that the lowly goblin clans of a distant land have organized into their own confederation. This uneasy alliance of a once-fragmented people has proven powerful, driving out orcs and lizardfolk alike in their newly claimed territories.</English>
+		<French>Rumors say that the lowly goblin clans of a distant land have organized into their own confederation. This uneasy alliance of a once-fragmented people has proven powerful, driving out orcs and lizardfolk alike in their newly claimed territories.</French>
+		<German>Rumors say that the lowly goblin clans of a distant land have organized into their own confederation. This uneasy alliance of a once-fragmented people has proven powerful, driving out orcs and lizardfolk alike in their newly claimed territories.</German>
+		<Italian>Rumors say that the lowly goblin clans of a distant land have organized into their own confederation. This uneasy alliance of a once-fragmented people has proven powerful, driving out orcs and lizardfolk alike in their newly claimed territories.</Italian>
+		<Spanish>Rumors say that the lowly goblin clans of a distant land have organized into their own confederation. This uneasy alliance of a once-fragmented people has proven powerful, driving out orcs and lizardfolk alike in their newly claimed territories.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MODULE_BARBS2CIVSLITE</Tag>
+		<English>Barb2CivsLite</English>
+		<French>Barb2CivsLite</French>
+		<German>Barb2CivsLite</German>
+		<Italian>Barb2CivsLite</Italian>
+		<Spanish>Barb2CivsLite</Spanish>
+	</TEXT>
+</Civ4GameText>

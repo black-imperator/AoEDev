@@ -806,6 +806,22 @@
 			<NoShaderNIF/>
 			<BackgroundKFM/>
 		</LeaderheadArtInfo>
+		<LeaderheadArtInfo> 	<!--Morthal-->
+			<Type>ART_DEF_LEADER_MORTHAL</Type>
+			<Button>,Art/interface/LeaderHeads/MaximSamarinbutton.dds</Button>
+			<NIF>art/interface/LeaderHeads/MaximSamarin.dds</NIF>
+			<KFM/>
+			<NoShaderNIF/>
+			<BackgroundKFM/>
+		</LeaderheadArtInfo>
+		<LeaderheadArtInfo> 	<!--Brigit-->
+			<Type>ART_DEF_LEADER_BRIGIT</Type>
+			<Button>,Art/interface/LeaderHeads/SweetDsBrigitbutton.dds</Button>
+			<NIF>art/interface/LeaderHeads/SweetDsBrigit.dds</NIF>
+			<KFM/>
+			<NoShaderNIF/>
+			<BackgroundKFM/>
+		</LeaderheadArtInfo>
 		<LeaderheadArtInfo> <!-- Churel -->
 			<Type>ART_DEF_LEADER_CHUREL</Type>
 			<Button>Art/Modules/Churel/Leaderheads/churel_button.dds</Button>
@@ -834,6 +850,14 @@
 			<Type>ART_DEF_LEADER_JUND</Type>
 			<Button>,Art/interface/LeaderHeads/polina_kirillova_JundButton.dds</Button>
 			<NIF>art/interface/LeaderHeads/polina_kirillova_Jund.dds</NIF>
+			<KFM/>
+			<NoShaderNIF/>
+			<BackgroundKFM/>
+		</LeaderheadArtInfo>
+		<LeaderheadArtInfo> 	<!--Tristessa -->
+			<Type>ART_DEF_LEADER_TRISTESSA</Type>
+			<Button>art/interface/LeaderHeads/ChickstonLillianaButton.dds</Button>
+			<NIF>Art/interface/LeaderHeads/ChickstonLilliana.dds</NIF>
 			<KFM/>
 			<NoShaderNIF/>
 			<BackgroundKFM/>

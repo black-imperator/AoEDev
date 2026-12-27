@@ -94,12 +94,10 @@ g_bIsScreenActive = -1
 
 def toggleSetNoScreens():
 	global g_bIsScreenActive
-	print "SCREEN OFF"
 	g_bIsScreenActive = -1
 
 def toggleSetScreenOn(argsList):
 	global g_bIsScreenActive
-	print "%s SCREEN TURNED ON" %(argsList[0],)
 	g_bIsScreenActive = argsList[0]
 
 #diplomacyScreen = CvDiplomacy.CvDiplomacy()
@@ -232,7 +230,7 @@ def showUnVictoryScreen(argsList):
 # DynTraits Start
 dynTraitsScreen = CvTraitScreen.CvTraitScreen()
 def showTraitsScreen():
-	dynTraitsScreen.interfaceScreen(argsList[0])
+	dynTraitsScreen.interfaceScreen()
 	
 def showTraitPopup(argsList):
 	CvTraitScreen.showTraitPopup(argsList)
@@ -662,7 +660,15 @@ def liberateOnClickedCallback(argsList):
 	city = CyGlobalContext().getPlayer(CyGlobalContext().getGame().getActivePlayer()).getCity(iData1)
 	if (not city.isNone()):
 		if (iButtonId == 0):
-			CyMessageControl().sendDoTask(iData1, TaskTypes.TASK_LIBERATE, 0, -1, False, False, False, False)
+			# Issue #334: iData2 is the civ the popup promised the city to.
+			# TASK_LIBERATE re-derives that civ and silently does nothing when the
+			# answer has changed, so send TASK_GIFT instead: it still calls
+			# liberate() while getLiberationPlayer() agrees, and falls back to
+			# acquireCity() when it no longer does.
+			if (iData2 >= 0 and CyGlobalContext().getPlayer(iData2).isAlive()):
+				CyMessageControl().sendDoTask(iData1, TaskTypes.TASK_GIFT, iData2, -1, False, False, False, False)
+			else:
+				CyMessageControl().sendDoTask(iData1, TaskTypes.TASK_LIBERATE, 0, -1, False, False, False, False)
 		elif (iButtonId == 2):
 			CyInterface().selectCity(city, False)
 
@@ -810,7 +816,10 @@ def effectRepublic(argsList):
 		CyInterface().addMessage(iPlayer,True,25,CyTranslator().getText(lRepublicTraitsText[iElectionIndex], ()),'',3,'Art/Interface/Buttons/Civics/Republic.dds',git("COLOR_GREEN"),pPlayer.getCapitalCity().getX(),pPlayer.getCapitalCity().getY(),True,True)
 	else: # Alt Rewards
 		if iElectionIndex == 0: # Hawk wins
-			pPlayer.initUnit(git('UNIT_COMMANDER'), pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			iRewardUnit = pPlayer.getPlayerUnit(git('UNITCLASS_COMMANDER'))
+			if iRewardUnit == -1:
+				iRewardUnit = git('UNIT_COMMANDER')
+			pPlayer.initUnit(iRewardUnit, pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 		if iElectionIndex == 1: # Dove wins
 			for iLoopPlayer in range(gc.getMAX_CIV_PLAYERS()):
 				loopPlayer = gc.getPlayer(iLoopPlayer)
@@ -819,21 +828,33 @@ def effectRepublic(argsList):
 						loopPlayer.AI_changeAttitudeExtra(iPlayer, 3)
 						pPlayer.AI_changeAttitudeExtra(iLoopPlayer, 3)
 		if iElectionIndex == 2: # Landowner wins
-			pPlayer.initUnit(git('UNIT_MERCHANT'), pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			iRewardUnit = pPlayer.getPlayerUnit(git('UNITCLASS_MERCHANT'))
+			if iRewardUnit == -1:
+				iRewardUnit = git('UNIT_MERCHANT')
+			pPlayer.initUnit(iRewardUnit, pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 		if iElectionIndex == 3: # Pesants win
 			(loopCity, iter) = pPlayer.firstCity(False)
 			while(loopCity):
 				loopCity.changeHappinessTimer(30)
-				pCity.changeEspionageHealthCounter(-5)
+				loopCity.changeEspionageHealthCounter(-5)
 				(loopCity, iter) = pPlayer.nextCity(iter, False)
 		if iElectionIndex == 4: # Church wins
-			pPlayer.initUnit(git('UNIT_PROPHET'), pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			iRewardUnit = pPlayer.getPlayerUnit(git('UNITCLASS_PROPHET'))
+			if iRewardUnit == -1:
+				iRewardUnit = git('UNIT_PROPHET')
+			pPlayer.initUnit(iRewardUnit, pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 		if iElectionIndex == 5: # State wins
 			pPlayer.changeGoldenAgeTurns(CyGame().goldenAgeLength())
 		if iElectionIndex == 6: # Labor wins
-			pPlayer.initUnit(git('UNIT_ENGINEER'), pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			iRewardUnit = pPlayer.getPlayerUnit(git('UNITCLASS_ENGINEER'))
+			if iRewardUnit == -1:
+				iRewardUnit = git('UNIT_ENGINEER')
+			pPlayer.initUnit(iRewardUnit, pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 		if iElectionIndex == 7: # Academia wins
-			pPlayer.initUnit(git('UNIT_SCIENTIST'), pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			iRewardUnit = pPlayer.getPlayerUnit(git('UNITCLASS_SCIENTIST'))
+			if iRewardUnit == -1:
+				iRewardUnit = git('UNIT_SCIENTIST')
+			pPlayer.initUnit(iRewardUnit, pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 		CyInterface().addMessage(iPlayer,True,25,CyTranslator().getText(lRepublicAltText[iElectionIndex], ()),'',3,'Art/Interface/Buttons/Civics/Republic.dds',git("COLOR_GREEN"),pPlayer.getCapitalCity().getX(),pPlayer.getCapitalCity().getY(),True,True)
 
 def passToModNetMessage(argsList):

@@ -1,0 +1,393 @@
+<?xml version="1.0"?>
+<!-- Created with the FfH editor by Kael -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Unit art path information -->
+<Civ4ArtDefines xmlns="x-schema:Goblin_CIV4ArtDefinesSchema.xml">
+	<UnitArtInfos>
+		<UnitArtInfo> <!-- UNIT_BLUEBLIN_WARRIOR -->
+			<Type>ART_DEF_UNIT_BLUEBLIN_WARRIOR</Type>
+			<Button>Art/Interface/Buttons/Units/Frostling.dds</Button>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/units/civs/chimar/bjorn clan/warrior/warrior.nif</NIF>
+			<KFM>Art/Units/Warrior/Warrior.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_BLUEBLIN_AXEMAN -->
+			<Type>ART_DEF_UNIT_BLUEBLIN_AXEMAN</Type>
+			<Button>Art/Interface/Buttons/Units/Frostling.dds</Button>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/units/civs/chimar/bjorn clan/frostling_axeman/frostling_axeman.nif</NIF>
+			<KFM>Art/animations/swordsman/swordsman.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>	
+		<UnitArtInfo> <!-- UNIT_BLUEBLIN_MACEMAN -->
+			<Type>ART_DEF_UNIT_BLUEBLIN_MACEMAN</Type>
+			<Button>Art/Interface/Buttons/Units/Frostling.dds</Button>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/units/civs/chimar/bjorn clan/frostling_maceman/frostling_maceman.nif</NIF>
+			<KFM>Art/animations/maceman/maceman.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_BLUEBLIN_IMMORTAL -->
+			<Type>ART_DEF_UNIT_BLUEBLIN_IMMORTAL</Type>
+			<Button>Art/Interface/Buttons/Units/Frostling.dds</Button>
+			<fScale>0.65</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/units/civs/chimar/bjorn clan/immortal/frostling_maceman.nif</NIF>
+			<KFM>Art/animations/maceman/maceman.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+		</UnitArtInfo>
+	<UnitArtInfo> <!-- UNIT_HUNTER in UNIT_ARTSTYLE_GOBLIN_BLUEBLIN -->
+			<Type>ART_DEF_UNIT_HUNTER_CHIMAR_BLUEBLIN</Type>
+			<Button>Art/Interface/Buttons/Units/Hunter.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/civs/chimar/bjorn clan/Hunter/Archer.nif</NIF>
+			<KFM>Art/Units/Archer/Archer.kfm</KFM>
+			<SHADERNIF>Art/Units/civs/chimar/Hunter/Archer_fx.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.85</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_GOBLIN_SELECT</SelectionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_RANGER in UNIT_ARTSTYLE_GOBLIN_BLUEBLIN -->
+			<Type>ART_DEF_UNIT_RANGER_CHIMAR_BLUEBLIN</Type>
+			<Button>Art/Interface/Buttons/Units/Ranger.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/civs/chimar/bjorn clan/Ranger/Archer.nif</NIF>
+			<KFM>Art/Units/Archer/Archer.kfm</KFM>
+			<SHADERNIF>Art/Units/civs/chimar/Ranger/Archer_fx.nif</SHADERNIF>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.85</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_GOBLIN_SELECT</SelectionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_BEASTMASTER in UNIT_ARTSTYLE_GOBLIN_BLUEBLIN -->
+			<Type>ART_DEF_UNIT_BEASTMASTER_CHIMAR_BLUEBLIN</Type>
+			<Button>Art/Interface/Buttons/Units/Beastmaster.dds</Button>
+			<fScale>0.34</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/civs/chimar/bjorn clan/Beastmaster/goblin_empire_explorer.nif</NIF>
+			<KFM>Art/animations/explorer/explorer.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.85</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_GOBLIN_SELECT</SelectionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_ASSASSIN in UNIT_ARTSTYLE_GOBLIN_BLUEBLIN -->
+			<Type>ART_DEF_UNIT_ASSASSIN_CHIMAR_BLUEBLIN</Type>
+			<Button>Art/Interface/Buttons/Units/Assassin.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/civs/chimar/bjorn clan/Assassin/Archer.nif</NIF>
+			<KFM>Art/Units/Archer/Archer.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.85</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_GOBLIN_SELECT</SelectionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_THIEF in UNIT_ARTSTYLE_GOBLIN_BLUEBLIN -->
+			<Type>ART_DEF_UNIT_THIEF_CHIMAR_BLUEBLIN</Type>
+			<Button>Art/Interface/Buttons/Units/Assassin.dds</Button>
+			<fScale>0.44</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/civs/chimar/bjorn clan/thief/Archer.nif</NIF>
+			<KFM>Art/Units/Archer/Archer.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>0.85</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>1</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_GOBLIN_SELECT</SelectionSound>
+		</UnitArtInfo>
+			<UnitArtInfo> <!-- UNIT_ARCHMAGE in UNIT_ARTSTYLE_GOBLIN_BLUEBLIN --> 
+			<Type>ART_DEF_UNIT_ARCHMAGE_CHIMAR_BLUEBLIN</Type>
+			<Button>Art/Interface/Buttons/Units/Archmage.dds</Button>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Civs/chimar/bjorn clan/archmage/spearman2.nif</NIF>
+			<KFM>Art/Units/Spearman/Spearman.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_GOBLIN_SELECT</SelectionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_MAGE in UNIT_ARTSTYLE_GOBLIN_BLUEBLIN --> 
+			<Type>ART_DEF_UNIT_MAGE_CHIMAR_BLUEBLIN</Type>
+			<Button>Art/Interface/Buttons/Units/mage.dds</Button>
+			<fScale>0.45</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Civs/chimar/bjorn clan/mage/spearman2.nif</NIF>
+			<KFM>Art/Units/Spearman/Spearman.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_GOBLIN_SELECT</SelectionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_LONGBOWMAN in UNIT_ARTSTYLE_GOBLIN_BLUEBLIN --> 
+			<Type>ART_DEF_UNIT_LONGBOWMAN_CHIMAR_BLUEBLIN</Type>
+			<Button>Art/Interface/Buttons/Units/Longbowman.dds</Button>
+			<fScale>0.38</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Civs/chimar/bjorn clan/archer/goblin_empire_archer.nif</NIF>
+			<KFM>Art/Units/civs/Kahdi/archer/archer_eurasian.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_GOBLIN_SELECT</SelectionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_MARKSMAN in UNIT_ARTSTYLE_GOBLIN_BLUEBLIN --> 
+			<Type>ART_DEF_UNIT_MARKSMAN_CHIMAR_BLUEBLIN</Type>
+			<Button>Art/Interface/Buttons/Units/Marksman.dds</Button>
+			<fScale>0.38</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Civs/chimar/bjorn clan/longbowman/goblin_empire_longbowman.nif</NIF>
+			<KFM>Art/animations/longbowman/longbowman.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_GOBLIN_SELECT</SelectionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_CROSSBOWMAN in UNIT_ARTSTYLE_GOBLIN_BLUEBLIN --> 
+			<Type>ART_DEF_UNIT_CROSSBOWMAN_CHIMAR_BLUEBLIN</Type>
+			<Button>Art/Interface/Buttons/Units/Crossbowman.dds</Button>
+			<fScale>0.38</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Civs/chimar/bjorn clan/crossbowman/goblin_empire_crossbowman.nif</NIF>
+			<KFM>Art/Units/crossbowman/crossbowman.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_GOBLIN_SELECT</SelectionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_DRUID in UNIT_ARTSTYLE_GOBLIN_BLUEBLIN --> 
+			<Type>ART_DEF_UNIT_DRUID_CHIMAR_BLUEBLIN</Type>
+			<Button>Art/Interface/Buttons/Units/Druid.dds</Button>
+			<fScale>0.50</fScale>
+			<fInterfaceScale>1</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/Civs/chimar/bjorn clan/druid/spearman.nif</NIF>
+			<KFM>Art/Units/Spearman/Spearman.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/UnitShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_GOBLIN_SELECT</SelectionSound>
+		</UnitArtInfo>
+		<UnitArtInfo> <!-- UNIT_BEARSERKER in UNIT_ARTSTYLE_BLUEBLIN --> 
+			<Type>ART_DEF_UNIT_BERSERKER_BLUEBLIN</Type>
+			<Button>Art/Interface/Buttons/Units/Wolf Rider Scorpion Clan.dds</Button>
+			<fScale>0.34</fScale>
+			<fInterfaceScale>0.9</fInterfaceScale>
+			<bActAsLand>0</bActAsLand>
+			<bActAsAir>0</bActAsAir>
+			<NIF>Art/Units/civs/chimar/bjorn clan/PolarRiders/PolarKnight/frostling_rider.nif</NIF>
+			<KFM>Art/Units/scenario/companion_cavalry/Companion_Cavalry.kfm</KFM>
+			<ShadowDef>
+				<ShadowNIF>Art/Units/01_UnitShadows/HorseShadow.nif</ShadowNIF>
+				<ShadowAttachNode>BIP Pelvis</ShadowAttachNode>
+				<fShadowScale>1</fShadowScale>
+			</ShadowDef>
+			<fBattleDistance>0.35</fBattleDistance>
+			<fRangedDeathTime>0.31</fRangedDeathTime>
+			<bActAsRanged>0</bActAsRanged>
+			<TrainSound>AS2D_UNIT_BUILD_UNIT</TrainSound>
+			<AudioRunSounds>
+				<AudioRunTypeLoop/>
+				<AudioRunTypeEnd/>
+			</AudioRunSounds>
+			<SelectionSound>AS3D_GOBLIN_SELECT</SelectionSound>
+		</UnitArtInfo>
+	
+	</UnitArtInfos>
+</Civ4ArtDefines>

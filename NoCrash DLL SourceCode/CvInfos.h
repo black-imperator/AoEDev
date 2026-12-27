@@ -343,6 +343,28 @@ protected:
 	bool m_bUnique;
 };
 
+
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+//
+//  class : CvSpecialistArtstyleInfo
+//
+//  DESC:
+//
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+class CvSpecialistArtstyleInfo :
+	public CvHotkeyInfo
+{
+	//---------------------------------------PUBLIC INTERFACE---------------------------------
+public:
+
+	CvSpecialistArtstyleInfo();
+	virtual ~CvSpecialistArtstyleInfo();
+	bool read(CvXMLLoadUtility* pXML);
+
+	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
+protected:
+};
+
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //
 //  class : CvSpecialistInfo
@@ -838,6 +860,10 @@ public:
 	bool isDurationDecreaseSpellpower() const;				// Exposed to Python
 
 	bool isTradeDefender() const;
+	bool isNeverResurrect() const;
+	bool isMayResurrect() const;
+	int getDeathListTarget() const;
+	int getDeathListCombat() const;
 
 	const TCHAR* getSound() const;				// Exposed to Python
 	void setSound(const TCHAR* szVal);
@@ -1255,6 +1281,7 @@ public:
 //FfH: Added by Kael 07/30/2007
 	bool isEnraged() const;
 	bool isBoarding() const;
+	bool isBypassFeaturePrereq() const;
 	bool isOnlyDefensive() const;
 	bool isDispellable() const;
 	int getPrereqDispelPower() const;
@@ -1313,6 +1340,8 @@ public:
 	bool isPrereqRevealed() const;				// Exposed to Python
 	bool isPrereqHidden() const;				// Exposed to Python
 	bool isRace() const;
+	bool isMentalEffect() const;
+	bool isCompanion() const;
 	bool isGraphicalAddOnPromotion() const;
 	bool isRemovedByCasting() const;
 	bool isRemovedByCombat() const;
@@ -1455,8 +1484,16 @@ public:
 //---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 	//Magic Rework
 	int getMagicalPower() const;
-//	int getDominionCapacity() const;
-//	int getSpellClassExtraPower(int i) const;
+	int getMinMagicalPower() const;
+	//	int getDominionCapacity() const;
+	/** Passive Terraforming **/
+	int getTerraformingRange() const;
+	float getHumidityChange() const;
+	float getTemperatureChange() const;
+	int getHumidityMin() const;
+	int getTemperatureMin() const;
+	int getHumidityMax() const;
+	int getTemperatureMax()const;
 
 protected:
 
@@ -1500,8 +1537,18 @@ protected:
 	int m_iKamikazePercent;
 	//Magic Rework
 	int m_iMagicalPower;
-//	bool m_iDominionCapacity;
-//	int* m_piSpellClassExtraPower;
+	int m_iMinMagicalPower;
+	//	bool m_iDominionCapacity;
+
+
+/** Passive Terraforming **/
+	int m_iTerraformingRange;
+	float m_fHumidityChange;
+	float m_fTemperatureChange;
+	int m_iHumidityMin;
+	int m_iHumidityMax;
+	int m_iTemperatureMin;
+	int m_iTemperatureMax;
 
 	bool m_bLeader;
 	bool m_bBlitz;
@@ -1513,6 +1560,12 @@ protected:
 	bool m_bImmuneToFirstStrikes;
 	bool m_bDurationDecreaseSpellpower;
 	bool m_bTradeDefender;
+	bool m_bNeverResurrect;
+	bool m_bMayResurrect;
+	int m_iDeathListTarget;
+	int m_iDeathListCombat;
+	CvString m_szDeathListTargetforPass3;
+	CvString m_szDeathListCombatApplicationforPass3;
 
 	CvString m_szSound;
 	int m_iMaxExpReward;
@@ -1942,6 +1995,8 @@ protected:
 	bool m_bPrereqRevealed;
 	bool m_bPrereqHidden;
 	bool m_bRace;
+	bool m_bMentalEffect;
+	bool m_bCompanion;
 	bool m_bGraphicalAddOnPromotion;
 	bool m_bRemovedByCasting;
 	bool m_bRemovedByCombat;
@@ -2162,6 +2217,7 @@ public:
 	int getReligionPrereq() const;
 	int getStateReligionPrereq() const;
 	int getTechPrereq() const;
+	int getPrereqCivic() const;
 	int getPrereqTrait(int iI) const;
 	int getNumPrereqTraits() const;
 	CvString getPrereqTraitsVectorElement(int i);
@@ -2208,6 +2264,7 @@ public:
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 	bool isSummonMaster() const;
+	bool isBypassFeaturePrereq() const;
 	int getPromotionDuration() const;
 	const TCHAR* getQuote() const;
 	void copyNonDefaults(CvSpellInfo* pClassInfo, CvXMLLoadUtility* pXML);
@@ -2228,6 +2285,7 @@ public:
 	int getDamageType() const;
 	int getDelay() const;
 	int getCreateUnitNum() const;
+	int getCreateUnitDuration() const;
 	int getAddPromotionType1() const;
 	int getAddPromotionType2() const;
 	int getAddPromotionType3() const;
@@ -2246,6 +2304,11 @@ public:
 	int getRemovePromotionType3() const;
 	int getResistModify() const;
 	int getCreateUnitPromotion() const;
+	int getAdditionalCostFlag() const;
+	int getAdditionalCostFlagChange() const;
+	int getFlag() const;
+	int getFlagChange() const;
+	bool isGlobalFlagChange() const;
 	int getCreateUnitType() const;
 	bool isAllowAI() const;
 	bool isAdjacentToWaterOnly() const;
@@ -2277,6 +2340,7 @@ public:
 	bool isRemoveHasCasted() const;
 	bool isResistable() const;
 	bool isSacrificeCaster() const;
+	bool isResurrect() const;
 /*************************************************************************************************/
 /**	AutoCast								24/05/10									Snarko	**/
 /**																								**/
@@ -2298,6 +2362,16 @@ public:
 	//Magic Rework
 	int getMagicalPowerPrereq() const;
 	bool isSpellClass(int i) const;
+	int getPrereqSpellClassMagicalPower(int i) const;
+
+	/** Passive Terraforming **/
+	int getTerraformingRange() const;
+	float getHumidityChange() const;
+	float getTemperatureChange() const;
+	int getHumidityMin() const;
+	int getTemperatureMin() const;
+	int getHumidityMax() const;
+	int getTemperatureMax()const;
 
 	DllExport void read(FDataStreamBase* stream);
 	DllExport void write(FDataStreamBase* stream);
@@ -2346,6 +2420,7 @@ protected:
 	int m_iReligionPrereq;
 	int m_iStateReligionPrereq;
 	int m_iTechPrereq;
+	int m_iPrereqCivic;
 	int m_iNumPrereqTraits;
 	int* m_piPrereqTraits;
 	std::vector<CvString> m_aszPrereqTraitsforPass3;
@@ -2376,6 +2451,17 @@ protected:
 	int m_bPrereqIsMinion;
 	int m_iPrereqBroadAlignment;
 	int m_iAlignmentModifier;
+
+
+	/** Passive Terraforming **/
+	int m_iTerraformingRange;
+	float m_fHumidityChange;
+	float m_fTemperatureChange;
+	int m_iHumidityMin;
+	int m_iHumidityMax;
+	int m_iTemperatureMin;
+	int m_iTemperatureMax;
+
 /*************************************************************************************************/
 /**	Lawful-Chaotic Alignments 				11/06/09								Valkrionn	**/
 /**																								**/
@@ -2387,6 +2473,7 @@ protected:
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 	int m_bSummonMaster;
+	int m_bBypassFeaturePrereq;
 	int m_iPromotionDuration;
 	CvString m_szQuote;
 /*************************************************************************************************/
@@ -2430,8 +2517,14 @@ protected:
 	int m_iCreateImprovementType;
 	int m_iSpreadReligion;
 	int m_iCreateUnitNum;
+	int m_iCreateUnitDuration;
 	int m_iCreateUnitPromotion;
 	int m_iCreateUnitType;
+	int m_iAdditionalCostFlag;
+	int m_iAdditionalCostFlagChange;
+	int m_iFlag;
+	int m_iFlagChange;
+	bool m_bGlobalFlagChange;
 	bool m_bCopyCastersPromotions;
 	bool m_bPermanentUnitCreate;
 	bool m_bImmuneTeam;
@@ -2445,6 +2538,7 @@ protected:
 	bool m_bPush;
 	bool m_bRemoveHasCasted;
 	bool m_bSacrificeCaster;
+	bool m_bResurrect;
 	int m_iChangePopulation;
 	int m_iCost;
 	int m_iNumTargets;
@@ -2472,6 +2566,7 @@ protected:
 	//Magic Rework
 	int m_iMagicalPowerPrereq;
 	bool* m_pbSpellClass;
+	int* m_piPrereqSpellClassMagicalPower;
 
 };
 //FfH: End Add
@@ -3008,8 +3103,9 @@ public:
 	int getMiscastChance() const;
 	int getModifyGlobalCounter() const;
 	int getEquipmentPromotion() const;
+	int getPrereqPopulation() const;
 	int getPrereqAlignment() const;
-/*************************************************************************************************/
+	/*************************************************************************************************/
 /**	Lawful-Chaotic Alignments 				11/06/09								Valkrionn	**/
 /**																								**/
 /**							Adds a new alignment axis to the game								**/
@@ -3076,7 +3172,8 @@ public:
 /**																								**/
 /*************************************************************************************************/
 	int getAppearanceTechs(int i) const;                // Exposed to Python
-/*************************************************************************************************/
+	int getStrBoostTechs(int i) const;                // Exposed to Python
+	/*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
 	int getFlavorValue(int i) const;				// Exposed to Python
@@ -3504,6 +3601,7 @@ protected:
 	int m_iMiscastChance;
 	int m_iModifyGlobalCounter;
 	int m_iEquipmentPromotion;
+	int m_iPrereqPopulation;
 	int m_iPrereqAlignment;
 /*************************************************************************************************/
 /**	Lawful-Chaotic Alignments 				11/06/09								Valkrionn	**/
@@ -3582,7 +3680,8 @@ protected:
 /**																								**/
 /*************************************************************************************************/
 	int* m_piAppearanceTechs;
-/*************************************************************************************************/
+	int* m_piStrBoostTechs;
+	/*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
 	int* m_piFlavorValue;
@@ -3994,6 +4093,8 @@ public:
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 	int getPrereqCivilization() const;
+	int getPrereqCivilizations(int i) const;
+	int getNumPrereqCivilizations() const;
 	int getPrereqReligion() const;
 
 /*************************************************************************************************/
@@ -4210,6 +4311,8 @@ protected:
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 	int m_iPrereqCivilization;
+	int m_iNumPrereqCivilizations;
+	int* m_piPrereqCivilizations;
 	int m_iPrereqReligion;
 //FfH: End Add
 
@@ -4607,6 +4710,7 @@ public:
 	//Crime
 	int getPrereqPopulation() const;
 	int getPrereqCrime() const;
+	int getPrereqMaxCrime() const;
 	int getMinCrime() const;
 	bool isAutoBuild() const;
 	bool isMustMaintain() const;
@@ -4728,7 +4832,9 @@ public:
 	int getLocalSpecialistClassHealthChange(int iSpecialist) const;
 	int getLocalSpecialistClassCrimeChange(int iSpecialist) const;
 	int getLocalSpecialistClassGPPChange(int iSpecialist) const;
-/*************************************************************************************************/
+	int getLocalImprovementClassYieldChange(int iImprovement, int iYield) const;
+	int* getLocalImprovementClassYieldChangeArray(int iImprovement) const;
+	/*************************************************************************************************/
 /**	GWSLocalSpecialist																		END	**/
 /*************************************************************************************************/
 
@@ -4815,6 +4921,9 @@ public:
 	int getBuildingHappinessChanges(int i) const;				// Exposed to Python
 	int getPrereqNumOfBuildingClass(int i) const;				// Exposed to Python
 	int getPrereqBuildingClassAtRange(int i) const;				// Exposed to Python
+	int getPrereqImprovementAtRange(int i) const;				// Exposed to Python
+	int getPrereqFeatureAtRange(int i) const;				// Exposed to Python
+	int getPrereqBonusAtRange(int i) const;				// Exposed to Python
 	int getBuildingExclude(int i) const;				// Exposed to Python
 	int getFlavorValue(int i) const;				// Exposed to Python
 	int getImprovementFreeSpecialistClass(int i) const;				// Exposed to Python
@@ -4835,7 +4944,7 @@ public:
 	int getNumPerPopBonuses() const;
 	CityBonuses getPerPopBonus(int iI) const;
 	std::list<CityBonuses> listPerPopBonuses();
-
+	int getUnitClassPlayerInstancesChange(int i) const;
 	// Other
 
 	const CvArtInfoBuilding* getArtInfo() const;
@@ -5070,6 +5179,7 @@ protected:
 	//Crime
 	int m_iPrereqPopulation;
 	int m_iPrereqCrime;
+	int m_iPrereqMaxCrime;
 	int m_iMinCrime;
 	bool m_bAutoBuild;
 	bool m_bMustMaintain;
@@ -5113,6 +5223,8 @@ protected:
 	int* m_piPrereqGlobalBuildingClassANDs;
 	int* m_piPrereqGlobalBuildingClassNOTs;
 	int* m_piPrereqGlobalBuildingClassORs;
+
+	int* m_paiUnitClassPlayerInstancesChange;
 /*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
@@ -5162,7 +5274,8 @@ protected:
 	int *m_paiLocalSpecialistClassHealthChange;
 	int* m_paiLocalSpecialistClassCrimeChange;
 	int *m_paiLocalSpecialistClassGPPChange;
-/*************************************************************************************************/
+	int** m_paaiLocalImprovementClassYieldChange;
+	/*************************************************************************************************/
 /**	GWSLocalSpecialist																		END	**/
 /*************************************************************************************************/
 
@@ -5241,6 +5354,9 @@ protected:
 	int* m_piBuildingHappinessChanges;
 	int* m_piPrereqNumOfBuildingClass;
 	int* m_piPrereqBuildingClassAtRange;
+	int* m_piPrereqImprovementAtRange;
+	int* m_piPrereqFeatureAtRange;
+	int* m_piPrereqBonusAtRange;
 	int* m_piBuildingExclude;
 	int* m_piFlavorValue;
 	int* m_piImprovementFreeSpecialistClass;
@@ -5597,6 +5713,7 @@ public:
 	DllExport CvString getCivilizationBuildingArtDefines(int i) const;				// Exposed to Python
 	DllExport int getCivilizationBuildings(int i) const;				// Exposed to Python
 	DllExport int getCivilizationSpecialists(int i) const;				// Exposed to Python
+	DllExport int getSpecialistArtstyle(int i) const;				// Exposed to Python
 	DllExport int getCivilizationImprovements(int i) const;				// Exposed to Python
 	DllExport int getCivilizationUnits(int i) const;				// Exposed to Python
 	DllExport int getCivilizationFreeUnitsClass(int i) const;				// Exposed to Python
@@ -5681,6 +5798,7 @@ protected:
 	CvString* m_piCivilizationBuildingArtDefines;
 	int* m_piCivilizationBuildings;
 	int* m_piCivilizationSpecialists;
+	int* m_piSpecialistArtstyles;
 	int* m_piCivilizationImprovements;
 	int* m_piCivilizationUnits;
 	int* m_piCivilizationFreeUnitsClass;
@@ -7224,6 +7342,7 @@ public:
 	int getMaintenanceModifier() const;
 	int getMutateChance() const;
 	int getResearchModifier() const;
+	int getCrimeChange() const;
 	bool readPass3();
 //FfH: End Add
 /*************************************************************************************************/
@@ -7330,6 +7449,7 @@ protected:
 	int m_iMaintenanceModifier;
 	int m_iMutateChance;
 	int m_iResearchModifier;
+	int m_iCrimeChange;
 //FfH: End Add
 
 	// Arrays
@@ -8155,6 +8275,7 @@ public:
 	float getProximityMemoryDecaySpeed() const;
 	const TCHAR* getDefeatQuote() const;
 	const TCHAR* getImage() const;
+	const TCHAR* getFlag() const;
 /*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
@@ -8345,6 +8466,7 @@ protected:
 	float m_fProximityMemoryDecaySpeed;
 	CvString m_szDefeatQuote;
 	CvString m_szImage;
+	CvString m_szFlag;
 /*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
@@ -9075,6 +9197,7 @@ public:
 /*************************************************************************************************/
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
+	int getDeathList() const;
 /*************************************************************************************************/
 /**	Religion Based Music					02/09/10									Snarko	**/
 /**				Changing music from eras to religions (or eras if no religion)					**/
@@ -9087,7 +9210,8 @@ public:
 //FfH: End Add
 
 	bool read(CvXMLLoadUtility* pXML);
-/*************************************************************************************************/
+	bool readPass3();
+	/*************************************************************************************************/
 /**	TrueModular								05/26/09	Written: Mr. Genie	Imported: Xienwolf	**/
 /**																								**/
 /**	Properly links Modular modifications to previous elements, and allows partial overwriting	**/
@@ -9129,6 +9253,7 @@ protected:
 	CvString m_szMovieSound;
 	CvString m_szSound;
 	CvWString m_szAdjectiveKey;
+	CvString m_szDeathListforPass3;
 
 /*************************************************************************************************/
 /**	New Tag Defs	(ReligionInfos)			05/15/08								Xienwolf	**/
@@ -9177,7 +9302,8 @@ protected:
 /*************************************************************************************************/
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
-/*************************************************************************************************/
+	int m_iDeathList;
+	/*************************************************************************************************/
 /**	Religion Based Music					02/09/10									Snarko	**/
 /**				Changing music from eras to religions (or eras if no religion)					**/
 /*************************************************************************************************/
@@ -9325,6 +9451,7 @@ public:
 
 	int getHealth() const;				// Exposed to Python
 	int getHappiness() const;				// Exposed to Python
+	int getHappyPerMilitaryUnit() const;				// Exposed to Python
 	int getMaxAnarchy() const;				// Exposed to Python
 	int getFreeBuildingClass() const;				// Exposed to Python
 	int getUpkeepModifier() const;				// Exposed to Python
@@ -9361,6 +9488,7 @@ public:
 	bool isAssimilation() const;
 	bool isBarbarianAlly() const;
 	bool isIgnoreFood() const;
+	bool isIgnoreGold() const;
 	bool isIgnoreProduction() const;
 	bool isIgnoreHealth() const;
 	bool isIgnoreHappy() const;
@@ -9388,6 +9516,7 @@ public:
 	bool isOverflowProduction() const;
 	bool isFoodUnitProduction() const;
 	bool isFoodBuildingProduction() const;
+	bool isFoodProjectProduction() const;
 /*************************************************************************************************/
 /**	Multiple Production							END												**/
 /*************************************************************************************************/
@@ -9496,7 +9625,7 @@ public:
 /*************************************************************************************************/
 /** bUniqueCult         Opera for LE/Orbis  06/07/09        imported by Valkrionn	09.26.09    **/
 /*************************************************************************************************/
-	bool isUniqueCult() const;
+	int getUniqueCult() const;
 	bool isIntolerant() const;
 /*************************************************************************************************/
 /** End                                                                                         **/
@@ -9535,6 +9664,7 @@ protected:
 	int m_iParentTrait;
 	int m_iHealth;
 	int m_iHappiness;
+	int m_iHappyPerMilitaryUnit;
 	int m_iMaxAnarchy;
 	int m_iFreeBuildingClass;
 	CvString m_iFreeBuildingClassforPass3;
@@ -9565,6 +9695,7 @@ protected:
 	bool m_bAssimilation;
 	bool m_bBarbarianAlly;
 	bool m_bIgnoreFood;
+	bool m_bIgnoreGold;
 	bool m_bIgnoreProduction;
 	bool m_bIgnoreHealth;
 	bool m_bIgnoreHappy;
@@ -9592,6 +9723,7 @@ protected:
 	bool m_bOverflowProduction;
 	bool m_bFoodUnitProduction;
 	bool m_bFoodBuildingProduction;
+	bool m_bFoodProjectProduction;
 /*************************************************************************************************/
 /**	Multiple Production							END												**/
 /*************************************************************************************************/
@@ -9699,7 +9831,7 @@ protected:
 /*************************************************************************************************/
 /** bUniqueCult         Opera for LE/Orbis  06/07/09         imported by Valkrionn	09.26.09    **/
 /*************************************************************************************************/
-	bool m_bUniqueCult;
+	int m_iUniqueCult;
 	bool m_bIntolerant;
 /*************************************************************************************************/
 /** End                                                                                         **/
@@ -12480,7 +12612,7 @@ public:
 
 	int getLeaderType() const;
 	int getLeaderAttitudeChange(int i) const; 		// Exposed to Python
-
+	const TCHAR* getDiploDescription() const;
 	// Arrays
 
 
@@ -12492,6 +12624,7 @@ protected:
 
 	int m_iLeaderType;
 	int* m_paiLeaderAttitudeChange;
+	CvString m_szDiploDescription;
 	// Arrays
 
 
@@ -13407,3 +13540,74 @@ protected:
 
 };
 
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+//
+//  class : CvDeathListInfo
+//
+//  DESC:   
+//
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+class CvDeathListInfo : public CvInfoBase
+{
+	//---------------------------------------PUBLIC INTERFACE---------------------------------
+public:
+
+	DllExport CvDeathListInfo();
+	DllExport virtual ~CvDeathListInfo();
+
+	bool isBypassImmortal() const;
+	bool isRequiresLivingCiv() const;
+	bool isKeepExp() const;
+	bool isKeepPromo() const;
+	int getDefaultUnitType() const;
+	int getPriority() const;
+	int getReturnDelay() const;
+	int getMaxUnitsReleased() const;
+	int getCivReceiver() const;
+	const char* getPythonPrereq() const;
+
+	bool read(CvXMLLoadUtility* pXML);
+	void copyNonDefaults(CvDeathListInfo* pClassInfo = NULL, CvXMLLoadUtility* pXML = NULL);
+
+	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
+
+protected:
+	bool m_bBypassImmortal;
+	bool m_bKeepExp;
+	bool m_bKeepPromo;
+	int m_iDefaultUnitType;
+	int m_iPriority;
+	int m_iReturnDelay;
+	int m_iMaxUnitsReleased;
+	int m_iCivReceiver;
+	bool m_bRequiresLivingCiv;
+
+	CvString m_szPythonPrereq;
+};
+
+
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+//
+//  class : CvCultInfo
+//
+//  DESC:   
+//
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+class CvCultInfo : public CvInfoBase
+{
+	//---------------------------------------PUBLIC INTERFACE---------------------------------
+public:
+
+	DllExport CvCultInfo();
+	DllExport virtual ~CvCultInfo();
+
+	bool isNationalCult() const;
+
+	bool read(CvXMLLoadUtility* pXML);
+	void copyNonDefaults(CvCultInfo* pClassInfo = NULL, CvXMLLoadUtility* pXML = NULL);
+
+	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
+
+protected:
+	bool m_bNationalCult;
+};

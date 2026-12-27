@@ -1,0 +1,89 @@
+;THIS IS A TEMPLATE, PLEASE USE IT
+;comments start with a semicolon and are ignored, and here for your convenience
+
+;User-readable name of the module, please keep the folder name and module name
+;starting with the same letter(s) to help avoid load sequencing issues.
+[name]
+New Traits
+
+;This is you!
+[author]
+wuxiangjinxing
+
+;Use this for versions of your own module. 1.0, 1.1, A, etc.
+[version]
+1.1
+
+;What version of AoE this module was last updated for. This template was introduced v387.
+;Refer to the SVN ver, or version.txt in the mod folder (assuming Black Imperator updated it...)
+[aoeversion]
+387
+
+;Use this to allow the user to sort by tags. Comma separated. Valid tags are:
+;Civ(N)      | Entirely new civs
+;Civ(E)      | When your module heavily edits a civ
+;Art         | Graphical packs and the like
+;Joke        | Meme and joke packs
+;Mech        | Mechanical system introduced or overhaul to one
+;Lead        | New leaders or content specifically tied to leaders
+;Bal         | Balance adjustments
+;Event       | Adds new or adjusts events
+[tags]
+Lead
+
+;List any modules you support as a soft optional dependency that you want to be loaded after.
+;This isn't needed if you're ADDING something based on the other mod, but only if you want to overwrite with higher priority than the other mod.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-soft]
+ImportantLeaders
+
+;List any modules you require as a HARD dependency here.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-hard]
+
+;If this module should NOT be run alongside another (e.g. you both overhaul the same leader)
+;As dependency, use the exact folder name of that module, NOT the [name] field!
+[incompatible]
+
+;This shows up as a tooltip when the user mouses over it in the launcher.
+;Please keep it as short as possible, ideally even shorter than this line here.
+[shortdesc]
+Adds a new trait to 9 leaders
+
+;Longer description to tell how awesome your stuff is.
+[desc]
+Some new traits for leaders and civilizations:
+
+Great Leader(Sabathiel): 
+	Creating one melee follower (warrior/axeman/phalanx) after conquering a city.  Follower type dependent on metal-working technique level.
+	
+Diverse(Grigori): 
+	Units have a 40% chance to be borned with a random race.
+	
+Redeeming(Elohim):
+	Defeating units of evil leaders can trigger golden age.
+	
+Destiny(Decius):
+	Decius gets one new trait depending on his alignment.
+	If he is evil, he gets Ursurper: can get traits (aggressive, industrial, etc.) from enemy leaders when conquesting other civilizations.
+	If he is good, he gets Exonerator: can convert all remaining units of the conquered civilization.
+	If he is neutral, he gets Abider: all units get one free promotion after conquering a civilization
+	
+Grand Marshall(Decius):
+	Create one great commander when building your capital.
+	Military units automatically get commanding-chain promotions.
+	Free command post in each city.
+	
+Return of Winter(Braedon the Laconic):
+	Cities become colder when the cultural border expands.
+	
+Thousands Faces(Furia):
+	Military units mutated.
+
+Caretaker(Zaria):
+	Upgradable as an emergent trait.
+	
+Puppeteer(Melisandre):
+	Convert defeated enemy units to puppets.
+
+;[compatible]

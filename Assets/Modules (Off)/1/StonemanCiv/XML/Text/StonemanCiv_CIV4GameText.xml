@@ -1,0 +1,1112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<!-- Stoneman Building Text -->
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_PALACE_STONEMAN</Tag>
+		<English>Tzimachu Palace</English>
+		<French>Tzimachu Palace</French>
+		<German>Tzimachu Palace</German>
+		<Italian>Tzimachu Palace</Italian>
+		<Spanish>Tzimachu Palace</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STONEMAN_GRANARY</Tag>
+		<English>Nameless Shrine</English>
+		<French>Nameless Shrine</French>
+		<German>Nameless Shrine</German>
+		<Italian>Nameless Shrine</Italian>
+		<Spanish>Nameless Shrine</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STONEMAN_WALLS</Tag>
+		<English>Cliff Walls</English>
+		<French>Cliff Walls</French>
+		<German>Cliff Walls</German>
+		<Italian>Cliff Walls</Italian>
+		<Spanish>Cliff Walls</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STONEMAN_CARNIVAL</Tag>
+		<English>Stone Audience</English>
+		<French>Stone Audience</French>
+		<German>Stone Audience</German>
+		<Italian>Stone Audience</Italian>
+		<Spanish>Stone Audience</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STONEMAN_BUILDING_ARTISANS_WORKSHOP</Tag>
+		<English>Garden Complex</English>
+		<French>Garden Complex</French>
+		<German>Garden Complex</German>
+		<Italian>Garden Complex</Italian>
+		<Spanish>Garden Complex</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STONEMAN_MAGE_GUILD</Tag>
+		<English>Temple Towers</English>
+		<French>Temple Towers</French>
+		<German>Temple Towers</German>
+		<Italian>Temple Towers</Italian>
+		<Spanish>Temple Towers</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STONEMAN_INFIRMARY</Tag>
+		<English>Temple Complex</English>
+		<French>Temple Complex</French>
+		<German>Temple Complex</German>
+		<Italian>Temple Complex</Italian>
+		<Spanish>Temple Complex</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STONEMAN_MONUMENT</Tag>
+		<English>Landmark</English>
+		<French>Landmark</French>
+		<German>Landmark</German>
+		<Italian>Landmark</Italian>
+		<Spanish>Landmark</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STONEMAN_ITINNU_SHRINE</Tag>
+		<English>Gilded Visage</English>
+		<French>Gilded Visage</French>
+		<German>Gilded Visage</German>
+		<Italian>Gilded Visage</Italian>
+		<Spanish>Gilded Visage</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STONEMAN_LIGHTHOUSE</Tag>
+		<English>Coastal Monument</English>
+		<French>Coastal Monument</French>
+		<German>Coastal Monument</German>
+		<Italian>Coastal Monument</Italian>
+		<Spanish>Coastal Monument</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STONEMAN_ITINNU_STRENGTH</Tag>
+		<English>[ICON_BULLET]+1 [ICON_STRENGTH] to [LINK=UNIT_STONEMAN_ITINNU]Itinnu[\LINK] when built</English>
+		<French>[ICON_BULLET]+1 [ICON_STRENGTH] to [LINK=UNIT_STONEMAN_ITINNU]Itinnu[\LINK] when built</French>
+		<German>[ICON_BULLET]+1 [ICON_STRENGTH] to [LINK=UNIT_STONEMAN_ITINNU]Itinnu[\LINK] when built</German>
+		<Italian>[ICON_BULLET]+1 [ICON_STRENGTH] to [LINK=UNIT_STONEMAN_ITINNU]Itinnu[\LINK] when built</Italian>
+		<Spanish>[ICON_BULLET]+1 [ICON_STRENGTH] to [LINK=UNIT_STONEMAN_ITINNU]Itinnu[\LINK] when built</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STONEMEN_TEMPLE_OF_KILMORPH</Tag>
+		<English>Clay Altar</English>
+		<French>Clay Altar</French>
+		<German>Clay Altar</German>
+		<Italian>Clay Altar</Italian>
+		<Spanish>Clay Altar</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STONEMEN_TEMPLE_OF_LEAVES</Tag>
+		<English>Jade Altar</English>
+		<French>Jade Altar</French>
+		<German>Jade Altar</German>
+		<Italian>Jade Altar</Italian>
+		<Spanish>Jade Altar</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STONEMEN_TEMPLE_OF_THE_EMPYREAN</Tag>
+		<English>Bronze Altar</English>
+		<French>Bronze Altar</French>
+		<German>Bronze Altar</German>
+		<Italian>Bronze Altar</Italian>
+		<Spanish>Bronze Altar</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STONEMEN_TEMPLE_OF_THE_ORDER</Tag>
+		<English>Marble Altar</English>
+		<French>Marble Altar</French>
+		<German>Marble Altar</German>
+		<Italian>Marble Altar</Italian>
+		<Spanish>Marble Altar</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STONEMEN_TEMPLE_OF_THE_OVERLORDS</Tag>
+		<English>Lapis Altar</English>
+		<French>Lapis Altar</French>
+		<German>Lapis Altar</German>
+		<Italian>Lapis Altar</Italian>
+		<Spanish>Lapis Altar</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STONEMEN_TEMPLE_OF_THE_VEIL</Tag>
+		<English>Obsidian Altar</English>
+		<French>Obsidian Altar</French>
+		<German>Obsidian Altar</German>
+		<Italian>Obsidian Altar</Italian>
+		<Spanish>Obsidian Altar</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STONEMAN_TEMPLE_OF_THE_HAND</Tag>
+		<English>Stone Altar</English>
+		<French>Stone Altar</French>
+		<German>Stone Altar</German>
+		<Italian>Stone Altar</Italian>
+		<Spanish>Stone Altar</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STONEMAN_POPGROWTH_HELP</Tag>
+		<English>[ICON_BULLET]Adds +1 Population to the city when built</English>
+		<French>[ICON_BULLET]Adds +1 Population to the city when built</French>
+		<German>[ICON_BULLET]Adds +1 Population to the city when built</German>
+		<Italian>[ICON_BULLET]Adds +1 Population to the city when built</Italian>
+		<Spanish>[ICON_BULLET]Adds +1 Population to the city when built</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_STONEMAN_PYRAMIDS</Tag>
+		<English>Build Tzimachu Pyramids</English>
+		<French>Build Tzimachu Pyramids</French>
+		<German>Build Tzimachu Pyramids</German>
+		<Italian>Build Tzimachu Pyramids</Italian>
+		<Spanish>Build Tzimachu Pyramids</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STONEMAN_IMPROVEMENT_PYRAMIDS</Tag>
+		<English>Tzimachu Pyramids</English>
+		<French>Tzimachu Pyramids</French>
+		<German>Tzimachu Pyramids</German>
+		<Italian>Tzimachu Pyramids</Italian>
+		<Spanish>Tzimachu Pyramids</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_STONEMAN_PYRAMIDS_DISTRICT</Tag>
+		<English>Build Tzimachu Pyramid District</English>
+		<French>Build Tzimachu Pyramid District</French>
+		<German>Build Tzimachu Pyramid District</German>
+		<Italian>Build Tzimachu Pyramid District</Italian>
+		<Spanish>Build Tzimachu Pyramid District</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STONEMAN_IMPROVEMENT_PYRAMIDS_DISTRICT</Tag>
+		<English>Tzimachu Pyramid District</English>
+		<French>Tzimachu Pyramid District</French>
+		<German>Tzimachu Pyramid District</German>
+		<Italian>Tzimachu Pyramid District</Italian>
+		<Spanish>Tzimachu Pyramid District</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_STONEMAN_MONUMENTS</Tag>
+		<English>Build Tzimachu Faces</English>
+		<French>Build Tzimachu Faces</French>
+		<German>Build Tzimachu Faces</German>
+		<Italian>Build Tzimachu Faces</Italian>
+		<Spanish>Build Tzimachu Faces</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MESSAGE_STONEMAN_MONUMENT_DECAY</Tag>
+		<English>Nearby Tzimachu monuments have decayed into dust</English>
+		<French>Nearby Tzimachu monuments have decayed into dust</French>
+		<German>Nearby Tzimachu monuments have decayed into dust</German>
+		<Italian>Nearby Tzimachu monuments have decayed into dust</Italian>
+		<Spanish>Nearby Tzimachu monuments have decayed into dust</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STONEMAN_IMPROVEMENT_MONUMENTS</Tag>
+		<English>Tzimachu Faces</English>
+		<French>Tzimachu Faces</French>
+		<German>Tzimachu Faces</German>
+		<Italian>Tzimachu Faces</Italian>
+		<Spanish>Tzimachu Faces</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STONEMAN_IMPROVEMENT_MONUMENTS_HELP</Tag>
+		<English>[ICON_BULLET]Will decay into dust 15 turns after being built</English>
+		<French>[ICON_BULLET]Will decay into dust 15 turns after being built</French>
+		<German>[ICON_BULLET]Will decay into dust 15 turns after being built</German>
+		<Italian>[ICON_BULLET]Will decay into dust 15 turns after being built</Italian>
+		<Spanish>[ICON_BULLET]Will decay into dust 15 turns after being built</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STONEMAN_IMPROVEMENT_MONUMENTS_PEDIA</Tag>
+		<English>Tzimachu Faces are the first improvement that the Tzimachu have access to. Unlike other Tzimachu improvements, Faces are cheap, quick to build, and can be built anywhere on land. Their downside is that they will decay into nothing far quicker.</English>
+		<French>Tzimachu Faces are the first improvement that the Tzimachu have access to. Unlike other Tzimachu improvements, Faces are cheap, quick to build, and can be built anywhere on land. Their downside is that they will decay into nothing far quicker.</French>
+		<German>Tzimachu Faces are the first improvement that the Tzimachu have access to. Unlike other Tzimachu improvements, Faces are cheap, quick to build, and can be built anywhere on land. Their downside is that they will decay into nothing far quicker.</German>
+		<Italian>Tzimachu Faces are the first improvement that the Tzimachu have access to. Unlike other Tzimachu improvements, Faces are cheap, quick to build, and can be built anywhere on land. Their downside is that they will decay into nothing far quicker.</Italian>
+		<Spanish>Tzimachu Faces are the first improvement that the Tzimachu have access to. Unlike other Tzimachu improvements, Faces are cheap, quick to build, and can be built anywhere on land. Their downside is that they will decay into nothing far quicker.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_STONEMAN_GARDENS</Tag>
+		<English>Build Tzimachu Gardens</English>
+		<French>Build Tzimachu Gardens</French>
+		<German>Build Tzimachu Gardens</German>
+		<Italian>Build Tzimachu Gardens</Italian>
+		<Spanish>Build Tzimachu Gardens</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_STONEMAN_GARDEN</Tag>
+		<English>Tzimachu Gardens</English>
+		<French>Tzimachu Gardens</French>
+		<German>Tzimachu Gardens</German>
+		<Italian>Tzimachu Gardens</Italian>
+		<Spanish>Tzimachu Gardensk</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_STONEMAN_GARDEN_DISTRICT</Tag>
+		<English>Build Tzimachu Garden District</English>
+		<French>Build Tzimachu Garden District</French>
+		<German>Build Tzimachu Garden District</German>
+		<Italian>Build Tzimachu Garden District</Italian>
+		<Spanish>Build Tzimachu Garden District</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_STONEMAN_GARDEN_DISTRICT</Tag>
+		<English>Tzimachu Garden District</English>
+		<French>Tzimachu Garden District</French>
+		<German>Tzimachu Garden District</German>
+		<Italian>Tzimachu Garden District</Italian>
+		<Spanish>Tzimachu Garden District</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_STONEMAN_ISLAND</Tag>
+		<English>Build Tzimachu Island</English>
+		<French>Build Tzimachu Island</French>
+		<German>Build Tzimachu Island</German>
+		<Italian>Build Tzimachu Island</Italian>
+		<Spanish>Build Tzimachu Island</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_STONEMAN_ISLAND</Tag>
+		<English>Tzimachu Island</English>
+		<French>Tzimachu Island</French>
+		<German>Tzimachu Island</German>
+		<Italian>Tzimachu Island</Italian>
+		<Spanish>Tzimachu Island</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_STONEMAN_SPIRES</Tag>
+		<English>Build Tzimachu Spires</English>
+		<French>Build Tzimachu Spires</French>
+		<German>Build Tzimachu Spires</German>
+		<Italian>Build Tzimachu Spires</Italian>
+		<Spanish>Build Tzimachu Spires</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_STONEMAN_SPIRES</Tag>
+		<English>Tzimachu Spires</English>
+		<French>Tzimachu Spires</French>
+		<German>Tzimachu Spires</German>
+		<Italian>Tzimachu Spires</Italian>
+		<Spanish>Tzimachu Spires</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_STONEMAN_SPIRES_DISTRICT</Tag>
+		<English>Build Tzimachu Spire District</English>
+		<French>Build Tzimachu Spire District</French>
+		<German>Build Tzimachu Spire District</German>
+		<Italian>Build Tzimachu Spire District</Italian>
+		<Spanish>Build Tzimachu Spire District</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_STONEMAN_SPIRES_DISTRICT</Tag>
+		<English>Tzimachu Spire District</English>
+		<French>Tzimachu Spire District</French>
+		<German>Tzimachu Spire District</German>
+		<Italian>Tzimachu Spire District</Italian>
+		<Spanish>Tzimachu Spire District</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STONEMAN_IMPROVEMENT_RUINS</Tag>
+		<English>Tzimachu Ruins</English>
+		<French>Tzimachu Ruins</French>
+		<German>Tzimachu Ruins</German>
+		<Italian>Tzimachu Ruins</Italian>
+		<Spanish>Tzimachu Ruins</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STONEMAN_IMPROVEMENT_DUST</Tag>
+		<English>cloud of dust</English>
+		<French>cloud of dust</French>
+		<German>cloud of dust</German>
+		<Italian>cloud of dust</Italian>
+		<Spanish>cloud of dust</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STONEMAN_IMPROVEMENT_STONEMAN_FOREST</Tag>
+		<English>Tzimachu Stone Forest</English>
+		<French>Tzimachu Stone Forest</French>
+		<German>Tzimachu Stone Forest</German>
+		<Italian>Tzimachu Stone Forest</Italian>
+		<Spanish>Tzimachu Stone Forest</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_STONEMAN_FOREST</Tag>
+		<English>Build [LINK=IMPROVEMENT_STONEMAN_FOREST]Tzimachu Stone Forest[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_STONEMAN_FOREST]Tzimachu Stone Forest[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_STONEMAN_FOREST]Tzimachu Stone Forest[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_STONEMAN_FOREST]Tzimachu Stone Forest[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_STONEMAN_FOREST]Tzimachu Stone Forest[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_STONEMAN_ZIGGURAT</Tag>
+		<English>Build [LINK=IMPROVEMENT_STONEMAN_ZIGGURAT]Tzimachu Ziggurat[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_STONEMAN_ZIGGURAT]Tzimachu Ziggurat[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_STONEMAN_ZIGGURAT]Tzimachu Ziggurat[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_STONEMAN_ZIGGURAT]Tzimachu Ziggurat[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_STONEMAN_ZIGGURAT]Tzimachu Ziggurat[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STONEMAN_IMPROVEMENT_ZIGGURAT</Tag>
+		<English>Tzimachu Ziggurat</English>
+		<French>Tzimachu Ziggurat</French>
+		<German>Tzimachu Ziggurat</German>
+		<Italian>Tzimachu Ziggurat</Italian>
+		<Spanish>Tzimachu Ziggurat</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_STONEMAN_GREAT_SPIRE</Tag>
+		<English>Build [LINK=IMPROVEMENT_STONEMAN_GREAT_SPIRE]Tzimachu Great Spire[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_STONEMAN_GREAT_SPIRE]Tzimachu Great Spire[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_STONEMAN_GREAT_SPIRE]Tzimachu Great Spire[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_STONEMAN_GREAT_SPIRE]Tzimachu Great Spire[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_STONEMAN_GREAT_SPIRE]Tzimachu Great Spire[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_GREAT_SPIRE</Tag>
+		<English>Tzimachu Great Spire</English>
+		<French>Tzimachu Great Spire</French>
+		<German>Tzimachu Great Spire</German>
+		<Italian>Tzimachu Great Spire</Italian>
+		<Spanish>Tzimachu Great Spire</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STONEMAN_DISTRICT_HELP</Tag>
+		<English>[ICON_BULLET]Can only be built adjacent to city or, when [LINK=TECH_ENGINEERING]Engineering[\LINK] has been researched, adjacent to another district</English>
+		<French>[ICON_BULLET]Can only be built adjacent to city or, when [LINK=TECH_ENGINEERING]Engineering[\LINK] has been researched, adjacent to another district</French>
+		<German>[ICON_BULLET]Can only be built adjacent to city or, when [LINK=TECH_ENGINEERING]Engineering[\LINK] has been researched, adjacent to another district</German>
+		<Italian>[ICON_BULLET]Can only be built adjacent to city or, when [LINK=TECH_ENGINEERING]Engineering[\LINK] has been researched, adjacent to another district</Italian>
+		<Spanish>[ICON_BULLET]Can only be built adjacent to city or, when [LINK=TECH_ENGINEERING]Engineering[\LINK] has been researched, adjacent to another district</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STONEMAN_STONEMAN_RUINS</Tag>
+		<English>Tzimachu Remnants</English>
+		<French>Tzimachu Remnants</French>
+		<German>Tzimachu Remnants</German>
+		<Italian>Tzimachu Remnants</Italian>
+		<Spanish>Tzimachu Remnants</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STONEMAN_IMPROVEMENT_ITINNU</Tag>
+		<English>Gilded Visage</English>
+		<French>Gilded Visage</French>
+		<German>Gilded Visage</German>
+		<Italian>Gilded Visage</Italian>
+		<Spanish>Gilded Visage</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_STONEMAN_ITINNU</Tag>
+		<English>Build [LINK=IMPROVEMENT_STONEMAN_ITINNU]Gilded Visage[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_STONEMAN_ITINNU]Gilded Visage[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_STONEMAN_ITINNU]Gilded Visage[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_STONEMAN_ITINNU]Gilded Visage[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_STONEMAN_ITINNU]Gilded Visage[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STONEMAN_IMPROVEMENT_ITINNU_HELP</Tag>
+		<English>[ICON_BULLET]Requires the [LINK=TRAIT_STONEMEN_COMBAT]Forgotten Wars[\LINK] trait[NEWLINE][ICON_BULLET]+1 [ICON_STRENGTH] to [LINK=UNIT_STONEMAN_ITINNU]Itinnu[\LINK] when built</English>
+		<French>[ICON_BULLET]Requires the [LINK=TRAIT_STONEMEN_COMBAT]Forgotten Wars[\LINK] trait[NEWLINE][ICON_BULLET]+1 [ICON_STRENGTH] to [LINK=UNIT_STONEMAN_ITINNU]Itinnu[\LINK] when built</French>
+		<German>[ICON_BULLET]Requires the [LINK=TRAIT_STONEMEN_COMBAT]Forgotten Wars[\LINK] trait[NEWLINE][ICON_BULLET]+1 [ICON_STRENGTH] to [LINK=UNIT_STONEMAN_ITINNU]Itinnu[\LINK] when built</German>
+		<Italian>[ICON_BULLET]Requires the [LINK=TRAIT_STONEMEN_COMBAT]Forgotten Wars[\LINK] trait[NEWLINE][ICON_BULLET]+1 [ICON_STRENGTH] to [LINK=UNIT_STONEMAN_ITINNU]Itinnu[\LINK] when built</Italian>
+		<Spanish>[ICON_BULLET]Requires the [LINK=TRAIT_STONEMEN_COMBAT]Forgotten Wars[\LINK] trait[NEWLINE][ICON_BULLET]+1 [ICON_STRENGTH] to [LINK=UNIT_STONEMAN_ITINNU]Itinnu[\LINK] when built</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STONEMAN_IMPROVEMENT_HELL</Tag>
+		<English>Entropic Shrine</English>
+		<French>Entropic Shrine</French>
+		<German>Entropic Shrine</German>
+		<Italian>Entropic Shrine</Italian>
+		<Spanish>Entropic Shrine</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STONEMAN_IMPROVEMENT_HELL_HELP</Tag>
+		<English>[ICON_BULLET]Requires the [LINK=TRAIT_STONEMEN_AC]Entropic Husks[\LINK] trait</English>
+		<French>[ICON_BULLET]Requires the [LINK=TRAIT_STONEMEN_AC]Entropic Husks[\LINK] trait</French>
+		<German>[ICON_BULLET]Requires the [LINK=TRAIT_STONEMEN_AC]Entropic Husks[\LINK] trait</German>
+		<Italian>[ICON_BULLET]Requires the [LINK=TRAIT_STONEMEN_AC]Entropic Husks[\LINK] trait</Italian>
+		<Spanish>[ICON_BULLET]Requires the [LINK=TRAIT_STONEMEN_AC]Entropic Husks[\LINK] trait</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_STONEMAN_HELL</Tag>
+		<English>Build [LINK=IMPROVEMENT_STONEMAN_HELL]Entropic Shrine[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_STONEMAN_HELL]Entropic Shrine[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_STONEMAN_HELL]Entropic Shrine[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_STONEMAN_HELL]Entropic Shrine[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_STONEMAN_HELL]Entropic Shrine[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STONEMAN_IMPROVEMENT_PALACE_DISTRICT</Tag>
+		<English>Palace District</English>
+		<French>Palace District</French>
+		<German>Palace District</German>
+		<Italian>Palace District</Italian>
+		<Spanish>Palace District</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_STONEMAN_PALACE_DISTRICT_HELP</Tag>
+		<English>[ICON_BULLET]Requires the [LINK=TRAIT_STONEMEN_WONDERS]Monument Builders[\LINK] trait[NEWLINE][ICON_BULLET]Can only be built adjacent to city or, when [LINK=TECH_ENGINEERING]Engineering[\LINK] has been researched, adjacent to another district</English>
+		<French>[ICON_BULLET]Requires the [LINK=TRAIT_STONEMEN_WONDERS]Monument Builders[\LINK] trait[NEWLINE][ICON_BULLET]Can only be built adjacent to city or, when [LINK=TECH_ENGINEERING]Engineering[\LINK] has been researched, adjacent to another district</French>
+		<German>[ICON_BULLET]Requires the [LINK=TRAIT_STONEMEN_WONDERS]Monument Builders[\LINK] trait[NEWLINE][ICON_BULLET]Can only be built adjacent to city or, when [LINK=TECH_ENGINEERING]Engineering[\LINK] has been researched, adjacent to another district</German>
+		<Italian>[ICON_BULLET]Requires the [LINK=TRAIT_STONEMEN_WONDERS]Monument Builders[\LINK] trait[NEWLINE][ICON_BULLET]Can only be built adjacent to city or, when [LINK=TECH_ENGINEERING]Engineering[\LINK] has been researched, adjacent to another district</Italian>
+		<Spanish>[ICON_BULLET]Requires the [LINK=TRAIT_STONEMEN_WONDERS]Monument Builders[\LINK] trait[NEWLINE][ICON_BULLET]Can only be built adjacent to city or, when [LINK=TECH_ENGINEERING]Engineering[\LINK] has been researched, adjacent to another district</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_STONEMAN_PALACE_DISTRICT</Tag>
+		<English>Build [LINK=IMPROVEMENT_STONEMAN_PALACE_DISTRICT]Palace District[\LINK]</English>
+		<French>Build [LINK=IMPROVEMENT_STONEMAN_PALACE_DISTRICT]Palace District[\LINK]</French>
+		<German>Build [LINK=IMPROVEMENT_STONEMAN_PALACE_DISTRICT]Palace District[\LINK]</German>
+		<Italian>Build [LINK=IMPROVEMENT_STONEMAN_PALACE_DISTRICT]Palace District[\LINK]</Italian>
+		<Spanish>Build [LINK=IMPROVEMENT_STONEMAN_PALACE_DISTRICT]Palace District[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_STONEMAN_STONEMAN_RUINS_PEDIA</Tag>
+		<English>I met a traveller from an antique land[NEWLINE]Who said: Two vast and trunkless legs of stone[NEWLINE]Stand in the desert. Near them, on the sand,[NEWLINE]Half sunk, a shattered visage lies, whose frown,[NEWLINE]And wrinkled lip, and sneer of cold command,[NEWLINE]Tell that its sculptor well those passions read[NEWLINE]Which yet survive, stamped on these lifeless things,[NEWLINE]The hand that mocked them and the heart that fed:[NEWLINE]And on the pedestal these words appear:[NEWLINE]"My name is Ozymandias, king of kings:[NEWLINE]Look on my works, ye Mighty, and despair!"[NEWLINE]Nothing beside remains. Round the decay[NEWLINE]Of that colossal wreck, boundless and bare[NEWLINE]The lone and level sands stretch far away.
+			[NEWLINE]A remnant of a remnant, this is what happens when a Tzimachu Ziggurat, Great Spire, or Stone Forest falls outside of Stonemen control. It will periodically spawn enraged stonemen.
+		</English>
+		<French>I met a traveller from an antique land[NEWLINE]Who said: Two vast and trunkless legs of stone[NEWLINE]Stand in the desert. Near them, on the sand,[NEWLINE]Half sunk, a shattered visage lies, whose frown,[NEWLINE]And wrinkled lip, and sneer of cold command,[NEWLINE]Tell that its sculptor well those passions read[NEWLINE]Which yet survive, stamped on these lifeless things,[NEWLINE]The hand that mocked them and the heart that fed:[NEWLINE]And on the pedestal these words appear:[NEWLINE]"My name is Ozymandias, king of kings:[NEWLINE]Look on my works, ye Mighty, and despair!"[NEWLINE]Nothing beside remains. Round the decay[NEWLINE]Of that colossal wreck, boundless and bare[NEWLINE]The lone and level sands stretch far away.
+			[NEWLINE]A remnant of a remnant, this is what happens when a Tzimachu Ziggurat, Great Spire, or Stone Forest falls outside of Stonemen control. It will periodically spawn enraged stonemen.
+		</French>
+		<German>I met a traveller from an antique land[NEWLINE]Who said: Two vast and trunkless legs of stone[NEWLINE]Stand in the desert. Near them, on the sand,[NEWLINE]Half sunk, a shattered visage lies, whose frown,[NEWLINE]And wrinkled lip, and sneer of cold command,[NEWLINE]Tell that its sculptor well those passions read[NEWLINE]Which yet survive, stamped on these lifeless things,[NEWLINE]The hand that mocked them and the heart that fed:[NEWLINE]And on the pedestal these words appear:[NEWLINE]"My name is Ozymandias, king of kings:[NEWLINE]Look on my works, ye Mighty, and despair!"[NEWLINE]Nothing beside remains. Round the decay[NEWLINE]Of that colossal wreck, boundless and bare[NEWLINE]The lone and level sands stretch far away.
+			[NEWLINE]A remnant of a remnant, this is what happens when a Tzimachu Ziggurat, Great Spire, or Stone Forest falls outside of Stonemen control. It will periodically spawn enraged stonemen.
+		</German>
+		<Italian>I met a traveller from an antique land[NEWLINE]Who said: Two vast and trunkless legs of stone[NEWLINE]Stand in the desert. Near them, on the sand,[NEWLINE]Half sunk, a shattered visage lies, whose frown,[NEWLINE]And wrinkled lip, and sneer of cold command,[NEWLINE]Tell that its sculptor well those passions read[NEWLINE]Which yet survive, stamped on these lifeless things,[NEWLINE]The hand that mocked them and the heart that fed:[NEWLINE]And on the pedestal these words appear:[NEWLINE]"My name is Ozymandias, king of kings:[NEWLINE]Look on my works, ye Mighty, and despair!"[NEWLINE]Nothing beside remains. Round the decay[NEWLINE]Of that colossal wreck, boundless and bare[NEWLINE]The lone and level sands stretch far away.
+			[NEWLINE]A remnant of a remnant, this is what happens when a Tzimachu Ziggurat, Great Spire, or Stone Forest falls outside of Stonemen control. It will periodically spawn enraged stonemen.
+		</Italian>
+		<Spanish>I met a traveller from an antique land[NEWLINE]Who said: Two vast and trunkless legs of stone[NEWLINE]Stand in the desert. Near them, on the sand,[NEWLINE]Half sunk, a shattered visage lies, whose frown,[NEWLINE]And wrinkled lip, and sneer of cold command,[NEWLINE]Tell that its sculptor well those passions read[NEWLINE]Which yet survive, stamped on these lifeless things,[NEWLINE]The hand that mocked them and the heart that fed:[NEWLINE]And on the pedestal these words appear:[NEWLINE]"My name is Ozymandias, king of kings:[NEWLINE]Look on my works, ye Mighty, and despair!"[NEWLINE]Nothing beside remains. Round the decay[NEWLINE]Of that colossal wreck, boundless and bare[NEWLINE]The lone and level sands stretch far away.
+			[NEWLINE]A remnant of a remnant, this is what happens when a Tzimachu Ziggurat, Great Spire, or Stone Forest falls outside of Stonemen control. It will periodically spawn enraged stonemen.
+		</Spanish>
+	</TEXT>
+	<!-- Stoneman civ Text -->
+	<TEXT>
+		<Tag>TXT_KEY_CIVILIZATION_STONEMAN_DESC</Tag>
+		<English>Tzimachu</English>
+		<French>Tzimachu</French>
+		<German>Tzimachu</German>
+		<Italian>Tzimachu</Italian>
+		<Spanish>Tzimachu </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_STONEMAN_SHORT_DESC</Tag>
+		<English>Tzimachu</English>
+		<French>Tzimachu</French>
+		<German>Tzimachu</German>
+		<Italian>Tzimachu</Italian>
+		<Spanish>Tzimachu</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVILIZATION_STONEMAN_ADJ</Tag>
+		<English>Stonemen</English>
+		<French>Stonemen</French>
+		<German>Stonemen</German>
+		<Italian>Stonemen</Italian>
+		<Spanish>Stonemen</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVILIZATION_STONEMAN_PEDIA</Tag>
+		<English>Various myths emerged among the scattered tribes of the Age of Ice. Most were simply reflections of a harsh, frozen world; desperate attempts to explain the magic and monstrous elements of an endless winter without the context or knowledge of their ancestors to guide them. Scholars of later ages would sift through the preserved whispers of huddled tribesmen to find meaning behind ignorance.[NEWLINE][NEWLINE]A primitive god became an aspect of Mulcarn, the God of Winter. Beasts walking on legs became Doviello hunters wearing wolfskins. A song of warmth became the remnant of a Patrian fire spell.[NEWLINE][NEWLINE]Yet some stories remained stubborn mysteries with no apparent links to Patria or the realities of the age. In a specific region a group of tribes told of living stone. Towers, temples, and walls were said to appear on the horizon, only to disappear the next day. Children were cautioned to steer clear of statues. A shaman's song told of how "Kilmorph's children" would roam within the darkness of blizzards.[NEWLINE][NEWLINE]With the thawing of the snows and the rebirth of civilizations, these accounts persisted, with one claiming that the vanishing towers vanished no more.</English>
+		<French>Various myths emerged among the scattered tribes of the Age of Ice. Most were simply reflections of a harsh, frozen world; desperate attempts to explain the magic and monstrous elements of an endless winter without the context or knowledge of their ancestors to guide them. Scholars of later ages would sift through the preserved whispers of huddled tribesmen to find meaning behind ignorance.[NEWLINE][NEWLINE]A primitive god became an aspect of Mulcarn, the God of Winter. Beasts walking on legs became Doviello hunters wearing wolfskins. A song of warmth became the remnant of a Patrian fire spell.[NEWLINE][NEWLINE]Yet some stories remained stubborn mysteries with no apparent links to Patria or the realities of the age. In a specific region a group of tribes told of living stone. Towers, temples, and walls were said to appear on the horizon, only to disappear the next day. Children were cautioned to steer clear of statues. A shaman's song told of how "Kilmorph's children" would roam within the darkness of blizzards.[NEWLINE][NEWLINE]With the thawing of the snows and the rebirth of civilizations, these accounts persisted, with one claiming that the vanishing towers vanished no more.</French>
+		<German>Various myths emerged among the scattered tribes of the Age of Ice. Most were simply reflections of a harsh, frozen world; desperate attempts to explain the magic and monstrous elements of an endless winter without the context or knowledge of their ancestors to guide them. Scholars of later ages would sift through the preserved whispers of huddled tribesmen to find meaning behind ignorance.[NEWLINE][NEWLINE]A primitive god became an aspect of Mulcarn, the God of Winter. Beasts walking on legs became Doviello hunters wearing wolfskins. A song of warmth became the remnant of a Patrian fire spell.[NEWLINE][NEWLINE]Yet some stories remained stubborn mysteries with no apparent links to Patria or the realities of the age. In a specific region a group of tribes told of living stone. Towers, temples, and walls were said to appear on the horizon, only to disappear the next day. Children were cautioned to steer clear of statues. A shaman's song told of how "Kilmorph's children" would roam within the darkness of blizzards.[NEWLINE][NEWLINE]With the thawing of the snows and the rebirth of civilizations, these accounts persisted, with one claiming that the vanishing towers vanished no more.</German>
+		<Italian>Various myths emerged among the scattered tribes of the Age of Ice. Most were simply reflections of a harsh, frozen world; desperate attempts to explain the magic and monstrous elements of an endless winter without the context or knowledge of their ancestors to guide them. Scholars of later ages would sift through the preserved whispers of huddled tribesmen to find meaning behind ignorance.[NEWLINE][NEWLINE]A primitive god became an aspect of Mulcarn, the God of Winter. Beasts walking on legs became Doviello hunters wearing wolfskins. A song of warmth became the remnant of a Patrian fire spell.[NEWLINE][NEWLINE]Yet some stories remained stubborn mysteries with no apparent links to Patria or the realities of the age. In a specific region a group of tribes told of living stone. Towers, temples, and walls were said to appear on the horizon, only to disappear the next day. Children were cautioned to steer clear of statues. A shaman's song told of how "Kilmorph's children" would roam within the darkness of blizzards.[NEWLINE][NEWLINE]With the thawing of the snows and the rebirth of civilizations, these accounts persisted, with one claiming that the vanishing towers vanished no more.</Italian>
+		<Spanish>Various myths emerged among the scattered tribes of the Age of Ice. Most were simply reflections of a harsh, frozen world; desperate attempts to explain the magic and monstrous elements of an endless winter without the context or knowledge of their ancestors to guide them. Scholars of later ages would sift through the preserved whispers of huddled tribesmen to find meaning behind ignorance.[NEWLINE][NEWLINE]A primitive god became an aspect of Mulcarn, the God of Winter. Beasts walking on legs became Doviello hunters wearing wolfskins. A song of warmth became the remnant of a Patrian fire spell.[NEWLINE][NEWLINE]Yet some stories remained stubborn mysteries with no apparent links to Patria or the realities of the age. In a specific region a group of tribes told of living stone. Towers, temples, and walls were said to appear on the horizon, only to disappear the next day. Children were cautioned to steer clear of statues. A shaman's song told of how "Kilmorph's children" would roam within the darkness of blizzards.[NEWLINE][NEWLINE]With the thawing of the snows and the rebirth of civilizations, these accounts persisted, with one claiming that the vanishing towers vanished no more. </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_STONEMAN_STRATEGY</Tag>
+		<English>Complexity: Advanced[NEWLINE]Cover the land in monuments and build mighty wonders as you battle the decay of entropy.[NEWLINE][NEWLINE]The Tzimachu are a fallow civilization that cannot harvest Food from tiles or resources. Instead, their cities grow by constructing units and buildings.[NEWLINE][ICON_BULLET]Units give a small bonus of 1 food[NEWLINE][ICON_BULLET]Buildings give a decent bonus (10% of their production cost)[NEWLINE][ICON_BULLET]Wonders give a large bonus (50% of their production cost)[NEWLINE][ICON_BULLET]Many of their Unique Buildings grant an immediate population increase to allow for quick growth[NEWLINE][ICON_BULLET]Any cities the Tzimachu capture is immediately reduced to 1 population[NEWLINE][ICON_BULLET]Likewise, any Tzimachu cities that get captured are also reduced to 1 population[NEWLINE][NEWLINE]Importantly, they cannot build settlers. Instead they make use of a unique ritual called the Stone Dance that allows their Stone Maidens and Stone Dancers to settle cities. This is unlocked with the Mysticism technology.[NEWLINE][NEWLINE]The Tzimachu specialize in building monuments instead of regular improvements, which come in tiers that must be built up over time instead of instantly.[NEWLINE][ICON_BULLET]Faces are their first tier monument, and the only one that they have access to in the beginning[NEWLINE][ICON_BULLET]With Masonry, they gain access to Tier 2 monuments, which require an existing Face to be built[NEWLINE][ICON_BULLET]With Construction, they gain access to Tier 3 District improvements, which must be built over an existing Tier 2 improvement[NEWLINE][ICON_BULLET]Initially, Districts can only be built adjacent to a city. With Engineering, they can be built adjacent to another District as well[NEWLINE][ICON_BULLET]Districts give Tzimachu cities Stonemen specialists[NEWLINE][ICON_BULLET]Tier 4 monuments can only be built by a Great Person, and require an existing District[NEWLINE][ICON_BULLET]Tier 4 monuments give Tzimachu cities Gilded Stonemen specialists[NEWLINE][ICON_BULLET]Due to their size and grandiosity, whenever a Tier 4 monument is destroyed, it leaves behind a Tzimachu Remnant, which will spawn barbarian stonemen units over time[NEWLINE][ICON_BULLET]As the Tzimachu are land-focused, they only have one unique sea improvement: Tzimachu Islands[NEWLINE][ICON_BULLET]Each Tzimachu leader also has access to their own unique improvement that is aligned with their trait and playstyle[NEWLINE][ICON_BULLET]If a Tzimachu monument falls outside of Stonemen control, it is immediately destroyed[NEWLINE][NEWLINE]Tzimachu units must deal with Weathering, which accumulates over time.[NEWLINE][ICON_BULLET]Weathering weakens the unit and can accumulate up to 10 stacks[NEWLINE][ICON_BULLET]Weathering can be removed through the Tzimachu's Stone Maiden, Stone Dancer, and Gilded Dancer unique units at the cost of gold[NEWLINE][ICON_BULLET]Tzimachu units with the Pristine promotion are immune to Weathering[NEWLINE][ICON_BULLET]There are multiple ways for a unit to gain Pristine, either through spells or through a leader's unique trait[NEWLINE][NEWLINE]The Tzimachu military has multiple unique units at its disposal.[NEWLINE][ICON_BULLET]Itinnu, their hero unit, can grow more powerful over time[NEWLINE][ICON_BULLET]Stone Maidens and Stone Dancers act as healers who can remove Weathering and double as Settlers through the Stone Dance ritual[NEWLINE][ICON_BULLET]Guardian Beasts reduce crime and, unlike most mounted units, can fortify[NEWLINE][ICON_BULLET]Great Idols, while having a weaker bombardment than catapults, cause more collateral and melee damage[NEWLINE][ICON_BULLET]Their Great Person replacement cannot join cities as specialists, but come with their own additional effect that will help your cities grow and your units combat Weathering.</English>
+		<French>
+			Complexity: Advanced[NEWLINE]Cover the land in monuments and build mighty wonders as you battle the decay of entropy.[NEWLINE][NEWLINE]The Tzimachu are a fallow civilization that cannot harvest Food from tiles or resources. Instead, their cities grow by constructing units and buildings.[NEWLINE][ICON_BULLET]Units give a small bonus of 1 food[NEWLINE][ICON_BULLET]Buildings give a decent bonus (10% of their production cost)[NEWLINE][ICON_BULLET]Wonders give a large bonus (50% of their production cost)[NEWLINE][ICON_BULLET]Many of their Unique Buildings grant an immediate population increase to allow for quick growth[NEWLINE][ICON_BULLET]Any cities the Tzimachu capture is immediately reduced to 1 population[NEWLINE][ICON_BULLET]Likewise, any Tzimachu cities that get captured are also reduced to 1 population[NEWLINE][NEWLINE]The Tzimachu specialize in building monuments instead of regular improvements, which come in tiers that must be built up over time instead of instantly.[NEWLINE][ICON_BULLET]Faces are their first tier monument, and the only one that they have access to in the beginning[NEWLINE][ICON_BULLET]With Masonry, they gain access to Tier 2 monuments, which require an existing Face to be built[NEWLINE][ICON_BULLET]With Construction, they gain access to Tier 3 District improvements, which must be built over an existing Tier 2 improvement[NEWLINE][ICON_BULLET]Initially, Districts can only be built adjacent to a city. With Engineering, they can be built adjacent to another District as well[NEWLINE][ICON_BULLET]Districts give Tzimachu cities Stonemen specialists[NEWLINE][ICON_BULLET]Tier 4 monuments can only be built by a Great Person, and require an existing District[NEWLINE][ICON_BULLET]Tier 4 monuments give Tzimachu cities Gilded Stonemen specialists[NEWLINE][ICON_BULLET]Due to their size and grandiosity, whenever a Tier 4 monument is destroyed, it leaves behind a Tzimachu Remnant, which will spawn barbarian stonemen units over time[NEWLINE][ICON_BULLET]As the Tzimachu are land-focused, they only have one unique sea improvement: Tzimachu Islands[NEWLINE][ICON_BULLET]Each Tzimachu leader also has access to their own unique improvement that is aligned with their trait and playstyle[NEWLINE][ICON_BULLET]If a Tzimachu monument falls outside of Stonemen control, it is immediately destroyed[NEWLINE][NEWLINE]Tzimachu units must deal with Weathering, which accumulates over time.[NEWLINE][ICON_BULLET]Weathering weakens the unit and can accumulate up to 10 stacks[NEWLINE][ICON_BULLET]Weathering can be removed through the Tzimachu's Stone Maiden, Stone Dancer, and Gilded Dancer unique units at the cost of gold[NEWLINE][ICON_BULLET]Tzimachu units with the Pristine promotion are immune to Weathering[NEWLINE][ICON_BULLET]There are multiple ways for a unit to gain Pristine, either through spells or through a leader's unique trait[NEWLINE][NEWLINE]The Tzimachu military has multiple unique units at its disposal.[NEWLINE][ICON_BULLET]Itinnu, their hero unit, can grow more powerful over time[NEWLINE][ICON_BULLET]Stone Maidens and Stone Dancers act as healers who can remove Weathering and double as Settlers through the Stone Dance ritual[NEWLINE][ICON_BULLET]Guardian Beasts reduce crime and, unlike most mounted units, can fortify[NEWLINE][ICON_BULLET]Great Idols, while having a weaker bombardment than catapults, cause more collateral and melee damage[NEWLINE][ICON_BULLET]Their Great Person replacement cannot join cities as specialists, but come with their own additional effect that will help your cities grow and your units combat Weathering.
+		</French>
+		<German>
+			Complexity: Advanced[NEWLINE]Cover the land in monuments and build mighty wonders as you battle the decay of entropy.[NEWLINE][NEWLINE]The Tzimachu are a fallow civilization that cannot harvest Food from tiles or resources. Instead, their cities grow by constructing units and buildings.[NEWLINE][ICON_BULLET]Units give a small bonus of 1 food[NEWLINE][ICON_BULLET]Buildings give a decent bonus (10% of their production cost)[NEWLINE][ICON_BULLET]Wonders give a large bonus (50% of their production cost)[NEWLINE][ICON_BULLET]Many of their Unique Buildings grant an immediate population increase to allow for quick growth[NEWLINE][ICON_BULLET]Any cities the Tzimachu capture is immediately reduced to 1 population[NEWLINE][ICON_BULLET]Likewise, any Tzimachu cities that get captured are also reduced to 1 population[NEWLINE][NEWLINE]The Tzimachu specialize in building monuments instead of regular improvements, which come in tiers that must be built up over time instead of instantly.[NEWLINE][ICON_BULLET]Faces are their first tier monument, and the only one that they have access to in the beginning[NEWLINE][ICON_BULLET]With Masonry, they gain access to Tier 2 monuments, which require an existing Face to be built[NEWLINE][ICON_BULLET]With Construction, they gain access to Tier 3 District improvements, which must be built over an existing Tier 2 improvement[NEWLINE][ICON_BULLET]Initially, Districts can only be built adjacent to a city. With Engineering, they can be built adjacent to another District as well[NEWLINE][ICON_BULLET]Districts give Tzimachu cities Stonemen specialists[NEWLINE][ICON_BULLET]Tier 4 monuments can only be built by a Great Person, and require an existing District[NEWLINE][ICON_BULLET]Tier 4 monuments give Tzimachu cities Gilded Stonemen specialists[NEWLINE][ICON_BULLET]Due to their size and grandiosity, whenever a Tier 4 monument is destroyed, it leaves behind a Tzimachu Remnant, which will spawn barbarian stonemen units over time[NEWLINE][ICON_BULLET]As the Tzimachu are land-focused, they only have one unique sea improvement: Tzimachu Islands[NEWLINE][ICON_BULLET]Each Tzimachu leader also has access to their own unique improvement that is aligned with their trait and playstyle[NEWLINE][ICON_BULLET]If a Tzimachu monument falls outside of Stonemen control, it is immediately destroyed[NEWLINE][NEWLINE]Tzimachu units must deal with Weathering, which accumulates over time.[NEWLINE][ICON_BULLET]Weathering weakens the unit and can accumulate up to 10 stacks[NEWLINE][ICON_BULLET]Weathering can be removed through the Tzimachu's Stone Maiden, Stone Dancer, and Gilded Dancer unique units at the cost of gold[NEWLINE][ICON_BULLET]Tzimachu units with the Pristine promotion are immune to Weathering[NEWLINE][ICON_BULLET]There are multiple ways for a unit to gain Pristine, either through spells or through a leader's unique trait[NEWLINE][NEWLINE]The Tzimachu military has multiple unique units at its disposal.[NEWLINE][ICON_BULLET]Itinnu, their hero unit, can grow more powerful over time[NEWLINE][ICON_BULLET]Stone Maidens and Stone Dancers act as healers who can remove Weathering and double as Settlers through the Stone Dance ritual[NEWLINE][ICON_BULLET]Guardian Beasts reduce crime and, unlike most mounted units, can fortify[NEWLINE][ICON_BULLET]Great Idols, while having a weaker bombardment than catapults, cause more collateral and melee damage[NEWLINE][ICON_BULLET]Their Great Person replacement cannot join cities as specialists, but come with their own additional effect that will help your cities grow and your units combat Weathering.
+		</German>
+		<Italian>
+			Complexity: Advanced[NEWLINE]Cover the land in monuments and build mighty wonders as you battle the decay of entropy.[NEWLINE][NEWLINE]The Tzimachu are a fallow civilization that cannot harvest Food from tiles or resources. Instead, their cities grow by constructing units and buildings.[NEWLINE][ICON_BULLET]Units give a small bonus of 1 food[NEWLINE][ICON_BULLET]Buildings give a decent bonus (10% of their production cost)[NEWLINE][ICON_BULLET]Wonders give a large bonus (50% of their production cost)[NEWLINE][ICON_BULLET]Many of their Unique Buildings grant an immediate population increase to allow for quick growth[NEWLINE][ICON_BULLET]Any cities the Tzimachu capture is immediately reduced to 1 population[NEWLINE][ICON_BULLET]Likewise, any Tzimachu cities that get captured are also reduced to 1 population[NEWLINE][NEWLINE]The Tzimachu specialize in building monuments instead of regular improvements, which come in tiers that must be built up over time instead of instantly.[NEWLINE][ICON_BULLET]Faces are their first tier monument, and the only one that they have access to in the beginning[NEWLINE][ICON_BULLET]With Masonry, they gain access to Tier 2 monuments, which require an existing Face to be built[NEWLINE][ICON_BULLET]With Construction, they gain access to Tier 3 District improvements, which must be built over an existing Tier 2 improvement[NEWLINE][ICON_BULLET]Initially, Districts can only be built adjacent to a city. With Engineering, they can be built adjacent to another District as well[NEWLINE][ICON_BULLET]Districts give Tzimachu cities Stonemen specialists[NEWLINE][ICON_BULLET]Tier 4 monuments can only be built by a Great Person, and require an existing District[NEWLINE][ICON_BULLET]Tier 4 monuments give Tzimachu cities Gilded Stonemen specialists[NEWLINE][ICON_BULLET]Due to their size and grandiosity, whenever a Tier 4 monument is destroyed, it leaves behind a Tzimachu Remnant, which will spawn barbarian stonemen units over time[NEWLINE][ICON_BULLET]As the Tzimachu are land-focused, they only have one unique sea improvement: Tzimachu Islands[NEWLINE][ICON_BULLET]Each Tzimachu leader also has access to their own unique improvement that is aligned with their trait and playstyle[NEWLINE][ICON_BULLET]If a Tzimachu monument falls outside of Stonemen control, it is immediately destroyed[NEWLINE][NEWLINE]Tzimachu units must deal with Weathering, which accumulates over time.[NEWLINE][ICON_BULLET]Weathering weakens the unit and can accumulate up to 10 stacks[NEWLINE][ICON_BULLET]Weathering can be removed through the Tzimachu's Stone Maiden, Stone Dancer, and Gilded Dancer unique units at the cost of gold[NEWLINE][ICON_BULLET]Tzimachu units with the Pristine promotion are immune to Weathering[NEWLINE][ICON_BULLET]There are multiple ways for a unit to gain Pristine, either through spells or through a leader's unique trait[NEWLINE][NEWLINE]The Tzimachu military has multiple unique units at its disposal.[NEWLINE][ICON_BULLET]Itinnu, their hero unit, can grow more powerful over time[NEWLINE][ICON_BULLET]Stone Maidens and Stone Dancers act as healers who can remove Weathering and double as Settlers through the Stone Dance ritual[NEWLINE][ICON_BULLET]Guardian Beasts reduce crime and, unlike most mounted units, can fortify[NEWLINE][ICON_BULLET]Great Idols, while having a weaker bombardment than catapults, cause more collateral and melee damage[NEWLINE][ICON_BULLET]Their Great Person replacement cannot join cities as specialists, but come with their own additional effect that will help your cities grow and your units combat Weathering.
+		</Italian>
+		<Spanish>
+			Complexity: Advanced[NEWLINE]Cover the land in monuments and build mighty wonders as you battle the decay of entropy.[NEWLINE][NEWLINE]The Tzimachu are a fallow civilization that cannot harvest Food from tiles or resources. Instead, their cities grow by constructing units and buildings.[NEWLINE][ICON_BULLET]Units give a small bonus of 1 food[NEWLINE][ICON_BULLET]Buildings give a decent bonus (10% of their production cost)[NEWLINE][ICON_BULLET]Wonders give a large bonus (50% of their production cost)[NEWLINE][ICON_BULLET]Many of their Unique Buildings grant an immediate population increase to allow for quick growth[NEWLINE][ICON_BULLET]Any cities the Tzimachu capture is immediately reduced to 1 population[NEWLINE][ICON_BULLET]Likewise, any Tzimachu cities that get captured are also reduced to 1 population[NEWLINE][NEWLINE]The Tzimachu specialize in building monuments instead of regular improvements, which come in tiers that must be built up over time instead of instantly.[NEWLINE][ICON_BULLET]Faces are their first tier monument, and the only one that they have access to in the beginning[NEWLINE][ICON_BULLET]With Masonry, they gain access to Tier 2 monuments, which require an existing Face to be built[NEWLINE][ICON_BULLET]With Construction, they gain access to Tier 3 District improvements, which must be built over an existing Tier 2 improvement[NEWLINE][ICON_BULLET]Initially, Districts can only be built adjacent to a city. With Engineering, they can be built adjacent to another District as well[NEWLINE][ICON_BULLET]Districts give Tzimachu cities Stonemen specialists[NEWLINE][ICON_BULLET]Tier 4 monuments can only be built by a Great Person, and require an existing District[NEWLINE][ICON_BULLET]Tier 4 monuments give Tzimachu cities Gilded Stonemen specialists[NEWLINE][ICON_BULLET]Due to their size and grandiosity, whenever a Tier 4 monument is destroyed, it leaves behind a Tzimachu Remnant, which will spawn barbarian stonemen units over time[NEWLINE][ICON_BULLET]As the Tzimachu are land-focused, they only have one unique sea improvement: Tzimachu Islands[NEWLINE][ICON_BULLET]Each Tzimachu leader also has access to their own unique improvement that is aligned with their trait and playstyle[NEWLINE][ICON_BULLET]If a Tzimachu monument falls outside of Stonemen control, it is immediately destroyed[NEWLINE][NEWLINE]Tzimachu units must deal with Weathering, which accumulates over time.[NEWLINE][ICON_BULLET]Weathering weakens the unit and can accumulate up to 10 stacks[NEWLINE][ICON_BULLET]Weathering can be removed through the Tzimachu's Stone Maiden, Stone Dancer, and Gilded Dancer unique units at the cost of gold[NEWLINE][ICON_BULLET]Tzimachu units with the Pristine promotion are immune to Weathering[NEWLINE][ICON_BULLET]There are multiple ways for a unit to gain Pristine, either through spells or through a leader's unique trait[NEWLINE][NEWLINE]The Tzimachu military has multiple unique units at its disposal.[NEWLINE][ICON_BULLET]Itinnu, their hero unit, can grow more powerful over time[NEWLINE][ICON_BULLET]Stone Maidens and Stone Dancers act as healers who can remove Weathering and double as Settlers through the Stone Dance ritual[NEWLINE][ICON_BULLET]Guardian Beasts reduce crime and, unlike most mounted units, can fortify[NEWLINE][ICON_BULLET]Great Idols, while having a weaker bombardment than catapults, cause more collateral and melee damage[NEWLINE][ICON_BULLET]Their Great Person replacement cannot join cities as specialists, but come with their own additional effect that will help your cities grow and your units combat Weathering.
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_STONEMEN_FALLOW</Tag>
+		<English>Living Statues</English>
+		<French>Living Statues</French>
+		<German>Living Statues</German>
+		<Italian>Living Statues</Italian>
+		<Spanish>Living Statues</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_STONEMEN_FALLOW_SHORT</Tag>
+		<English>LvngStat</English>
+		<French>LvngStat</French>
+		<German>LvngStat</German>
+		<Italian>LvngStat</Italian>
+		<Spanish>LvngStat</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_STONEMEN_COMBAT</Tag>
+		<English>Forgotten Wars</English>
+		<French>Forgotten Wars</French>
+		<German>Forgotten Wars</German>
+		<Italian>Forgotten Wars</Italian>
+		<Spanish>Forgotten Wars</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_COMBAT_HELP</Tag>
+		<English>[NEWLINE][ICON_BULLET]Can build [LINK=IMPROVEMENT_STONEMAN_ITINNU]Gilded Visages[\LINK][NEWLINE][ICON_BULLET]Stonemen units lose stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] when winning combat[NEWLINE][ICON_BULLET]Stonemen units that capture cities gain [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK]</English>
+		<French>[NEWLINE][ICON_BULLET]Can build [LINK=IMPROVEMENT_STONEMAN_ITINNU]Gilded Visages[\LINK][NEWLINE][ICON_BULLET]Stonemen units lose stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] when winning combat[NEWLINE][ICON_BULLET]Stonemen units that capture cities gain [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK]</French>
+		<German>[NEWLINE][ICON_BULLET]Can build [LINK=IMPROVEMENT_STONEMAN_ITINNU]Gilded Visages[\LINK][NEWLINE][ICON_BULLET]Stonemen units lose stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] when winning combat[NEWLINE][ICON_BULLET]Stonemen units that capture cities gain [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK]</German>
+		<Italian>[NEWLINE][ICON_BULLET]Can build [LINK=IMPROVEMENT_STONEMAN_ITINNU]Gilded Visages[\LINK][NEWLINE][ICON_BULLET]Stonemen units lose stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] when winning combat[NEWLINE][ICON_BULLET]Stonemen units that capture cities gain [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK]</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Can build [LINK=IMPROVEMENT_STONEMAN_ITINNU]Gilded Visages[\LINK][NEWLINE][ICON_BULLET]Stonemen units lose stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] when winning combat[NEWLINE][ICON_BULLET]Stonemen units that capture cities gain [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_STONEMEN_COMBAT_SHORT</Tag>
+		<English>FrgtnWrs</English>
+		<French>FrgtnWrs</French>
+		<German>FrgtnWrs</German>
+		<Italian>FrgtnWrs</Italian>
+		<Spanish>FrgtnWrs</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_STONEMEN_WONDERS</Tag>
+		<English>Monument Builders</English>
+		<French>Monument Builders</French>
+		<German>Monument Builders</German>
+		<Italian>Monument Builders</Italian>
+		<Spanish>Monument Builders</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_WONDERS_HELP</Tag>
+		<English>[NEWLINE][ICON_BULLET]Can build [LINK=IMPROVEMENT_STONEMAN_PALACE_DISTRICT]Palace Districts[\LINK][NEWLINE][ICON_BULLET]Units garrisoned in a city with a National or World Wonder do not gain stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK][NEWLINE][ICON_BULLET]Whenever a World Wonder is built, any units garissoned in that city gain [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK]</English>
+		<French>[NEWLINE][ICON_BULLET]Can build [LINK=IMPROVEMENT_STONEMAN_PALACE_DISTRICT]Palace Districts[\LINK][NEWLINE][NEWLINE][ICON_BULLET]Units garrisoned in a city with a National or World Wonder do not gain stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK][NEWLINE][ICON_BULLET]Whenever a World Wonder is built, any units garissoned in that city gain [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK]</French>
+		<German>[NEWLINE][ICON_BULLET]Can build [LINK=IMPROVEMENT_STONEMAN_PALACE_DISTRICT]Palace Districts[\LINK][NEWLINE][NEWLINE][ICON_BULLET]Units garrisoned in a city with a National or World Wonder do not gain stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK][NEWLINE][ICON_BULLET]Whenever a World Wonder is built, any units garissoned in that city gain [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK]</German>
+		<Italian>[NEWLINE][ICON_BULLET]Can build [LINK=IMPROVEMENT_STONEMAN_PALACE_DISTRICT]Palace Districts[\LINK][NEWLINE][NEWLINE][ICON_BULLET]Units garrisoned in a city with a National or World Wonder do not gain stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK][NEWLINE][ICON_BULLET]Whenever a World Wonder is built, any units garissoned in that city gain [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK]</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Can build [LINK=IMPROVEMENT_STONEMAN_PALACE_DISTRICT]Palace Districts[\LINK][NEWLINE][NEWLINE][ICON_BULLET]Units garrisoned in a city with a National or World Wonder do not gain stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK][NEWLINE][ICON_BULLET]Whenever a World Wonder is built, any units garissoned in that city gain [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_STONEMEN_WONDERS_SHORT</Tag>
+		<English>MnmtBldrs</English>
+		<French>MnmtBldrs</French>
+		<German>MnmtBldrs</German>
+		<Italian>MnmtBldrs</Italian>
+		<Spanish>MnmtBldrs</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_STONEMEN_AC</Tag>
+		<English>Entropic Husks</English>
+		<French>Entropic Husks</French>
+		<German>Entropic Husks</German>
+		<Italian>Entropic Husks</Italian>
+		<Spanish>Entropic Husks</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_AC_HELP</Tag>
+		<English>[NEWLINE][ICON_BULLET]Can build [LINK=IMPROVEMENT_STONEMAN_HELL]Entropic Shrines[\LINK][NEWLINE][ICON_BULLET]The amount of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] Stonemen units can gain is reduced by 1 for every 10 AC</English>
+		<French>[NEWLINE][ICON_BULLET]Can build [LINK=IMPROVEMENT_STONEMAN_HELL]Entropic Shrines[\LINK][NEWLINE][ICON_BULLET]The amount of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] Stonemen units can gain is reduced by 1 for every 10 AC</French>
+		<German>[NEWLINE][ICON_BULLET]Can build [LINK=IMPROVEMENT_STONEMAN_HELL]Entropic Shrines[\LINK][NEWLINE][ICON_BULLET]The amount of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] Stonemen units can gain is reduced by 1 for every 10 AC</German>
+		<Italian>[NEWLINE][ICON_BULLET]Can build [LINK=IMPROVEMENT_STONEMAN_HELL]Entropic Shrines[\LINK][NEWLINE][ICON_BULLET]The amount of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] Stonemen units can gain is reduced by 1 for every 10 AC</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Can build [LINK=IMPROVEMENT_STONEMAN_HELL]Entropic Shrines[\LINK][NEWLINE][ICON_BULLET]The amount of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] Stonemen units can gain is reduced by 1 for every 10 AC</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_STONEMEN_AC_SHORT</Tag>
+		<English>EntrHsks</English>
+		<French>EntrHsks</French>
+		<German>EntrHsks</German>
+		<Italian>EntrHsks</Italian>
+		<Spanish>EntrHsks</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_STONEMAN_LEADER</Tag>
+		<English>Itinnu</English>
+		<French>Itinnu</French>
+		<German>Itinnu</German>
+		<Italian>Itinnu</Italian>
+		<Spanish>Itinnu </Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_STONEMAN_LEADER_CHORUS</Tag>
+		<English>Chakriya Chorus</English>
+		<French>Chakriya Chorus</French>
+		<German>Chakriya Chorus</German>
+		<Italian>Chakriya Chorus</Italian>
+		<Spanish>Chakriya Chorus</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_STONEMAN_LEADER_EVIL</Tag>
+		<English>Husk of Rothanak</English>
+		<French>Husk of Rothanak</French>
+		<German>Husk of Rothanak</German>
+		<Italian>Husk of Rothanak</Italian>
+		<Spanish>Husk of Rothanak</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_STONEDANCE_HELP</Tag>
+		<English>[NEWLINE][ICON_BULLET]Whenever a unit is built, 1 [ICON_FOOD] is generated for population growth[NEWLINE][ICON_BULLET]Whenever a building is built, 10% of the [ICON_PRODUCTION] cost is converted to [ICON_FOOD] for population growth[NEWLINE][ICON_BULLET]Whenever a world wonder is built, 30% of the [ICON_PRODUCTION] cost is converted to [ICON_FOOD] for population growth[NEWLINE][ICON_BULLET]This effect does not apply to [ICON_UNHEALTHY] and [ICON_UNHAPPY] cities</English>
+		<French>[NEWLINE][ICON_BULLET]Whenever a unit is built, 1 [ICON_FOOD] is generated for population growth[NEWLINE][ICON_BULLET]Whenever a building is built, 10% of the [ICON_PRODUCTION] cost is converted to [ICON_FOOD] for population growth[NEWLINE][ICON_BULLET]Whenever a world wonder is built, 30% of the [ICON_PRODUCTION] cost is converted to [ICON_FOOD] for population growth[NEWLINE][ICON_BULLET]This effect does not apply to [ICON_UNHEALTHY] and [ICON_UNHAPPY] cities</French>
+		<German>[NEWLINE][ICON_BULLET]Whenever a unit is built, 1 [ICON_FOOD] is generated for population growth[NEWLINE][ICON_BULLET]Whenever a building is built, 10% of the [ICON_PRODUCTION] cost is converted to [ICON_FOOD] for population growth[NEWLINE][ICON_BULLET]Whenever a world wonder is built, 30% of the [ICON_PRODUCTION] cost is converted to [ICON_FOOD] for population growth[NEWLINE][ICON_BULLET]This effect does not apply to [ICON_UNHEALTHY] and [ICON_UNHAPPY] cities</German>
+		<Italian>[NEWLINE][ICON_BULLET]Whenever a unit is built, 1 [ICON_FOOD] is generated for population growth[NEWLINE][ICON_BULLET]Whenever a building is built, 10% of the [ICON_PRODUCTION] cost is converted to [ICON_FOOD] for population growth[NEWLINE][ICON_BULLET]Whenever a world wonder is built, 30% of the [ICON_PRODUCTION] cost is converted to [ICON_FOOD] for population growth[NEWLINE][ICON_BULLET]This effect does not apply to [ICON_UNHEALTHY] and [ICON_UNHAPPY] cities</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Whenever a unit is built, 1 [ICON_FOOD] is generated for population growth[NEWLINE][ICON_BULLET]Whenever a building is built, 10% of the [ICON_PRODUCTION] cost is converted to [ICON_FOOD] for population growth[NEWLINE][ICON_BULLET]Whenever a world wonder is built, 30% of the [ICON_PRODUCTION] cost is converted to [ICON_FOOD] for population growth[NEWLINE][ICON_BULLET]This effect does not apply to [ICON_UNHEALTHY] and [ICON_UNHAPPY] cities</Spanish>
+	</TEXT>
+	<!-- Stoneman Unit Text -->
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_STONEMAN</Tag>
+		<English>Stoneman</English>
+		<French>Stoneman</French>
+		<German>Stoneman</German>
+		<Italian>Stoneman</Italian>
+		<Spanish>Stoneman</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_STONEMAN_HELP</Tag>
+		<English>[ICON_BULLET]Accrues [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] over time, up to 10 stacks</English>
+		<French>[ICON_BULLET]Accrues [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] over time, up to 10 stacks</French>
+		<German>[ICON_BULLET]Accrues [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] over time, up to 10 stacks</German>
+		<Italian>[ICON_BULLET]Accrues [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] over time, up to 10 stacks</Italian>
+		<Spanish>[ICON_BULLET]Accrues [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] over time, up to 10 stacks</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_STONEMAN_ITINNU_STRENGTH</Tag>
+		<English>Itinnu's Strength</English>
+		<French>Itinnu's Strength</French>
+		<German>Itinnu's Strength</German>
+		<Italian>Itinnu's Strength</Italian>
+		<Spanish>Itinnu's Strength</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_STONEMAN_PRISTINE</Tag>
+		<English>Pristine</English>
+		<French>Pristine</French>
+		<German>Pristine</German>
+		<Italian>Pristine</Italian>
+		<Spanish>Pristine</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_STONEMAN_PRISTINE_HELP</Tag>
+		<English>[ICON_BULLET]Makes the unit immune to [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]</English>
+		<French>[ICON_BULLET]Makes the unit immune to [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]</French>
+		<German>[ICON_BULLET]Makes the unit immune to [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]</German>
+		<Italian>[ICON_BULLET]Makes the unit immune to [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]</Italian>
+		<Spanish>[ICON_BULLET]Makes the unit immune to [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_STONEMAN_REPAIR</Tag>
+		<English>Meld with Monument</English>
+		<French>Meld with Monument</French>
+		<German>Meld with Monument</German>
+		<Italian>Meld with Monument</Italian>
+		<Spanish>Meld with Monument</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_STONEMAN_REPAIR_HELP</Tag>
+		<English>[ICON_BULLET]Increases the time it takes for a monument to decay (3 additional turns per 1 [ICON_STRENGTH]), up to its limit</English>
+		<French>[ICON_BULLET]Increases the time it takes for a monument to decay (3 additional turns per 1 [ICON_STRENGTH]), up to its limit</French>
+		<German>[ICON_BULLET]Increases the time it takes for a monument to decay (3 additional turns per 1 [ICON_STRENGTH]), up to its limit</German>
+		<Italian>[ICON_BULLET]Increases the time it takes for a monument to decay (3 additional turns per 1 [ICON_STRENGTH]), up to its limit</Italian>
+		<Spanish>[ICON_BULLET]Increases the time it takes for a monument to decay (3 additional turns per 1 [ICON_STRENGTH]), up to its limit</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_STONEMAN_HEAL</Tag>
+		<English>Remove Weathering</English>
+		<French>Remove Weathering</French>
+		<German>Remove Weathering</German>
+		<Italian>Remove Weathering</Italian>
+		<Spanish>Remove Weathering</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_STONEMAN_RUIN</Tag>
+		<English>Stone Dance</English>
+		<French>Stone Dance</French>
+		<German>Stone Dance</German>
+		<Italian>Stone Dance</Italian>
+		<Spanish>Stone Dance</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_STONEMAN_RUIN_HELP</Tag>
+		<English>[ICON_BULLET]Creates 2-5 Stonemen units from a city ruin or an ancient ruin. They will begin with one stack of Weathering.</English>
+		<French>[ICON_BULLET]Creates 2-5 Stonemen units from a city ruin or an ancient ruin. They will begin with one stack of Weathering.</French>
+		<German>[ICON_BULLET]Creates 2-5 Stonemen units from a city ruin or an ancient ruin. They will begin with one stack of Weathering.</German>
+		<Italian>[ICON_BULLET]Creates 2-5 Stonemen units from a city ruin or an ancient ruin. They will begin with one stack of Weathering.</Italian>
+		<Spanish>[ICON_BULLET]Creates 2-5 Stonemen units from a city ruin or an ancient ruin. They will begin with one stack of Weathering.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_STONEMAN_WEATHERING</Tag>
+		<English>Weathering</English>
+		<French>Weathering</French>
+		<German>Weathering</German>
+		<Italian>Weathering</Italian>
+		<Spanish>Weathering</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_HERO_STRATEGY</Tag>
+		<English>Itinnu immediately emerges upon founding the first Tzimachu city and is immune to [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]. Keep her alive, and she can grow in arcane power as the game progresses.</English>
+		<French>Itinnu immediately emerges upon founding the first Tzimachu city and is immune to [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]. Keep her alive, and she can grow in arcane power as the game progresses.</French>
+		<German>Itinnu immediately emerges upon founding the first Tzimachu city and is immune to [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]. Keep her alive, and she can grow in arcane power as the game progresses.</German>
+		<Italian>Itinnu immediately emerges upon founding the first Tzimachu city and is immune to [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]. Keep her alive, and she can grow in arcane power as the game progresses.</Italian>
+		<Spanish>Itinnu immediately emerges upon founding the first Tzimachu city and is immune to [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]. Keep her alive, and she can grow in arcane power as the game progresses.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_MAIDEN</Tag>
+		<English>Stone Maiden</English>
+		<French>Stone Maiden</French>
+		<German>Stone Maiden</German>
+		<Italian>Stone Maiden</Italian>
+		<Spanish>Stone Maiden</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_STONEMAN_SETTLE_HELP</Tag>
+		<English>[ICON_BULLET]Can found a city with the [LINK=PROJECT_STONEMAN_SETTLER]Stone Dance[\LINK] ritual</English>
+		<French>[ICON_BULLET]Can found a city with the [LINK=PROJECT_STONEMAN_SETTLER]Stone Dance[\LINK] ritual</French>
+		<German>[ICON_BULLET]Can found a city with the [LINK=PROJECT_STONEMAN_SETTLER]Stone Dance[\LINK] ritual</German>
+		<Italian>[ICON_BULLET]Can found a city with the [LINK=PROJECT_STONEMAN_SETTLER]Stone Dance[\LINK] ritual</Italian>
+		<Spanish>[ICON_BULLET]Can found a city with the [LINK=PROJECT_STONEMAN_SETTLER]Stone Dance[\LINK] ritual</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_STONEMAN_SETTLE_MAIDEN_HELP</Tag>
+		<English>[ICON_BULLET]Can found a city with the [LINK=PROJECT_STONEMAN_SETTLER]Stone Dance[\LINK] ritual[NEWLINE][ICON_BULLET]Gains [LINK=PROMOTION_CHANNELING1]Channeling I[\LINK] when [LINK=TECH_KNOWLEDGE_OF_THE_ETHER]Knowledge of the Ether[\LINK] is researched</English>
+		<French>[ICON_BULLET]Can found a city with the [LINK=PROJECT_STONEMAN_SETTLER]Stone Dance[\LINK] ritual[NEWLINE][ICON_BULLET]Gains [LINK=PROMOTION_CHANNELING1]Channeling I[\LINK] when [LINK=TECH_KNOWLEDGE_OF_THE_ETHER]Knowledge of the Ether[\LINK] is researched</French>
+		<German>[ICON_BULLET]Can found a city with the [LINK=PROJECT_STONEMAN_SETTLER]Stone Dance[\LINK] ritual[NEWLINE][ICON_BULLET]Gains [LINK=PROMOTION_CHANNELING1]Channeling I[\LINK] when [LINK=TECH_KNOWLEDGE_OF_THE_ETHER]Knowledge of the Ether[\LINK] is researched</German>
+		<Italian>[ICON_BULLET]Can found a city with the [LINK=PROJECT_STONEMAN_SETTLER]Stone Dance[\LINK] ritual[NEWLINE][ICON_BULLET]Gains [LINK=PROMOTION_CHANNELING1]Channeling I[\LINK] when [LINK=TECH_KNOWLEDGE_OF_THE_ETHER]Knowledge of the Ether[\LINK] is researched</Italian>
+		<Spanish>[ICON_BULLET]Can found a city with the [LINK=PROJECT_STONEMAN_SETTLER]Stone Dance[\LINK] ritual[NEWLINE][ICON_BULLET]Gains [LINK=PROMOTION_CHANNELING1]Channeling I[\LINK] when [LINK=TECH_KNOWLEDGE_OF_THE_ETHER]Knowledge of the Ether[\LINK] is researched</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_MAIDEN</Tag>
+		<English>Stone Maiden</English>
+		<French>Stone Maiden</French>
+		<German>Stone Maiden</German>
+		<Italian>Stone Maiden</Italian>
+		<Spanish>Stone Maiden</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_MAIDEN_STRATEGY</Tag>
+		<English>Stone Maidens have the ability to heal units and remove [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]. They initially sacrifice their arcane abilities to be built earlier than a normal adept. With the Stone Dance ritual, they also serve as the Tzimachu's settlers.</English>
+		<French>Stone Maidens have the ability to heal units and remove [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]. They initially sacrifice their arcane abilities to be built earlier than a normal adept. With the Stone Dance ritual, they also serve as the Tzimachu's settlers.</French>
+		<German>Stone Maidens have the ability to heal units and remove [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]. They initially sacrifice their arcane abilities to be built earlier than a normal adept. With the Stone Dance ritual, they also serve as the Tzimachu's settlers.</German>
+		<Italian>Stone Maidens have the ability to heal units and remove [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]. They initially sacrifice their arcane abilities to be built earlier than a normal adept. With the Stone Dance ritual, they also serve as the Tzimachu's settlers.</Italian>
+		<Spanish>Stone Maidens have the ability to heal units and remove [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]. They initially sacrifice their arcane abilities to be built earlier than a normal adept. With the Stone Dance ritual, they also serve as the Tzimachu's settlers.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_SAINT</Tag>
+		<English>Stone Dancer</English>
+		<French>Stone Dancer</French>
+		<German>Stone Dancer</German>
+		<Italian>Stone Dancer</Italian>
+		<Spanish>Stone Dancer</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_SAINT_STRATEGY</Tag>
+		<English>Stone Dancers gain the arcane abilities of Mages and can remove entire stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] at once. Like Stone Maidens, they may also serve as settlers, and unlike Mages, can be built directly from cities.</English>
+		<French>Stone Dancers gain the arcane abilities of Mages and can remove entire stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] at once. Like Stone Maidens, they may also serve as settlers, and unlike Mages, can be built directly from cities.</French>
+		<German>SStone Dancers gain the arcane abilities of Mages and can remove entire stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] at once. Like Stone Maidens, they may also serve as settlers, and unlike Mages, can be built directly from cities.</German>
+		<Italian>Stone Dancers gain the arcane abilities of Mages and can remove entire stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] at once. Like Stone Maidens, they may also serve as settlers, and unlike Mages, can be built directly from cities.</Italian>
+		<Spanish>Stone Dancers gain the arcane abilities of Mages and can remove entire stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK] at once. Like Stone Maidens, they may also serve as settlers, and unlike Mages, can be built directly from cities.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_SHRINE</Tag>
+		<English>Great Idol</English>
+		<French>Great Idol</French>
+		<German>Great Idol</German>
+		<Italian>Great Idol</Italian>
+		<Spanish>Great Idol</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_SHRINE_STRATEGY</Tag>
+		<English>Great Idols are more expensive to build than regular catapults and sacrifice the bombardement strength of siege weapons. In exchange, they serve as melee units that have a greater bonus in attacking cities and can cause greater collaterial damage to a stack of units.</English>
+		<French>Great Idols are more expensive to build than regular catapults and sacrifice the bombardement strength of siege weapons. In exchange, they serve as melee units that have a greater bonus in attacking cities and can cause greater collaterial damage to a stack of units.</French>
+		<German>Great Idols are more expensive to build than regular catapults and sacrifice the bombardement strength of siege weapons. In exchange, they serve as melee units that have a greater bonus in attacking cities and can cause greater collaterial damage to a stack of units.</German>
+		<Italian>Great Idols are more expensive to build than regular catapults and sacrifice the bombardement strength of siege weapons. In exchange, they serve as melee units that have a greater bonus in attacking cities and can cause greater collaterial damage to a stack of units.</Italian>
+		<Spanish>Great Idols are more expensive to build than regular catapults and sacrifice the bombardement strength of siege weapons. In exchange, they serve as melee units that have a greater bonus in attacking cities and can cause greater collaterial damage to a stack of units.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_COMMANDER</Tag>
+		<English>Gilded King</English>
+		<French>Gilded King</French>
+		<German>Gilded Kinge</German>
+		<Italian>Gilded King</Italian>
+		<Spanish>Gilded King</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_COMMANDER_HELP</Tag>
+		<English>[ICON_BULLET]Commanded units do not accrue stacks of Weathering</English>
+		<French>[ICON_BULLET]Commanded units do not accrue stacks of Weathering</French>
+		<German>[ICON_BULLET]Commanded units do not accrue stacks of Weathering</German>
+		<Italian>[ICON_BULLET]Commanded units do not accrue stacks of Weathering</Italian>
+		<Spanish>[ICON_BULLET]Commanded units do not accrue stacks of Weathering</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_COMMANDER_STRATEGY</Tag>
+		<English>Gilded Kings come with all the benefits of a Great Commander, with the added bonus of preventing units under their command from gaining stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</English>
+		<French>Gilded Kings come with all the benefits of a Great Commander, with the added bonus of preventing units under their command from gaining stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</French>
+		<German>Gilded Kings come with all the benefits of a Great Commander, with the added bonus of preventing units under their command from gaining stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</German>
+		<Italian>Gilded Kings come with all the benefits of a Great Commander, with the added bonus of preventing units under their command from gaining stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</Italian>
+		<Spanish>Gilded Kings come with all the benefits of a Great Commander, with the added bonus of preventing units under their command from gaining stacks of [LINK=PROMOTION_STONEMAN_WEATHERING]Weathering[\LINK]. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_PROPHET</Tag>
+		<English>Gilded Prophet</English>
+		<French>Gilded Prophet</French>
+		<German>Gilded Prophet</German>
+		<Italian>Gilded Prophet</Italian>
+		<Spanish>Gilded Prophet</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_PROPHET_HELP</Tag>
+		<English>[ICON_BULLET]Can grant [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK] to a stack of units</English>
+		<French>[ICON_BULLET]Can grant [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK] to a stack of units</French>
+		<German>[ICON_BULLET]Can grant [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK] to a stack of units</German>
+		<Italian>[ICON_BULLET]Can grant [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK] to a stack of units</Italian>
+		<Spanish>[ICON_BULLET]Can grant [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK] to a stack of units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_PROPHET_STRATEGY</Tag>
+		<English>Gilded Prophets sacrifice the Great Prophet's ability to join a city in exchange for being able to give a city's units the [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK] promotion. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</English>
+		<French>Gilded Prophets sacrifice the Great Prophet's ability to join a city in exchange for being able to give a city's units the [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK] promotion. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</French>
+		<German>Gilded Prophets sacrifice the Great Prophet's ability to join a city in exchange for being able to give a city's units the Pr[LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK] promotion. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</German>
+		<Italian>Gilded Prophets sacrifice the Great Prophet's ability to join a city in exchange for being able to give a city's units the [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK] promotion. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</Italian>
+		<Spanish>Gilded Prophets sacrifice the Great Prophet's ability to join a city in exchange for being able to give a city's units the [LINK=PROMOTION_STONEMAN_PRISTINE]Pristine[\LINK] promotion. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_ENGINEER</Tag>
+		<English>Gilded Builder</English>
+		<French>Gilded Builder</French>
+		<German>Gilded Builder</German>
+		<Italian>Gilded Builder</Italian>
+		<Spanish>Gilded Builder</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_ENGINEER_HELP</Tag>
+		<English>[ICON_BULLET]Boosts a city's [ICON_HEALTHY] by 5 whenever hurrying production</English>
+		<French>[ICON_BULLET]Boosts a city's [ICON_HEALTHY] by 5 whenever hurrying production</French>
+		<German>[ICON_BULLET]Boosts a city's [ICON_HEALTHY] by 5 whenever hurrying production</German>
+		<Italian>[ICON_BULLET]Boosts a city's [ICON_HEALTHY] by 5 whenever hurrying production</Italian>
+		<Spanish>[ICON_BULLET]Boosts a city's [ICON_HEALTHY] by 5 whenever hurrying production</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_ENGINEER_STRATEGY</Tag>
+		<English>Gilded Builders sacrifice the Great Engineer's ability to join a city in exchange for boosting a city's [ICON_HEALTHY] when hurrying production. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</English>
+		<French>Gilded Builders sacrifice the Great Engineer's ability to join a city in exchange for boosting a city's [ICON_HEALTHY] when hurrying production. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</French>
+		<German>Gilded Builders sacrifice the Great Engineer's ability to join a city in exchange for boosting a city's [ICON_HEALTHY] when hurrying production. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</German>
+		<Italian>Gilded Builders sacrifice the Great Engineer's ability to join a city in exchange for boosting a city's [ICON_HEALTHY] when hurrying production. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</Italian>
+		<Spanish>Gilded Builders sacrifice the Great Engineer's ability to join a city in exchange for boosting a city's [ICON_HEALTHY] when hurrying production. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_SCIENTIST_HELP</Tag>
+		<English>[ICON_BULLET]Grants 3 XP to a stack of units when researching a technology</English>
+		<French>[ICON_BULLET]Grants 3 XP to a stack of units when researching a technology</French>
+		<German>[ICON_BULLET]Grants 3 XP to a stack of units when researching a technology</German>
+		<Italian>[ICON_BULLET]Grants 3 XP to a stack of units when researching a technology</Italian>
+		<Spanish>[ICON_BULLET]Grants 10 XP to a stack of units when researching a technology</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_SCIENTIST</Tag>
+		<English>Gilded Sage</English>
+		<French>Gilded Sage</French>
+		<German>Gilded Sage</German>
+		<Italian>Gilded Sage</Italian>
+		<Spanish>Gilded Sage</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_SCIENTIST_STRATEGY</Tag>
+		<English>Gilded Sages sacrifice the Great Sage's ability to join a city in exchange for boosting the XP of all units in a city whenever they research a technology. They, along with Artisans and Nobles, are the only Tzimachu Great People that can start a Golden Age. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</English>
+		<French>Gilded Sages sacrifice the Great Sage's ability to join a city in exchange for boosting the XP of all units in a city whenever they research a technology. They, along with Artisans and Nobles, are the only Tzimachu Great People that can start a Golden Age. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</French>
+		<German>Gilded Sages sacrifice the Great Sage's ability to join a city in exchange for boosting the XP of all units in a city whenever they research a technology. They, along with Artisans and Nobles, are the only Tzimachu Great People that can start a Golden Age. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</German>
+		<Italian>Gilded Sages sacrifice the Great Sage's ability to join a city in exchange for boosting the XP of all units in a city whenever they research a technology. They, along with Artisans and Nobles, are the only Tzimachu Great People that can start a Golden Age. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</Italian>
+		<Spanish>Gilded Sages sacrifice the Great Sage's ability to join a city in exchange for boosting the XP of all units in a city whenever they research a technology. They, along with Artisans and Nobles, are the only Tzimachu Great People that can start a Golden Age. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_ARTIST</Tag>
+		<English>Gilded Artisan</English>
+		<French>Gilded Artisan</French>
+		<German>Gilded Artisan</German>
+		<Italian>Gilded Artisan</Italian>
+		<Spanish>Gilded Artisan</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_ARTIST_HELP</Tag>
+		<English>[ICON_BULLET]Boosts a city's [ICON_HAPPY] by 5 when creating a Great Work</English>
+		<French>[ICON_BULLET]Boosts a city's [ICON_HAPPY] by 5 when creating a Great Work</French>
+		<German>[ICON_BULLET]Boosts a city's [ICON_HAPPY] by 5 when creating a Great Work</German>
+		<Italian>[ICON_BULLET]Boosts a city's [ICON_HAPPY] by 5 when creating a Great Work</Italian>
+		<Spanish>[ICON_BULLET]Boosts a city's [ICON_HAPPY] by 5 when creating a Great Work</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_ARTIST_STRATEGY</Tag>
+		<English>Gilded Artisans sacrifice the Great Bard's ability to join a city in exchange for boosting the [ICON_HAPPY] of a city whenever they complete a Great Work. They, along with Sages and Nobles, are the only Tzimachu Great People that can start a Golden Age. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</English>
+		<French>Gilded Artisans sacrifice the Great Bard's ability to join a city in exchange for boosting the [ICON_HAPPY] of a city whenever they complete a Great Work. They, along with Sages and Nobles, are the only Tzimachu Great People that can start a Golden Age. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</French>
+		<German>Gilded Artisans sacrifice the Great Bard's ability to join a city in exchange for boosting the [ICON_HAPPY] of a city whenever they complete a Great Work. They, along with Sages and Nobles, are the only Tzimachu Great People that can start a Golden Age. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</German>
+		<Italian>Gilded Artisans sacrifice the Great Bard's ability to join a city in exchange for boosting the [ICON_HAPPY] of a city whenever they complete a Great Work. They, along with Sages and Nobles, are the only Tzimachu Great People that can start a Golden Age. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</Italian>
+		<Spanish>Gilded Artisans sacrifice the Great Bard's ability to join a city in exchange for boosting the [ICON_HAPPY] of a city whenever they complete a Great Work. They, along with Sages and Nobles, are the only Tzimachu Great People that can start a Golden Age. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_MERCHANT</Tag>
+		<English>Gilded Noble</English>
+		<French>Gilded Noble</French>
+		<German>Gilded Noble</German>
+		<Italian>Gilded Noble</Italian>
+		<Spanish>Gilded Noble</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_MERCHANT_HELP</Tag>
+		<English>[ICON_BULLET]Can convert [ICON_PRODUCTION] to [ICON_GOLD]</English>
+		<French>[ICON_BULLET]Can convert [ICON_PRODUCTION] to [ICON_GOLD]</French>
+		<German>[ICON_BULLET]Can convert [ICON_PRODUCTION] to [ICON_GOLD]</German>
+		<Italian>[ICON_BULLET]Can convert [ICON_PRODUCTION] to [ICON_GOLD]</Italian>
+		<Spanish>[ICON_BULLET]Can convert [ICON_PRODUCTION] to [ICON_GOLD]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_MERCHANT_STRATEGY</Tag>
+		<English>Gilded Nobles sacrifice the Great Merchant's ability to join a city and do trade missions in exchange for converting a Tzimachu's [ICON_PRODUCTION] into [ICON_HEALTHY] and [ICON_GOLD]. They, along with Sages and Artisans, are the only Tzimachu Great People that can start a Golden Age. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</English>
+		<French>Gilded Nobles sacrifice the Great Merchant's ability to join a city and do trade missions in exchange for converting a Tzimachu's [ICON_PRODUCTION] into [ICON_HEALTHY] and [ICON_GOLD]. They, along with Sages and Artisans, are the only Tzimachu Great People that can start a Golden Age. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</French>
+		<German>Gilded Nobles sacrifice the Great Merchant's ability to join a city and do trade missions in exchange for converting a Tzimachu's [ICON_PRODUCTION] into [ICON_HEALTHY] and [ICON_GOLD]. They, along with Sages and Artisans, are the only Tzimachu Great People that can start a Golden Age. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</German>
+		<Italian>Gilded Nobles sacrifice the Great Merchant's ability to join a city and do trade missions in exchange for converting a Tzimachu's [ICON_PRODUCTION] into [ICON_HEALTHY] and [ICON_GOLD]. They, along with Sages and Artisans, are the only Tzimachu Great People that can start a Golden Age. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</Italian>
+		<Spanish>Gilded Nobles sacrifice the Great Merchant's ability to join a city and do trade missions in exchange for converting a Tzimachu's [ICON_PRODUCTION] into [ICON_HEALTHY] and [ICON_GOLD]. They, along with Sages and Artisans, are the only Tzimachu Great People that can start a Golden Age. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_HEALER</Tag>
+		<English>Gilded Dancer</English>
+		<French>Gilded Dancer</French>
+		<German>Gilded Dancer</German>
+		<Italian>Gilded Dancer</Italian>
+		<Spanish>Gilded Dancer</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_HEALER_STRATEGY</Tag>
+		<English>Gilded Dancers sacrifice the Great Healer's ability to join a city in exchange for the ability to found a city or increase a city's population by one. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements</English>
+		<French>Gilded Dancers sacrifice the Great Healer's ability to join a city in exchange for the ability to found a city or increase a city's population by one. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements</French>
+		<German>Gilded Dancers sacrifice the Great Healer's ability to join a city in exchange for the ability to found a city or increase a city's population by one. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements</German>
+		<Italian>Gilded Dancers sacrifice the Great Healer's ability to join a city in exchange for the ability to found a city or increase a city's population by one. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements</Italian>
+		<Spanish>Gilded Dancers sacrifice the Great Healer's ability to join a city in exchange for the ability to found a city or increase a city's population by one. Like the other Great People replacements of the Tzimachu, they can also build the Ziggurat, Great Spire, and Stone Forest improvements</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_HORSEMAN</Tag>
+		<English>Stone Guardian</English>
+		<French>Stone Guardian</French>
+		<German>Stone Guardian</German>
+		<Italian>Stone Guardian</Italian>
+		<Spanish>Stone Guardian</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_HORSEMAN_STRATEGY</Tag>
+		<English>Stone Guardians are slightly weaker and more expensive to build than normal Horsemen, but can fortify and reduce Crime in cities.</English>
+		<French>Stone Guardians are slightly weaker and more expensive to build than normal Horsemen, but can fortify and reduce Crime in cities.</French>
+		<German>Stone Guardians are slightly weaker and more expensive to build than normal Horsemen, but can fortify and reduce Crime in cities.</German>
+		<Italian>Stone Guardians are slightly weaker and more expensive to build than normal Horsemen, but can fortify and reduce Crime in cities.</Italian>
+		<Spanish>Stone Guardians are slightly weaker and more expensive to build than normal Horsemen, but can fortify and reduce Crime in cities.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALIST_STONEMAN</Tag>
+		<English>Stoneman</English>
+		<French>Stoneman</French>
+		<German>Stoneman</German>
+		<Italian>Stoneman</Italian>
+		<Spanish>Stoneman</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_STONEMAN_HERO_HELP</Tag>
+		<English>[ICON_BULLET]Gains [LINK=PROMOTION_CHANNELING2]Channeling II[\LINK] when [LINK=TECH_SORCERY]Sorcery[\LINK] is researched[NEWLINE][ICON_BULLET]Gains [LINK=PROMOTION_CHANNELING3]Channeling III[\LINK] when [LINK=TECH_STRENGTH_OF_WILL]Strength of Will[\LINK] is researched</English>
+		<French>[ICON_BULLET]Gains [LINK=PROMOTION_CHANNELING2]Channeling II[\LINK] when [LINK=TECH_SORCERY]Sorcery[\LINK] is researched[NEWLINE][ICON_BULLET]Gains [LINK=PROMOTION_CHANNELING3]Channeling III[\LINK] when [LINK=TECH_STRENGTH_OF_WILL]Strength of Will[\LINK] is researched</French>
+		<German>[ICON_BULLET]Gains [LINK=PROMOTION_CHANNELING2]Channeling II[\LINK] when [LINK=TECH_SORCERY]Sorcery[\LINK] is researched[NEWLINE][ICON_BULLET]Gains [LINK=PROMOTION_CHANNELING3]Channeling III[\LINK] when [LINK=TECH_STRENGTH_OF_WILL]Strength of Will[\LINK] is researched</German>
+		<Italian>[ICON_BULLET]Gains [LINK=PROMOTION_CHANNELING2]Channeling II[\LINK] when [LINK=TECH_SORCERY]Sorcery[\LINK] is researched[NEWLINE][ICON_BULLET]Gains [LINK=PROMOTION_CHANNELING3]Channeling III[\LINK] when [LINK=TECH_STRENGTH_OF_WILL]Strength of Will[\LINK] is researched</Italian>
+		<Spanish>[ICON_BULLET]Gains [LINK=PROMOTION_CHANNELING2]Channeling II[\LINK] when [LINK=TECH_SORCERY]Sorcery[\LINK] is researched[NEWLINE][ICON_BULLET]Gains [LINK=PROMOTION_CHANNELING3]Channeling III[\LINK] when [LINK=TECH_STRENGTH_OF_WILL]Strength of Will[\LINK] is researched</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALIST_STONEMAN_WEATHERED</Tag>
+		<English>Weathered Stoneman</English>
+		<French>Weathered Stoneman</French>
+		<German>Weathered Stoneman</German>
+		<Italian>Weathered Stoneman</Italian>
+		<Spanish>Weathered Stoneman</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALIST_STONEMAN_PRISTINE</Tag>
+		<English>Gilded Stoneman</English>
+		<French>Gilded Stoneman</French>
+		<German>Gilded Stoneman</German>
+		<Italian>Gilded Stoneman</Italian>
+		<Spanish>Gilded Stoneman</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_STONEMAN_SETTLER</Tag>
+		<English>Stone Dance</English>
+		<French>Stone Dance</French>
+		<German>Stone Dance</German>
+		<Italian>Stone Dance</Italian>
+		<Spanish>Stone Dance</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_STONEMAN_SETTLER_STRATEGY</Tag>
+		<English>Gives the Tzimachu's Stone Maiden and Stone Dancer units the ability to found a city</English>
+		<French>Gives the Tzimachu's Stone Maiden and Stone Dancer units the ability to found a city</French>
+		<German>Gives the Tzimachu's Stone Maiden and Stone Dancer units the ability to found a city</German>
+		<Italian>Gives the Tzimachu's Stone Maiden and Stone Dancer units the ability to found a city</Italian>
+		<Spanish>Gives the Tzimachu's Stone Maiden and Stone Dancer units the ability to found a city</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROJECT_STONEMAN_SETTLER_HELP</Tag>
+		<English>[ICON_BULLET]Requires that the city is not [ICON_UNHEALTHY] or [ICON_UNHAPPY] if the owner has more than 1 city[NEWLINE][ICON_BULLET]Requires that the owner has at least one Stone Maiden or Stone Dancer</English>
+		<French>[ICON_BULLET]Requires that the city is not [ICON_UNHEALTHY] or [ICON_UNHAPPY] if the owner has more than 1 city[NEWLINE][ICON_BULLET]Requires that the owner has at least one Stone Maiden or Stone Dancer</French>
+		<German>[ICON_BULLET]Requires that the city is not [ICON_UNHEALTHY] or [ICON_UNHAPPY] if the owner has more than 1 city[NEWLINE][ICON_BULLET]Requires that the owner has at least one Stone Maiden or Stone Dancer</German>
+		<Italian>[ICON_BULLET]Requires that the city is not [ICON_UNHEALTHY] or [ICON_UNHAPPY] if the owner has more than 1 city[NEWLINE][ICON_BULLET]Requires that the owner has at least one Stone Maiden or Stone Dancer</Italian>
+		<Spanish>[ICON_BULLET]Requires that the city is not [ICON_UNHEALTHY] or [ICON_UNHAPPY] if the owner has more than 1 city[NEWLINE][ICON_BULLET]Requires that the owner has at least one Stone Maiden or Stone Dancer</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_STONEMAN_HEAL3</Tag>
+		<English>Make Pristine</English>
+		<French>Make Pristine</French>
+		<German>Make Pristine</German>
+		<Italian>Make Pristine</Italian>
+		<Spanish>Make Pristine</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_STONEMAN_HEAL2</Tag>
+		<English>Remove Weathering II</English>
+		<French>Remove Weathering II</French>
+		<German>Remove Weathering II</German>
+		<Italian>Remove Weathering II</Italian>
+		<Spanish>Remove Weathering II</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_STONEMAN_HEAL2_HELP</Tag>
+		<English>[ICON_BULLET]Removes all stacks of Weathering</English>
+		<French>[ICON_BULLET]Removes all stacks of Weathering</French>
+		<German>[ICON_BULLET]Removes all stacks of Weathering</German>
+		<Italian>[ICON_BULLET]Removes all stacks of Weathering</Italian>
+		<Spanish>[ICON_BULLET]Removes all stacks of Weathering</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_STONEMAN_HEAL</Tag>
+		<English>Remove Weathering I</English>
+		<French>Remove Weathering I</French>
+		<German>Remove Weathering I</German>
+		<Italian>Remove Weathering I</Italian>
+		<Spanish>Remove Weathering I</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_STONEMAN_HEAL1_HELP</Tag>
+		<English>[ICON_BULLET]Only removes one stack of Weathering</English>
+		<French>[ICON_BULLET]Only removes one stack of Weathering</French>
+		<German>[ICON_BULLET]Only removes one stack of Weathering</German>
+		<Italian>[ICON_BULLET]Only removes one stack of Weathering</Italian>
+		<Spanish>[ICON_BULLET]Only removes one stack of Weathering</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_STONEMAN_MERCHANT</Tag>
+		<English>Stone to Gold</English>
+		<French>Stone to Gold</French>
+		<German>Stone to Gold</German>
+		<Italian>Stone to Gold</Italian>
+		<Spanish>Stone to Gold</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_STONEMAN_MERCHANT_HELP</Tag>
+		<English>[ICON_BULLET]Converts [ICON_PRODUCTION] into [ICON_GOLD]</English>
+		<French>[ICON_BULLET]Converts [ICON_PRODUCTION] into [ICON_GOLD]</French>
+		<German>[ICON_BULLET]Converts [ICON_PRODUCTION] into [ICON_GOLD]</German>
+		<Italian>[ICON_BULLET]Converts [ICON_PRODUCTION] into [ICON_GOLD]</Italian>
+		<Spanish>[ICON_BULLET]Converts [ICON_PRODUCTION] into [ICON_GOLD]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EVENT_POP_ITINNU</Tag>
+		<English>The Stonemen of the Tzimachu have risen under the hollow gaze of Itinnu.</English>
+		<French>The Stonemen of the Tzimachu have risen under the hollow gaze of Itinnu.</French>
+		<German>The Stonemen of the Tzimachu have risen under the hollow gaze of Itinnu.</German>
+		<Italian>The Stonemen of the Tzimachu have risen under the hollow gaze of Itinnu.</Italian>
+		<Spanish>The Stonemen of the Tzimachu have risen under the hollow gaze of Itinnu.</Spanish>
+	</TEXT>
+</Civ4GameText>

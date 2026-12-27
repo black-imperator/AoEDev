@@ -13,6 +13,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "CvUnit.h"
+#include "CvSaveManifest.h"
 //#include "CvStructs.h"
 
 /*************************************************************************************************/
@@ -40,7 +41,7 @@ void EventTriggeredData::setID(int iID)
 void EventTriggeredData::read(FDataStreamBase* pStream)
 {
 	pStream->Read(&m_iId);
-	pStream->Read((int*)&m_eTrigger);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_EVENT_TRIGGER, &m_eTrigger);
 	pStream->Read(&m_iTurn);
 	pStream->Read((int*)&m_ePlayer);
 	pStream->Read(&m_iCityId);
@@ -49,9 +50,9 @@ void EventTriggeredData::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iUnitId);
 	pStream->Read((int*)&m_eOtherPlayer);
 	pStream->Read(&m_iOtherPlayerCityId);
-	pStream->Read((int*)&m_eReligion);
-	pStream->Read((int*)&m_eCorporation);
-	pStream->Read((int*)&m_eBuilding);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_RELIGION, &m_eReligion);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_CORPORATION, &m_eCorporation);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_BUILDING, &m_eBuilding);
 	pStream->ReadString(m_szText);
 	pStream->ReadString(m_szGlobalText);
 }
@@ -588,6 +589,17 @@ void CityBonuses::read(FDataStreamBase* pStream)
 	pStream->Read(&bApplySelf);
 	pStream->Read(&bApplyTeam);
 	pStream->Read(&fCulture);
+	// Added mid-format with no gate; absent from every save below this version.
+	// CityBonuses is an aggregate with no constructor, so an unread field keeps
+	// whatever was on the stack -- zero it rather than inherit garbage.
+	if (CvSaveManifest::saveVersion() >= SAVE_FORMAT_VERSION_SCIENCE)
+	{
+		pStream->Read(&fScience);
+	}
+	else
+	{
+		fScience = 0;
+	}
 	pStream->Read(&fCrime);
 	pStream->Read(&fDefense);
 	pStream->Read(&fDiplo);
@@ -617,6 +629,7 @@ void CityBonuses::write(FDataStreamBase* pStream)
 	pStream->Write(bApplySelf);
 	pStream->Write(bApplyTeam);
 	pStream->Write(fCulture);
+	pStream->Write(fScience);
 	pStream->Write(fCrime);
 	pStream->Write(fDefense);
 	pStream->Write(fDiplo);
@@ -647,6 +660,7 @@ bool CityBonuses::compare(CityBonuses cbTemp)
 	else if (bApplySelf != cbTemp.bApplySelf) bSame = false;
 	else if (bApplyTeam != cbTemp.bApplyTeam) bSame = false;
 	else if (fCulture != cbTemp.fCulture) bSame = false;
+	else if (fScience != cbTemp.fScience) bSame = false;
 	else if (fCrime != cbTemp.fCrime) bSame = false;
 	else if (fDefense != cbTemp.fDefense) bSame = false;
 	else if (fDiplo != cbTemp.fDiplo) bSame = false;
@@ -717,34 +731,34 @@ void TraitTriggeredData::read(FDataStreamBase* pStream)
 	pStream->Read(&m_bPeak);
 	pStream->Read(&m_bHappy);
 	pStream->Read(&m_bHealth);
-	pStream->Read(&m_iReligion);
-	pStream->Read(&m_iOldReligion);
-	pStream->Read(&m_iRace);
-	pStream->Read(&m_iKilledRace);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_RELIGION, &m_iReligion);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_RELIGION, &m_iOldReligion);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_PROMOTION, &m_iRace);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_PROMOTION, &m_iKilledRace);
 	pStream->Read(&m_iTrade);
-	pStream->Read(&m_iImprovement);
-	pStream->Read(&m_iRoute);
-	pStream->Read(&m_iProject);
-	pStream->Read(&m_iTerrain);
-	pStream->Read(&m_iFeature);
-	pStream->Read(&m_iBonus);
-	pStream->Read(&m_iTech);
-	pStream->Read(&m_iHurry);
-	pStream->Read(&m_iUnitClass);
-	pStream->Read(&m_iKilledUnitClass);
-	pStream->Read(&m_iPromotion);
-	pStream->Read(&m_iSpell);
-	pStream->Read(&m_iBuildingClass);
-	pStream->Read(&m_iUnitCombat);
-	pStream->Read(&m_iKilledUnitCombat);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_IMPROVEMENT, &m_iImprovement);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_ROUTE, &m_iRoute);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_PROJECT, &m_iProject);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_TERRAIN, &m_iTerrain);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_FEATURE, &m_iFeature);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_BONUS, &m_iBonus);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_TECH, &m_iTech);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_HURRY, &m_iHurry);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_UNIT_CLASS, &m_iUnitClass);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_UNIT_CLASS, &m_iKilledUnitClass);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_PROMOTION, &m_iPromotion);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_SPELL, &m_iSpell);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_BUILDING_CLASS, &m_iBuildingClass);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_UNIT_COMBAT, &m_iUnitCombat);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_UNIT_COMBAT, &m_iKilledUnitCombat);
 	pStream->Read(&m_iAlignment);
 	pStream->Read(&m_iKilledAlignment);
 	pStream->Read(&m_iEthicalAlignment);
 	pStream->Read(&m_iKilledEthicalAlignment);
-	pStream->Read(&m_iAlignmentStatus);
-	pStream->Read(&m_iKilledAlignmentStatus);
-	pStream->Read(&m_iEthicalAlignmentStatus);
-	pStream->Read(&m_iKilledEthicalAlignmentStatus);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_ALIGNMENT, &m_iAlignmentStatus);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_ALIGNMENT, &m_iKilledAlignmentStatus);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_ETHICAL_ALIGNMENT, &m_iEthicalAlignmentStatus);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_ETHICAL_ALIGNMENT, &m_iKilledEthicalAlignmentStatus);
 	pStream->Read(&m_bFirst);
 	pStream->Read(&m_bCoastal);
 	pStream->Read(&m_bConquest);
@@ -835,10 +849,15 @@ void SpellBonuses::read(FDataStreamBase* pStream)
 	pStream->Read(&iExtraImmobileTurns);
 	pStream->Read(&iExtraFortifyTurns);
 	pStream->Read(&iExtraPromotionApply);
+	pStream->Read(&iExtraSummonDuration);
+	pStream->Read(&iExtraSummonNumber);
+	pStream->Read(&iExtraSummonPromotion);
+	pStream->Read(&iExtraSummonPromotionApply);
 	pStream->Read(&bExtraImmuneTeam);
 	pStream->Read(&bExtraImmuneNeutral);
 	pStream->Read(&bExtraImmuneEnemy);
 	pStream->Read(&bExtraPermanent);
+	pStream->Read(&bExtraSummonPermanent);
 }
 
 void SpellBonuses::write(FDataStreamBase* pStream)
@@ -853,10 +872,15 @@ void SpellBonuses::write(FDataStreamBase* pStream)
 	pStream->Write(iExtraImmobileTurns);
 	pStream->Write(iExtraFortifyTurns);
 	pStream->Write(iExtraPromotionApply);
+	pStream->Write(iExtraSummonDuration);
+	pStream->Write(iExtraSummonNumber);
+	pStream->Write(iExtraSummonPromotion);
+	pStream->Write(iExtraSummonPromotionApply);
 	pStream->Write(bExtraImmuneTeam);
 	pStream->Write(bExtraImmuneNeutral);
 	pStream->Write(bExtraImmuneEnemy);
 	pStream->Write(bExtraPermanent);
+	pStream->Write(bExtraSummonPermanent);
 }
 
 bool SpellBonuses::compare(SpellBonuses cbTemp)
@@ -872,10 +896,15 @@ bool SpellBonuses::compare(SpellBonuses cbTemp)
 	else if (iExtraImmobileTurns != cbTemp.iExtraImmobileTurns) bSame = false;
 	else if (iExtraFortifyTurns != cbTemp.iExtraFortifyTurns) bSame = false;
 	else if (iExtraPromotionApply != cbTemp.iExtraPromotionApply) bSame = false;
+	else if (iExtraSummonDuration != cbTemp.iExtraSummonDuration) bSame = false;
+	else if (iExtraSummonNumber != cbTemp.iExtraSummonNumber) bSame = false;
+	else if (iExtraSummonPromotion != cbTemp.iExtraSummonPromotion) bSame = false;
+	else if (iExtraSummonPromotionApply != cbTemp.iExtraSummonPromotionApply) bSame = false;
 	else if (bExtraImmuneTeam != cbTemp.bExtraImmuneTeam) bSame = false;
 	else if (bExtraImmuneNeutral != cbTemp.bExtraImmuneNeutral) bSame = false;
 	else if (bExtraImmuneEnemy != cbTemp.bExtraImmuneEnemy) bSame = false;
 	else if (bExtraPermanent != cbTemp.bExtraPermanent) bSame = false;
+	else if (bExtraSummonPermanent != cbTemp.bExtraSummonPermanent) bSame = false;
 	return bSame;
 }
 void SpellUpgradeData::read(FDataStreamBase* pStream)
@@ -887,7 +916,14 @@ void SpellUpgradeData::read(FDataStreamBase* pStream)
 	pStream->Read(&iFortifyTurns);
 	pStream->Read(&iPromotionApply);
 	pStream->Read(&iDuration);
+	pStream->Read(&iSummonDuration);
+	pStream->Read(&iSummonNumber);
+	SAFE_DELETE_ARRAY(piSummonPromotionData);
+	piSummonPromotionData = new int[GC.getNumPromotionInfos()];
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_PROMOTION, piSummonPromotionData);
+
 	pStream->Read(&bPermanent);
+	pStream->Read(&bSummonPermanent);
 }
 
 void SpellUpgradeData::write(FDataStreamBase* pStream)
@@ -899,7 +935,12 @@ void SpellUpgradeData::write(FDataStreamBase* pStream)
 	pStream->Write(iFortifyTurns);
 	pStream->Write(iPromotionApply);
 	pStream->Write(iDuration);
+	pStream->Write(iSummonDuration);
+	pStream->Write(iSummonNumber);
+	pStream->Write(GC.getNumPromotionInfos(), piSummonPromotionData);
+
 	pStream->Write(bPermanent);
+	pStream->Write(bSummonPermanent);
 }
 
 bool SpellUpgradeData::compare(SpellUpgradeData cbTemp)
@@ -912,6 +953,95 @@ bool SpellUpgradeData::compare(SpellUpgradeData cbTemp)
 	else if (iFortifyTurns != cbTemp.iFortifyTurns) bSame = false;
 	else if (iPromotionApply != cbTemp.iPromotionApply) bSame = false;
 	else if (iDuration != cbTemp.iDuration) bSame = false;
+	else if (iSummonDuration != cbTemp.iSummonDuration) bSame = false;
+	else if (iSummonNumber != cbTemp.iSummonNumber) bSame = false;
 	else if (bPermanent != cbTemp.bPermanent) bSame = false;
+	else if (bSummonPermanent != cbTemp.bSummonPermanent) bSame = false;
+	return bSame;
+}
+
+void DeadUnitData::read(FDataStreamBase* pStream)
+{
+	pStream->Read(&iOriginalOwner);
+	pStream->Read(&iID);
+	pStream->Read(&iUnitType);
+	pStream->Read(&iExperience);
+	pStream->Read(&iLevel);
+	pStream->Read(&iDeathTurn);
+	pStream->Read(&iDeathList);
+	SAFE_DELETE_ARRAY(piPromotions);
+	piPromotions = new int[GC.getNumPromotionInfos()];
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_PROMOTION, piPromotions);
+}
+
+void DeadUnitData::write(FDataStreamBase* pStream)
+{
+	pStream->Write(iOriginalOwner);
+	pStream->Write(iID);
+	pStream->Write(iUnitType);
+	pStream->Write(iExperience);
+	pStream->Write(iLevel);
+	pStream->Write(iDeathTurn);
+	pStream->Write(iDeathList);
+	pStream->Write(GC.getNumPromotionInfos(), piPromotions);
+}
+
+int DeadUnitData::getID()
+{
+	return iID;
+}
+void DeadUnitData::setID(int inewid)
+{
+	iID = inewid;
+}
+bool DeadUnitData::compare(DeadUnitData cbTemp)
+{
+	bool bSame = true;
+	if (iOriginalOwner != cbTemp.iOriginalOwner) bSame = false;
+	else if (iID != cbTemp.iID) bSame = false;
+	else if (iUnitType != cbTemp.iUnitType) bSame = false;
+	else if (iExperience != cbTemp.iExperience) bSame = false;
+	else if (iLevel != cbTemp.iLevel) bSame = false;
+	else if (iDeathTurn != cbTemp.iDeathTurn) bSame = false;
+	else if (iDeathList != cbTemp.iDeathList) bSame = false;
+
+	return bSame;
+
+}
+// Passive Terraforming
+void TerraformingData::read(FDataStreamBase* pStream)
+{
+	pStream->Read(&iPromotion);
+	pStream->Read(&iSpell);
+	pStream->Read(&iDuration);
+	pStream->Read(&bTemp);
+	pStream->Read(&iTerraformingRange);
+	pStream->Read(&fHumidityChange);
+	pStream->Read(&fTemperatureChange);
+	pStream->Read(&iHumidityMin);
+	pStream->Read(&iHumidityMax);
+	pStream->Read(&iTemperatureMin);
+	pStream->Read(&iTemperatureMax);
+}
+
+void TerraformingData::write(FDataStreamBase* pStream)
+{
+	pStream->Write(iPromotion);
+	pStream->Write(iSpell);
+	pStream->Write(iDuration);
+	pStream->Write(bTemp);
+	pStream->Write(iTerraformingRange);
+	pStream->Write(fHumidityChange);
+	pStream->Write(fTemperatureChange);
+	pStream->Write(iHumidityMin);
+	pStream->Write(iHumidityMax);
+	pStream->Write(iTemperatureMin);
+	pStream->Write(iTemperatureMax);
+}
+bool TerraformingData::compare(TerraformingData cbTemp)
+{
+	bool bSame = true;
+	if (iPromotion != cbTemp.iPromotion) bSame = false;
+	else if (iSpell != cbTemp.iSpell) bSame = false;
 	return bSame;
 }

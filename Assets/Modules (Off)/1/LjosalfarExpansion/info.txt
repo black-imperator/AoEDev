@@ -1,0 +1,81 @@
+;THIS IS A TEMPLATE, PLEASE USE IT
+;comments start with a semicolon and are ignored, and here for your convenience
+
+;User-readable name of the module, please keep the folder name and module name
+;starting with the same letter(s) to help avoid load sequencing issues.
+[name]
+Ljosalfar Expansion
+
+;This is you!
+[author]
+black_imperator
+
+;Use this for versions of your own module. 1.0, 1.1, A, etc.
+[version]
+1.5
+
+;What version of AoE this module was last updated for. This template was introduced v387.
+;Refer to the SVN ver, or version.txt in the mod folder (assuming Black Imperator updated it...)
+[aoeversion]
+387
+
+;Use this to allow the user to sort by tags. Comma separated. Valid tags are:
+;Civ(N)      | Entirely new civs
+;Civ(E)      | When your module heavily edits a civ
+;Art         | Graphical packs and the like
+;Joke        | Meme and joke packs
+;Mech        | Mechanical system introduced or overhaul to one
+;Lead        | New leaders or content specifically tied to leaders
+;Bal         | Balance adjustments
+;Event       | Adds new or adjusts events
+[tags]
+Civ(E)
+
+;List any modules you support as a soft optional dependency that you want to be loaded after.
+;This isn't needed if you're ADDING something based on the other mod, but only if you want to overwrite with higher priority than the other mod.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-soft]
+
+;List any modules you require as a HARD dependency here.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-hard]
+
+;If this module should NOT be run alongside another (e.g. you both overhaul the same leader)
+;As dependency, use the exact folder name of that module, NOT the [name] field!
+[incompatible]
+
+;This shows up as a tooltip when the user mouses over it in the launcher.
+;Please keep it as short as possible, ideally even shorter than this line here.
+[shortdesc]
+Makes most Ljo units archers/secondary archers, and rebalances/adds to the Ljosalfar
+
+;Longer description to tell how awesome your stuff is.
+[desc]
+Some Experiments for the Ljosalfar : 
+-Recon units gain archer secondary unitcombat
+-three new buildings increasing training xp gain for recon and archers
+
+v1.1 (FoxXavier)
+Added in food/production bonus for forest/ancient
+Removed Dexterous promo, strengthed range attack of archer units.
+Added in stealth for ranger/beastmaster
+Changed Archer, Horse Archer, and Recon lines
+
+V1.1a (FoxXavier)
+Fixing Beastmaster not being available (Thanks to Aledeth for reporting)
+
+V1.2 (FoxXavier)
+Added in a variant for Amelanchier with a new emergent trait
+
+V1.3 (FoxXavier)
+Reverting the forest bonuses in the design doc. As per playtesting and feedback, seems way too strong. Unsure if needed at all.
+
+V1.4 (FoxXavier)
+Cities now spawn with an ancient forest. Thanks to wuxiangjinxing for the suggestion and help with code.
+V1.4b (FoxXavier) Minor fix to make sure the new unit class is unique.
+V1.4c (FoxXavier) Minor fix to the text file, one of the entries was named incorrectly. (Thanks to wuxiangjinxing for pointing it out)
+
+v1.5 (FoxXavier)
+Adding in secondary archer to Fyrdwell units (Suggestion from DagothGares)
+Adding in a marksman replacement, changing up some unit stats/names, changing elven trait to be more defensive.
+Fixing an issue with the homeland promo in the mod.

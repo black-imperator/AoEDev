@@ -1,0 +1,79 @@
+;THIS IS A TEMPLATE, PLEASE USE IT
+;comments start with a semicolon and are ignored, and here for your convenience
+
+;User-readable name of the module, please keep the folder name and module name
+;starting with the same letter(s) to help avoid load sequencing issues.
+[name]
+Cats Civics Lite
+
+;This is you!
+[author]
+Catmillo
+
+;Use this for versions of your own module. 1.0, 1.1, A, etc.
+[version]
+1.0
+
+;What version of AoE this module was last updated for. This template was introduced v387.
+;Refer to the SVN ver, or version.txt in the mod folder (assuming Black Imperator updated it...)
+[aoeversion]
+387
+
+;Use this to allow the user to sort by tags. Comma separated. Valid tags are:
+;Civ(N)      | Entirely new civs
+;Civ(E)      | When your module heavily edits a civ
+;Art         | Graphical packs and the like
+;Joke        | Meme and joke packs
+;Mech        | Mechanical system introduced or overhaul to one
+;Lead        | New leaders or content specifically tied to leaders
+;Bal         | Balance adjustments
+;Event       | Adds new or adjusts events
+[tags]
+Mech
+
+;List any modules you support as a soft optional dependency that you want to be loaded after.
+;This isn't needed if you're ADDING something based on the other mod, but only if you want to overwrite with higher priority than the other mod.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-soft]
+ViciousSeas
+
+;List any modules you require as a HARD dependency here.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-hard]
+
+;If this module should NOT be run alongside another (e.g. you both overhaul the same leader)
+;As dependency, use the exact folder name of that module, NOT the [name] field!
+[incompatible]
+VCivics, CatsCivics
+
+;This shows up as a tooltip when the user mouses over it in the launcher.
+;Please keep it as short as possible, ideally even shorter than this line here.
+[shortdesc]
+Reworks most civics with a focus on some adventure and milder themes to build around than catcivics
+
+;Longer description to tell how awesome your stuff is.
+[desc]
+INCOMPATIBLE WITH VCIVICS OR CATCIVICS.
+Hi ^^, thanks for checking.
+|
+First things first, this module started from my desire to "balance" Vcivics but it morphed into this .. As such design was focused around how I like to play. If you want my intended experience I would suggest turning on:
+• End of Winter
+• Barbarian World
+• Play on Epic or Marathon speed
+I put some thought into how the civs might emerge from the Age of Ice and shaped the starter civics as such. Very survival oriented.
+|
+Second secondly, a bunch of the stuff in this module is very experimental like "cultural affinities" and alternative commanders. Mostly because I thought it was a cool way to widen gameplay and strategy options. If you got cool ideas that are supported by existing DLLs let me know.
+|
+Charming thirdly, here is the feature list:
+• Changes to almost every civic
+• Alternative commanders for thematic government administrations
+• Cultures giving affinities to unites
+• Cultures impacting specialists perfomance differently
+• Civic exclusive buildings and unites
+• Niche submechanics for specific civics
+• AI-free Art
+|
+ _._     _,-'""`-.
+(,-.`._,'(       |\`-/|
+    `-.-' \ )-`( , o o)
+            `-    \`_`"'-

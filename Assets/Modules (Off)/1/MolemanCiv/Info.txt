@@ -1,0 +1,80 @@
+;THIS IS A TEMPLATE, PLEASE USE IT
+;comments start with a semicolon and are ignored, and here for your convenience
+
+;User-readable name of the module, please keep the folder name and module name
+;starting with the same letter(s) to help avoid load sequencing issues.
+[name]
+Moleman Civ
+
+;This is you!
+[author]
+Wonderblunder
+
+;Use this for versions of your own module. 1.0, 1.1, A, etc.
+[version]
+0.31
+
+;What version of AoE this module was last updated for. This template was introduced v387.
+;Refer to the SVN ver, or version.txt in the mod folder (assuming Black Imperator updated it...)
+[aoeversion]
+387
+
+;Use this to allow the user to sort by tags. Comma separated. Valid tags are:
+;Civ(N)      | Entirely new civs
+;Civ(E)      | When your module heavily edits a civ
+;Art         | Graphical packs and the like
+;Joke        | Meme and joke packs
+;Mech        | Mechanical system introduced or overhaul to one
+;Lead        | New leaders or content specifically tied to leaders
+;Bal         | Balance adjustments
+;Event       | Adds new or adjusts events
+[tags]
+Civ(N)
+
+;List any modules you support as a soft optional dependency that you want to be loaded after.
+;This isn't needed if you're ADDING something based on the other mod, but only if you want to overwrite with higher priority than the other mod.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-soft]
+
+;List any modules you require as a HARD dependency here.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-hard]
+
+;If this module should NOT be run alongside another (e.g. you both overhaul the same leader)
+;As dependency, use the exact folder name of that module, NOT the [name] field!
+[incompatible]
+
+;This shows up as a tooltip when the user mouses over it in the launcher.
+;Please keep it as short as possible, ideally even shorter than this line here.
+[shortdesc]
+Adds a race of genetically altered molemen who are able to dig tunnels and terraform the surface
+
+;Longer description to tell how awesome your stuff is.
+[desc]
+Adds the molemen, chimeric experiments from the Age of Magic that escaped their creators and hid underground until the Age of Rebirth to escape a shadow dragon. Their units are slow, but they make up for it with improvements and promotions that allow them to immediately burrow to other locations.
+
+Theme music is Amber Banneret (with Skeleton Mage) by Spellseer (used with their permission)
+
+See ArtCredits.txt for art sources/credits.
+
+V0.31
+- Added XML code for the module ID
+- Removed molemen workers from granting military happiness or using the military advisor
+
+V0.3
+- Added XML code for theme music (Amber Banneret (with Skeleton Mage) by Spellseer). A huge thank you to Spellseer and Skeleton Mage for giving me permission to use their music for this mod!
+- Added moleman unit models for Great People
+- Added the world spell Seismic Jolt for the Molemen, which is like Raging Seas but on land and only within Kusekh territory
+- The Kusekh now start with Crafting instead of Mining (For some reason I thought the dwarves started with Mining and didn't check until now)
+- Toned down livestock affinity so it only give +0.2 attack instead of +0.5
+- Increased build costs of Giant Moles, Burrowers, and Excavators
+
+V0.2
+- Added the Burrowguard UU as a slightly weaker replacement for the Fort Commander based on feedback
+- Blocked the Fort Commander from being able to tunnel (but he can still get the molerun-based promotions)
+- Fixed workers and settlers not getting tunnel support on surface tunnels
+- Fixed workers not gaining XP over time
+- Fixed being able to get the Tunneler I promotion when you already have Tunneler II or Tunneler III
+- Larders, Undermines, and Secret Tunnels now only affect the tiles that neighbor a city
+- Gorgers and Gourmands now start with an extra movement point (may be OP with Tunneler but we'll see)
+- changed the upgrade paths of the mounted units so now your Giant Moles can upgrade to Gorgers

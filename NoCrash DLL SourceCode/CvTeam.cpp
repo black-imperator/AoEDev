@@ -21,6 +21,9 @@
 #include "CvDLLPythonIFaceBase.h"
 #include "CyArgsList.h"
 #include "FProfiler.h"
+#include "CvSaveManifest.h"
+#include "CvTaggedStream.h"
+#include "CvSaveSizeProbe.h"
 
 // Public Functions...
 
@@ -479,7 +482,7 @@ void CvTeam::addTeam(TeamTypes eTeam)
 				if (GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isHasMet(getID()) && GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isHasMet(eTeam))
 				{
 					szBuffer = gDLL->getText("TXT_KEY_MISC_PLAYER_PERMANENT_ALLIANCE", getName().GetCString(), GET_TEAM(eTeam).getName().GetCString());
-					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIRALLIANCE", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+					GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIRALLIANCE", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 				}
 			}
 		}
@@ -1048,8 +1051,8 @@ void CvTeam::doTurn()
 				iresearchprogress /= 100;
 				iresearchprogress *= iCount;
 				iresearchprogress /= iPossibleCount;
-				iresearchprogress *= GC.getGameSpeedInfo(GC.getGame().getGameSpeedType()).getResearchPercent();
-				iresearchprogress /= 100;
+				iresearchprogress /= GC.getGameSpeedInfo(GC.getGame().getGameSpeedType()).getResearchPercent();
+				iresearchprogress *= 100;
 
 				changeResearchProgress((TechTypes)iI,
 					iresearchprogress,
@@ -1062,8 +1065,8 @@ void CvTeam::doTurn()
 				iresearchprogress *= GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getDemonPerTurnKnownTechsPercent();
 				iresearchprogress /= 100;
 				iresearchprogress *= iCount;
-				iresearchprogress *= GC.getGameSpeedInfo(GC.getGame().getGameSpeedType()).getResearchPercent();
-				iresearchprogress /= 100;
+				iresearchprogress /= GC.getGameSpeedInfo(GC.getGame().getGameSpeedType()).getResearchPercent();
+				iresearchprogress *= 100;
 
 				changeResearchProgress(((TechTypes)iI),
 					iresearchprogress,
@@ -1762,17 +1765,17 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan, 
 						if (GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
 						{
 							szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DECLARED_WAR_ON", GET_TEAM(eTeam).getName().GetCString());
-							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DECLAREWAR", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+							GC.getGame().addMessage(((PlayerTypes)iI), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DECLAREWAR", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
 						}
 						else if (GET_PLAYER((PlayerTypes)iI).getTeam() == eTeam)
 						{
 							szBuffer = gDLL->getText("TXT_KEY_MISC_DECLARED_WAR_ON_YOU", getName().GetCString());
-							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DECLAREWAR", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+							GC.getGame().addMessage(((PlayerTypes)iI), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DECLAREWAR", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
 						}
 						else if (GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isHasMet(getID()) && GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isHasMet(eTeam))
 						{
 							szBuffer = gDLL->getText("TXT_KEY_MISC_SOMEONE_DECLARED_WAR", getName().GetCString(), GET_TEAM(eTeam).getName().GetCString());
-							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIRDECLAREWAR", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+							GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIRDECLAREWAR", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
 						}
 					}
 				}
@@ -1788,17 +1791,17 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan, 
 					if (GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
 					{
 						szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DECLARED_WAR_ON", GET_TEAM(eTeam).getName().GetCString());
-						gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DECLAREWAR", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+						GC.getGame().addMessage(((PlayerTypes)iI), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DECLAREWAR", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
 					}
 					else if (GET_PLAYER((PlayerTypes)iI).getTeam() == eTeam)
 					{
 						szBuffer = gDLL->getText("TXT_KEY_MISC_DECLARED_WAR_ON_YOU", getName().GetCString());
-						gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DECLAREWAR", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+						GC.getGame().addMessage(((PlayerTypes)iI), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DECLAREWAR", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
 					}
 					else if (GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isHasMet(getID()) && GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isHasMet(eTeam))
 					{
 						szBuffer = gDLL->getText("TXT_KEY_MISC_SOMEONE_DECLARED_WAR", getName().GetCString(), GET_TEAM(eTeam).getName().GetCString());
-						gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIRDECLAREWAR", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+						GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIRDECLAREWAR", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
 					}
 				}
 			}
@@ -2083,17 +2086,17 @@ void CvTeam::makePeace(TeamTypes eTeam, bool bBumpUnits)
 				if (GET_PLAYER((PlayerTypes)iI).getTeam() == getID())
 				{
 					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_MADE_PEACE_WITH", GET_TEAM(eTeam).getName().GetCString());
-					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_MAKEPEACE", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+					GC.getGame().addMessage(((PlayerTypes)iI), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_MAKEPEACE", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 				}
 				else if (GET_PLAYER((PlayerTypes)iI).getTeam() == eTeam)
 				{
 					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_MADE_PEACE_WITH", getName().GetCString());
-					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_MAKEPEACE", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+					GC.getGame().addMessage(((PlayerTypes)iI), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_MAKEPEACE", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 				}
 				else if (GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isHasMet(getID()) && GET_TEAM(GET_PLAYER((PlayerTypes)iI).getTeam()).isHasMet(eTeam))
 				{
 					szBuffer = gDLL->getText("TXT_KEY_MISC_SOMEONE_MADE_PEACE", getName().GetCString(), GET_TEAM(eTeam).getName().GetCString());
-					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIRMAKEPEACE", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+					GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIRMAKEPEACE", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 				}
 			}
 		}
@@ -2390,19 +2393,40 @@ bool CvTeam::isFullMember(VoteSourceTypes eVoteSource) const
 		return true;
 	}
 
+/************************************************************************************************/
+/* AOE_COUNCIL_TEAM_MEMBERSHIP            08/27/26                                  Issue #521  */
+/*                                                                                              */
+/* Council membership is a per player civic in FfH/AoE, so the vanilla BtS rule that every       */
+/* member of the team must be a full member made a single teammate on a different council (or    */
+/* none at all) veto the whole team.  Alignment restrictions on CIVIC_OVERCOUNCIL /              */
+/* CIVIC_UNDERCOUNCIL can make a shared council impossible, which left mixed teams permanently   */
+/* ineligible for Secretary General and stalled the council entirely.  Ignore teammates who are  */
+/* simply not in this council, the way getVotes()/isVotingMember() already do, but still let a   */
+/* member who defied a resolution cost the team its standing.                                    */
+/************************************************************************************************/
+	bool bAnyMember = false;
+
 	for (int iI = 0; iI < MAX_PLAYERS; iI++)
 	{
 		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
-		if (kLoopPlayer.getTeam() == getID())
+		if (kLoopPlayer.isAlive() && kLoopPlayer.getTeam() == getID())
 		{
-			if (!kLoopPlayer.isFullMember(eVoteSource))
+			if (kLoopPlayer.isVotingMember(eVoteSource))
 			{
-				return false;
+				if (!kLoopPlayer.isFullMember(eVoteSource))
+				{
+					return false;
+				}
+
+				bAnyMember = true;
 			}
 		}
 	}
 
-	return true;
+	return bAnyMember;
+/************************************************************************************************/
+/* AOE_COUNCIL_TEAM_MEMBERSHIP            END                                                   */
+/************************************************************************************************/
 }
 
 /************************************************************************************************/
@@ -3419,6 +3443,50 @@ PlayerTypes CvTeam::getSecretaryID() const
 }
 
 
+/************************************************************************************************/
+/* AOE_COUNCIL_TEAM_MEMBERSHIP            08/27/26                                  Issue #521  */
+/*                                                                                              */
+/* Now that a team with mixed council membership can hold a Secretary General post, the          */
+/* resolution proposal must be handed to a team member who is actually in that council rather    */
+/* than to whichever human happens to sit lowest in the player array.                            */
+/************************************************************************************************/
+PlayerTypes CvTeam::getSecretaryID(VoteSourceTypes eVoteSource) const
+{
+	PlayerTypes eFallbackPlayer = NO_PLAYER;
+
+	for (int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kLoopPlayer.isAlive() && kLoopPlayer.getTeam() == getID())
+		{
+			if (kLoopPlayer.isFullMember(eVoteSource))
+			{
+				if (kLoopPlayer.isHuman())
+				{
+					return ((PlayerTypes)iI);
+				}
+
+				if (eFallbackPlayer == NO_PLAYER)
+				{
+					eFallbackPlayer = ((PlayerTypes)iI);
+				}
+			}
+		}
+	}
+
+	if (eFallbackPlayer != NO_PLAYER)
+	{
+		return eFallbackPlayer;
+	}
+
+	// No member at all (the team can still be eligible through isForceTeamVoteEligible)
+	return getSecretaryID();
+}
+/************************************************************************************************/
+/* AOE_COUNCIL_TEAM_MEMBERSHIP            END                                                   */
+/************************************************************************************************/
+
+
 HandicapTypes CvTeam::getHandicapType() const
 {
 	int iGameHandicap;
@@ -4407,7 +4475,7 @@ void CvTeam::setDefensivePact(TeamTypes eIndex, bool bNewValue)
 				{
 					if (isHasMet(kPlayer.getTeam()) && GET_TEAM(eIndex).isHasMet(kPlayer.getTeam()))
 					{
-						gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_WELOVEKING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+						GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_WELOVEKING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 					}
 				}
 			}
@@ -4758,7 +4826,7 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
 					{
 						if (isHasMet(kPlayer.getTeam()) && GET_TEAM(eIndex).isHasMet(kPlayer.getTeam()))
 						{
-							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szReplayMessage, "AS2D_WELOVEKING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+							GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szReplayMessage, "AS2D_WELOVEKING", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 						}
 					}
 				}
@@ -4797,7 +4865,7 @@ void CvTeam::setVassal(TeamTypes eIndex, bool bNewValue, bool bCapitulated)
 
 						if (!szBuffer.empty())
 						{
-							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_REVOLTSTART", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+							GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_REVOLTSTART", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 						}
 					}
 				}
@@ -5184,7 +5252,7 @@ void CvTeam::changeProjectCount(ProjectTypes eIndex, int iChange)
 					if (GET_PLAYER((PlayerTypes)iI).isAlive())
 					{
 						szBuffer = gDLL->getText("TXT_KEY_MISC_SOMEONE_HAS_COMPLETED", getName().GetCString(), kProject.getTextKeyWide());
-						gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PROJECT_COMPLETED", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+						GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PROJECT_COMPLETED", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 					}
 				}
 			}
@@ -5667,7 +5735,7 @@ void CvTeam::resetVictoryProgress()
 				CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iJ);
 				if (kPlayer.isAlive())
 				{
-					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iJ), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_MELTDOWN", MESSAGE_TYPE_MAJOR_EVENT);
+					GC.getGame().addMessage(((PlayerTypes)iJ), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_MELTDOWN", MESSAGE_TYPE_MAJOR_EVENT);
 
 					if (kPlayer.getTeam() == getID())
 					{
@@ -5733,7 +5801,7 @@ void CvTeam::announceTechToPlayers(TechTypes eIndex, bool bPartial)
 			{
 				CvWString szBuffer = gDLL->getText((bPartial ? "TXT_KEY_MISC_PROGRESS_TOWARDS_TECH" : "TXT_KEY_MISC_YOU_DISCOVERED_TECH"), GC.getTechInfo(eIndex).getTextKeyWide());
 
-				gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, (bSound ? GC.getEVENT_MESSAGE_TIME() : -1), szBuffer, (bSound ? GC.getTechInfo(eIndex).getSoundMP() : NULL), MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_TECH_TEXT"));
+				GC.getGame().addMessage(((PlayerTypes)iI), false, (bSound ? GC.getEVENT_MESSAGE_TIME() : -1), szBuffer, (bSound ? GC.getTechInfo(eIndex).getSoundMP() : NULL), MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_TECH_TEXT"));
 			}
 		}
 	}
@@ -5757,6 +5825,8 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 	int iValue;
 	int iBestValue;
 	int iI, iJ, iK;
+
+	int iLoop;
 
 	if (eIndex == NO_TECH)
 	{
@@ -6045,6 +6115,14 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 					GET_PLAYER((PlayerTypes)iI).AI_nowHasTech(eIndex);
 
 					GET_PLAYER((PlayerTypes)iI).invalidateYieldRankCache();
+					for (CvUnit* pLoopUnit = GET_PLAYER((PlayerTypes)iI).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER((PlayerTypes)iI).nextUnit(&iLoop))
+					{
+						if (pLoopUnit->getUnitInfo().getStrBoostTechs(eIndex) != 0)
+						{
+							pLoopUnit->changeBaseCombatStr(pLoopUnit->getUnitInfo().getStrBoostTechs(eIndex));
+						}
+					}
+
 				}
 			}
 
@@ -6122,7 +6200,7 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 								{
 									szBuffer = gDLL->getText("TXT_KEY_MISC_UNKNOWN_FIRST_TO_TECH", GC.getTechInfo(eIndex).getTextKeyWide());
 								}
-								gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_FIRSTTOTECH", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+								GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_FIRSTTOTECH", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 							}
 						}
 
@@ -6172,7 +6250,7 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 									if (pCity != NULL)
 									{
 										szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DISCOVERED_BONUS", GC.getBonusInfo(eBonus).getTextKeyWide(), pCity->getNameKey());
-										gDLL->getInterfaceIFace()->addMessage(pLoopPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_INFO, GC.getBonusInfo(eBonus).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), true, true);
+										GC.getGame().addMessage(pLoopPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_INFO, GC.getBonusInfo(eBonus).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), true, true);
 									}
 								}
 							}
@@ -6512,7 +6590,7 @@ void CvTeam::testCircumnavigated()
 					{
 						szBuffer = gDLL->getText("TXT_KEY_MISC_UNKNOWN_CIRC_GLOBE");
 					}
-					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_GLOBECIRCUMNAVIGATED", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+					GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_GLOBECIRCUMNAVIGATED", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 				}
 			}
 
@@ -7274,7 +7352,12 @@ void CvTeam::clearProjectTimer(ProjectTypes eProject)
 	{
 		m_ppaaiProjectTimers[eProject][i] = m_ppaaiProjectTimers[eProject][i+1];
 	}
-	m_ppaaiProjectTimers[eProject][GC.getMaxNumProjectsAllowed()] = -1;
+	// The row holds getMaxNumProjectsAllowed() entries, so the last one is at Max - 1.
+	// Writing [Max] overwrote the next heap block's header.
+	if (GC.getMaxNumProjectsAllowed() > 0)
+	{
+		m_ppaaiProjectTimers[eProject][GC.getMaxNumProjectsAllowed() - 1] = -1;
+	}
 	RestoreProjectCount(eProject);
 }
 void CvTeam::setProjectTimer(ProjectTypes eProject)
@@ -7322,6 +7405,41 @@ void CvTeam::setColony(bool bNewValue)
 /*************************************************************************************************/
 
 
+// Tag numbers for this class's tagged record. APPEND ONLY: renumbering an existing
+// tag makes every save written before the change decode that field as something
+// else, silently. A retired field leaves its number unused rather than handing it on.
+namespace
+{
+	enum TeamTag
+	{
+		TAG_NUM_MEMBERS = 1,
+		TAG_ALIVE_COUNT,
+		TAG_EVER_ALIVE_COUNT,
+		TAG_NUM_CITIES,
+		TAG_TOTAL_POPULATION,
+		TAG_TOTAL_LAND,
+		TAG_NUKE_INTERCEPTION,
+		TAG_EXTRA_WATER_SEE_FROM_COUNT,
+		TAG_MAP_TRADING_COUNT,
+		TAG_TECH_TRADING_COUNT,
+		TAG_GOLD_TRADING_COUNT,
+		TAG_OPEN_BORDERS_TRADING_COUNT,
+		TAG_DEFENSIVE_PACT_TRADING_COUNT,
+		TAG_PERMANENT_ALLIANCE_TRADING_COUNT,
+		TAG_VASSAL_TRADING_COUNT,
+		TAG_BRIDGE_BUILDING_COUNT,
+		TAG_IRRIGATION_COUNT,
+		TAG_IGNORE_IRRIGATION_COUNT,
+		TAG_WATER_WORK_COUNT,
+		TAG_VASSAL_POWER,
+		TAG_MASTER_POWER,
+		TAG_ENEMY_WAR_WEARINESS_MODIFIER,
+		TAG_RIVER_TRADE_COUNT,
+		TAG_ESPIONAGE_POINTS_EVER,
+		TAG_MAP_CENTERING,
+		TAG_CAPITULATED,
+	};
+}
 void CvTeam::read(FDataStreamBase* pStream)
 {
 	// Init data before load
@@ -7329,34 +7447,76 @@ void CvTeam::read(FDataStreamBase* pStream)
 
 	uint uiFlag=0;
 	pStream->Read(&uiFlag);	// flags for expansion
-
-	pStream->Read(&m_iNumMembers);
-	pStream->Read(&m_iAliveCount);
-	pStream->Read(&m_iEverAliveCount);
-	pStream->Read(&m_iNumCities);
-	pStream->Read(&m_iTotalPopulation);
-	pStream->Read(&m_iTotalLand);
-	pStream->Read(&m_iNukeInterception);
-	pStream->Read(&m_iExtraWaterSeeFromCount);
-	pStream->Read(&m_iMapTradingCount);
-	pStream->Read(&m_iTechTradingCount);
-	pStream->Read(&m_iGoldTradingCount);
-	pStream->Read(&m_iOpenBordersTradingCount);
-	pStream->Read(&m_iDefensivePactTradingCount);
-	pStream->Read(&m_iPermanentAllianceTradingCount);
-	pStream->Read(&m_iVassalTradingCount);
-	pStream->Read(&m_iBridgeBuildingCount);
-	pStream->Read(&m_iIrrigationCount);
-	pStream->Read(&m_iIgnoreIrrigationCount);
-	pStream->Read(&m_iWaterWorkCount);
-	pStream->Read(&m_iVassalPower);
-	pStream->Read(&m_iMasterPower);
-	pStream->Read(&m_iEnemyWarWearinessModifier);
-	pStream->Read(&m_iRiverTradeCount);
-	pStream->Read(&m_iEspionagePointsEver);
-
-	pStream->Read(&m_bMapCentering);
-	pStream->Read(&m_bCapitulated);
+	if (uiFlag >= 1)
+	{
+		// Tagged. Order does not matter, an unknown tag is stepped over, and a field
+		// the writer omitted keeps what reset() gave it.
+		CvTagReader kReader(pStream);
+		while (kReader.next())
+		{
+			switch (kReader.tag())
+			{
+			case TAG_NUM_MEMBERS: m_iNumMembers = kReader.asInt(); break;
+			case TAG_ALIVE_COUNT: m_iAliveCount = kReader.asInt(); break;
+			case TAG_EVER_ALIVE_COUNT: m_iEverAliveCount = kReader.asInt(); break;
+			case TAG_NUM_CITIES: m_iNumCities = kReader.asInt(); break;
+			case TAG_TOTAL_POPULATION: m_iTotalPopulation = kReader.asInt(); break;
+			case TAG_TOTAL_LAND: m_iTotalLand = kReader.asInt(); break;
+			case TAG_NUKE_INTERCEPTION: m_iNukeInterception = kReader.asInt(); break;
+			case TAG_EXTRA_WATER_SEE_FROM_COUNT: m_iExtraWaterSeeFromCount = kReader.asInt(); break;
+			case TAG_MAP_TRADING_COUNT: m_iMapTradingCount = kReader.asInt(); break;
+			case TAG_TECH_TRADING_COUNT: m_iTechTradingCount = kReader.asInt(); break;
+			case TAG_GOLD_TRADING_COUNT: m_iGoldTradingCount = kReader.asInt(); break;
+			case TAG_OPEN_BORDERS_TRADING_COUNT: m_iOpenBordersTradingCount = kReader.asInt(); break;
+			case TAG_DEFENSIVE_PACT_TRADING_COUNT: m_iDefensivePactTradingCount = kReader.asInt(); break;
+			case TAG_PERMANENT_ALLIANCE_TRADING_COUNT: m_iPermanentAllianceTradingCount = kReader.asInt(); break;
+			case TAG_VASSAL_TRADING_COUNT: m_iVassalTradingCount = kReader.asInt(); break;
+			case TAG_BRIDGE_BUILDING_COUNT: m_iBridgeBuildingCount = kReader.asInt(); break;
+			case TAG_IRRIGATION_COUNT: m_iIrrigationCount = kReader.asInt(); break;
+			case TAG_IGNORE_IRRIGATION_COUNT: m_iIgnoreIrrigationCount = kReader.asInt(); break;
+			case TAG_WATER_WORK_COUNT: m_iWaterWorkCount = kReader.asInt(); break;
+			case TAG_VASSAL_POWER: m_iVassalPower = kReader.asInt(); break;
+			case TAG_MASTER_POWER: m_iMasterPower = kReader.asInt(); break;
+			case TAG_ENEMY_WAR_WEARINESS_MODIFIER: m_iEnemyWarWearinessModifier = kReader.asInt(); break;
+			case TAG_RIVER_TRADE_COUNT: m_iRiverTradeCount = kReader.asInt(); break;
+			case TAG_ESPIONAGE_POINTS_EVER: m_iEspionagePointsEver = kReader.asInt(); break;
+			case TAG_MAP_CENTERING: m_bMapCentering = kReader.asBool(); break;
+			case TAG_CAPITULATED: m_bCapitulated = kReader.asBool(); break;
+			default: kReader.skip(); break;
+			}
+		}
+	}
+	else
+	{
+		// Positional, exactly as it always was. This branch is the compatibility
+		// shim; it is not new code and must not be edited.
+		pStream->Read(&m_iNumMembers);
+		pStream->Read(&m_iAliveCount);
+		pStream->Read(&m_iEverAliveCount);
+		pStream->Read(&m_iNumCities);
+		pStream->Read(&m_iTotalPopulation);
+		pStream->Read(&m_iTotalLand);
+		pStream->Read(&m_iNukeInterception);
+		pStream->Read(&m_iExtraWaterSeeFromCount);
+		pStream->Read(&m_iMapTradingCount);
+		pStream->Read(&m_iTechTradingCount);
+		pStream->Read(&m_iGoldTradingCount);
+		pStream->Read(&m_iOpenBordersTradingCount);
+		pStream->Read(&m_iDefensivePactTradingCount);
+		pStream->Read(&m_iPermanentAllianceTradingCount);
+		pStream->Read(&m_iVassalTradingCount);
+		pStream->Read(&m_iBridgeBuildingCount);
+		pStream->Read(&m_iIrrigationCount);
+		pStream->Read(&m_iIgnoreIrrigationCount);
+		pStream->Read(&m_iWaterWorkCount);
+		pStream->Read(&m_iVassalPower);
+		pStream->Read(&m_iMasterPower);
+		pStream->Read(&m_iEnemyWarWearinessModifier);
+		pStream->Read(&m_iRiverTradeCount);
+		pStream->Read(&m_iEspionagePointsEver);
+		pStream->Read(&m_bMapCentering);
+		pStream->Read(&m_bCapitulated);
+	}
 
 //FfH Traits: Added by Kael 08/02/2007
 	pStream->Read(&m_bBarbarianAlly);
@@ -7373,7 +7533,7 @@ void CvTeam::read(FDataStreamBase* pStream)
 	pStream->Read(MAX_TEAMS, m_aiCounterespionageModAgainstTeam);
 	pStream->Read(NUM_COMMERCE_TYPES, m_aiCommerceFlexibleCount);
 	pStream->Read(NUM_DOMAIN_TYPES, m_aiExtraMoves);
-	pStream->Read(GC.getNumVoteSourceInfos(), m_aiForceTeamVoteEligibilityCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_VOTE_SOURCE, m_aiForceTeamVoteEligibilityCount);
 
 	pStream->Read(MAX_TEAMS, m_abHasMet);
 	pStream->Read(MAX_TEAMS, m_abAtWar);
@@ -7382,39 +7542,50 @@ void CvTeam::read(FDataStreamBase* pStream)
 	pStream->Read(MAX_TEAMS, m_abDefensivePact);
 	pStream->Read(MAX_TEAMS, m_abForcePeace);
 	pStream->Read(MAX_TEAMS, m_abVassal);
-	pStream->Read(GC.getNumVictoryInfos(), m_abCanLaunch);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_VICTORY, m_abCanLaunch);
 
-	pStream->Read(GC.getNumRouteInfos(), m_paiRouteChange);
-	pStream->Read(GC.getNumProjectInfos(), m_paiProjectCount);
-	pStream->Read(GC.getNumProjectInfos(), m_paiProjectDefaultArtTypes);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_ROUTE, m_paiRouteChange);
+	// The art-type block below is written in the save's project order and framed by
+	// the save's own per-project counts, so those counts have to survive the remap
+	// long enough to walk it: a project this build dropped still has its art types
+	// in the stream and they still have to be consumed.
+	const int iSavedProjects = CvSaveManifest::savedCount(CvSaveManifest::CONTENT_PROJECT);
+	std::vector<int> aiSavedProjectCount((iSavedProjects > 0) ? iSavedProjects : 1, 0);
+
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_PROJECT, m_paiProjectCount, &aiSavedProjectCount[0]);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_PROJECT, m_paiProjectDefaultArtTypes);
 
 	//project art types
-	for(int i=0;i<GC.getNumProjectInfos();i++)
 	{
-		int temp;
-		for(int j=0;j<m_paiProjectCount[i];j++)
+		const int* piProjectRemap = CvSaveManifest::remapTable(CvSaveManifest::CONTENT_PROJECT);
+		for(int i=0;i<iSavedProjects;i++)
 		{
-			pStream->Read(&temp);
-			m_pavProjectArtTypes[i].push_back(temp);
+			const int iTo = (piProjectRemap != NULL) ? piProjectRemap[i] : i;
+			int temp;
+			for(int j=0;j<aiSavedProjectCount[i];j++)
+			{
+				pStream->Read(&temp);
+				if (iTo >= 0 && iTo < GC.getNumProjectInfos())
+				{
+					m_pavProjectArtTypes[iTo].push_back(temp);
+				}
+			}
 		}
 	}
 
-	pStream->Read(GC.getNumProjectInfos(), m_paiProjectMaking);
-	pStream->Read(GC.getNumUnitClassInfos(), m_paiUnitClassCount);
-	pStream->Read(GC.getNumBuildingClassInfos(), m_paiBuildingClassCount);
-	pStream->Read(GC.getNumBuildingInfos(), m_paiObsoleteBuildingCount);
-	pStream->Read(GC.getNumTechInfos(), m_paiResearchProgress);
-	pStream->Read(GC.getNumTechInfos(), m_paiTechCount);
-	pStream->Read(GC.getNumTerrainInfos(), m_paiTerrainTradeCount);
-	pStream->Read(GC.getNumVictoryInfos(), m_aiVictoryCountdown);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_PROJECT, m_paiProjectMaking);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_UNIT_CLASS, m_paiUnitClassCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BUILDING_CLASS, m_paiBuildingClassCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BUILDING, m_paiObsoleteBuildingCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_TECH, m_paiResearchProgress);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_TECH, m_paiTechCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_TERRAIN, m_paiTerrainTradeCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_VICTORY, m_aiVictoryCountdown);
 
-	pStream->Read(GC.getNumTechInfos(), m_pabHasTech);
-	pStream->Read(GC.getNumTechInfos(), m_pabNoTradeTech);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_TECH, m_pabHasTech);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_TECH, m_pabNoTradeTech);
 
-	for (int i = 0; i < GC.getNumImprovementInfos(); ++i)
-	{
-		pStream->Read(NUM_YIELD_TYPES, m_ppaaiImprovementYieldChange[i]);
-	}
+	CvSaveManifest::readRows(pStream, CvSaveManifest::CONTENT_IMPROVEMENT, m_ppaaiImprovementYieldChange, NUM_YIELD_TYPES);
 
 	int iSize;
 	m_aeRevealedBonuses.clear();
@@ -7435,10 +7606,7 @@ void CvTeam::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iHideUnits);
 	pStream->Read(&m_iSeeInvisible);
 
-	for (int i=0;i<GC.getNumProjectInfos();i++)
-	{
-		pStream->Read(GC.getMaxNumProjectsAllowed(), m_ppaaiProjectTimers[i]);
-	}
+	CvSaveManifest::readRows(pStream, CvSaveManifest::CONTENT_PROJECT, m_ppaaiProjectTimers, GC.getMaxNumProjectsAllowed());
 
 	pStream->Read(&m_bColony);
 /*************************************************************************************************/
@@ -7449,38 +7617,41 @@ void CvTeam::read(FDataStreamBase* pStream)
 
 void CvTeam::write(FDataStreamBase* pStream)
 {
+	CvSaveSizeProbe::countObject("CvTeam");
 	int iI;
 
-	uint uiFlag = 0;
+	uint uiFlag=1;	// 1: tagged fields (CvTaggedStream)
 	pStream->Write(uiFlag);		// flag for expansion
-
-	pStream->Write(m_iNumMembers);
-	pStream->Write(m_iAliveCount);
-	pStream->Write(m_iEverAliveCount);
-	pStream->Write(m_iNumCities);
-	pStream->Write(m_iTotalPopulation);
-	pStream->Write(m_iTotalLand);
-	pStream->Write(m_iNukeInterception);
-	pStream->Write(m_iExtraWaterSeeFromCount);
-	pStream->Write(m_iMapTradingCount);
-	pStream->Write(m_iTechTradingCount);
-	pStream->Write(m_iGoldTradingCount);
-	pStream->Write(m_iOpenBordersTradingCount);
-	pStream->Write(m_iDefensivePactTradingCount);
-	pStream->Write(m_iPermanentAllianceTradingCount);
-	pStream->Write(m_iVassalTradingCount);
-	pStream->Write(m_iBridgeBuildingCount);
-	pStream->Write(m_iIrrigationCount);
-	pStream->Write(m_iIgnoreIrrigationCount);
-	pStream->Write(m_iWaterWorkCount);
-	pStream->Write(m_iVassalPower);
-	pStream->Write(m_iMasterPower);
-	pStream->Write(m_iEnemyWarWearinessModifier);
-	pStream->Write(m_iRiverTradeCount);
-	pStream->Write(m_iEspionagePointsEver);
-
-	pStream->Write(m_bMapCentering);
-	pStream->Write(m_bCapitulated);
+	{
+		CvTagWriter kWriter(pStream, "CvTeam");
+		kWriter.writeIfNonZero(TAG_NUM_MEMBERS, m_iNumMembers);
+		kWriter.writeIfNonZero(TAG_ALIVE_COUNT, m_iAliveCount);
+		kWriter.writeIfNonZero(TAG_EVER_ALIVE_COUNT, m_iEverAliveCount);
+		kWriter.writeIfNonZero(TAG_NUM_CITIES, m_iNumCities);
+		kWriter.writeIfNonZero(TAG_TOTAL_POPULATION, m_iTotalPopulation);
+		kWriter.writeIfNonZero(TAG_TOTAL_LAND, m_iTotalLand);
+		kWriter.writeIfNonZero(TAG_NUKE_INTERCEPTION, m_iNukeInterception);
+		kWriter.writeIfNonZero(TAG_EXTRA_WATER_SEE_FROM_COUNT, m_iExtraWaterSeeFromCount);
+		kWriter.writeIfNonZero(TAG_MAP_TRADING_COUNT, m_iMapTradingCount);
+		kWriter.writeIfNonZero(TAG_TECH_TRADING_COUNT, m_iTechTradingCount);
+		kWriter.writeIfNonZero(TAG_GOLD_TRADING_COUNT, m_iGoldTradingCount);
+		kWriter.writeIfNonZero(TAG_OPEN_BORDERS_TRADING_COUNT, m_iOpenBordersTradingCount);
+		kWriter.writeIfNonZero(TAG_DEFENSIVE_PACT_TRADING_COUNT, m_iDefensivePactTradingCount);
+		kWriter.writeIfNonZero(TAG_PERMANENT_ALLIANCE_TRADING_COUNT, m_iPermanentAllianceTradingCount);
+		kWriter.writeIfNonZero(TAG_VASSAL_TRADING_COUNT, m_iVassalTradingCount);
+		kWriter.writeIfNonZero(TAG_BRIDGE_BUILDING_COUNT, m_iBridgeBuildingCount);
+		kWriter.writeIfNonZero(TAG_IRRIGATION_COUNT, m_iIrrigationCount);
+		kWriter.writeIfNonZero(TAG_IGNORE_IRRIGATION_COUNT, m_iIgnoreIrrigationCount);
+		kWriter.writeIfNonZero(TAG_WATER_WORK_COUNT, m_iWaterWorkCount);
+		kWriter.writeIfNonZero(TAG_VASSAL_POWER, m_iVassalPower);
+		kWriter.writeIfNonZero(TAG_MASTER_POWER, m_iMasterPower);
+		kWriter.writeIfNonZero(TAG_ENEMY_WAR_WEARINESS_MODIFIER, m_iEnemyWarWearinessModifier);
+		kWriter.writeIfNonZero(TAG_RIVER_TRADE_COUNT, m_iRiverTradeCount);
+		kWriter.writeIfNonZero(TAG_ESPIONAGE_POINTS_EVER, m_iEspionagePointsEver);
+		kWriter.writeIfNonZero(TAG_MAP_CENTERING, m_bMapCentering);
+		kWriter.writeIfNonZero(TAG_CAPITULATED, m_bCapitulated);
+		kWriter.end();
+	}
 
 //FfH Traits: Added by Kael 08/02/2007
 	pStream->Write(m_bBarbarianAlly);
