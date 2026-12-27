@@ -74,7 +74,6 @@ nmake Release</NMakeReBuildCommandLine>
     <ClCompile Include="CvDllPythonEvents.cpp" />
     <ClCompile Include="CvDllTranslator.cpp" />
     <ClCompile Include="CvDLLWidgetData.cpp" />
-    <ClCompile Include="CvFragHeap.cpp" />
     <ClCompile Include="CvEventReporter.cpp" />
     <ClCompile Include="CvFractal.cpp" />
     <ClCompile Include="CvGame.cpp" />
@@ -199,7 +198,6 @@ nmake Release</NMakeReBuildCommandLine>
     <ClInclude Include="CvDLLWidgetData.h" />
     <ClInclude Include="CvDLLXMLIFaceBase.h" />
     <ClInclude Include="CvEnums.h" />
-    <ClInclude Include="CvFragHeap.h" />
     <ClInclude Include="CvEventReporter.h" />
     <ClInclude Include="CvFractal.h" />
     <ClInclude Include="CvGame.h" />

@@ -1,6 +1,5 @@
 #include	"CvFragHeap.h"
 #pragma once
-#include	<new>
 
 //	$Revision: #2 $		$Author: mbreitkreutz $ 	$DateTime: 2005/06/13 13:35:55 $
 //------------------------------------------------------------------------------------------------
@@ -181,7 +180,7 @@ void FFreeListTrashArray<T>::init(int iNumSlots)
 
 	if (m_iNumSlots > 0)
 	{
-		m_pArray = (FFreeListTrashArrayNode*) CvFragHeap::get().alloc(sizeof(FFreeListTrashArrayNode) * (size_t)m_iNumSlots);
+		m_pArray = new FFreeListTrashArrayNode[m_iNumSlots];
 
 		for (iI = 0; iI < m_iNumSlots; iI++)
 		{
@@ -199,8 +198,7 @@ void FFreeListTrashArray<T>::uninit()
 	{
 		removeAll();
 
-		CvFragHeap::get().free(m_pArray);
-		m_pArray = NULL;
+		SAFE_DELETE_ARRAY(m_pArray);
 	}
 }
 
@@ -238,9 +236,7 @@ T* FFreeListTrashArray<T>::add()
 		iIndex = m_iLastIndex;
 	}
 
-	// Objects live in the DLL's private CvFragHeap, not the EXE's heap. Freed by the
-	// explicit ~T() + CvFragHeap::free() pairs in removeAt() and removeAll().
-	m_pArray[iIndex].pData = new (CvFragHeap::get().alloc(sizeof(T))) T();
+	m_pArray[iIndex].pData = CvFragHeap::create<T>();
 	m_pArray[iIndex].iNextFreeIndex = FFreeList::INVALID_INDEX;
 
 	m_pArray[iIndex].pData->setID(m_iCurrentID + iIndex);
@@ -318,8 +314,7 @@ bool FFreeListTrashArray<T>::removeAt(int iID)
 	{
 		if (((iID & FLTA_ID_MASK) == 0) || (m_pArray[iIndex].pData->getID() == iID))
 		{
-			m_pArray[iIndex].pData->~T();
-			CvFragHeap::get().free(m_pArray[iIndex].pData);
+			CvFragHeap::destroy(m_pArray[iIndex].pData);
 			m_pArray[iIndex].pData = NULL;
 
 			m_pArray[iIndex].iNextFreeIndex = m_iFreeListHead;
@@ -357,8 +352,7 @@ void FFreeListTrashArray<T>::removeAll()
 		m_pArray[iI].iNextFreeIndex = FFreeList::INVALID_INDEX;
 		if (m_pArray[iI].pData != NULL)
 		{
-			m_pArray[iI].pData->~T();
-			CvFragHeap::get().free(m_pArray[iI].pData);
+			CvFragHeap::destroy(m_pArray[iI].pData);
 		}
 		m_pArray[iI].pData = NULL;
 	}
@@ -400,7 +394,7 @@ void FFreeListTrashArray<T>::growArray()
 
 	m_iNumSlots *= FLTA_GROWTH_FACTOR;
 	assert((m_iNumSlots <= FLTA_MAX_BUCKETS) && "FFreeListTrashArray<T>::growArray() size too large");
-	m_pArray = (FFreeListTrashArrayNode*) CvFragHeap::get().alloc(sizeof(FFreeListTrashArrayNode) * (size_t)m_iNumSlots);
+	m_pArray = new FFreeListTrashArrayNode[m_iNumSlots];
 
 	for (iI = 0; iI < m_iNumSlots; iI++)
 	{
@@ -415,7 +409,7 @@ void FFreeListTrashArray<T>::growArray()
 		}
 	}
 
-	CvFragHeap::get().free(pOldArray);
+	delete [] pOldArray;
 }
 
 //
@@ -449,7 +443,7 @@ inline void FFreeListTrashArray< T >::Read( FDataStreamBase* pStream )
 
 	for ( i = 0; i < iCount; i++ )
 	{
-		T* pData = new (CvFragHeap::get().alloc(sizeof(T))) T();	// load() hands it to the array, which frees it
+		T* pData = CvFragHeap::create<T>();
 		pStream->Read( sizeof ( T ), ( byte* )pData );
 		load( pData );
 	}
@@ -517,7 +511,7 @@ inline void ReadStreamableFFreeListTrashArray( FFreeListTrashArray< T >& flist, 
 
 	for ( i = 0; i < iCount; i++ )
 	{
-		T* pData = new (CvFragHeap::get().alloc(sizeof(T))) T();	// load() hands it to the array, which frees it
+		T* pData = CvFragHeap::create<T>();
 		pData->read( pStream );
 		flist.load( pData );
 	}

@@ -1,3 +1,4 @@
+#include <new>
 #pragma once
 #ifndef CV_FRAG_HEAP_H
 #define CV_FRAG_HEAP_H
@@ -18,21 +19,33 @@
 class CvFragHeap
 {
 public:
-	static CvFragHeap& get();
-
 	// The rule above is about who frees the memory: the EXE may hold pointers to these
-	// objects (units, cities, ...), but only FFreeListTrashArray creates and destroys them.
-	// Blocks never move, so those pointers stay valid. alloc() throws std::bad_alloc on failure.
-	void* alloc(size_t bytes);
-	void  free(void* p);
+	// objects, but only FFreeListTrashArray creates and destroys them.
+	template <class T> static T* create()
+	{
+		void* p = (heap() != NULL) ? HeapAlloc(heap(), 0, sizeof(T)) : NULL;
+		if (p == NULL)
+		{
+			throw std::bad_alloc();
+		}
+#pragma push_macro("new")	// Debug builds define new as a macro, which breaks placement new
+#undef new
+		return new (p) T;
+#pragma pop_macro("new")
+	}
+
+	template <class T> static void destroy(T* p)
+	{
+		p->~T();
+		HeapFree(heap(), 0, p);
+	}
 
 private:
-	CvFragHeap();
-	~CvFragHeap();
-	CvFragHeap(const CvFragHeap&);
-	CvFragHeap& operator=(const CvFragHeap&);
-
-	HANDLE m_heap;
+	static HANDLE heap()
+	{
+		static HANDLE hHeap = HeapCreate(0, 16 * 1024 * 1024, 0);	// growable; freed at process exit
+		return hHeap;
+	}
 };
 
 #endif // CV_FRAG_HEAP_H
