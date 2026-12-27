@@ -60,29 +60,6 @@ void CvFragHeap::free(void* p)
 	}
 }
 
-void* CvFragHeap::realloc(void* p, size_t bytes)
-{
-	if (!m_heap)
-	{
-		throw std::bad_alloc();
-	}
-	if (!p)
-	{
-		return alloc(bytes);
-	}
-	void* r = HeapReAlloc(m_heap, 0, p, bytes);
-	if (!r)
-	{
-		throw std::bad_alloc();
-	}
-	return r;
-}
 
-size_t CvFragHeap::compact()
-{
-	if (!m_heap)
-	{
-		return 0;
-	}
-	return (size_t)HeapCompact(m_heap, 0);
-}
+
+

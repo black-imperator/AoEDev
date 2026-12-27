@@ -20,16 +20,11 @@ class CvFragHeap
 public:
 	static CvFragHeap& get();
 
+	// The rule above is about who frees the memory: the EXE may hold pointers to these
+	// objects (units, cities, ...), but only FFreeListTrashArray creates and destroys them.
+	// Blocks never move, so those pointers stay valid. alloc() throws std::bad_alloc on failure.
 	void* alloc(size_t bytes);
 	void  free(void* p);
-	void* realloc(void* p, size_t bytes);
-
-	// HeapCompact: returns the size (bytes) of the largest committed free block
-	// after coalescing. Useful as a telemetry signal between turns.
-	size_t compact();
-
-	// Returns false if HeapCreate failed (caller falls back to gDLL->newMem).
-	bool   ok() const { return m_heap != NULL; }
 
 private:
 	CvFragHeap();
