@@ -18981,7 +18981,8 @@ void CvCity::applyEvent(EventTypes eEvent, const EventTriggeredData& kTriggeredD
 
 		if (kEvent.getHappyTurns() != 0)
 		{
-			changeHappinessTimer(kEvent.getHappyTurns());
+			// Scale with game speed, as flatHurryAngerLength does for event anger
+			changeHappinessTimer(kEvent.getHappyTurns() * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getHurryConscriptAngerPercent() / 100);
 		}
 
 		if (kEvent.getFood() != 0 || kEvent.getFoodPercent() != 0)
