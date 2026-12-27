@@ -6497,16 +6497,19 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 				}
 			}
 
-			if (info.getFreeSpecialistClass() != NO_SPECIALIST)
+			if (info.getFreeSpecialistClass() != NO_SPECIALISTCLASS)
 			{
 				szString.append(NEWLINE);
+				// The tag holds a specialist class, so resolve it to a specialist first (as setImprovementHelp does)
 				if (info.getPrereqCivilization() == NO_CIVILIZATION)
 				{
-					szString.append(gDLL->getText("TXT_KEY_IMPROVEMENT_FREE_SPECIALISTS_PLOT", GC.getSpecialistInfo((SpecialistTypes)info.getFreeSpecialistClass()).getDescription()));
+					int eSpecialist = GC.getSpecialistClassInfo((SpecialistClassTypes)info.getFreeSpecialistClass()).getDefaultSpecialistIndex();
+					szString.append(gDLL->getText("TXT_KEY_IMPROVEMENT_FREE_SPECIALISTS_PLOT", GC.getSpecialistInfo((SpecialistTypes)eSpecialist).getDescription()));
 				}
 				else
 				{
-					szString.append(gDLL->getText("TXT_KEY_IMPROVEMENT_FREE_SPECIALISTS_PLOT_PREREQ_CIV", GC.getSpecialistInfo((SpecialistTypes)info.getFreeSpecialistClass()).getDescription(), GC.getCivilizationInfo((CivilizationTypes)info.getPrereqCivilization()).getDescription()));
+					int eSpecialist = GC.getCivilizationInfo((CivilizationTypes)info.getPrereqCivilization()).getCivilizationSpecialists(info.getFreeSpecialistClass());
+					szString.append(gDLL->getText("TXT_KEY_IMPROVEMENT_FREE_SPECIALISTS_PLOT_PREREQ_CIV", GC.getSpecialistInfo((SpecialistTypes)eSpecialist).getDescription(), GC.getCivilizationInfo((CivilizationTypes)info.getPrereqCivilization()).getDescription()));
 				}
 			}
 			if (info.getWorkingCityCrime() != 0)
