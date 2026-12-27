@@ -6618,7 +6618,8 @@ bool CvPlayer::canRaze(CvCity* pCity) const
 {
 	if (!pCity->isAutoRaze())
 	{
-		if (GC.getGameINLINE().isOption(GAMEOPTION_NO_CITY_RAZING))
+		// Animals and demons never keep cities (see acquireCity), so the option can't apply to them
+		if (GC.getGameINLINE().isOption(GAMEOPTION_NO_CITY_RAZING) && getID() != DEMON_PLAYER && getID() != ANIMAL_PLAYER)
 		{
 			return false;
 		}
