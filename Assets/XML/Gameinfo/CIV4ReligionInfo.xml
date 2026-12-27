@@ -519,7 +519,7 @@
 			<Civilopedia>TXT_KEY_RELIGION_WHITE_HAND_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_RELIGION_WHITE_HAND_STRATEGY</Strategy>
 			<TechPrereq>TECH_WHITE_HAND</TechPrereq>
-			<FreeUnitClass>UNITCLASS_FROSTLING</FreeUnitClass>
+			<FreeUnitClass>UNITCLASS_DISCIPLE_OF_WINTER</FreeUnitClass>
 			<iFreeUnits>1</iFreeUnits>
 			<iSpreadFactor>100</iSpreadFactor>
 			<iTGAIndex>9</iTGAIndex>

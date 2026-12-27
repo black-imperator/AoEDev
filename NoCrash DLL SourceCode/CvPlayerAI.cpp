@@ -24,6 +24,9 @@
 #include "CvDLLFAStarIFaceBase.h"
 #include "FAStarNode.h"
 #include "CvEventReporter.h"
+#include "CvSaveManifest.h"
+#include "CvSaveSizeProbe.h"
+#include "CvTaggedStream.h"
 
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                      08/21/09                                jdog5000      */
@@ -3317,8 +3320,12 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 
 				int iDistanceToCapital = plotDistance(iCapitalX, iCapitalY, iX, iY);
 
+				// Bugfix: the assert is compiled out in release, and the maximum really can
+				// be zero -- a player whose only city IS the capital measures a distance of
+				// zero to it. Dividing by the floored value leaves the term at its maximum,
+				// which is the right answer when there is no spread to scale against.
 				FAssert(iMaxDistanceFromCapital > 0);
-				iValue *= 100 + (((bAdvancedStart ? 80 : 50) * std::max(0, (iMaxDistanceFromCapital - iDistance))) / iMaxDistanceFromCapital);
+				iValue *= 100 + (((bAdvancedStart ? 80 : 50) * std::max(0, (iMaxDistanceFromCapital - iDistance))) / std::max(1, iMaxDistanceFromCapital));
 				iValue /= 100;
 			}
 		}
@@ -7912,7 +7919,7 @@ TechTypes CvPlayerAI::AI_bestTech(int iMaxPathLength, bool bIgnoreCost, bool bAs
 										iRandomMax += iRoll;
 										iRandomFactor += iReligionValue;
 
-										iReligionValue += getReligionWeight(iJ) * 100;
+										iReligionValue += getReligionWeight(iJ) * 1000;
 
 										if (iPathLength < 2)
 										{
@@ -8962,9 +8969,9 @@ int CvPlayerAI::AI_getDifferentReligionAttitude(PlayerTypes ePlayer) const
 
 	iAttitude = 0;
 
-	if (((isUniqueCult() || isIntolerant()) &&  GET_PLAYER(ePlayer).getStateReligion() != NO_RELIGION)
+	if ((getUniqueCult()!= GET_PLAYER(ePlayer).getUniqueCult()) ||((getUniqueCult()!=NO_CULT || isIntolerant()) &&  GET_PLAYER(ePlayer).getStateReligion() != NO_RELIGION)
 	||  (  (getStateReligion() != NO_RELIGION)
-		&& ((GET_PLAYER(ePlayer).isUniqueCult()) || ((GET_PLAYER(ePlayer).getStateReligion() != NO_RELIGION)
+		&& ((GET_PLAYER(ePlayer).getUniqueCult()) != NO_CULT || ((GET_PLAYER(ePlayer).getStateReligion() != NO_RELIGION)
 		&& (getStateReligion() != GET_PLAYER(ePlayer).getStateReligion())))))
 	{
 		iAttitude += GC.getLeaderHeadInfo(getPersonalityType()).getDifferentReligionAttitudeChange();
@@ -10813,6 +10820,11 @@ int CvPlayerAI::AI_maxGoldTrade(PlayerTypes ePlayer) const
 
 	FAssert(ePlayer != getID());
 
+	if (!isAlive() || getPersonalityType() == NO_LEADER)
+	{
+		return 0;	// hardening: an empty player slot has no leader head info to index
+	}
+
 	if (isHuman() || (GET_PLAYER(ePlayer).getTeam() == getTeam()))
 	{
 		iMaxGold = getGold();
@@ -10848,6 +10860,11 @@ int CvPlayerAI::AI_maxGoldPerTurnTrade(PlayerTypes ePlayer) const
 	int iMaxGoldPerTurn;
 
 	FAssert(ePlayer != getID());
+
+	if (!isAlive() || getPersonalityType() == NO_LEADER)
+	{
+		return 0;	// hardening: an empty player slot has no leader head info to index
+	}
 
 	if (isHuman() || (GET_PLAYER(ePlayer).getTeam() == getTeam()))
 	{
@@ -15102,7 +15119,7 @@ int CvPlayerAI::AI_religionValue(ReligionTypes eReligion) const
 
 //FfH: Modified by Kael 09/29/2007
 //	return iValue;
-	iValue += getReligionWeight(eReligion);
+	iValue += getReligionWeight(eReligion)*10;
 	return std::max(iValue, 0);
 //FfH: End Modify
 
@@ -16144,7 +16161,7 @@ void CvPlayerAI::AI_doCounter()
 					}
 /** -- End Original Code --                                                                     **/
 /*************************************************************************************************/
-					if ((isUniqueCult() && GET_PLAYER((PlayerTypes)iI).getStateReligion() != NO_RELIGION) || ((getStateReligion() != NO_RELIGION) && ((GET_PLAYER((PlayerTypes)iI).isUniqueCult()) || ((GET_PLAYER((PlayerTypes)iI).getStateReligion() != NO_RELIGION) && GET_PLAYER((PlayerTypes)iI).getStateReligion() != getStateReligion()))))
+					if ((getUniqueCult() && GET_PLAYER((PlayerTypes)iI).getStateReligion() != NO_RELIGION) || ((getStateReligion() != NO_RELIGION) && ((GET_PLAYER((PlayerTypes)iI).getUniqueCult()) || ((GET_PLAYER((PlayerTypes)iI).getStateReligion() != NO_RELIGION) && GET_PLAYER((PlayerTypes)iI).getStateReligion() != getStateReligion()))))
 					{
 						AI_changeDifferentReligionCounter(((PlayerTypes)iI), 1);
 					}
@@ -18556,22 +18573,65 @@ void CvPlayerAI::AI_doDiplo()
 // read object from a stream
 // used during load
 //
+// Tag numbers for this class's tagged record. APPEND ONLY: renumbering an existing
+// tag makes every save written before the change decode that field as something
+// else, silently. A retired field leaves its number unused rather than handing it on.
+namespace
+{
+	enum PlayerAITag
+	{
+		TAG_PEACE_WEIGHT = 1,
+		TAG_ESPIONAGE_WEIGHT,
+		TAG_ATTACK_ODDS_CHANGE,
+		TAG_CIVIC_TIMER,
+		TAG_RELIGION_TIMER,
+		TAG_EXTRA_GOLD_TARGET,
+		TAG_STRATEGY_HASH,
+		TAG_STRATEGY_HASH_CACHE_TURN,
+	};
+}
 void CvPlayerAI::read(FDataStreamBase* pStream)
 {
 	CvPlayer::read(pStream);	// read base class data first
 
 	uint uiFlag=0;
 	pStream->Read(&uiFlag);	// flags for expansion
+	if (uiFlag >= 4)
+	{
+		// Tagged. Order does not matter, an unknown tag is stepped over, and a field
+		// the writer omitted keeps what reset() gave it.
+		CvTagReader kReader(pStream);
+		while (kReader.next())
+		{
+			switch (kReader.tag())
+			{
+			case TAG_PEACE_WEIGHT: m_iPeaceWeight = kReader.asInt(); break;
+			case TAG_ESPIONAGE_WEIGHT: m_iEspionageWeight = kReader.asInt(); break;
+			case TAG_ATTACK_ODDS_CHANGE: m_iAttackOddsChange = kReader.asInt(); break;
+			case TAG_CIVIC_TIMER: m_iCivicTimer = kReader.asInt(); break;
+			case TAG_RELIGION_TIMER: m_iReligionTimer = kReader.asInt(); break;
+			case TAG_EXTRA_GOLD_TARGET: m_iExtraGoldTarget = kReader.asInt(); break;
+			case TAG_STRATEGY_HASH: m_iStrategyHash = kReader.asInt(); break;
+			case TAG_STRATEGY_HASH_CACHE_TURN: m_iStrategyHashCacheTurn = kReader.asInt(); break;
+			default: kReader.skip(); break;
+			}
+		}
+	}
+	else
+	{
+		// Positional, exactly as it always was. This branch is the compatibility
+		// shim; it is not new code and must not be edited.
+		pStream->Read(&m_iPeaceWeight);
+		pStream->Read(&m_iEspionageWeight);
+		pStream->Read(&m_iAttackOddsChange);
+		pStream->Read(&m_iCivicTimer);
+		pStream->Read(&m_iReligionTimer);
+		pStream->Read(&m_iExtraGoldTarget);
+		pStream->Read(&m_iStrategyHash);
+		pStream->Read(&m_iStrategyHashCacheTurn);
+	}
 
-	pStream->Read(&m_iPeaceWeight);
-	pStream->Read(&m_iEspionageWeight);
-	pStream->Read(&m_iAttackOddsChange);
-	pStream->Read(&m_iCivicTimer);
-	pStream->Read(&m_iReligionTimer);
-	pStream->Read(&m_iExtraGoldTarget);
 
-	pStream->Read(&m_iStrategyHash);
-	pStream->Read(&m_iStrategyHashCacheTurn);
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                      03/18/10                                jdog5000      */
 /*                                                                                              */
@@ -18662,9 +18722,9 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 		}
 	}
 
-	pStream->Read(GC.getNumBonusInfos(), m_aiBonusValue);
-	pStream->Read(GC.getNumUnitClassInfos(), m_aiUnitClassWeights);
-	pStream->Read(GC.getNumUnitCombatInfos(), m_aiUnitCombatWeights);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BONUS, m_aiBonusValue);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_UNIT_CLASS, m_aiUnitClassWeights);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_UNIT_COMBAT, m_aiUnitCombatWeights);
 	pStream->Read(MAX_PLAYERS, m_aiCloseBordersAttitudeCache);
 /*************************************************************************************************/
 /**	New Tag Defs	(PlayerInfos)			09/01/08								Xienwolf	**/
@@ -18709,6 +18769,7 @@ void CvPlayerAI::read(FDataStreamBase* pStream)
 //
 void CvPlayerAI::write(FDataStreamBase* pStream)
 {
+	CvSaveSizeProbe::countObject("CvPlayerAI");
 	CvPlayer::write(pStream);	// write base class data first
 
 /************************************************************************************************/
@@ -18720,21 +18781,25 @@ void CvPlayerAI::write(FDataStreamBase* pStream)
 	uint uiFlag=0;
 */
 	// Flag for type of save
-	uint uiFlag=3;
+	uint uiFlag=4;	// 4: tagged fields (CvTaggedStream)
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
 	pStream->Write(uiFlag);		// flag for expansion
+	{
+		CvTagWriter kWriter(pStream);
+		kWriter.write(TAG_PEACE_WEIGHT, m_iPeaceWeight);
+		kWriter.write(TAG_ESPIONAGE_WEIGHT, m_iEspionageWeight);
+		kWriter.write(TAG_ATTACK_ODDS_CHANGE, m_iAttackOddsChange);
+		kWriter.write(TAG_CIVIC_TIMER, m_iCivicTimer);
+		kWriter.write(TAG_RELIGION_TIMER, m_iReligionTimer);
+		kWriter.write(TAG_EXTRA_GOLD_TARGET, m_iExtraGoldTarget);
+		kWriter.write(TAG_STRATEGY_HASH, m_iStrategyHash);
+		kWriter.write(TAG_STRATEGY_HASH_CACHE_TURN, m_iStrategyHashCacheTurn);
+		kWriter.end();
+	}
 
-	pStream->Write(m_iPeaceWeight);
-	pStream->Write(m_iEspionageWeight);
-	pStream->Write(m_iAttackOddsChange);
-	pStream->Write(m_iCivicTimer);
-	pStream->Write(m_iReligionTimer);
-	pStream->Write(m_iExtraGoldTarget);
 
-	pStream->Write(m_iStrategyHash);
-	pStream->Write(m_iStrategyHashCacheTurn);
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                      03/18/10                                jdog5000      */
 /*                                                                                              */

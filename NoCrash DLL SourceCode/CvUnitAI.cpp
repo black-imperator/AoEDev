@@ -21,6 +21,8 @@
 // interface uses
 #include "CvDLLInterfaceIFaceBase.h"
 #include "CvDLLFAStarIFaceBase.h"
+#include "CvSaveSizeProbe.h"
+#include "CvTaggedStream.h"
 
 #define FOUND_RANGE				(7)
 
@@ -1317,13 +1319,23 @@ int CvUnitAI::AI_attackOdds(const CvPlot* pPlot, bool bPotentialEnemy) const
 	FAssert((iOurStrength + iTheirStrength) > 0);
 	FAssert((iOurFirepower + iTheirFirepower) > 0);
 
+	// Bugfix: as in getCombatOdds, the asserts above are compiled out and this divides
+	// by a sum that can be zero. This function returns a percentage, so an even fight is
+	// 50 rather than 500.
+	if ((iOurStrength + iTheirStrength) <= 0)
+	{
+		return 50;
+	}
+
 	iBaseOdds = (100 * iOurStrength) / (iOurStrength + iTheirStrength);
 	if (iBaseOdds == 0)
 	{
 		return 1;
 	}
 
-	iStrengthFactor = ((iOurFirepower + iTheirFirepower + 1) / 2);
+	// Bugfix: floored, because iStrengthFactor is the only thing keeping the damage
+	// divisions below off zero and (0 + 0 + 1) / 2 is 0 by integer division.
+	iStrengthFactor = std::max(1, ((iOurFirepower + iTheirFirepower + 1) / 2));
 
 	// UncutDragon
 	// original
@@ -1373,7 +1385,10 @@ int CvUnitAI::AI_attackOdds(const CvPlot* pPlot, bool bPotentialEnemy) const
 		iOurStrength *= (1 - iRoundsDiff);
 	}
 
-	int iOdds = 100 * iOurStrength / (iOurStrength + iTheirStrength);
+	// Bugfix: floored denominator. iOurStrength is scaled by (1 - iRoundsDiff) just
+	// above, which can drive it to zero or below, so the sum is not safe even when the
+	// strengths entering this function were not zero.
+	int iOdds = 100 * iOurStrength / std::max(1, (iOurStrength + iTheirStrength));
 	iOdds += (100 - iOdds) * combatWithdrawalProbability(pDefender) / 100;
 	iOdds += GET_PLAYER(getOwnerINLINE()).AI_getAttackOddsChange();
 
@@ -14136,7 +14151,7 @@ bool CvUnitAI::AI_guardCity(bool bLeave, bool bSearch, int iMaxPath)
 	int iBestValue;
 	int iLoop;
 
-	FAssert(getDomainType() == DOMAIN_LAND);
+	FAssert(getDomainType() == DOMAIN_LAND && !plot()->isWater());
 	FAssert(canDefend());
 
 	pPlot = plot();
@@ -17311,7 +17326,7 @@ bool CvUnitAI::AI_safety()
 	int iValue;
 	int iBestValue;
 	int iCount;
-	int iPass;
+	int iPassTracker=0;
 	int iDX, iDY;
 
 	iSearchRange = AI_searchRange(1);
@@ -17343,6 +17358,7 @@ bool CvUnitAI::AI_safety()
 /**								----  End Original Code  ----									**/
 	for (int iPass = 0; iPass < 3; iPass++)
 	{
+		iPassTracker = iPass;
 		for (iDX = -(iSearchRange); iDX <= iSearchRange; iDX++)
 		{
 			for (iDY = -(iSearchRange); iDY <= iSearchRange; iDY++)
@@ -17428,7 +17444,7 @@ bool CvUnitAI::AI_safety()
 		}
 		else
 		{
-			getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), ((iPass > 0) ? MOVE_IGNORE_DANGER : 0));
+			getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), ((iPassTracker > 0) ? MOVE_IGNORE_DANGER : 0));
 			return true;
 		}
 	}
@@ -24175,7 +24191,7 @@ bool CvUnitAI::AI_retreatToCity(bool bPrimary, bool bAirlift, int iMaxPath)
 	int iPathTurns;
 	int iValue;
 	int iBestValue = MAX_INT;
-	int iPass;
+	int iPassTracker=0;
 	int iLoop;
 	int iCurrentDanger = GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot());
 
@@ -24205,6 +24221,7 @@ bool CvUnitAI::AI_retreatToCity(bool bPrimary, bool bAirlift, int iMaxPath)
 
 	for (int iPass = 0; iPass < 4; iPass++)
 	{
+		iPassTracker = iPass;
 		for (pLoopCity = GET_PLAYER(getOwnerINLINE()).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(getOwnerINLINE()).nextCity(&iLoop))
 		{
 			if (AI_plotValid(pLoopCity->plot()))
@@ -24350,7 +24367,7 @@ bool CvUnitAI::AI_retreatToCity(bool bPrimary, bool bAirlift, int iMaxPath)
 	if (pBestPlot != NULL)
 	{
 		FAssert(!atPlot(pBestPlot));
-		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), ((iPass > 1) ? MOVE_IGNORE_DANGER : ((iPass == 0) ? MOVE_SAFE_TERRITORY : 0)));
+		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), ((iPassTracker > 1) ? MOVE_IGNORE_DANGER : ((iPassTracker == 0) ? MOVE_SAFE_TERRITORY : 0)));
 		return true;
 	}
 
@@ -28500,31 +28517,67 @@ bool CvUnitAI::AI_allowGroup(const CvUnit* pUnit, UnitAITypes eUnitAI) const
 }
 
 
+// Tag numbers for this class's tagged record. APPEND ONLY: renumbering an existing
+// tag makes every save written before the change decode that field as something
+// else, silently. A retired field leaves its number unused rather than handing it on.
+namespace
+{
+	enum UnitAITag
+	{
+		TAG_BIRTHMARK = 1,
+		TAG_UNIT_AITYPE,
+		TAG_AUTOMATED_ABORT_TURN,
+	};
+}
 void CvUnitAI::read(FDataStreamBase* pStream)
 {
 	CvUnit::read(pStream);
 
 	uint uiFlag=0;
 	pStream->Read(&uiFlag);	// flags for expansion
+	if (uiFlag >= 1)
+	{
+		// Tagged. Order does not matter, an unknown tag is stepped over, and a field
+		// the writer omitted keeps what reset() gave it.
+		CvTagReader kReader(pStream);
+		while (kReader.next())
+		{
+			switch (kReader.tag())
+			{
+			case TAG_BIRTHMARK: m_iBirthmark = kReader.asInt(); break;
+			case TAG_UNIT_AITYPE: m_eUnitAIType = (UnitAITypes)kReader.asInt(); break;
+			case TAG_AUTOMATED_ABORT_TURN: m_iAutomatedAbortTurn = kReader.asInt(); break;
+			default: kReader.skip(); break;
+			}
+		}
+	}
+	else
+	{
+		// Positional, exactly as it always was. This branch is the compatibility
+		// shim; it is not new code and must not be edited.
+		pStream->Read(&m_iBirthmark);
+		pStream->Read((int*)&m_eUnitAIType);
+		pStream->Read(&m_iAutomatedAbortTurn);
+	}
 
-	pStream->Read(&m_iBirthmark);
-
-	pStream->Read((int*)&m_eUnitAIType);
-	pStream->Read(&m_iAutomatedAbortTurn);
 }
 
 
 void CvUnitAI::write(FDataStreamBase* pStream)
 {
+	CvSaveSizeProbe::countObject("CvUnitAI");
 	CvUnit::write(pStream);
 
-	uint uiFlag=0;
+	uint uiFlag=1;	// 1: tagged fields (CvTaggedStream)
 	pStream->Write(uiFlag);		// flag for expansion
+	{
+		CvTagWriter kWriter(pStream);
+		kWriter.write(TAG_BIRTHMARK, m_iBirthmark);
+		kWriter.write(TAG_UNIT_AITYPE, (int)m_eUnitAIType);
+		kWriter.write(TAG_AUTOMATED_ABORT_TURN, m_iAutomatedAbortTurn);
+		kWriter.end();
+	}
 
-	pStream->Write(m_iBirthmark);
-
-	pStream->Write(m_eUnitAIType);
-	pStream->Write(m_iAutomatedAbortTurn);
 }
 
 // Private Functions...
@@ -30731,7 +30784,7 @@ bool CvUnitAI::AI_AddPopToCity()
 	int iPathTurns;
 	int iValue;
 	int iBestValue = MAX_INT;
-	int iPass;
+	int iPassTracker=0;
 	int iLoop;
 	CvString szError;
 
@@ -30761,6 +30814,7 @@ bool CvUnitAI::AI_AddPopToCity()
 
 	for (int iPass = 0; iPass < 4; iPass++)
 	{
+		iPassTracker = iPass;
 		for (pLoopCity = GET_PLAYER(getOwnerINLINE()).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(getOwnerINLINE()).nextCity(&iLoop))
 		{
 			if (AI_plotValid(pLoopCity->plot()))
@@ -30885,7 +30939,7 @@ bool CvUnitAI::AI_AddPopToCity()
 		FAssert(!atPlot(pBestPlot));
 		//	szError.Format("pushed move mission ");			
 		//	gDLL->logMsg("scionai.log", szError);
-		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), ((iPass > 0) ? MOVE_IGNORE_DANGER : 0));
+		getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), ((iPassTracker > 0) ? MOVE_IGNORE_DANGER : 0));
 		return true;
 	}
 	return false;

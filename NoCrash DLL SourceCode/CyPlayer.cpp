@@ -2391,6 +2391,10 @@ bool CyPlayer::isIgnoreFood() const
 {
 	return m_pPlayer ? m_pPlayer->isIgnoreFood() : false;
 }
+bool CyPlayer::isIgnoreGold() const
+{
+	return m_pPlayer ? m_pPlayer->isIgnoreGold() : false;
+}
 bool CyPlayer::isIgnoreHealth() const
 {
 	return m_pPlayer ? m_pPlayer->isIgnoreHealth() : false;
@@ -2833,9 +2837,9 @@ bool CyPlayer::isAgnostic() const
 	return m_pPlayer ? m_pPlayer->isAgnostic() : false;
 }
 
-bool CyPlayer::isUniqueCult() const
+int CyPlayer::getUniqueCult() const
 {
-	return m_pPlayer ? m_pPlayer->isUniqueCult() : false;
+	return m_pPlayer ? m_pPlayer->getUniqueCult() : -1;
 }
 
 bool CyPlayer::isIntolerant() const
@@ -2938,4 +2942,12 @@ int CyPlayer::getPlayerBuilding(int /*BuildingClassTypes*/ iIndex)
 int CyPlayer::getPlayerImprovement(int /*ImprovementClassTypes*/ iIndex)
 {
 	return m_pPlayer ? m_pPlayer->getPlayerImprovement((ImprovementClassTypes)iIndex) : 0;
+}
+
+void CyPlayer::addToResurrectList(int iUnitType, int iExp)
+{
+	if (m_pPlayer)
+	{
+		m_pPlayer->addToResurrectList(iUnitType, iExp);
+	}
 }

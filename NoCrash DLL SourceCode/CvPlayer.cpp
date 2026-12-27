@@ -42,6 +42,9 @@
 /************************************************************************************************/
 
 #include "CvSnarkoProfiler.h"
+#include "CvSaveManifest.h"
+#include "CvSaveSizeProbe.h"
+#include "CvTaggedStream.h"
 // Public Functions...
 
 CvPlayer::CvPlayer()
@@ -181,7 +184,6 @@ CvPlayer::CvPlayer()
 /************************************************************************************************/
 	// Free Tech Popup Fix
 	m_bChoosingFreeTech = false;
-	m_bUpdatePlotGroups = false;
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
@@ -270,6 +272,7 @@ void CvPlayer::init(PlayerTypes eID)
 	m_plotGroups.init();
 
 	m_cities.init();
+	m_deadunits.init();
 
 	m_units.init();
 
@@ -755,6 +758,7 @@ void CvPlayer::uninit()
 	m_plotGroups.uninit();
 
 	m_cities.uninit();
+	m_deadunits.uninit();
 
 	m_units.uninit();
 
@@ -1032,6 +1036,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 /**	Tweak									END													**/
 /*************************************************************************************************/
 	m_bIgnoreFood = false;
+	m_bIgnoreGold = false;
 	m_bIgnoreProduction = false;
 	m_bIgnoreHealth = false;
 	m_bIgnoreHappy = false;
@@ -1058,6 +1063,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iOverflowProduction = 0;
 	m_iFoodUnitProduction = 0;
 	m_iFoodBuildingProduction = 0;
+	m_iFoodProjectProduction = 0;
 	/*************************************************************************************************/
 /**	Multiple Production							END												**/
 /*************************************************************************************************/
@@ -1126,7 +1132,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 /*************************************************************************************************/
 /** bUniqueCult         Opera for LE/Orbis  06/07/09        imported by Valkrionn	09.26.09    **/
 /*************************************************************************************************/
-	m_bUniqueCult = false;
+	m_iUniqueCult = NO_CULT;
 	m_bIntolerant = false;
 /*************************************************************************************************/
 /** End                                                                                         **/
@@ -1617,6 +1623,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_plotGroups.removeAll();
 
 	m_cities.removeAll();
+	m_deadunits.removeAll();
 
 	m_units.removeAll();
 
@@ -2201,6 +2208,27 @@ CvCity* CvPlayer::initCity(int iX, int iY, bool bBumpUnits, bool bUpdatePlotGrou
 
 	CvCity* pCity;
 
+/*************************************************************************************************/
+/**	People's Choice							07/30/08								Xienwolf	**/
+/**																								**/
+/**					Updates CityBonuses when Founding a City or Changing Owners					**/
+/**																								**/
+/**	Bugfix: this sweep used to live inside CvCity::init, where the new city was already			**/
+/**	in the player's city list and so got debited for FullMap bonuses it had never been			**/
+/**	credited with.  Removing the effects before the city exists lets the matching				**/
+/**	updateCityBonuses(true) at the end of CvCity::init credit it like every other city.			**/
+/*************************************************************************************************/
+	for (int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive())
+		{
+			GET_PLAYER((PlayerTypes)iI).updateCityBonuses(false);
+		}
+	}
+/*************************************************************************************************/
+/**	People's Choice							END														**/
+/*************************************************************************************************/
+
 	pCity = addCity();
 
 	FAssertMsg(pCity != NULL, "City is not assigned a valid value");
@@ -2338,7 +2366,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 	if (bConquest)
 	{
 		szBuffer = gDLL->getText("TXT_KEY_MISC_CAPTURED_CITY", pOldCity->getNameKey()).GetCString();
-		gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYCAPTURE", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pOldCity->getX_INLINE(), pOldCity->getY_INLINE(), true, true);
+		GC.getGame().addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYCAPTURE", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pOldCity->getX_INLINE(), pOldCity->getY_INLINE(), true, true);
 
 		szName.Format(L"%s (%s)", pOldCity->getName().GetCString(), GET_PLAYER(pOldCity->getOwnerINLINE()).getName());
 
@@ -2351,7 +2379,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 					if (pOldCity->isRevealed(GET_PLAYER((PlayerTypes)iI).getTeam(), false))
 					{
 						szBuffer = gDLL->getText("TXT_KEY_MISC_CITY_CAPTURED_BY", szName.GetCString(), getCivilizationDescriptionKey());
-						gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYCAPTURED", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pOldCity->getX_INLINE(), pOldCity->getY_INLINE(), true, true);
+						GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYCAPTURED", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pOldCity->getX_INLINE(), pOldCity->getY_INLINE(), true, true);
 					}
 				}
 			}
@@ -2749,7 +2777,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 				if (iCaptureGold > 0)
 				{
 					szBuffer = gDLL->getText("TXT_KEY_MISC_PILLAGED_CITY", iCaptureGold, pNewCity->getNameKey());
-					gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYRAZE", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pNewCity->getX_INLINE(), pNewCity->getY_INLINE(), true, true);
+					GC.getGame().addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYRAZE", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pNewCity->getX_INLINE(), pNewCity->getY_INLINE(), true, true);
 				}
 
 				pNewCity->doTask(TASK_RAZE);
@@ -3127,7 +3155,7 @@ void CvPlayer::disbandUnit(bool bAnnounce)
 	if (pBestUnit != NULL)
 	{
 		swprintf(szBuffer, gDLL->getText("TXT_KEY_MISC_UNIT_DISBANDED_NO_MONEY", pBestUnit->getNameKey()).GetCString());
-		gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITDISBANDED", MESSAGE_TYPE_MINOR_EVENT, pBestUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pBestUnit->getX_INLINE(), pBestUnit->getY_INLINE(), true, true);
+		GC.getGame().addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITDISBANDED", MESSAGE_TYPE_MINOR_EVENT, pBestUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pBestUnit->getX_INLINE(), pBestUnit->getY_INLINE(), true, true);
 
 		FAssert(!(pBestUnit->isGoldenAge()));
 
@@ -3350,7 +3378,7 @@ void CvPlayer::setHasTrait(TraitTypes eTrait, bool bNewValue)
 	{
 		changeExtraBuildingHappiness((BuildingTypes)iI, GC.getBuildingInfo((BuildingTypes)iI).getHappinessTraits((int)eTrait) * iChange);
 	}
-
+	changeHappyPerMilitaryUnit(GC.getTraitInfo(eTrait).getHappyPerMilitaryUnit() * iChange);
 	changeUpkeepModifier(GC.getTraitInfo(eTrait).getUpkeepModifier() * iChange);
 	changeDistanceMaintenanceModifier(GC.getTraitInfo(eTrait).getDistanceMaintenanceModifier() * iChange);
 	changeRitualProductionModifier(GC.getTraitInfo(eTrait).getRitualProductionModifier() * iChange);
@@ -3450,18 +3478,18 @@ void CvPlayer::setHasTrait(TraitTypes eTrait, bool bNewValue)
 /*************************************************************************************************/
 /**	Miner Trait 	 	Orbis from Sanguo Mod		18/02/09	Ahwaric		**/
 /*************************************************************************************************/
-	for (int iI = 0; iI < GC.getNumSpecialistClassInfos(); iI++)
-	{
-		int iJ;
-		for (int iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
-		{
-			changeSpecialistClassExtraYield((SpecialistClassTypes)iI, (YieldTypes)iJ, GC.getTraitInfo(eTrait).getSpecialistClassYieldChange(iI, iJ) * iChange);
-		}
-		for (int iJ = 0; iJ < NUM_COMMERCE_TYPES; iJ++)
-		{
-			changeSpecialistClassExtraCommerce((SpecialistClassTypes)iI, (CommerceTypes)iJ, GC.getTraitInfo(eTrait).getSpecialistClassCommerceChange(iI, iJ) * iChange);
-		}
-	}
+//	for (int iI = 0; iI < GC.getNumSpecialistClassInfos(); iI++)
+//	{
+//		int iJ;
+//		for (int iJ = 0; iJ < NUM_YIELD_TYPES; iJ++)
+//		{
+//			changeSpecialistClassExtraYield((SpecialistClassTypes)iI, (YieldTypes)iJ, GC.getTraitInfo(eTrait).getSpecialistClassYieldChange(iI, iJ) * iChange);
+//		}
+//		for (int iJ = 0; iJ < NUM_COMMERCE_TYPES; iJ++)
+//		{
+//			changeSpecialistClassExtraCommerce((SpecialistClassTypes)iI, (CommerceTypes)iJ, GC.getTraitInfo(eTrait).getSpecialistClassCommerceChange(iI, iJ) * iChange);
+//		}
+//	}
 	if (GET_TEAM(getTeam()).getAtWarCount(true) == 0)
 	{
 		int iPeaceCommerceModifier;
@@ -3510,6 +3538,10 @@ void CvPlayer::setHasTrait(TraitTypes eTrait, bool bNewValue)
 	if (GC.getTraitInfo(eTrait).isIgnoreFood())
 	{
 		setIgnoreFood(bNewValue);
+	}
+	if (GC.getTraitInfo(eTrait).isIgnoreGold())
+	{
+		setIgnoreGold(bNewValue);
 	}
 	if (GC.getTraitInfo(eTrait).isIgnoreProduction())
 	{
@@ -3576,6 +3608,10 @@ void CvPlayer::setHasTrait(TraitTypes eTrait, bool bNewValue)
 	{
 		changeFoodBuildingProduction(iChange);
 	}
+	if (GC.getTraitInfo(eTrait).isFoodProjectProduction())
+	{
+		changeFoodProjectProduction(iChange);
+	}
 	/*************************************************************************************************/
 /**	Multiple Production							END												**/
 /*************************************************************************************************/
@@ -3596,7 +3632,9 @@ void CvPlayer::setHasTrait(TraitTypes eTrait, bool bNewValue)
 	{
 		if (iChange == 1)
 		{
-			setMaxCities(GC.getTraitInfo(eTrait).getMaxCities() + GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getMaxCitiesMod());
+			// The world-size modifier is negative on small maps; never let it push the
+			// limit below one city, or to -1, which means "no limit".
+			setMaxCities(std::max(1, GC.getTraitInfo(eTrait).getMaxCities() + GC.getWorldInfo(GC.getMapINLINE().getWorldSize()).getMaxCitiesMod()));
 		}
 		else
 		{
@@ -3636,9 +3674,15 @@ void CvPlayer::setHasTrait(TraitTypes eTrait, bool bNewValue)
 /*************************************************************************************************/
 /** bUniqueCult         Opera for LE/Orbis  06/07/09        imported by Valkrionn	09.26.09    **/
 /*************************************************************************************************/
-	if (GC.getTraitInfo(eTrait).isUniqueCult())
+	if (GC.getTraitInfo(eTrait).getUniqueCult()!=NO_CULT)
 	{
-		setUniqueCult(bNewValue);
+		if (bNewValue) {
+			setUniqueCult(GC.getTraitInfo(eTrait).getUniqueCult());
+		}
+		else
+		{
+			setUniqueCult(NO_CULT);
+		}
 	}
 
 	if (GC.getTraitInfo(eTrait).isIntolerant())
@@ -3715,6 +3759,11 @@ void CvPlayer::setHasTrait(TraitTypes eTrait, bool bNewValue)
 	updateMaxAnarchyTurns();
 	if (bNewValue)
 	{
+		int iLoop;
+		for (CvUnit* pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+		{
+			pLoopUnit->applyTraitFreePromotions(eTrait);
+		}
 		CvEventReporter::getInstance().traitGained(eTrait, getID());
 	}
 	else
@@ -4032,6 +4081,11 @@ const wchar* CvPlayer::getCivilizationAdjectiveKey() const
 
 CvWString CvPlayer::getFlagDecal() const
 {
+	CvString cDefault = CvString::format("").GetCString();
+	if ((GC.getLeaderHeadInfo(getLeaderType()).getFlag()!= cDefault))
+	{
+		return GC.getLeaderHeadInfo(getLeaderType()).getFlag();
+	}
 	if (GC.getInitCore().getFlagDecal(getID()).empty())
 	{
 		return GC.getCivilizationInfo(getCivilizationType()).getFlagTexture();
@@ -4284,6 +4338,31 @@ void CvPlayer::doTurn()
 
 
 	doEspionagePoints();
+	bool bFinished = true;
+	int iReleased = 0;
+	for (int iI = 0; iI < GC.getNumDeathListInfos(); iI++)
+	{
+		if (GC.getDeathListInfo((DeathListTypes)iI).getCivReceiver() == getCivilizationType())
+		{
+			if (GC.getDeathListInfo((DeathListTypes)iI).getMaxUnitsReleased() > 0)
+			{
+				while (bFinished && iReleased < GC.getDeathListInfo((DeathListTypes)iI).getMaxUnitsReleased())
+				{
+					bFinished = GC.getGame().releaseNextDeathListUnit(iI, false, getID(), false);
+					iReleased++;
+				}
+			}
+			else
+			{
+				while (bFinished)
+				{
+					bFinished = GC.getGame().releaseNextDeathListUnit(iI, false, getID(), false);
+				}
+			}
+		}
+	}
+	
+	
 	szError.Format("Player::doTurn-docities Turn %i, Leader %s", GC.getGame().getGameTurn(), GC.getLeaderHeadInfo(getLeaderType()).getType());
 	profiler2.profile(szError);
 
@@ -4291,16 +4370,6 @@ void CvPlayer::doTurn()
 	{
 		pLoopCity->doTurn();
 	}
-	profiler2.profile(NULL, true);
-	szError.Format("Player::doTurn-doplotgroups Turn %i, Leader %s", GC.getGame().getGameTurn(), GC.getLeaderHeadInfo(getLeaderType()).getType());
-	profiler2.profile(szError);
-	if (isUpdatePlotGroups())
-	{
-		GC.getGame().updatePlotGroups();
-		setUpdatePlotGroups(false);
-	}
-	profiler2.profile(NULL, true);
-
 /*************************************************************************************************/
 /**	Xienwolf Tweak							12/27/08											**/
 /**																								**/
@@ -4588,36 +4657,20 @@ void CvPlayer::updatePlotGroups()
 	CvPlotGroup* pLoopPlotGroup;
 	int iLoop;
 	int iI;
-	CvCity* pLoopCity;
 
 	if (!(GC.getGameINLINE().isFinalInitialized()))
 	{
 		return;
 	}
 
-	for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
-	{
-		pLoopCity->setDelayBonusUpdate(true);
-	}
 	for(pLoopPlotGroup = firstPlotGroup(&iLoop); pLoopPlotGroup != NULL; pLoopPlotGroup = nextPlotGroup(&iLoop))
 	{
-		pLoopPlotGroup->recalculatePlots(true);
+		pLoopPlotGroup->recalculatePlots();
 	}
-	for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
-	{
-		pLoopCity->setDelayBonusUpdate(true);
-	}
-	for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
+
+	for (iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
 	{
 		GC.getMapINLINE().plotByIndexINLINE(iI)->updatePlotGroup(getID(), false);
-	}
-	for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
-	{
-		pLoopCity->setDelayBonusUpdate(false);
-	}
-	for (pLoopPlotGroup = firstPlotGroup(&iLoop); pLoopPlotGroup != NULL; pLoopPlotGroup = nextPlotGroup(&iLoop))
-	{
-		pLoopPlotGroup->recalculatePlots();
 	}
 
 	updateTradeRoutes();
@@ -4972,16 +5025,6 @@ void CvPlayer::setChoosingFreeTech(bool bValue)
 {
 	m_bChoosingFreeTech = bValue;
 }
-bool CvPlayer::isUpdatePlotGroups() const
-{
-	return m_bUpdatePlotGroups;
-}
-
-void CvPlayer::setUpdatePlotGroups(bool bValue)
-{
-	m_bUpdatePlotGroups = bValue;
-}
-
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
@@ -6651,7 +6694,7 @@ void CvPlayer::raze(CvCity* pCity)
 	}
 
 	swprintf(szBuffer, gDLL->getText("TXT_KEY_MISC_DESTROYED_CITY", pCity->getNameKey()).GetCString());
-	gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYRAZE", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+	GC.getGame().addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYRAZE", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 
 	for (int iI = 0; iI < MAX_PLAYERS; iI++)
 	{
@@ -6662,7 +6705,7 @@ void CvPlayer::raze(CvCity* pCity)
 				if (pCity->isRevealed(GET_PLAYER((PlayerTypes)iI).getTeam(), false))
 				{
 					swprintf(szBuffer, gDLL->getText("TXT_KEY_MISC_CITY_HAS_BEEN_RAZED_BY", pCity->getNameKey(), getCivilizationDescriptionKey()).GetCString());
-					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYRAZED", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+					GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITYRAZED", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 				}
 			}
 		}
@@ -6793,6 +6836,10 @@ void CvPlayer::raze(CvCity* pCity)
 	TraitTriggeredData kTrigger;
 //	kTrigger.m_iCityPopulation = pCity->getPopulation();
 	kTrigger.m_iRace = (PromotionTypes)GC.getCivilizationInfo(GET_PLAYER(pCity->getOriginalOwner()).getCivilizationType()).getDefaultRace();
+	kTrigger.m_iKilledAlignmentStatus = GET_PLAYER(pCity->getOwner()).getAlignment();
+	kTrigger.m_iKilledAlignment = GET_PLAYER(pCity->getOwner()).getBroadAlignment();
+	kTrigger.m_iKilledEthicalAlignmentStatus = GET_PLAYER(pCity->getOwner()).getEthicalAlignment();
+	kTrigger.m_iKilledEthicalAlignment = GET_PLAYER(pCity->getOwner()).getBroadEthicalAlignment();
 	if (getStateReligion() != NO_RELIGION)
 	{
 		kTrigger.m_bOwnHolyCity = pCity->isHolyCity(getStateReligion());
@@ -7301,7 +7348,7 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 /*************************************************************************************************/
 	if (!szBuffer.empty())
 	{
-		gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getGoodyInfo(eGoody).getSound(), MESSAGE_TYPE_MINOR_EVENT, ARTFILEMGR.getImprovementArtInfo("ART_DEF_IMPROVEMENT_GOODY_HUT")->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		GC.getGame().addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getGoodyInfo(eGoody).getSound(), MESSAGE_TYPE_MINOR_EVENT, ARTFILEMGR.getImprovementArtInfo("ART_DEF_IMPROVEMENT_GOODY_HUT")->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 	}
 
 	iRange = GC.getGoodyInfo(eGoody).getMapRange();
@@ -7608,12 +7655,14 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 
 	if (!CvString(GC.getGoodyInfo(eGoody).getPythonCallback()).empty())
 	{
+		CvString data = CvString(GC.getGoodyInfo(eGoody).getPythonCallback());
 		CyUnit* pyUnit = new CyUnit(pUnit);
 		CyPlot* pyPlot = new CyPlot(pPlot);
 		CyArgsList argsList;
 		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyUnit));
+		argsList.add(eGoody);
 		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyPlot));
-		gDLL->getPythonIFace()->callFunction(PYSpellModule, GC.getGoodyInfo(eGoody).getPythonCallback(), argsList.makeFunctionArgs());
+		gDLL->getPythonIFace()->callFunction(PYSpellModule, "doGoody", argsList.makeFunctionArgs());
 		delete pyUnit;
 		delete pyPlot;
 	}
@@ -7676,7 +7725,7 @@ void CvPlayer::doGoody(CvPlot* pPlot, CvUnit* pUnit)
 	}
 
 	// We only hit here if we failed to collect our goody, either due to none valid or none in XML
-	gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_ABANDONED_VILLAGE").GetCString(),
+	GC.getGame().addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_ABANDONED_VILLAGE").GetCString(),
 		"AS2D_CIVDESTROYED", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"));
 	pPlot->removeGoody();
 }
@@ -7834,7 +7883,7 @@ bool CvPlayer::canFound(int iX, int iY, bool bTestVisible) const
 }
 
 
-void CvPlayer::found(int iX, int iY)
+void CvPlayer::found(int iX, int iY,CvUnit* pFounderUnit)
 {
 	CvCity* pCity;
 	BuildingTypes eLoopBuilding;
@@ -7847,6 +7896,10 @@ void CvPlayer::found(int iX, int iY)
 	}
 
 	pCity = initCity(iX, iY, true, true);
+	if (pFounderUnit != NULL)
+	{
+		pCity->setCivilizationType(pFounderUnit->getCivilizationType());
+	}
 	FAssertMsg(pCity != NULL, "City is not assigned a valid value");
 	// DynTraits Start
 	TraitTriggeredData kTrigger;
@@ -8267,17 +8320,22 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 		}
 	}
 
-	if (GC.getGameINLINE().isBuildingClassMaxedOut(eBuildingClass))
+	// A building being re-validated (bStillValid) already counts itself in the class
+	// counts these checks read, so discount it. Without this any must-maintain building
+	// whose class has a finite cap reports itself as maxed out and gets deleted.
+	int iStillValidExtra = ((bStillValid) ? -1 : 0);
+
+	if (GC.getGameINLINE().isBuildingClassMaxedOut(eBuildingClass, iStillValidExtra))
 	{
 		return false;
 	}
 
-	if (currentTeam.isBuildingClassMaxedOut(eBuildingClass))
+	if (currentTeam.isBuildingClassMaxedOut(eBuildingClass, iStillValidExtra))
 	{
 		return false;
 	}
 
-	if (isBuildingClassMaxedOut(eBuildingClass))
+	if (isBuildingClassMaxedOut(eBuildingClass, iStillValidExtra))
 	{
 		return false;
 	}
@@ -8366,7 +8424,11 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 /**								---- Start Original Code ----									**
 		if (getNumCities() < GC.getBuildingInfo(eBuilding).getNumCitiesPrereq())
 /**								----  End Original Code  ----									**/
-		if (getNumCities() < GC.getBuildingInfo(eBuilding).getNumCitiesPrereq() || (getMaxCities() != -1 && (getMaxCities() < GC.getBuildingInfo(eBuilding).getNumCitiesPrereq()) && (getNumCities() != getMaxCities())))
+/**	Settlement-count fix: getMaxCities() caps only full cities, but getNumCities() also		**/
+/**	counts settlements, so getNumCities()==getMaxCities() was unreachable for any Kuriotate	**/
+/**	with a settlement, permanently blocking buildings whose prereq exceeds the cap.			**/
+/**	Compare the real-city count (getNumCities()-getNumSettlements()), matching CvCity.cpp.	**/
+		if (getNumCities() < GC.getBuildingInfo(eBuilding).getNumCitiesPrereq() || (getMaxCities() != -1 && (getMaxCities() < GC.getBuildingInfo(eBuilding).getNumCitiesPrereq()) && ((getNumCities() - getNumSettlements()) != getMaxCities())))
 /*************************************************************************************************/
 /**	Tweak									END													**/
 /*************************************************************************************************/
@@ -9093,7 +9155,10 @@ void CvPlayer::processBuilding(BuildingTypes eBuilding, int iChange, CvArea* pAr
 	//	BuildingTypes eFreeBuilding = (BuildingTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(GC.getBuildingInfo(eBuilding).getFreeBuildingClass());
 		changeFreeBuildingCount((BuildingClassTypes)GC.getBuildingInfo(eBuilding).getFreeBuildingClass(), iChange);
 	}
-
+	for (UnitClassTypes eUnitClass = (UnitClassTypes)0; eUnitClass < GC.getNumUnitClassInfos(); eUnitClass = (UnitClassTypes)(eUnitClass + 1))
+	{
+		changeUnitClassPlayerInstancesChanges(eUnitClass, GC.getBuildingInfo(eBuilding).getUnitClassPlayerInstancesChange(eUnitClass) * iChange);
+	}
 	if (GC.getBuildingInfo(eBuilding).getCivicOption() != NO_CIVICOPTION)
 	{
 		changeHasCivicOptionCount(((CivicOptionTypes)GC.getBuildingInfo(eBuilding).getCivicOption()), iChange);
@@ -9699,7 +9764,10 @@ int CvPlayer::calculateTotalCityUnhealthiness() const
 int CvPlayer::calculateUnitCost(int& iFreeUnits, int& iFreeMilitaryUnits, int& iPaidUnits, int& iPaidMilitaryUnits, int& iBaseUnitCost, int& iMilitaryCost, int& iExtraCost) const
 {
 	int iSupport;
-
+	if (isIgnoreGold())
+	{
+		return 0;
+	}
 	iFreeUnits = GC.getHandicapInfo(getHandicapType()).getFreeUnits();
 
 	iFreeUnits += getBaseFreeUnits();
@@ -9839,7 +9907,10 @@ int CvPlayer::calculateUnitCost() const
 	{
 		return 0;
 	}
-
+	if (isIgnoreGold())
+	{
+		return 0;
+	}
 //FfH: Added by Kael 10/03/2008
 	if (getDisableProduction() > 0 || GC.getGameINLINE().isOption(GAMEOPTION_NO_MAINTENANCE))
 	{
@@ -10588,13 +10659,29 @@ bool CvPlayer::canDoCivics(CivicTypes eCivic) const
 /*************************************************************************************************/
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
-	if (GC.getCivicInfo(eCivic).getPrereqCivilization() != NO_CIVILIZATION)
+	if (GC.getCivicInfo(eCivic).getNumPrereqCivilizations() > 0)
 	{
-		if (getCivilizationType() != GC.getCivicInfo(eCivic).getPrereqCivilization())
+		bool bValid = false;
+		for (int i = 0; i < GC.getCivicInfo(eCivic).getNumPrereqCivilizations(); i++)
+		{
+			if (getCivilizationType() == GC.getCivicInfo(eCivic).getPrereqCivilizations(i))
+			{
+				bValid = true;
+				break;
+			}
+		}
+		if (!bValid)
 		{
 			return false;
 		}
 	}
+//	if (GC.getCivicInfo(eCivic).getPrereqCivilization() != NO_CIVILIZATION)
+//	{
+//		if (getCivilizationType() != GC.getCivicInfo(eCivic).getPrereqCivilization())
+//		{
+//			return false;
+//		}
+//	}
 	if (GC.getCivicInfo(eCivic).getPrereqReligion() != NO_RELIGION)
 	{
 		if (getStateReligion() != GC.getCivicInfo(eCivic).getPrereqReligion())
@@ -10619,7 +10706,7 @@ bool CvPlayer::canDoCivics(CivicTypes eCivic) const
 	/*************************************************************************************************/
 	/** Block religion and theocracy if agnostic or intolerant                                      **/
 	/*************************************************************************************************/
-	if ((GC.getCivicInfo(eCivic).isStateReligion()) || (GC.getCivicInfo(eCivic).isNoNonStateReligionSpread() && GC.getCivicInfo(eCivic).getPrereqCivilization() == NO_CIVILIZATION))
+	if ((GC.getCivicInfo(eCivic).isStateReligion()) || (GC.getCivicInfo(eCivic).isNoNonStateReligionSpread() && GC.getCivicInfo(eCivic).getNumPrereqCivilizations() == 0))
 	{
 		if ((isAgnostic()) || (isIntolerant()))
 		{
@@ -10813,7 +10900,7 @@ bool CvPlayer::canDoReligion() const
 	{
 		return false;
 	}
-	if (isUniqueCult())
+	if (getUniqueCult()!=NO_CULT)
 	{
 		return false;
 	}
@@ -11671,6 +11758,10 @@ void CvPlayer::changeTotalLandScored(int iChange)
 
 int CvPlayer::getGold() const
 {
+	if (isIgnoreGold())
+	{
+		return 0;
+	}
 	return m_iGold;
 }
 
@@ -11836,7 +11927,30 @@ bool CvPlayer::isRevealBonus(int iI)
 bool CvPlayer::isNoBonus(int iI) const
 {
 	if (iI < 0 || iI > GC.getNumBonusInfos()) return false;
-	return (m_paiNoBonus[iI]>0);
+	if (m_paiNoBonus[iI]>0) return true;
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					08/24/26									 Fix #420	**/
+/**		m_paiNoBonus now only carries the permanent trait granted bans. Council bans live on		**/
+/**		the vote source and are resolved against live membership here, so they lapse when a		**/
+/**		player leaves the council, exactly like isSlaveTrade or isSmugglingRing.					**/
+/*************************************************************************************************/
+	if (GC.getGameINLINE().isAnyNoBonus())
+	{
+		for (int iJ = 0; iJ < GC.getNumVoteSourceInfos(); iJ++)
+		{
+			if (GC.getGameINLINE().isNoBonus((VoteSourceTypes)iJ, (BonusTypes)iI))
+			{
+				if (isFullMember((VoteSourceTypes)iJ))
+				{
+					return true;
+				}
+			}
+		}
+	}
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					END													**/
+/*************************************************************************************************/
+	return false;
 }
 
 int CvPlayer::getFreeBonus(int iI) const
@@ -11923,6 +12037,11 @@ void CvPlayer::changeFreeBonus(int fChange, int iI)
 	{
 		m_paiFreeBonus[iI] += fChange;
 	}
+	int iLoop;
+	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		pLoopCity->changeNumBonuses((BonusTypes)iI, fChange);
+	}
 }
 void CvPlayer::changeAvailableBuild(int fChange, int iI)
 {
@@ -11992,6 +12111,10 @@ void CvPlayer::recycleUnits()
 /*************************************************************************************************/
 int CvPlayer::getGoldPerTurn() const
 {
+	if (isIgnoreGold())
+	{
+		return 0;
+	}
 	return m_iGoldPerTurn;
 }
 
@@ -12089,12 +12212,12 @@ void CvPlayer::changeGoldenAgeTurns(int iChange)
 						if (isGoldenAge())
 						{
 							szBuffer = gDLL->getText("TXT_KEY_MISC_PLAYER_GOLDEN_AGE_HAS_BEGUN", getNameKey());
-							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), (((PlayerTypes)iI) == getID()), GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_GOLDAGESTART", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+							GC.getGame().addMessage(((PlayerTypes)iI), (((PlayerTypes)iI) == getID()), GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_GOLDAGESTART", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 						}
 						else
 						{
 							szBuffer = gDLL->getText("TXT_KEY_MISC_PLAYER_GOLDEN_AGE_ENDED", getNameKey());
-							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_GOLDAGEEND", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
+							GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_GOLDAGEEND", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"));
 						}
 					}
 				}
@@ -12173,11 +12296,11 @@ void CvPlayer::changeAnarchyTurns(int iChange)
 
 			if (isAnarchy())
 			{
-				gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_REVOLUTION_HAS_BEGUN").GetCString(), "AS2D_REVOLTSTART", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+				GC.getGame().addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_REVOLUTION_HAS_BEGUN").GetCString(), "AS2D_REVOLTSTART", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
 			}
 			else
 			{
-				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_REVOLUTION_OVER").GetCString(), "AS2D_REVOLTEND", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+				GC.getGame().addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_REVOLUTION_OVER").GetCString(), "AS2D_REVOLTEND", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
 			}
 
 			if (getID() == GC.getGameINLINE().getActivePlayer())
@@ -12611,6 +12734,10 @@ void CvPlayer::changeFreeMilitaryUnitsPopulationPercent(int iChange)
 
 int CvPlayer::getGoldPerUnit() const
 {
+	if (isIgnoreGold())
+	{
+		return 0;
+	}
 	return m_iGoldPerUnit;
 }
 
@@ -12631,6 +12758,10 @@ void CvPlayer::changeGoldPerUnit(int iChange)
 
 int CvPlayer::getGoldPerMilitaryUnit() const
 {
+	if (isIgnoreGold())
+	{
+		return 0;
+	}
 	return m_iGoldPerMilitaryUnit;
 }
 
@@ -14015,7 +14146,7 @@ void CvPlayer::setAlive(bool bNewValue)
 					{
 						if (GET_PLAYER((PlayerTypes)iI).isAlive())
 						{
-							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CIVDESTROYED", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+							GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CIVDESTROYED", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
 						}
 					}
 
@@ -14248,7 +14379,7 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 				{
 					if (GC.getGameINLINE().isNetworkMultiPlayer())
 					{
-						gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_TURN_BEGINS").GetCString(), "AS2D_NEWTURN", MESSAGE_TYPE_DISPLAY_ONLY);
+						GC.getGame().addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_TURN_BEGINS").GetCString(), "AS2D_NEWTURN", MESSAGE_TYPE_DISPLAY_ONLY);
 					}
 					else
 					{
@@ -14510,7 +14641,7 @@ void CvPlayer::setStrike(bool bNewValue)
 		{
 			if (getID() == GC.getGameINLINE().getActivePlayer())
 			{
-				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_UNITS_ON_STRIKE").GetCString(), "AS2D_STRIKE", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
+				GC.getGame().addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MISC_UNITS_ON_STRIKE").GetCString(), "AS2D_STRIKE", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"));
 
 				gDLL->getInterfaceIFace()->setDirty(GameData_DIRTY_BIT, true);
 			}
@@ -14704,7 +14835,7 @@ void CvPlayer::setLastStateReligion(ReligionTypes eNewValue)
 							if (GET_TEAM(getTeam()).isHasMet(GET_PLAYER((PlayerTypes)iI).getTeam()))
 							{
 								szBuffer = gDLL->getText("TXT_KEY_MISC_PLAYER_CONVERT_RELIGION", getNameKey(), GC.getReligionInfo(getLastStateReligion()).getTextKeyWide());
-								gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_RELIGION_CONVERT", MESSAGE_TYPE_MAJOR_EVENT);
+								GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_RELIGION_CONVERT", MESSAGE_TYPE_MAJOR_EVENT);
 							}
 						}
 					}
@@ -15690,13 +15821,16 @@ void CvPlayer::changeFreeBuildingCount(BuildingClassTypes eIndex, int iChange)
 
 			for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 			{
-				if (eBuilding == NO_BUILDING)
+				// Fall back to this city's own version per city: cities of different
+				// civs may have different (or no) buildings for the class.
+				BuildingTypes eCityBuilding = eBuilding;
+				if (eCityBuilding == NO_BUILDING)
 				{
-					eBuilding =(BuildingTypes) pLoopCity->getCityBuildings(eIndex);
+					eCityBuilding = (BuildingTypes)pLoopCity->getCityBuildings(eIndex);
 				}
-				if (eBuilding != NO_BUILDING)
+				if (eCityBuilding != NO_BUILDING)
 				{
-					pLoopCity->setNumFreeBuilding(eBuilding, 1);
+					pLoopCity->setNumFreeBuilding(eCityBuilding, 1);
 				}
 			}
 		}
@@ -15706,13 +15840,14 @@ void CvPlayer::changeFreeBuildingCount(BuildingClassTypes eIndex, int iChange)
 
 			for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 			{
-				if (eBuilding == NO_BUILDING)
+				BuildingTypes eCityBuilding = eBuilding;
+				if (eCityBuilding == NO_BUILDING)
 				{
-					eBuilding = (BuildingTypes)pLoopCity->getCityBuildings(eIndex);
+					eCityBuilding = (BuildingTypes)pLoopCity->getCityBuildings(eIndex);
 				}
-				if (eBuilding != NO_BUILDING)
+				if (eCityBuilding != NO_BUILDING)
 				{
-					pLoopCity->setNumFreeBuilding(eBuilding, 0);
+					pLoopCity->setNumFreeBuilding(eCityBuilding, 0);
 				}
 			}
 		}
@@ -16436,7 +16571,7 @@ int CvPlayer::getCivicUpkeep(CivicTypes* paeCivics, bool bIgnoreAnarchy) const
 /**	StasisReworkCode					Feb 2 2026										Klauros	**/
 /**								Coding for Stasis Rework										**/
 /*************************************************************************************************/
-	iTotalUpkeep *= stasisEffectOnModifier(getStasisBaseCommerceModifier());
+	iTotalUpkeep *= std::max(0, (100 + stasisEffectOnModifier(getStasisBaseCommerceModifier())));
 	iTotalUpkeep /= 100;
 /*************************************************************************************************/
 /**	StasisReworkCode						END													**/
@@ -16503,7 +16638,7 @@ void CvPlayer::setCivics(CivicOptionTypes eIndex, CivicTypes eNewValue)
 
 								{
 									szBuffer = gDLL->getText("TXT_KEY_MISC_PLAYER_ADOPTED_CIVIC", getNameKey(), GC.getCivicInfo(getCivics(eIndex)).getTextKeyWide());
-									gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MAJOR_EVENT);
+									GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MAJOR_EVENT);
 								}
 							}
 						}
@@ -17141,42 +17276,7 @@ void CvPlayer::deletePlotGroup(int iID)
 	m_plotGroups.removeAt(iID);
 }
 
-bool CvPlayer::findEmptyPlotGroup(CvPlot* pPlot)
-{
-	CvPlotGroup* pLoopPlotGroup;
-	int iLoop;
-	for (pLoopPlotGroup = firstPlotGroup(&iLoop); pLoopPlotGroup != NULL; pLoopPlotGroup = nextPlotGroup(&iLoop))
-	{
-		if (pLoopPlotGroup->getLengthPlots() == 0)
-		{
-			pLoopPlotGroup->addPlot(pPlot);
-			return true;
-		}
-	}
-	return false;
-}
 
-CvPlotGroup* CvPlayer::findPlotGroup(CvPlot* pPlot)
-{
-	CvPlotGroup* pLoopPlotGroup;
-	int iLoop;
-	CLLNode<XYCoords>* pPlotNode;
-	for (pLoopPlotGroup = firstPlotGroup(&iLoop); pLoopPlotGroup != NULL; pLoopPlotGroup = nextPlotGroup(&iLoop))
-	{
-		
-		pPlotNode = pLoopPlotGroup->headPlotsNode();
-
-		while (pPlotNode != NULL)
-		{
-			if (GC.getMapINLINE().plotSorenINLINE(pPlotNode->m_data.iX, pPlotNode->m_data.iY) == pPlot)
-			{
-				return pLoopPlotGroup;
-			}
-			pPlotNode = pLoopPlotGroup->nextPlotsNode(pPlotNode);
-		}
-	}
-	return NULL;
-}
 CvCity* CvPlayer::firstCity(int *pIterIdx, bool bRev) const
 {
 	return !bRev ? m_cities.beginIter(pIterIdx) : m_cities.endIter(pIterIdx);
@@ -17211,6 +17311,68 @@ void CvPlayer::deleteCity(int iID)
 {
 	m_cities.removeAt(iID);
 }
+
+
+DeadUnitData* CvPlayer::firstDeadUnit(int* pIterIdx, bool bRev) const
+{
+	return !bRev ? m_deadunits.beginIter(pIterIdx) : m_deadunits.endIter(pIterIdx);
+}
+
+
+DeadUnitData* CvPlayer::nextDeadUnit(int* pIterIdx, bool bRev) const
+{
+	return !bRev ? m_deadunits.nextIter(pIterIdx) : m_deadunits.prevIter(pIterIdx);
+}
+
+
+int CvPlayer::getNumDeadUnits() const
+{
+	return m_deadunits.getCount();
+}
+
+
+DeadUnitData* CvPlayer::getDeadUnit(int iID) const
+{
+	return(m_deadunits.getAt(iID));
+}
+
+
+DeadUnitData* CvPlayer::addDeadUnit()
+{
+	return(m_deadunits.add());
+}
+
+void CvPlayer::addToResurrectList(int iUnitType, int iExp)
+{
+	DeadUnitData* data = addDeadUnit();
+	if (data == NULL)
+	{
+		return;
+	}
+	data->iDeathList = -1;
+	data->iUnitType = iUnitType;
+	data->iDeathTurn = 0;
+	data->iExperience = iExp;
+	data->iLevel = 1;
+	data->iOriginalOwner = getID();
+	data->piPromotions = new int[GC.getNumPromotionInfos()];
+	for (int i = 0; i < GC.getNumPromotionInfos(); i++)
+	{
+		data->piPromotions[i] = 0;
+	}
+
+}
+void CvPlayer::deleteDeadUnit(int iID)
+{
+	// DeadUnitData has no destructor (it is copied by value in compare()), so free its array here.
+	DeadUnitData* pData = m_deadunits.getAt(iID);
+	if (pData != NULL)
+	{
+		SAFE_DELETE_ARRAY(pData->piPromotions);
+	}
+	m_deadunits.removeAt(iID);
+}
+
 
 
 CvUnit* CvPlayer::firstUnit(int *pIterIdx, bool bRev) const
@@ -18872,7 +19034,7 @@ bool CvPlayer::doEspionageMission(EspionageMissionTypes eMission, PlayerTypes eT
 			iY = pPlot->getY_INLINE();
 		}
 
-		gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_ESPIONAGE_MISSION_PERFORMED"), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, ARTFILEMGR.getInterfaceArtInfo("ESPIONAGE_BUTTON")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), iX, iY, true, true);
+		GC.getGame().addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_ESPIONAGE_MISSION_PERFORMED"), "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, ARTFILEMGR.getInterfaceArtInfo("ESPIONAGE_BUTTON")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), iX, iY, true, true);
 	}
 	else if (getID() == GC.getGameINLINE().getActivePlayer())
 	{
@@ -18901,7 +19063,7 @@ bool CvPlayer::doEspionageMission(EspionageMissionTypes eMission, PlayerTypes eT
 
 		if (NO_PLAYER != eTargetPlayer)
 		{
-			gDLL->getInterfaceIFace()->addMessage(eTargetPlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_INFO, ARTFILEMGR.getInterfaceArtInfo("ESPIONAGE_BUTTON")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), iX, iY, true, true);
+			GC.getGame().addMessage(eTargetPlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_INFO, ARTFILEMGR.getInterfaceArtInfo("ESPIONAGE_BUTTON")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), iX, iY, true, true);
 		}
 	}
 
@@ -20581,7 +20743,7 @@ void CvPlayer::doWarnings()
 /*************************************************************************************************/
 /**	Tweak									END													**/
 /*************************************************************************************************/
-								gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_ENEMY_TROOPS", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), true, true);
+								GC.getGame().addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_ENEMY_TROOPS", MESSAGE_TYPE_INFO, pUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), true, true);
 
 								iMaxCount--;
 							}
@@ -20840,6 +21002,117 @@ void CvPlayer::setPbemNewTurn(bool bNew)
 // read object from a stream
 // used during load
 //
+// Tag numbers for this class's tagged record. APPEND ONLY: renumbering an existing
+// tag makes every save written before the change decode that field as something
+// else, silently. A retired field leaves its number unused rather than handing it on.
+namespace
+{
+	enum PlayerTag
+	{
+		TAG_STARTING_X = 1,
+		TAG_STARTING_Y,
+		TAG_TOTAL_POPULATION,
+		TAG_TOTAL_LAND,
+		TAG_TOTAL_LAND_SCORED,
+		TAG_GOLD,
+		TAG_GOLD_PER_TURN,
+		TAG_ADVANCED_START_POINTS,
+		TAG_GOLDEN_AGE_TURNS,
+		TAG_NUM_UNIT_GOLDEN_AGES,
+		TAG_STRIKE_TURNS,
+		TAG_ANARCHY_TURNS,
+		TAG_MAX_ANARCHY_TURNS,
+		TAG_ANARCHY_MODIFIER,
+		TAG_GOLDEN_AGE_MODIFIER,
+		TAG_GLOBAL_HURRY_MODIFIER,
+		TAG_GREAT_PEOPLE_CREATED,
+		TAG_GREAT_GENERALS_CREATED,
+		TAG_GREAT_PEOPLE_THRESHOLD_MODIFIER,
+		TAG_GREAT_GENERALS_THRESHOLD_MODIFIER,
+		TAG_GREAT_PEOPLE_RATE_MODIFIER,
+		TAG_GREAT_GENERAL_RATE_MODIFIER,
+		TAG_DOMESTIC_GREAT_GENERAL_RATE_MODIFIER,
+		TAG_STATE_RELIGION_GREAT_PEOPLE_RATE_MODIFIER,
+		TAG_MAX_GLOBAL_BUILDING_PRODUCTION_MODIFIER,
+		TAG_MAX_TEAM_BUILDING_PRODUCTION_MODIFIER,
+		TAG_MAX_PLAYER_BUILDING_PRODUCTION_MODIFIER,
+		TAG_FREE_EXPERIENCE,
+		TAG_FEATURE_PRODUCTION_MODIFIER,
+		TAG_WORKER_SPEED_MODIFIER,
+		TAG_IMPROVEMENT_UPGRADE_RATE_MODIFIER,
+		TAG_MILITARY_PRODUCTION_MODIFIER,
+		TAG_SPACE_PRODUCTION_MODIFIER,
+		TAG_CITY_DEFENSE_MODIFIER,
+		TAG_NUM_NUKE_UNITS,
+		TAG_NUM_OUTSIDE_UNITS,
+		TAG_BASE_FREE_UNITS,
+		TAG_BASE_FREE_MILITARY_UNITS,
+		TAG_FREE_UNITS_POPULATION_PERCENT,
+		TAG_FREE_MILITARY_UNITS_POPULATION_PERCENT,
+		TAG_GOLD_PER_UNIT,
+		TAG_GOLD_PER_MILITARY_UNIT,
+		TAG_EXTRA_UNIT_COST,
+		TAG_NUM_MILITARY_UNITS,
+		TAG_HAPPY_PER_MILITARY_UNIT,
+		TAG_MILITARY_FOOD_PRODUCTION_COUNT,
+		TAG_CONSCRIPT_COUNT,
+		TAG_MAX_CONSCRIPT,
+		TAG_HIGHEST_UNIT_LEVEL,
+		TAG_OVERFLOW_RESEARCH,
+		TAG_NO_UNHEALTHY_POPULATION_COUNT,
+		TAG_EXP_IN_BORDER_MODIFIER,
+		TAG_BUILDING_ONLY_HEALTHY_COUNT,
+		TAG_RITUAL_PRODUCTION_MODIFIER,
+		TAG_DISTANCE_MAINTENANCE_MODIFIER,
+		TAG_NUM_CITIES_MAINTENANCE_MODIFIER,
+		TAG_CORPORATION_MAINTENANCE_MODIFIER,
+		TAG_TOTAL_MAINTENANCE,
+		TAG_UPKEEP_MODIFIER,
+		TAG_LEVEL_EXPERIENCE_MODIFIER,
+		TAG_EXTRA_HEALTH,
+		TAG_EXTRA_GROWTH_THRESHOLD,
+		TAG_ACGROWTH_THRESHOLD,
+		TAG_CRIME_PER_TURN,
+		TAG_BUILDING_GOOD_HEALTH,
+		TAG_BUILDING_BAD_HEALTH,
+		TAG_EXTRA_HAPPINESS,
+		TAG_BUILDING_HAPPINESS,
+		TAG_LARGEST_CITY_HAPPINESS,
+		TAG_WAR_WEARINESS_PERCENT_ANGER,
+		TAG_WAR_WEARINESS_MODIFIER,
+		TAG_FREE_SPECIALIST,
+		TAG_NO_FOREIGN_TRADE_COUNT,
+		TAG_NO_CORPORATIONS_COUNT,
+		TAG_NO_FOREIGN_CORPORATIONS_COUNT,
+		TAG_COASTAL_TRADE_ROUTES,
+		TAG_TRADE_ROUTES,
+		TAG_REVOLUTION_TIMER,
+		TAG_CONVERSION_TIMER,
+		TAG_STATE_RELIGION_COUNT,
+		TAG_NO_NON_STATE_RELIGION_SPREAD_COUNT,
+		TAG_STATE_RELIGION_HAPPINESS,
+		TAG_NON_STATE_RELIGION_HAPPINESS,
+		TAG_STATE_RELIGION_UNIT_PRODUCTION_MODIFIER,
+		TAG_STATE_RELIGION_BUILDING_PRODUCTION_MODIFIER,
+		TAG_STATE_RELIGION_FREE_EXPERIENCE,
+		TAG_CAPITAL_CITY_ID,
+		TAG_CITIES_LOST,
+		TAG_WINS_VS_BARBS,
+		TAG_ASSETS,
+		TAG_POWER,
+		TAG_TRIGGERS_INIT,
+		TAG_POPULATION_SCORE,
+		TAG_LAND_SCORE,
+		TAG_WONDERS_SCORE,
+		TAG_TECH_SCORE,
+		TAG_COMBAT_EXPERIENCE,
+		TAG_ALIVE,
+		TAG_EVER_ALIVE,
+		TAG_TURN_ACTIVE,
+		TAG_AUTO_MOVES,
+		TAG_END_TURN,
+	};
+}
 void CvPlayer::read(FDataStreamBase* pStream)
 {
 	int iI;
@@ -20849,110 +21122,230 @@ void CvPlayer::read(FDataStreamBase* pStream)
 
 	uint uiFlag=0;
 	pStream->Read(&uiFlag);	// flags for expansion
+	if (uiFlag >= 3)
+	{
+		// Tagged. Order does not matter, an unknown tag is stepped over, and a field
+		// the writer omitted keeps what reset() gave it.
+		CvTagReader kReader(pStream);
+		while (kReader.next())
+		{
+			switch (kReader.tag())
+			{
+			case TAG_STARTING_X: m_iStartingX = kReader.asInt(); break;
+			case TAG_STARTING_Y: m_iStartingY = kReader.asInt(); break;
+			case TAG_TOTAL_POPULATION: m_iTotalPopulation = kReader.asInt(); break;
+			case TAG_TOTAL_LAND: m_iTotalLand = kReader.asInt(); break;
+			case TAG_TOTAL_LAND_SCORED: m_iTotalLandScored = kReader.asInt(); break;
+			case TAG_GOLD: m_iGold = kReader.asInt(); break;
+			case TAG_GOLD_PER_TURN: m_iGoldPerTurn = kReader.asInt(); break;
+			case TAG_ADVANCED_START_POINTS: m_iAdvancedStartPoints = kReader.asInt(); break;
+			case TAG_GOLDEN_AGE_TURNS: m_iGoldenAgeTurns = kReader.asInt(); break;
+			case TAG_NUM_UNIT_GOLDEN_AGES: m_iNumUnitGoldenAges = kReader.asInt(); break;
+			case TAG_STRIKE_TURNS: m_iStrikeTurns = kReader.asInt(); break;
+			case TAG_ANARCHY_TURNS: m_iAnarchyTurns = kReader.asInt(); break;
+			case TAG_MAX_ANARCHY_TURNS: m_iMaxAnarchyTurns = kReader.asInt(); break;
+			case TAG_ANARCHY_MODIFIER: m_iAnarchyModifier = kReader.asInt(); break;
+			case TAG_GOLDEN_AGE_MODIFIER: m_iGoldenAgeModifier = kReader.asInt(); break;
+			case TAG_GLOBAL_HURRY_MODIFIER: m_iGlobalHurryModifier = kReader.asInt(); break;
+			case TAG_GREAT_PEOPLE_CREATED: m_iGreatPeopleCreated = kReader.asInt(); break;
+			case TAG_GREAT_GENERALS_CREATED: m_iGreatGeneralsCreated = kReader.asInt(); break;
+			case TAG_GREAT_PEOPLE_THRESHOLD_MODIFIER: m_iGreatPeopleThresholdModifier = kReader.asInt(); break;
+			case TAG_GREAT_GENERALS_THRESHOLD_MODIFIER: m_iGreatGeneralsThresholdModifier = kReader.asInt(); break;
+			case TAG_GREAT_PEOPLE_RATE_MODIFIER: m_iGreatPeopleRateModifier = kReader.asInt(); break;
+			case TAG_GREAT_GENERAL_RATE_MODIFIER: m_iGreatGeneralRateModifier = kReader.asInt(); break;
+			case TAG_DOMESTIC_GREAT_GENERAL_RATE_MODIFIER: m_iDomesticGreatGeneralRateModifier = kReader.asInt(); break;
+			case TAG_STATE_RELIGION_GREAT_PEOPLE_RATE_MODIFIER: m_iStateReligionGreatPeopleRateModifier = kReader.asInt(); break;
+			case TAG_MAX_GLOBAL_BUILDING_PRODUCTION_MODIFIER: m_iMaxGlobalBuildingProductionModifier = kReader.asInt(); break;
+			case TAG_MAX_TEAM_BUILDING_PRODUCTION_MODIFIER: m_iMaxTeamBuildingProductionModifier = kReader.asInt(); break;
+			case TAG_MAX_PLAYER_BUILDING_PRODUCTION_MODIFIER: m_iMaxPlayerBuildingProductionModifier = kReader.asInt(); break;
+			case TAG_FREE_EXPERIENCE: m_iFreeExperience = kReader.asInt(); break;
+			case TAG_FEATURE_PRODUCTION_MODIFIER: m_iFeatureProductionModifier = kReader.asInt(); break;
+			case TAG_WORKER_SPEED_MODIFIER: m_iWorkerSpeedModifier = kReader.asInt(); break;
+			case TAG_IMPROVEMENT_UPGRADE_RATE_MODIFIER: m_iImprovementUpgradeRateModifier = kReader.asInt(); break;
+			case TAG_MILITARY_PRODUCTION_MODIFIER: m_iMilitaryProductionModifier = kReader.asInt(); break;
+			case TAG_SPACE_PRODUCTION_MODIFIER: m_iSpaceProductionModifier = kReader.asInt(); break;
+			case TAG_CITY_DEFENSE_MODIFIER: m_iCityDefenseModifier = kReader.asInt(); break;
+			case TAG_NUM_NUKE_UNITS: m_iNumNukeUnits = kReader.asInt(); break;
+			case TAG_NUM_OUTSIDE_UNITS: m_iNumOutsideUnits = kReader.asInt(); break;
+			case TAG_BASE_FREE_UNITS: m_iBaseFreeUnits = kReader.asInt(); break;
+			case TAG_BASE_FREE_MILITARY_UNITS: m_iBaseFreeMilitaryUnits = kReader.asInt(); break;
+			case TAG_FREE_UNITS_POPULATION_PERCENT: m_iFreeUnitsPopulationPercent = kReader.asInt(); break;
+			case TAG_FREE_MILITARY_UNITS_POPULATION_PERCENT: m_iFreeMilitaryUnitsPopulationPercent = kReader.asInt(); break;
+			case TAG_GOLD_PER_UNIT: m_iGoldPerUnit = kReader.asInt(); break;
+			case TAG_GOLD_PER_MILITARY_UNIT: m_iGoldPerMilitaryUnit = kReader.asInt(); break;
+			case TAG_EXTRA_UNIT_COST: m_iExtraUnitCost = kReader.asInt(); break;
+			case TAG_NUM_MILITARY_UNITS: m_iNumMilitaryUnits = kReader.asInt(); break;
+			case TAG_HAPPY_PER_MILITARY_UNIT: m_iHappyPerMilitaryUnit = kReader.asInt(); break;
+			case TAG_MILITARY_FOOD_PRODUCTION_COUNT: m_iMilitaryFoodProductionCount = kReader.asInt(); break;
+			case TAG_CONSCRIPT_COUNT: m_iConscriptCount = kReader.asInt(); break;
+			case TAG_MAX_CONSCRIPT: m_iMaxConscript = kReader.asInt(); break;
+			case TAG_HIGHEST_UNIT_LEVEL: m_iHighestUnitLevel = kReader.asInt(); break;
+			case TAG_OVERFLOW_RESEARCH: m_iOverflowResearch = kReader.asInt(); break;
+			case TAG_NO_UNHEALTHY_POPULATION_COUNT: m_iNoUnhealthyPopulationCount = kReader.asInt(); break;
+			case TAG_EXP_IN_BORDER_MODIFIER: m_iExpInBorderModifier = kReader.asInt(); break;
+			case TAG_BUILDING_ONLY_HEALTHY_COUNT: m_iBuildingOnlyHealthyCount = kReader.asInt(); break;
+			case TAG_RITUAL_PRODUCTION_MODIFIER: m_iRitualProductionModifier = kReader.asInt(); break;
+			case TAG_DISTANCE_MAINTENANCE_MODIFIER: m_iDistanceMaintenanceModifier = kReader.asInt(); break;
+			case TAG_NUM_CITIES_MAINTENANCE_MODIFIER: m_iNumCitiesMaintenanceModifier = kReader.asInt(); break;
+			case TAG_CORPORATION_MAINTENANCE_MODIFIER: m_iCorporationMaintenanceModifier = kReader.asInt(); break;
+			case TAG_TOTAL_MAINTENANCE: m_iTotalMaintenance = kReader.asInt(); break;
+			case TAG_UPKEEP_MODIFIER: m_iUpkeepModifier = kReader.asInt(); break;
+			case TAG_LEVEL_EXPERIENCE_MODIFIER: m_iLevelExperienceModifier = kReader.asInt(); break;
+			case TAG_EXTRA_HEALTH: m_iExtraHealth = kReader.asInt(); break;
+			case TAG_EXTRA_GROWTH_THRESHOLD: m_iExtraGrowthThreshold = kReader.asInt(); break;
+			case TAG_ACGROWTH_THRESHOLD: m_iACGrowthThreshold = kReader.asInt(); break;
+			case TAG_CRIME_PER_TURN: m_iCrimePerTurn = kReader.asInt(); break;
+			case TAG_BUILDING_GOOD_HEALTH: m_iBuildingGoodHealth = kReader.asInt(); break;
+			case TAG_BUILDING_BAD_HEALTH: m_iBuildingBadHealth = kReader.asInt(); break;
+			case TAG_EXTRA_HAPPINESS: m_iExtraHappiness = kReader.asInt(); break;
+			case TAG_BUILDING_HAPPINESS: m_iBuildingHappiness = kReader.asInt(); break;
+			case TAG_LARGEST_CITY_HAPPINESS: m_iLargestCityHappiness = kReader.asInt(); break;
+			case TAG_WAR_WEARINESS_PERCENT_ANGER: m_iWarWearinessPercentAnger = kReader.asInt(); break;
+			case TAG_WAR_WEARINESS_MODIFIER: m_iWarWearinessModifier = kReader.asInt(); break;
+			case TAG_FREE_SPECIALIST: m_iFreeSpecialist = kReader.asInt(); break;
+			case TAG_NO_FOREIGN_TRADE_COUNT: m_iNoForeignTradeCount = kReader.asInt(); break;
+			case TAG_NO_CORPORATIONS_COUNT: m_iNoCorporationsCount = kReader.asInt(); break;
+			case TAG_NO_FOREIGN_CORPORATIONS_COUNT: m_iNoForeignCorporationsCount = kReader.asInt(); break;
+			case TAG_COASTAL_TRADE_ROUTES: m_iCoastalTradeRoutes = kReader.asInt(); break;
+			case TAG_TRADE_ROUTES: m_iTradeRoutes = kReader.asInt(); break;
+			case TAG_REVOLUTION_TIMER: m_iRevolutionTimer = kReader.asInt(); break;
+			case TAG_CONVERSION_TIMER: m_iConversionTimer = kReader.asInt(); break;
+			case TAG_STATE_RELIGION_COUNT: m_iStateReligionCount = kReader.asInt(); break;
+			case TAG_NO_NON_STATE_RELIGION_SPREAD_COUNT: m_iNoNonStateReligionSpreadCount = kReader.asInt(); break;
+			case TAG_STATE_RELIGION_HAPPINESS: m_iStateReligionHappiness = kReader.asInt(); break;
+			case TAG_NON_STATE_RELIGION_HAPPINESS: m_iNonStateReligionHappiness = kReader.asInt(); break;
+			case TAG_STATE_RELIGION_UNIT_PRODUCTION_MODIFIER: m_iStateReligionUnitProductionModifier = kReader.asInt(); break;
+			case TAG_STATE_RELIGION_BUILDING_PRODUCTION_MODIFIER: m_iStateReligionBuildingProductionModifier = kReader.asInt(); break;
+			case TAG_STATE_RELIGION_FREE_EXPERIENCE: m_iStateReligionFreeExperience = kReader.asInt(); break;
+			case TAG_CAPITAL_CITY_ID: m_iCapitalCityID = kReader.asInt(); break;
+			case TAG_CITIES_LOST: m_iCitiesLost = kReader.asInt(); break;
+			case TAG_WINS_VS_BARBS: m_iWinsVsBarbs = kReader.asInt(); break;
+			case TAG_ASSETS: m_iAssets = kReader.asInt(); break;
+			case TAG_POWER: m_iPower = kReader.asInt(); break;
+			case TAG_TRIGGERS_INIT: m_bTriggersInit = kReader.asBool(); break;
+			case TAG_POPULATION_SCORE: m_iPopulationScore = kReader.asInt(); break;
+			case TAG_LAND_SCORE: m_iLandScore = kReader.asInt(); break;
+			case TAG_WONDERS_SCORE: m_iWondersScore = kReader.asInt(); break;
+			case TAG_TECH_SCORE: m_iTechScore = kReader.asInt(); break;
+			case TAG_COMBAT_EXPERIENCE: m_iCombatExperience = kReader.asInt(); break;
+			case TAG_ALIVE: m_bAlive = kReader.asBool(); break;
+			case TAG_EVER_ALIVE: m_bEverAlive = kReader.asBool(); break;
+			case TAG_TURN_ACTIVE: m_bTurnActive = kReader.asBool(); break;
+			case TAG_AUTO_MOVES: m_bAutoMoves = kReader.asBool(); break;
+			case TAG_END_TURN: m_bEndTurn = kReader.asBool(); break;
+			default: kReader.skip(); break;
+			}
+		}
+	}
+	else
+	{
+		// Positional, exactly as it always was. This branch is the compatibility
+		// shim; it is not new code and must not be edited.
+		pStream->Read(&m_iStartingX);
+		pStream->Read(&m_iStartingY);
+		pStream->Read(&m_iTotalPopulation);
+		pStream->Read(&m_iTotalLand);
+		pStream->Read(&m_iTotalLandScored);
+		pStream->Read(&m_iGold);
+		pStream->Read(&m_iGoldPerTurn);
+		pStream->Read(&m_iAdvancedStartPoints);
+		pStream->Read(&m_iGoldenAgeTurns);
+		pStream->Read(&m_iNumUnitGoldenAges);
+		pStream->Read(&m_iStrikeTurns);
+		pStream->Read(&m_iAnarchyTurns);
+		pStream->Read(&m_iMaxAnarchyTurns);
+		pStream->Read(&m_iAnarchyModifier);
+		pStream->Read(&m_iGoldenAgeModifier);
+		pStream->Read(&m_iGlobalHurryModifier);
+		pStream->Read(&m_iGreatPeopleCreated);
+		pStream->Read(&m_iGreatGeneralsCreated);
+		pStream->Read(&m_iGreatPeopleThresholdModifier);
+		pStream->Read(&m_iGreatGeneralsThresholdModifier);
+		pStream->Read(&m_iGreatPeopleRateModifier);
+		pStream->Read(&m_iGreatGeneralRateModifier);
+		pStream->Read(&m_iDomesticGreatGeneralRateModifier);
+		pStream->Read(&m_iStateReligionGreatPeopleRateModifier);
+		pStream->Read(&m_iMaxGlobalBuildingProductionModifier);
+		pStream->Read(&m_iMaxTeamBuildingProductionModifier);
+		pStream->Read(&m_iMaxPlayerBuildingProductionModifier);
+		pStream->Read(&m_iFreeExperience);
+		pStream->Read(&m_iFeatureProductionModifier);
+		pStream->Read(&m_iWorkerSpeedModifier);
+		pStream->Read(&m_iImprovementUpgradeRateModifier);
+		pStream->Read(&m_iMilitaryProductionModifier);
+		pStream->Read(&m_iSpaceProductionModifier);
+		pStream->Read(&m_iCityDefenseModifier);
+		pStream->Read(&m_iNumNukeUnits);
+		pStream->Read(&m_iNumOutsideUnits);
+		pStream->Read(&m_iBaseFreeUnits);
+		pStream->Read(&m_iBaseFreeMilitaryUnits);
+		pStream->Read(&m_iFreeUnitsPopulationPercent);
+		pStream->Read(&m_iFreeMilitaryUnitsPopulationPercent);
+		pStream->Read(&m_iGoldPerUnit);
+		pStream->Read(&m_iGoldPerMilitaryUnit);
+		pStream->Read(&m_iExtraUnitCost);
+		pStream->Read(&m_iNumMilitaryUnits);
+		pStream->Read(&m_iHappyPerMilitaryUnit);
+		pStream->Read(&m_iMilitaryFoodProductionCount);
+		pStream->Read(&m_iConscriptCount);
+		pStream->Read(&m_iMaxConscript);
+		pStream->Read(&m_iHighestUnitLevel);
+		pStream->Read(&m_iOverflowResearch);
+		pStream->Read(&m_iNoUnhealthyPopulationCount);
+		pStream->Read(&m_iExpInBorderModifier);
+		pStream->Read(&m_iBuildingOnlyHealthyCount);
+		pStream->Read(&m_iRitualProductionModifier);
+		pStream->Read(&m_iDistanceMaintenanceModifier);
+		pStream->Read(&m_iNumCitiesMaintenanceModifier);
+		pStream->Read(&m_iCorporationMaintenanceModifier);
+		pStream->Read(&m_iTotalMaintenance);
+		pStream->Read(&m_iUpkeepModifier);
+		pStream->Read(&m_iLevelExperienceModifier);
+		pStream->Read(&m_iExtraHealth);
+		pStream->Read(&m_iExtraGrowthThreshold);
+		pStream->Read(&m_iACGrowthThreshold);
+		pStream->Read(&m_iCrimePerTurn);
+		pStream->Read(&m_iBuildingGoodHealth);
+		pStream->Read(&m_iBuildingBadHealth);
+		pStream->Read(&m_iExtraHappiness);
+		pStream->Read(&m_iBuildingHappiness);
+		pStream->Read(&m_iLargestCityHappiness);
+		pStream->Read(&m_iWarWearinessPercentAnger);
+		pStream->Read(&m_iWarWearinessModifier);
+		pStream->Read(&m_iFreeSpecialist);
+		pStream->Read(&m_iNoForeignTradeCount);
+		pStream->Read(&m_iNoCorporationsCount);
+		pStream->Read(&m_iNoForeignCorporationsCount);
+		pStream->Read(&m_iCoastalTradeRoutes);
+		pStream->Read(&m_iTradeRoutes);
+		pStream->Read(&m_iRevolutionTimer);
+		pStream->Read(&m_iConversionTimer);
+		pStream->Read(&m_iStateReligionCount);
+		pStream->Read(&m_iNoNonStateReligionSpreadCount);
+		pStream->Read(&m_iStateReligionHappiness);
+		pStream->Read(&m_iNonStateReligionHappiness);
+		pStream->Read(&m_iStateReligionUnitProductionModifier);
+		pStream->Read(&m_iStateReligionBuildingProductionModifier);
+		pStream->Read(&m_iStateReligionFreeExperience);
+		pStream->Read(&m_iCapitalCityID);
+		pStream->Read(&m_iCitiesLost);
+		pStream->Read(&m_iWinsVsBarbs);
+		pStream->Read(&m_iAssets);
+		pStream->Read(&m_iPower);
+		pStream->Read(&m_bTriggersInit);
+		pStream->Read(&m_iPopulationScore);
+		pStream->Read(&m_iLandScore);
+		pStream->Read(&m_iWondersScore);
+		pStream->Read(&m_iTechScore);
+		pStream->Read(&m_iCombatExperience);
+		pStream->Read(&m_bAlive);
+		pStream->Read(&m_bEverAlive);
+		pStream->Read(&m_bTurnActive);
+		pStream->Read(&m_bAutoMoves);
+		pStream->Read(&m_bEndTurn);
+	}
 
-	pStream->Read(&m_iStartingX);
-	pStream->Read(&m_iStartingY);
-	pStream->Read(&m_iTotalPopulation);
-	pStream->Read(&m_iTotalLand);
-	pStream->Read(&m_iTotalLandScored);
-	pStream->Read(&m_iGold);
-	pStream->Read(&m_iGoldPerTurn);
-	pStream->Read(&m_iAdvancedStartPoints);
-	pStream->Read(&m_iGoldenAgeTurns);
-	pStream->Read(&m_iNumUnitGoldenAges);
-	pStream->Read(&m_iStrikeTurns);
-	pStream->Read(&m_iAnarchyTurns);
-	pStream->Read(&m_iMaxAnarchyTurns);
-	pStream->Read(&m_iAnarchyModifier);
-	pStream->Read(&m_iGoldenAgeModifier);
-	pStream->Read(&m_iGlobalHurryModifier);
-	pStream->Read(&m_iGreatPeopleCreated);
-	pStream->Read(&m_iGreatGeneralsCreated);
-	pStream->Read(&m_iGreatPeopleThresholdModifier);
-	pStream->Read(&m_iGreatGeneralsThresholdModifier);
-	pStream->Read(&m_iGreatPeopleRateModifier);
-	pStream->Read(&m_iGreatGeneralRateModifier);
-	pStream->Read(&m_iDomesticGreatGeneralRateModifier);
-	pStream->Read(&m_iStateReligionGreatPeopleRateModifier);
-	pStream->Read(&m_iMaxGlobalBuildingProductionModifier);
-	pStream->Read(&m_iMaxTeamBuildingProductionModifier);
-	pStream->Read(&m_iMaxPlayerBuildingProductionModifier);
-	pStream->Read(&m_iFreeExperience);
-	pStream->Read(&m_iFeatureProductionModifier);
-	pStream->Read(&m_iWorkerSpeedModifier);
-	pStream->Read(&m_iImprovementUpgradeRateModifier);
-	pStream->Read(&m_iMilitaryProductionModifier);
-	pStream->Read(&m_iSpaceProductionModifier);
-	pStream->Read(&m_iCityDefenseModifier);
-	pStream->Read(&m_iNumNukeUnits);
-	pStream->Read(&m_iNumOutsideUnits);
-	pStream->Read(&m_iBaseFreeUnits);
-	pStream->Read(&m_iBaseFreeMilitaryUnits);
-	pStream->Read(&m_iFreeUnitsPopulationPercent);
-	pStream->Read(&m_iFreeMilitaryUnitsPopulationPercent);
-	pStream->Read(&m_iGoldPerUnit);
-	pStream->Read(&m_iGoldPerMilitaryUnit);
-	pStream->Read(&m_iExtraUnitCost);
-	pStream->Read(&m_iNumMilitaryUnits);
-	pStream->Read(&m_iHappyPerMilitaryUnit);
-	pStream->Read(&m_iMilitaryFoodProductionCount);
-	pStream->Read(&m_iConscriptCount);
-	pStream->Read(&m_iMaxConscript);
-	pStream->Read(&m_iHighestUnitLevel);
-	pStream->Read(&m_iOverflowResearch);
-	pStream->Read(&m_iNoUnhealthyPopulationCount);
-	pStream->Read(&m_iExpInBorderModifier);
-	pStream->Read(&m_iBuildingOnlyHealthyCount);
-	pStream->Read(&m_iRitualProductionModifier);
-	pStream->Read(&m_iDistanceMaintenanceModifier);
-	pStream->Read(&m_iNumCitiesMaintenanceModifier);
-	pStream->Read(&m_iCorporationMaintenanceModifier);
-	pStream->Read(&m_iTotalMaintenance);
-	pStream->Read(&m_iUpkeepModifier);
-	pStream->Read(&m_iLevelExperienceModifier);
-	pStream->Read(&m_iExtraHealth);
-	pStream->Read(&m_iExtraGrowthThreshold);
-	pStream->Read(&m_iACGrowthThreshold);
-	pStream->Read(&m_iCrimePerTurn);
-	pStream->Read(&m_iBuildingGoodHealth);
-	pStream->Read(&m_iBuildingBadHealth);
-	pStream->Read(&m_iExtraHappiness);
-	pStream->Read(&m_iBuildingHappiness);
-	pStream->Read(&m_iLargestCityHappiness);
-	pStream->Read(&m_iWarWearinessPercentAnger);
-	pStream->Read(&m_iWarWearinessModifier);
-	pStream->Read(&m_iFreeSpecialist);
-	pStream->Read(&m_iNoForeignTradeCount);
-	pStream->Read(&m_iNoCorporationsCount);
-	pStream->Read(&m_iNoForeignCorporationsCount);
-	pStream->Read(&m_iCoastalTradeRoutes);
-	pStream->Read(&m_iTradeRoutes);
-	pStream->Read(&m_iRevolutionTimer);
-	pStream->Read(&m_iConversionTimer);
-	pStream->Read(&m_iStateReligionCount);
-	pStream->Read(&m_iNoNonStateReligionSpreadCount);
-	pStream->Read(&m_iStateReligionHappiness);
-	pStream->Read(&m_iNonStateReligionHappiness);
-	pStream->Read(&m_iStateReligionUnitProductionModifier);
-	pStream->Read(&m_iStateReligionBuildingProductionModifier);
-	pStream->Read(&m_iStateReligionFreeExperience);
-	pStream->Read(&m_iCapitalCityID);
-	pStream->Read(&m_iCitiesLost);
-	pStream->Read(&m_iWinsVsBarbs);
-	pStream->Read(&m_iAssets);
-	pStream->Read(&m_iPower);
-	pStream->Read(&m_bTriggersInit);
-	pStream->Read(&m_iPopulationScore);
-	pStream->Read(&m_iLandScore);
-	pStream->Read(&m_iWondersScore);
-	pStream->Read(&m_iTechScore);
-	pStream->Read(&m_iCombatExperience);
 
-	pStream->Read(&m_bAlive);
-	pStream->Read(&m_bEverAlive);
-	pStream->Read(&m_bTurnActive);
-	pStream->Read(&m_bAutoMoves);
-	pStream->Read(&m_bEndTurn);
 	pStream->Read(&m_bPbemNewTurn);
 	pStream->Read(&m_bExtendedGame);
 	pStream->Read(&m_bFoundedFirstCity);
@@ -20998,24 +21391,24 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	pStream->Read(NUM_COMMERCE_TYPES, m_aiBaseCommerceFromUnit);
 	pStream->Read(NUM_COMMERCE_TYPES, m_aiCommerceFromUnitModifier);
 
-	pStream->Read(GC.getNumBonusInfos(), m_pabRevealBonus);
-	pStream->Read(GC.getNumBonusInfos(), m_paiNoBonus);
-	pStream->Read(GC.getNumBonusInfos(), m_paiFreeBonus);
-	pStream->Read(GC.getNumBuildInfos(), m_paiAvailableBuild);
-	pStream->Read(GC.getNumReligionInfos(), m_paiReligionWeights);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BONUS, m_pabRevealBonus);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BONUS, m_paiNoBonus);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BONUS, m_paiFreeBonus);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BUILD, m_paiAvailableBuild);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_RELIGION, m_paiReligionWeights);
 
-	pStream->Read(GC.getNumPlotEffectInfos(), m_paiPlotEffectSpawnChance);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_PLOT_EFFECT, m_paiPlotEffectSpawnChance);
 
 	pStream->Read(&m_iPotency);
-	pStream->Read(GC.getNumBonusInfos(), m_pafPotencyAffinity);
-	pStream->Read(GC.getNumBonusInfos(), m_paiPotencyBonusPrereq);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BONUS, m_pafPotencyAffinity);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BONUS, m_paiPotencyBonusPrereq);
 	pStream->Read(&m_iShielding);
-	pStream->Read(GC.getNumBonusInfos(), m_pafShieldingAffinity);
-	pStream->Read(GC.getNumBonusInfos(), m_paiShieldingBonusPrereq);
-	pStream->Read(GC.getNumUnitCombatInfos(), m_paiTrainXPCap);
-	pStream->Read(GC.getNumUnitCombatInfos(), m_pafTrainXPRate);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BONUS, m_pafShieldingAffinity);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BONUS, m_paiShieldingBonusPrereq);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_UNIT_COMBAT, m_paiTrainXPCap);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_UNIT_COMBAT, m_pafTrainXPRate);
 
-	pStream->Read(&m_eStateNameType);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_STATE_NAME, &m_eStateNameType);
 	pStream->Read(&m_iNumCitiesConquered);
 /*************************************************************************************************/
 /**	New Tag Defs							END													**/
@@ -21051,6 +21444,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 /**	Tweak									END													**/
 /*************************************************************************************************/
 	pStream->Read(&m_bIgnoreFood);
+	pStream->Read(&m_bIgnoreGold);
 	pStream->Read(&m_bIgnoreProduction);
 	pStream->Read(&m_bIgnoreHealth);
 	pStream->Read(&m_bIgnoreHappy);
@@ -21077,6 +21471,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iOverflowProduction);
 	pStream->Read(&m_iFoodUnitProduction);
 	pStream->Read(&m_iFoodBuildingProduction);
+	pStream->Read(&m_iFoodProjectProduction);
 	/*************************************************************************************************/
 /**	Multiple Production							END												**/
 /*************************************************************************************************/
@@ -21141,21 +21536,18 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iSummonDuration);
 	pStream->Read(&m_iTempPlayerTimer);
 	pStream->Read(&m_iUpgradeCostModifier);
-	pStream->Read(GC.getNumTraitInfos(), m_pbTraits);
-	pStream->Read(GC.getNumTraitInfos(), m_piTraitPoints);
-	pStream->Read(GC.getNumTraitClassInfos(), m_piNumTraitPerClass);
-	pStream->Read(GC.getNumTraitClassInfos(), m_piNumMaxTraitPerClass);
-	pStream->Read(GC.getNumTraitTriggerInfos(), m_pbValidTraitTriggers);
-	for (int iI = 0;iI<GC.getNumSpecialistClassInfos();iI++)
-	{
-		pStream->Read(NUM_COMMERCE_TYPES, m_ppaaiSpecialistClassExtraCommerce[iI]);
-	}
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_TRAIT, m_pbTraits);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_TRAIT, m_piTraitPoints);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_TRAIT_CLASS, m_piNumTraitPerClass);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_TRAIT_CLASS, m_piNumMaxTraitPerClass);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_TRAIT_TRIGGER, m_pbValidTraitTriggers);
+	CvSaveManifest::readRows(pStream, CvSaveManifest::CONTENT_SPECIALIST_CLASS, m_ppaaiSpecialistClassExtraCommerce, NUM_COMMERCE_TYPES);
 /*************************************************************************************************/
 /**	Miner Trait 	 	Orbis from Sanguo Mod		18/02/09	Ahwaric		**/
 /**									Read Data from Save Files									**/
 /*************************************************************************************************/
-	pStream->Read(GC.getNumFeatureInfos(), m_paiFeatureProductionChange);
-	pStream->Read(GC.getNumFeatureInfos(), m_paiFeatureGrowthChange);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_FEATURE, m_paiFeatureProductionChange);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_FEATURE, m_paiFeatureGrowthChange);
 /*************************************************************************************************/
 /**	Miner Trait							END			**/
 /*************************************************************************************************/
@@ -21163,7 +21555,28 @@ void CvPlayer::read(FDataStreamBase* pStream)
 /*************************************************************************************************/
 /** bUniqueCult             Opera for LE/Orbis  06/07/09        imported by Valkrionn	09.26.09**/
 /*************************************************************************************************/
-	pStream->Read(&m_bUniqueCult);
+	if (CvSaveManifest::saveVersion() >= SAVE_FORMAT_VERSION_NEW_TAGS)
+	{
+		pStream->Read(&m_iUniqueCult);
+	}
+	else
+	{
+		// Older saves kept a bool here. The cult itself comes from whichever of the
+		// player's traits grants one; m_pbTraits has already been read above.
+		bool bUniqueCult = false;
+		pStream->Read(&bUniqueCult);
+		if (bUniqueCult)
+		{
+			for (int iI = 0; iI < GC.getNumTraitInfos(); iI++)
+			{
+				if (m_pbTraits[iI] && GC.getTraitInfo((TraitTypes)iI).getUniqueCult() != NO_CULT)
+				{
+					m_iUniqueCult = GC.getTraitInfo((TraitTypes)iI).getUniqueCult();
+					break;
+				}
+			}
+		}
+	}
 	pStream->Read(&m_bIntolerant);
 /*************************************************************************************************/
 /** End                                                                                         **/
@@ -21198,9 +21611,9 @@ void CvPlayer::read(FDataStreamBase* pStream)
 /*************************************************************************************************/
 
 	pStream->Read((int*)&m_eID);
-	pStream->Read((int*)&m_ePersonalityType);
-	pStream->Read((int*)&m_eCurrentEra);
-	pStream->Read((int*)&m_eLastStateReligion);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_LEADER_HEAD, &m_ePersonalityType);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_ERA, &m_eCurrentEra);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_RELIGION, &m_eLastStateReligion);
 	pStream->Read((int*)&m_eParent);
 	updateTeamType(); //m_eTeamType not saved
 	updateHuman();
@@ -21209,7 +21622,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 /**																								**/
 /**			Was sometimes called thousands of times per turn, which is slow						**/
 /*************************************************************************************************/
-	pStream->Read((int*)&m_eBestRouteCache);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_ROUTE, &m_eBestRouteCache);
 /*************************************************************************************************/
 /**	Speedup									END													**/
 /*************************************************************************************************/
@@ -21250,81 +21663,61 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	pStream->ReadString(m_szName);
 
 	FAssertMsg((0 < GC.getNumBonusInfos()), "GC.getNumBonusInfos() is not greater than zero but it is expected to be in CvPlayer::read");
-	pStream->Read(GC.getNumBonusInfos(), m_paiBonusExport);
-	pStream->Read(GC.getNumBonusInfos(), m_paiBonusImport);
-	pStream->Read(GC.getNumImprovementInfos(), m_paiImprovementCount);
-	pStream->Read(GC.getNumBuildingClassInfos(), m_paiFreeBuildingCount);
-	pStream->Read(GC.getNumBuildingInfos(), m_paiExtraBuildingHappiness);
-	pStream->Read(GC.getNumBuildingInfos(), m_paiExtraBuildingHealth);
-	pStream->Read(GC.getNumFeatureInfos(), m_paiFeatureHappiness);
-	pStream->Read(GC.getNumUnitClassInfos(), m_paiExtraUnitClasses);
-	pStream->Read(GC.getNumBuildingClassInfos(), m_paiExtraBuildingClasses);
-	pStream->Read(GC.getNumUnitClassInfos(), m_paiUnitClassCount);
-	pStream->Read(GC.getNumUnitClassInfos(), m_paiUnitClassMaking);
-	pStream->Read(GC.getNumUnitClassInfos(), m_paiUnitClassPlayerInstancesChanges);
-	pStream->Read(GC.getNumBuildingClassInfos(), m_paiBuildingClassCount);
-	pStream->Read(GC.getNumBuildingClassInfos(), m_paiBuildingClassMaking);
-	pStream->Read(GC.getNumHurryInfos(), m_paiHurryCount);
-	pStream->Read(GC.getNumSpecialBuildingInfos(), m_paiSpecialBuildingNotRequiredCount);
-	pStream->Read(GC.getNumCivicOptionInfos(), m_paiHasCivicOptionCount);
-	pStream->Read(GC.getNumCivicOptionInfos(), m_paiNoCivicUpkeepCount);
-	pStream->Read(GC.getNumReligionInfos(), m_paiHasReligionCount);
-	pStream->Read(GC.getNumCorporationInfos(), m_paiHasCorporationCount);
-	pStream->Read(GC.getNumUpkeepInfos(), m_paiUpkeepCount);
-	pStream->Read(GC.getNumSpecialistClassInfos(), m_paiSpecialistClassValidCount);
-	pStream->Read(GC.getNumSpecialistClassInfos(), m_paiSpecialistClassCount);
-	pStream->Read(GC.getNumSpecialistClassInfos(), m_paiFreeSpecialistClassCount);
-	pStream->Read(GC.getNumSpecialistClassInfos(), m_paiFreeSpecialistClassStateReligion);
-	pStream->Read(GC.getNumSpecialistClassInfos(), m_paiFreeSpecialistClassNonStateReligion);
-	pStream->Read(GC.getNumSpecialistClassInfos(), m_paiSpecialistClassExtraHappiness);
-	pStream->Read(GC.getNumSpecialistClassInfos(), m_paiSpecialistClassExtraHealth);
-	pStream->Read(GC.getNumSpecialistClassInfos(), m_paiSpecialistClassExtraCrime);
-	pStream->Read(GC.getNumSpecialistClassInfos(), m_paiSpecialistClassExtraGPP);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BONUS, m_paiBonusExport);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BONUS, m_paiBonusImport);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_IMPROVEMENT, m_paiImprovementCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BUILDING_CLASS, m_paiFreeBuildingCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BUILDING, m_paiExtraBuildingHappiness);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BUILDING, m_paiExtraBuildingHealth);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_FEATURE, m_paiFeatureHappiness);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_UNIT_CLASS, m_paiExtraUnitClasses);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BUILDING_CLASS, m_paiExtraBuildingClasses);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_UNIT_CLASS, m_paiUnitClassCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_UNIT_CLASS, m_paiUnitClassMaking);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_UNIT_CLASS, m_paiUnitClassPlayerInstancesChanges);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BUILDING_CLASS, m_paiBuildingClassCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BUILDING_CLASS, m_paiBuildingClassMaking);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_HURRY, m_paiHurryCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_SPECIAL_BUILDING, m_paiSpecialBuildingNotRequiredCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_CIVIC_OPTION, m_paiHasCivicOptionCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_CIVIC_OPTION, m_paiNoCivicUpkeepCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_RELIGION, m_paiHasReligionCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_CORPORATION, m_paiHasCorporationCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_UPKEEP, m_paiUpkeepCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_SPECIALIST_CLASS, m_paiSpecialistClassValidCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_SPECIALIST_CLASS, m_paiSpecialistClassCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_SPECIALIST_CLASS, m_paiFreeSpecialistClassCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_SPECIALIST_CLASS, m_paiFreeSpecialistClassStateReligion);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_SPECIALIST_CLASS, m_paiFreeSpecialistClassNonStateReligion);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_SPECIALIST_CLASS, m_paiSpecialistClassExtraHappiness);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_SPECIALIST_CLASS, m_paiSpecialistClassExtraHealth);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_SPECIALIST_CLASS, m_paiSpecialistClassExtraCrime);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_SPECIALIST_CLASS, m_paiSpecialistClassExtraGPP);
 
-	pStream->Read(GC.getNumSpecialistInfos(), m_paiSpecialistTypeExtraHealth);
-	pStream->Read(GC.getNumSpecialistInfos(), m_paiSpecialistTypeExtraHappiness);
-	pStream->Read(GC.getNumSpecialistInfos(), m_paiSpecialistTypeExtraCrime);
-	for (int iI = 0; iI < GC.getNumSpecialistInfos(); iI++)
-	{
-		pStream->Read(NUM_YIELD_TYPES, m_ppaiSpecialistTypeExtraYield[iI]);
-	}
-	for (int iI = 0; iI < GC.getNumSpecialistInfos(); iI++)
-	{
-		pStream->Read(NUM_COMMERCE_TYPES, m_ppaiSpecialistTypeExtraCommerce[iI]);
-	}
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_SPECIALIST, m_paiSpecialistTypeExtraHealth);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_SPECIALIST, m_paiSpecialistTypeExtraHappiness);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_SPECIALIST, m_paiSpecialistTypeExtraCrime);
+	CvSaveManifest::readRows(pStream, CvSaveManifest::CONTENT_SPECIALIST, m_ppaiSpecialistTypeExtraYield, NUM_YIELD_TYPES);
+	CvSaveManifest::readRows(pStream, CvSaveManifest::CONTENT_SPECIALIST, m_ppaiSpecialistTypeExtraCommerce, NUM_COMMERCE_TYPES);
 
 	FAssertMsg((0 < GC.getNumTechInfos()), "GC.getNumTechInfos() is not greater than zero but it is expected to be in CvPlayer::read");
-	pStream->Read(GC.getNumTechInfos(), m_pabResearchingTech);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_TECH, m_pabResearchingTech);
 
-	pStream->Read(GC.getNumVoteSourceInfos(), m_pabLoyalMember);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_VOTE_SOURCE, m_pabLoyalMember);
 
-	for (int iI=0;iI<GC.getNumCivicOptionInfos();iI++)
-	{
-		pStream->Read((int*)&m_paeCivics[iI]);
-	}
+	// Indexed by civic option, and the value is itself a civic, so both sides move.
+	CvSaveManifest::readIdArray(pStream, CvSaveManifest::CONTENT_CIVIC_OPTION, CvSaveManifest::CONTENT_CIVIC, m_paeCivics);
 
-	for (int iI = 0;iI<GC.getNumSpecialistClassInfos();iI++)
-	{
-		pStream->Read(NUM_YIELD_TYPES, m_ppaaiSpecialistClassExtraYield[iI]);
-	}
+	CvSaveManifest::readRows(pStream, CvSaveManifest::CONTENT_SPECIALIST_CLASS, m_ppaaiSpecialistClassExtraYield, NUM_YIELD_TYPES);
 
-	for (int iI=0;iI<GC.getNumImprovementInfos();iI++)
-	{
-		pStream->Read(NUM_YIELD_TYPES, m_ppaaiImprovementYieldChange[iI]);
-	}
-	for (int iI = 0; iI < GC.getNumTerrainInfos(); iI++)
-	{
-		pStream->Read(NUM_YIELD_TYPES, m_ppaaiTerrainYieldChange[iI]);
-	}
+	CvSaveManifest::readRows(pStream, CvSaveManifest::CONTENT_IMPROVEMENT, m_ppaaiImprovementYieldChange, NUM_YIELD_TYPES);
+	CvSaveManifest::readRows(pStream, CvSaveManifest::CONTENT_TERRAIN, m_ppaaiTerrainYieldChange, NUM_YIELD_TYPES);
 /*************************************************************************************************/
 /**	CivPlotMods								03/31/09								Jean Elcard	**/
 /**																								**/
 /**							Read serialized CivPlotMods specific fields.						**/
 /*************************************************************************************************/
-	for (int iI=0;iI<GC.getNumFeatureInfos();iI++)
-	{
-		pStream->Read(NUM_YIELD_TYPES, m_ppaaiFeatureYieldChange[iI]);
-	}
+	CvSaveManifest::readRows(pStream, CvSaveManifest::CONTENT_FEATURE, m_ppaaiFeatureYieldChange, NUM_YIELD_TYPES);
 /*************************************************************************************************/
 /**	CivPlotMods								END													**/
 /*************************************************************************************************/
@@ -21346,6 +21739,7 @@ void CvPlayer::read(FDataStreamBase* pStream)
 
 	ReadStreamableFFreeListTrashArray(m_plotGroups, pStream);
 	ReadStreamableFFreeListTrashArray(m_cities, pStream);
+	ReadStreamableFFreeListTrashArray(m_deadunits, pStream);
 	ReadStreamableFFreeListTrashArray(m_units, pStream);
 	ReadStreamableFFreeListTrashArray(m_selectionGroups, pStream);
 	ReadStreamableFFreeListTrashArray(m_eventsTriggered, pStream);
@@ -21590,7 +21984,10 @@ void CvPlayer::read(FDataStreamBase* pStream)
 //FfH: Modified by Kael 09/18/2008
 //		int iNumEventTriggers = std::min(176, GC.getNumEventTriggerInfos()); // yuck, hardcoded number of eventTriggers in the epic game in initial release
 //		for (int iI=0; iI < iNumEventTriggers; iI++)
-		for (int iI=0; iI < GC.getNumEventTriggerInfos(); iI++)
+		// One bool per event trigger, at the width the save was written with. The
+		// index IS the trigger id, so a save whose triggers have moved needs both
+		// the count and the id put back where they belong.
+		for (int iI=0; iI < CvSaveManifest::savedCount(CvSaveManifest::CONTENT_EVENT_TRIGGER); iI++)
 //FfH: End Modify
 
 		{
@@ -21598,7 +21995,11 @@ void CvPlayer::read(FDataStreamBase* pStream)
 			pStream->Read(&bTriggered);
 			if (bTriggered)
 			{
-				m_triggersFired.push_back((EventTriggerTypes)iI);
+				const int iNow = CvSaveManifest::remapId(CvSaveManifest::CONTENT_EVENT_TRIGGER, iI);
+				if (iNow >= 0)
+				{
+					m_triggersFired.push_back((EventTriggerTypes)iNow);
+				}
 			}
 		}
 	}
@@ -21612,9 +22013,40 @@ void CvPlayer::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iPopRushHurryCount);
 	pStream->Read(&m_iInflationModifier);
 	// FlagSystem Start
-	pStream->Read(GC.getNumFlagInfos(), m_pabPlayerFlags);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_FLAG, m_pabPlayerFlags);
 	// DynTraits Start
 
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					08/24/26									 Fix #420	**/
+/**		Old saves baked council bans into m_paiNoBonus, where nothing could ever remove them.	**/
+/**		For every bonus a resolution can ban, drop back to the trait granted count, which is		**/
+/**		the only permanent contributor. CvGame::read rebuilds the council side.					**/
+/*************************************************************************************************/
+	if (uiFlag < 2)
+	{
+		for (int iVote = 0; iVote < GC.getNumVoteInfos(); iVote++)
+		{
+			int iBonus = GC.getVoteInfo((VoteTypes)iVote).getNoBonus();
+			if (iBonus != NO_BONUS)
+			{
+				int iTraitCount = 0;
+				for (int iTrait = 0; iTrait < GC.getNumTraitInfos(); iTrait++)
+				{
+					if (hasTrait((TraitTypes)iTrait))
+					{
+						if (GC.getTraitInfo((TraitTypes)iTrait).isNoBonus(iBonus))
+						{
+							iTraitCount++;
+						}
+					}
+				}
+				m_paiNoBonus[iBonus] = iTraitCount;
+			}
+		}
+	}
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					END													**/
+/*************************************************************************************************/
 }
 
 //
@@ -21623,114 +22055,119 @@ void CvPlayer::read(FDataStreamBase* pStream)
 //
 void CvPlayer::write(FDataStreamBase* pStream)
 {
+	CvSaveSizeProbe::countObject("CvPlayer");
 	int iI;
 
-	uint uiFlag = 1;
+	uint uiFlag=3;	// 3: tagged fields (CvTaggedStream)	// 2: m_paiNoBonus no longer holds council bans (Fix #420)
 	pStream->Write(uiFlag);		// flag for expansion
+	{
+		CvTagWriter kWriter(pStream);
+		kWriter.write(TAG_STARTING_X, m_iStartingX);
+		kWriter.write(TAG_STARTING_Y, m_iStartingY);
+		kWriter.writeIfNonZero(TAG_TOTAL_POPULATION, m_iTotalPopulation);
+		kWriter.writeIfNonZero(TAG_TOTAL_LAND, m_iTotalLand);
+		kWriter.writeIfNonZero(TAG_TOTAL_LAND_SCORED, m_iTotalLandScored);
+		kWriter.writeIfNonZero(TAG_GOLD, m_iGold);
+		kWriter.writeIfNonZero(TAG_GOLD_PER_TURN, m_iGoldPerTurn);
+		kWriter.write(TAG_ADVANCED_START_POINTS, m_iAdvancedStartPoints);
+		kWriter.writeIfNonZero(TAG_GOLDEN_AGE_TURNS, m_iGoldenAgeTurns);
+		kWriter.writeIfNonZero(TAG_NUM_UNIT_GOLDEN_AGES, m_iNumUnitGoldenAges);
+		kWriter.writeIfNonZero(TAG_STRIKE_TURNS, m_iStrikeTurns);
+		kWriter.writeIfNonZero(TAG_ANARCHY_TURNS, m_iAnarchyTurns);
+		kWriter.writeIfNonZero(TAG_MAX_ANARCHY_TURNS, m_iMaxAnarchyTurns);
+		kWriter.writeIfNonZero(TAG_ANARCHY_MODIFIER, m_iAnarchyModifier);
+		kWriter.writeIfNonZero(TAG_GOLDEN_AGE_MODIFIER, m_iGoldenAgeModifier);
+		kWriter.writeIfNonZero(TAG_GLOBAL_HURRY_MODIFIER, m_iGlobalHurryModifier);
+		kWriter.writeIfNonZero(TAG_GREAT_PEOPLE_CREATED, m_iGreatPeopleCreated);
+		kWriter.writeIfNonZero(TAG_GREAT_GENERALS_CREATED, m_iGreatGeneralsCreated);
+		kWriter.writeIfNonZero(TAG_GREAT_PEOPLE_THRESHOLD_MODIFIER, m_iGreatPeopleThresholdModifier);
+		kWriter.writeIfNonZero(TAG_GREAT_GENERALS_THRESHOLD_MODIFIER, m_iGreatGeneralsThresholdModifier);
+		kWriter.writeIfNonZero(TAG_GREAT_PEOPLE_RATE_MODIFIER, m_iGreatPeopleRateModifier);
+		kWriter.writeIfNonZero(TAG_GREAT_GENERAL_RATE_MODIFIER, m_iGreatGeneralRateModifier);
+		kWriter.writeIfNonZero(TAG_DOMESTIC_GREAT_GENERAL_RATE_MODIFIER, m_iDomesticGreatGeneralRateModifier);
+		kWriter.writeIfNonZero(TAG_STATE_RELIGION_GREAT_PEOPLE_RATE_MODIFIER, m_iStateReligionGreatPeopleRateModifier);
+		kWriter.writeIfNonZero(TAG_MAX_GLOBAL_BUILDING_PRODUCTION_MODIFIER, m_iMaxGlobalBuildingProductionModifier);
+		kWriter.writeIfNonZero(TAG_MAX_TEAM_BUILDING_PRODUCTION_MODIFIER, m_iMaxTeamBuildingProductionModifier);
+		kWriter.writeIfNonZero(TAG_MAX_PLAYER_BUILDING_PRODUCTION_MODIFIER, m_iMaxPlayerBuildingProductionModifier);
+		kWriter.writeIfNonZero(TAG_FREE_EXPERIENCE, m_iFreeExperience);
+		kWriter.writeIfNonZero(TAG_FEATURE_PRODUCTION_MODIFIER, m_iFeatureProductionModifier);
+		kWriter.writeIfNonZero(TAG_WORKER_SPEED_MODIFIER, m_iWorkerSpeedModifier);
+		kWriter.writeIfNonZero(TAG_IMPROVEMENT_UPGRADE_RATE_MODIFIER, m_iImprovementUpgradeRateModifier);
+		kWriter.writeIfNonZero(TAG_MILITARY_PRODUCTION_MODIFIER, m_iMilitaryProductionModifier);
+		kWriter.writeIfNonZero(TAG_SPACE_PRODUCTION_MODIFIER, m_iSpaceProductionModifier);
+		kWriter.writeIfNonZero(TAG_CITY_DEFENSE_MODIFIER, m_iCityDefenseModifier);
+		kWriter.writeIfNonZero(TAG_NUM_NUKE_UNITS, m_iNumNukeUnits);
+		kWriter.writeIfNonZero(TAG_NUM_OUTSIDE_UNITS, m_iNumOutsideUnits);
+		kWriter.writeIfNonZero(TAG_BASE_FREE_UNITS, m_iBaseFreeUnits);
+		kWriter.writeIfNonZero(TAG_BASE_FREE_MILITARY_UNITS, m_iBaseFreeMilitaryUnits);
+		kWriter.writeIfNonZero(TAG_FREE_UNITS_POPULATION_PERCENT, m_iFreeUnitsPopulationPercent);
+		kWriter.writeIfNonZero(TAG_FREE_MILITARY_UNITS_POPULATION_PERCENT, m_iFreeMilitaryUnitsPopulationPercent);
+		kWriter.writeIfNonZero(TAG_GOLD_PER_UNIT, m_iGoldPerUnit);
+		kWriter.writeIfNonZero(TAG_GOLD_PER_MILITARY_UNIT, m_iGoldPerMilitaryUnit);
+		kWriter.writeIfNonZero(TAG_EXTRA_UNIT_COST, m_iExtraUnitCost);
+		kWriter.writeIfNonZero(TAG_NUM_MILITARY_UNITS, m_iNumMilitaryUnits);
+		kWriter.writeIfNonZero(TAG_HAPPY_PER_MILITARY_UNIT, m_iHappyPerMilitaryUnit);
+		kWriter.writeIfNonZero(TAG_MILITARY_FOOD_PRODUCTION_COUNT, m_iMilitaryFoodProductionCount);
+		kWriter.writeIfNonZero(TAG_CONSCRIPT_COUNT, m_iConscriptCount);
+		kWriter.writeIfNonZero(TAG_MAX_CONSCRIPT, m_iMaxConscript);
+		kWriter.write(TAG_HIGHEST_UNIT_LEVEL, m_iHighestUnitLevel);
+		kWriter.writeIfNonZero(TAG_OVERFLOW_RESEARCH, m_iOverflowResearch);
+		kWriter.writeIfNonZero(TAG_NO_UNHEALTHY_POPULATION_COUNT, m_iNoUnhealthyPopulationCount);
+		kWriter.writeIfNonZero(TAG_EXP_IN_BORDER_MODIFIER, m_iExpInBorderModifier);
+		kWriter.writeIfNonZero(TAG_BUILDING_ONLY_HEALTHY_COUNT, m_iBuildingOnlyHealthyCount);
+		kWriter.writeIfNonZero(TAG_RITUAL_PRODUCTION_MODIFIER, m_iRitualProductionModifier);
+		kWriter.writeIfNonZero(TAG_DISTANCE_MAINTENANCE_MODIFIER, m_iDistanceMaintenanceModifier);
+		kWriter.writeIfNonZero(TAG_NUM_CITIES_MAINTENANCE_MODIFIER, m_iNumCitiesMaintenanceModifier);
+		kWriter.writeIfNonZero(TAG_CORPORATION_MAINTENANCE_MODIFIER, m_iCorporationMaintenanceModifier);
+		kWriter.writeIfNonZero(TAG_TOTAL_MAINTENANCE, m_iTotalMaintenance);
+		kWriter.writeIfNonZero(TAG_UPKEEP_MODIFIER, m_iUpkeepModifier);
+		kWriter.writeIfNonZero(TAG_LEVEL_EXPERIENCE_MODIFIER, m_iLevelExperienceModifier);
+		kWriter.writeIfNonZero(TAG_EXTRA_HEALTH, m_iExtraHealth);
+		kWriter.writeIfNonZero(TAG_EXTRA_GROWTH_THRESHOLD, m_iExtraGrowthThreshold);
+		kWriter.writeIfNonZero(TAG_ACGROWTH_THRESHOLD, m_iACGrowthThreshold);
+		kWriter.writeIfNonZero(TAG_CRIME_PER_TURN, m_iCrimePerTurn);
+		kWriter.writeIfNonZero(TAG_BUILDING_GOOD_HEALTH, m_iBuildingGoodHealth);
+		kWriter.writeIfNonZero(TAG_BUILDING_BAD_HEALTH, m_iBuildingBadHealth);
+		kWriter.writeIfNonZero(TAG_EXTRA_HAPPINESS, m_iExtraHappiness);
+		kWriter.writeIfNonZero(TAG_BUILDING_HAPPINESS, m_iBuildingHappiness);
+		kWriter.writeIfNonZero(TAG_LARGEST_CITY_HAPPINESS, m_iLargestCityHappiness);
+		kWriter.writeIfNonZero(TAG_WAR_WEARINESS_PERCENT_ANGER, m_iWarWearinessPercentAnger);
+		kWriter.writeIfNonZero(TAG_WAR_WEARINESS_MODIFIER, m_iWarWearinessModifier);
+		kWriter.writeIfNonZero(TAG_FREE_SPECIALIST, m_iFreeSpecialist);
+		kWriter.writeIfNonZero(TAG_NO_FOREIGN_TRADE_COUNT, m_iNoForeignTradeCount);
+		kWriter.writeIfNonZero(TAG_NO_CORPORATIONS_COUNT, m_iNoCorporationsCount);
+		kWriter.writeIfNonZero(TAG_NO_FOREIGN_CORPORATIONS_COUNT, m_iNoForeignCorporationsCount);
+		kWriter.writeIfNonZero(TAG_COASTAL_TRADE_ROUTES, m_iCoastalTradeRoutes);
+		kWriter.writeIfNonZero(TAG_TRADE_ROUTES, m_iTradeRoutes);
+		kWriter.writeIfNonZero(TAG_REVOLUTION_TIMER, m_iRevolutionTimer);
+		kWriter.writeIfNonZero(TAG_CONVERSION_TIMER, m_iConversionTimer);
+		kWriter.writeIfNonZero(TAG_STATE_RELIGION_COUNT, m_iStateReligionCount);
+		kWriter.writeIfNonZero(TAG_NO_NON_STATE_RELIGION_SPREAD_COUNT, m_iNoNonStateReligionSpreadCount);
+		kWriter.writeIfNonZero(TAG_STATE_RELIGION_HAPPINESS, m_iStateReligionHappiness);
+		kWriter.writeIfNonZero(TAG_NON_STATE_RELIGION_HAPPINESS, m_iNonStateReligionHappiness);
+		kWriter.writeIfNonZero(TAG_STATE_RELIGION_UNIT_PRODUCTION_MODIFIER, m_iStateReligionUnitProductionModifier);
+		kWriter.writeIfNonZero(TAG_STATE_RELIGION_BUILDING_PRODUCTION_MODIFIER, m_iStateReligionBuildingProductionModifier);
+		kWriter.writeIfNonZero(TAG_STATE_RELIGION_FREE_EXPERIENCE, m_iStateReligionFreeExperience);
+		kWriter.write(TAG_CAPITAL_CITY_ID, m_iCapitalCityID);
+		kWriter.writeIfNonZero(TAG_CITIES_LOST, m_iCitiesLost);
+		kWriter.writeIfNonZero(TAG_WINS_VS_BARBS, m_iWinsVsBarbs);
+		kWriter.writeIfNonZero(TAG_ASSETS, m_iAssets);
+		kWriter.writeIfNonZero(TAG_POWER, m_iPower);
+		kWriter.writeIfNonZero(TAG_TRIGGERS_INIT, m_bTriggersInit);
+		kWriter.writeIfNonZero(TAG_POPULATION_SCORE, m_iPopulationScore);
+		kWriter.writeIfNonZero(TAG_LAND_SCORE, m_iLandScore);
+		kWriter.writeIfNonZero(TAG_WONDERS_SCORE, m_iWondersScore);
+		kWriter.writeIfNonZero(TAG_TECH_SCORE, m_iTechScore);
+		kWriter.writeIfNonZero(TAG_COMBAT_EXPERIENCE, m_iCombatExperience);
+		kWriter.writeIfNonZero(TAG_ALIVE, m_bAlive);
+		kWriter.writeIfNonZero(TAG_EVER_ALIVE, m_bEverAlive);
+		kWriter.writeIfNonZero(TAG_TURN_ACTIVE, m_bTurnActive);
+		kWriter.writeIfNonZero(TAG_AUTO_MOVES, m_bAutoMoves);
+		kWriter.writeIfNonZero(TAG_END_TURN, m_bEndTurn);
+		kWriter.end();
+	}
 
-	pStream->Write(m_iStartingX);
-	pStream->Write(m_iStartingY);
-	pStream->Write(m_iTotalPopulation);
-	pStream->Write(m_iTotalLand);
-	pStream->Write(m_iTotalLandScored);
-	pStream->Write(m_iGold);
-	pStream->Write(m_iGoldPerTurn);
-	pStream->Write(m_iAdvancedStartPoints);
-	pStream->Write(m_iGoldenAgeTurns);
-	pStream->Write(m_iNumUnitGoldenAges);
-	pStream->Write(m_iStrikeTurns);
-	pStream->Write(m_iAnarchyTurns);
-	pStream->Write(m_iMaxAnarchyTurns);
-	pStream->Write(m_iAnarchyModifier);
-	pStream->Write(m_iGoldenAgeModifier);
-	pStream->Write(m_iGlobalHurryModifier);
-	pStream->Write(m_iGreatPeopleCreated);
-	pStream->Write(m_iGreatGeneralsCreated);
-	pStream->Write(m_iGreatPeopleThresholdModifier);
-	pStream->Write(m_iGreatGeneralsThresholdModifier);
-	pStream->Write(m_iGreatPeopleRateModifier);
-	pStream->Write(m_iGreatGeneralRateModifier);
-	pStream->Write(m_iDomesticGreatGeneralRateModifier);
-	pStream->Write(m_iStateReligionGreatPeopleRateModifier);
-	pStream->Write(m_iMaxGlobalBuildingProductionModifier);
-	pStream->Write(m_iMaxTeamBuildingProductionModifier);
-	pStream->Write(m_iMaxPlayerBuildingProductionModifier);
-	pStream->Write(m_iFreeExperience);
-	pStream->Write(m_iFeatureProductionModifier);
-	pStream->Write(m_iWorkerSpeedModifier);
-	pStream->Write(m_iImprovementUpgradeRateModifier);
-	pStream->Write(m_iMilitaryProductionModifier);
-	pStream->Write(m_iSpaceProductionModifier);
-	pStream->Write(m_iCityDefenseModifier);
-	pStream->Write(m_iNumNukeUnits);
-	pStream->Write(m_iNumOutsideUnits);
-	pStream->Write(m_iBaseFreeUnits);
-	pStream->Write(m_iBaseFreeMilitaryUnits);
-	pStream->Write(m_iFreeUnitsPopulationPercent);
-	pStream->Write(m_iFreeMilitaryUnitsPopulationPercent);
-	pStream->Write(m_iGoldPerUnit);
-	pStream->Write(m_iGoldPerMilitaryUnit);
-	pStream->Write(m_iExtraUnitCost);
-	pStream->Write(m_iNumMilitaryUnits);
-	pStream->Write(m_iHappyPerMilitaryUnit);
-	pStream->Write(m_iMilitaryFoodProductionCount);
-	pStream->Write(m_iConscriptCount);
-	pStream->Write(m_iMaxConscript);
-	pStream->Write(m_iHighestUnitLevel);
-	pStream->Write(m_iOverflowResearch);
-	pStream->Write(m_iNoUnhealthyPopulationCount);
-	pStream->Write(m_iExpInBorderModifier);
-	pStream->Write(m_iBuildingOnlyHealthyCount);
-	pStream->Write(m_iRitualProductionModifier);
-	pStream->Write(m_iDistanceMaintenanceModifier);
-	pStream->Write(m_iNumCitiesMaintenanceModifier);
-	pStream->Write(m_iCorporationMaintenanceModifier);
-	pStream->Write(m_iTotalMaintenance);
-	pStream->Write(m_iUpkeepModifier);
-	pStream->Write(m_iLevelExperienceModifier);
-	pStream->Write(m_iExtraHealth);
-	pStream->Write(m_iExtraGrowthThreshold);
-	pStream->Write(m_iACGrowthThreshold);
-	pStream->Write(m_iCrimePerTurn);
-	pStream->Write(m_iBuildingGoodHealth);
-	pStream->Write(m_iBuildingBadHealth);
-	pStream->Write(m_iExtraHappiness);
-	pStream->Write(m_iBuildingHappiness);
-	pStream->Write(m_iLargestCityHappiness);
-	pStream->Write(m_iWarWearinessPercentAnger);
-	pStream->Write(m_iWarWearinessModifier);
-	pStream->Write(m_iFreeSpecialist);
-	pStream->Write(m_iNoForeignTradeCount);
-	pStream->Write(m_iNoCorporationsCount);
-	pStream->Write(m_iNoForeignCorporationsCount);
-	pStream->Write(m_iCoastalTradeRoutes);
-	pStream->Write(m_iTradeRoutes);
-	pStream->Write(m_iRevolutionTimer);
-	pStream->Write(m_iConversionTimer);
-	pStream->Write(m_iStateReligionCount);
-	pStream->Write(m_iNoNonStateReligionSpreadCount);
-	pStream->Write(m_iStateReligionHappiness);
-	pStream->Write(m_iNonStateReligionHappiness);
-	pStream->Write(m_iStateReligionUnitProductionModifier);
-	pStream->Write(m_iStateReligionBuildingProductionModifier);
-	pStream->Write(m_iStateReligionFreeExperience);
-	pStream->Write(m_iCapitalCityID);
-	pStream->Write(m_iCitiesLost);
-	pStream->Write(m_iWinsVsBarbs);
-	pStream->Write(m_iAssets);
-	pStream->Write(m_iPower);
-	pStream->Write(m_bTriggersInit);
-	pStream->Write(m_iPopulationScore);
-	pStream->Write(m_iLandScore);
-	pStream->Write(m_iWondersScore);
-	pStream->Write(m_iTechScore);
-	pStream->Write(m_iCombatExperience);
 
-	pStream->Write(m_bAlive);
-	pStream->Write(m_bEverAlive);
-	pStream->Write(m_bTurnActive);
-	pStream->Write(m_bAutoMoves);
-	pStream->Write(m_bEndTurn);
 	pStream->Write(m_bPbemNewTurn && GC.getGameINLINE().isPbem());
 	pStream->Write(m_bExtendedGame);
 	pStream->Write(m_bFoundedFirstCity);
@@ -21828,6 +22265,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 /**	Tweak									END													**/
 /*************************************************************************************************/
 	pStream->Write(m_bIgnoreFood);
+	pStream->Write(m_bIgnoreGold);
 	pStream->Write(m_bIgnoreProduction);
 	pStream->Write(m_bIgnoreHealth);
 	pStream->Write(m_bIgnoreHappy);
@@ -21854,6 +22292,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 	pStream->Write(m_iOverflowProduction);
 	pStream->Write(m_iFoodUnitProduction);
 	pStream->Write(m_iFoodBuildingProduction);
+	pStream->Write(m_iFoodProjectProduction);
 	/*************************************************************************************************/
 /**	Multiple Production							END												**/
 /*************************************************************************************************/
@@ -21941,7 +22380,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 /*************************************************************************************************/
 /** bUniqueCult             Opera for LE/Orbis  06/07/09        imported by Valkrionn	09.26.09**/
 /*************************************************************************************************/
-	pStream->Write(m_bUniqueCult);
+	pStream->Write(m_iUniqueCult);
 	pStream->Write(m_bIntolerant);
 /*************************************************************************************************/
 /** End                                                                                         **/
@@ -22118,6 +22557,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 
 	WriteStreamableFFreeListTrashArray(m_plotGroups, pStream);
 	WriteStreamableFFreeListTrashArray(m_cities, pStream);
+	WriteStreamableFFreeListTrashArray(m_deadunits, pStream);
 	WriteStreamableFFreeListTrashArray(m_units, pStream);
 	WriteStreamableFFreeListTrashArray(m_selectionGroups, pStream);
 	WriteStreamableFFreeListTrashArray(m_eventsTriggered, pStream);
@@ -22405,12 +22845,12 @@ void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThre
 		{
 			if (pPlot->isRevealed(GET_PLAYER((PlayerTypes)iI).getTeam(), false))
 			{
-				gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szReplayMessage, "AS2D_UNIT_GREATPEOPLE", MESSAGE_TYPE_MAJOR_EVENT, pGreatPeopleUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"), iX, iY, true, true);
+				GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szReplayMessage, "AS2D_UNIT_GREATPEOPLE", MESSAGE_TYPE_MAJOR_EVENT, pGreatPeopleUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"), iX, iY, true, true);
 			}
 			else
 			{
 				CvWString szMessage = gDLL->getText("TXT_KEY_MISC_GP_BORN_SOMEWHERE", pGreatPeopleUnit->getName().GetCString());
-				gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_UNIT_GREATPEOPLE", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"));
+				GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_UNIT_GREATPEOPLE", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"));
 			}
 		}
 	}
@@ -22664,11 +23104,11 @@ void CvPlayer::setTriggerFired(const EventTriggeredData& kTriggeredData, bool bO
 
 						if (bShowPlot)
 						{
-							gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), kTriggeredData.m_szGlobalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), kTriggeredData.m_iPlotX, kTriggeredData.m_iPlotY, true, true);
+							GC.getGame().addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), kTriggeredData.m_szGlobalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), kTriggeredData.m_iPlotX, kTriggeredData.m_iPlotY, true, true);
 						}
 						else
 						{
-							gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), kTriggeredData.m_szGlobalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT);
+							GC.getGame().addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), kTriggeredData.m_szGlobalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT);
 						}
 					}
 				}
@@ -22680,11 +23120,11 @@ void CvPlayer::setTriggerFired(const EventTriggeredData& kTriggeredData, bool bO
 		{
 			if (kTrigger.isShowPlot() && NULL != pPlot && pPlot->isRevealed(getTeam(), false))
 			{
-				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), kTriggeredData.m_szText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), kTriggeredData.m_iPlotX, kTriggeredData.m_iPlotY, true, true);
+				GC.getGame().addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), kTriggeredData.m_szText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), kTriggeredData.m_iPlotX, kTriggeredData.m_iPlotY, true, true);
 			}
 			else
 			{
-				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), kTriggeredData.m_szText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"));
+				GC.getGame().addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), kTriggeredData.m_szText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"));
 			}
 		}
 	}
@@ -23686,7 +24126,7 @@ void CvPlayer::applyEvent(EventTypes eEvent, int iEventTriggeredId, bool bUpdate
 						{
 							CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_PROGRESS_TOWARDS_TECH", iBeakers, GC.getTechInfo(eBestTech).getTextKeyWide());
 
-							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_TECH_TEXT"));
+							GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, NULL, MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_TECH_TEXT"));
 						}
 					}
 				}
@@ -23887,7 +24327,7 @@ void CvPlayer::applyEvent(EventTypes eEvent, int iEventTriggeredId, bool bUpdate
 						if (NO_IMPROVEMENT != pPlot->getImprovementType() && !GC.getImprovementInfo(pPlot->getImprovementType()).isPermanent())
 						{
 							CvWString szBuffer = gDLL->getText("TXT_KEY_EVENT_CITY_IMPROVEMENT_DESTROYED", GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
-							gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, GC.getImprovementInfo(pPlot->getImprovementType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+							GC.getGame().addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, GC.getImprovementInfo(pPlot->getImprovementType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 							pPlot->setImprovementType(NO_IMPROVEMENT);
 							++iNumPillaged;
 							break;
@@ -23899,7 +24339,7 @@ void CvPlayer::applyEvent(EventTypes eEvent, int iEventTriggeredId, bool bUpdate
 			if (NO_PLAYER != pTriggeredData->m_eOtherPlayer)
 			{
 				CvWString szBuffer = gDLL->getText("TXT_KEY_EVENT_NUM_CITY_IMPROVEMENTS_DESTROYED", iNumPillaged, getCivilizationAdjectiveKey());
-				gDLL->getInterfaceIFace()->addMessage(pTriggeredData->m_eOtherPlayer, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO);
+				GC.getGame().addMessage(pTriggeredData->m_eOtherPlayer, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO);
 			}
 		}
 
@@ -24350,11 +24790,11 @@ void CvPlayer::applyEvent(EventTypes eEvent, int iEventTriggeredId, bool bUpdate
 
 					if (bShowPlot)
 					{
-						gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), szGlobalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pTriggeredData->m_iPlotX, pTriggeredData->m_iPlotY, true, true);
+						GC.getGame().addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), szGlobalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pTriggeredData->m_iPlotX, pTriggeredData->m_iPlotY, true, true);
 					}
 					else
 					{
-						gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), szGlobalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT);
+						GC.getGame().addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), szGlobalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT);
 					}
 				}
 			}
@@ -24385,11 +24825,11 @@ void CvPlayer::applyEvent(EventTypes eEvent, int iEventTriggeredId, bool bUpdate
 
 			if (GC.getEventTriggerInfo(pTriggeredData->m_eTrigger).isShowPlot())
 			{
-				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szLocalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pTriggeredData->m_iPlotX, pTriggeredData->m_iPlotY, true, true);
+				GC.getGame().addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szLocalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pTriggeredData->m_iPlotX, pTriggeredData->m_iPlotY, true, true);
 			}
 			else
 			{
-				gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szLocalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"));
+				GC.getGame().addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szLocalText, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"));
 			}
 
 	}
@@ -24765,7 +25205,7 @@ void CvPlayer::expireEvent(EventTypes eEvent, const EventTriggeredData& kTrigger
 
 		if (bFail)
 		{
-			gDLL->getInterfaceIFace()->addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText(GC.getEventInfo(eEvent).getQuestFailTextKey()), "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"));
+			GC.getGame().addMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText(GC.getEventInfo(eEvent).getQuestFailTextKey()), "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"));
 		}
 	}
 }
@@ -25730,7 +26170,7 @@ bool CvPlayer::splitEmpire(int iAreaId)
 			{
 				if (i == getID() || i == eNewPlayer || GET_TEAM(GET_PLAYER((PlayerTypes)i).getTeam()).isHasMet(getTeam()))
 				{
-					gDLL->getInterfaceIFace()->addMessage((PlayerTypes)i, false, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_REVOLTEND", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("INTERFACE_CITY_BAR_CAPITAL_TEXTURE")->getPath());
+					GC.getGame().addMessage((PlayerTypes)i, false, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_REVOLTEND", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("INTERFACE_CITY_BAR_CAPITAL_TEXTURE")->getPath());
 				}
 			}
 		}
@@ -26077,7 +26517,7 @@ void CvPlayer::launch(VictoryTypes eVictory)
 				szBuffer = gDLL->getText("TXT_KEY_VICTORY_TEAM_HAS_LAUNCHED", GET_TEAM(getTeam()).getName().GetCString());
 			}
 
-			gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)i), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CULTURELEVEL", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getMiscArtInfo("SPACE_SHIP_BUTTON")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), plotX, plotY, true, true);
+			GC.getGame().addMessage(((PlayerTypes)i), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CULTURELEVEL", MESSAGE_TYPE_MAJOR_EVENT, ARTFILEMGR.getMiscArtInfo("SPACE_SHIP_BUTTON")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), plotX, plotY, true, true);
 		}
 	}
 }
@@ -28106,6 +28546,15 @@ void CvPlayer::setIgnoreFood(bool bNewValue)
 {
 	m_bIgnoreFood = bNewValue;
 }
+bool CvPlayer::isIgnoreGold() const
+{
+	return m_bIgnoreGold;
+}
+
+void CvPlayer::setIgnoreGold(bool bNewValue)
+{
+	m_bIgnoreGold = bNewValue;
+}
 bool CvPlayer::isIgnoreProduction() const
 {
 	return m_bIgnoreProduction;
@@ -28147,14 +28596,14 @@ void CvPlayer::setInsane(bool bNewValue)
 /*************************************************************************************************/
 /** bUniqueCult         Opera for LE/Orbis        imported by Valkrionn	09.26.09                **/
 /*************************************************************************************************/
-bool CvPlayer::isUniqueCult() const
+int CvPlayer::getUniqueCult() const
 {
-	return m_bUniqueCult;
+	return m_iUniqueCult;
 }
 
-void CvPlayer::setUniqueCult(bool bNewValue)
+void CvPlayer::setUniqueCult(int bNewValue)
 {
-	m_bUniqueCult = bNewValue;
+	m_iUniqueCult = bNewValue;
 }
 
 bool CvPlayer::isIntolerant() const
@@ -28327,7 +28776,7 @@ void CvPlayer::setStateNameType(StateNameTypes eNewStateNameType)
 						if (GET_TEAM(getTeam()).isHasMet(GET_PLAYER((PlayerTypes)iI).getTeam()))
 						{
 							szBuffer = gDLL->getText("TXT_KEY_MISC_NOW_KNOWN_AS", sOldStateName.GetCString(), getStateName().GetCString());
-							gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MAJOR_EVENT);
+							GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MAJOR_EVENT);
 						}
 					}
 				}
@@ -28695,6 +29144,14 @@ bool CvPlayer::isFoodBuildingProduction() const
 void CvPlayer::changeFoodBuildingProduction(int iNewValue)
 {
 	m_iFoodBuildingProduction = m_iFoodBuildingProduction + iNewValue;
+}
+bool CvPlayer::isFoodProjectProduction() const
+{
+	return m_iFoodProjectProduction > 0;
+}
+void CvPlayer::changeFoodProjectProduction(int iNewValue)
+{
+	m_iFoodProjectProduction = m_iFoodProjectProduction + iNewValue;
 }
 /*************************************************************************************************/
 /**	Multiple Production							END												**/
@@ -30329,13 +30786,38 @@ int CvPlayer::doMultipleResearch(int iOverflow)
 
 	FAssertMsg(eCurrentTech < GC.getNumTechInfos(), "eCurrentTech is expected to be within maximum bounds (invalid Index)");
 
-	while (eCurrentTech != NO_TECH && ((100 * (GET_TEAM(getTeam()).getResearchCost(eCurrentTech) - GET_TEAM(getTeam()).getResearchProgress(eCurrentTech))) / std::max(1, calculateResearchModifier(eCurrentTech)) <= iOverflow))
-	{//The Future Tech can cause strange infinite loops
+	while (eCurrentTech != NO_TECH)
+	{
+		// A tech the team already holds cannot be granted again: setHasTech returns
+		// without popping the research queue, so getCurrentResearch would keep handing
+		// back the same tech and the loop would never end. A save whose tech state and
+		// research queue disagree lands here. Drop the stale entry and carry on with the
+		// rest of the queue -- leaving it in place would jam research permanently, since
+		// every later turn would pour beakers into a tech that can never complete.
+		if (GET_TEAM(getTeam()).isHasTech(eCurrentTech))
+		{
+			popResearch(eCurrentTech);
+			eCurrentTech = getCurrentResearch();
+			continue;
+		}
+
+		int iResearchLeft = (100 * (GET_TEAM(getTeam()).getResearchCost(eCurrentTech) - GET_TEAM(getTeam()).getResearchProgress(eCurrentTech))) / std::max(1, calculateResearchModifier(eCurrentTech));
+
+		if (iResearchLeft > iOverflow)
+		{
+			break;
+		}
+
+		//The Future Tech can cause strange infinite loops
 		if (GC.getTechInfo(eCurrentTech).isRepeat())
 		{
 			break;
 		}
-		iOverflow -= (100 * (GET_TEAM(getTeam()).getResearchCost(eCurrentTech) - GET_TEAM(getTeam()).getResearchProgress(eCurrentTech))) / std::max(1, calculateResearchModifier(eCurrentTech));
+
+		// Stored progress can exceed the tech's cost, making iResearchLeft negative.
+		// Subtracting that would grow iOverflow past what the player actually earned and
+		// keep the loop test true forever, so never let a tech refund research.
+		iOverflow -= std::max(0, iResearchLeft);
 		GET_TEAM(getTeam()).setHasTech(eCurrentTech, true, getID(), true, true);
 		if (!GC.getGameINLINE().isMPOption(MPOPTION_SIMULTANEOUS_TURNS) && !GC.getGameINLINE().isOption(GAMEOPTION_NO_TECH_BROKERING))
 		{

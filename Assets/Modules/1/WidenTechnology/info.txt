@@ -1,0 +1,69 @@
+;THIS IS A TEMPLATE, PLEASE USE IT
+;comments start with a semicolon and are ignored, and here for your convenience
+
+;User-readable name of the module, please keep the folder name and module name
+;starting with the same letter(s) to help avoid load sequencing issues.
+[name]
+Widen Technology
+
+;This is you!
+[author]
+blazenclaw
+
+;Use this for versions of your own module. 1.0, 1.1, A, etc.
+[version]
+1.2
+
+;What version of AoE this module was last updated for. This template was introduced v387.
+;Refer to the SVN ver, or version.txt in the mod folder (assuming Black Imperator updated it...)
+[aoeversion]
+387
+
+;Use this to allow the user to sort by tags. Comma separated. Valid tags are:
+;Civ(N)      | Entirely new civs
+;Civ(E)      | When your module heavily edits a civ
+;Art         | Graphical packs and the like
+;Joke        | Meme and joke packs
+;Mech        | Mechanical system introduced or overhaul to one
+;Lead        | New leaders or content specifically tied to leaders
+;Bal         | Balance adjustments
+;Event       | Adds new or adjusts events
+[tags]
+Bal
+
+;List any modules you support as a soft optional dependency that you want to be loaded after.
+;This isn't needed if you're ADDING something based on the other mod, but only if you want to overwrite with higher priority than the other mod.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-soft]
+VCivics, DynRel
+
+;List any modules you require as a HARD dependency here.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-hard]
+
+;If this module should NOT be run alongside another (e.g. you both overhaul the same leader)
+;As dependency, use the exact folder name of that module, NOT the [name] field!
+[incompatible]
+
+;This shows up as a tooltip when the user mouses over it in the launcher.
+;Please keep it as short as possible, ideally even shorter than this line here.
+[shortdesc]
+Cheapens earlier techs, makes later techs much more expensive
+
+;Longer description to tell how awesome your stuff is.
+[desc]
+First tier of techs is slightly cheaper, tier 1.5 and 2 are the same, but the ramping per tier past that changes from 2x/tier to 2.5x.
+The tech tree display (F6) is redone to place techs in their appropriate tiers.
+In addition, tech diffusion effect is strongly increased from 10% max to 100% max (linear map from [met teams that have the tech] / [all possible teams]).
+
+###
+
+Changelog:
+
+- 1.2 --Renamed to Widen Technology instead of Tech Exponentiation for load order compatability reasons (see 1.1).
+      --Changed to superexponential tech cost tier progression; 2x, 2x, 2.5x, 2.5x, 3x, 3x, 4x from prior 2x -> 2.5x at tier 3.
+      --Tweaked some of the mid-tier costs to be closer to each other.
+
+- 1.1 --Moved dependency checking into vcivics, so that the user should load in any pass instead of specified order.
+
+Compatible with: Vcivics, DynRel

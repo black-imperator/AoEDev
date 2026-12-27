@@ -1,0 +1,1000 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Created with the FfH editor by Kael -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text - Units -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT> <!--  CORE CIV -->
+		<Tag>TXT_KEY_CIV_BEZERI_DESC</Tag>
+		<English>Bezeri</English>
+		<French>Bezeri</French>
+		<German>Bezeri</German>
+		<Italian>Bezeri</Italian>
+		<Spanish>Bezeri</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BEZERI_SHORT_DESC</Tag>
+		<English>Bezeri</English>
+		<French>Bezeri</French>
+		<German>Bezeri</German>
+		<Italian>Bezeri</Italian>
+		<Spanish>Bezeri</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BEZERI_ADJECTIVE</Tag>
+		<English>Bezeri</English>
+		<French>Bezeri</French>
+		<German>Bezeri</German>
+		<Italian>Bezeri</Italian>
+		<Spanish>Bezeri</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BEZERI_PEDIA</Tag>
+		<English>The Bezeri are an ancient splinter tribe of the Mazatl Civilization. When the cold winds of the Age of Ice fell upon the Bezeri people, they seemed all but doomed to become one of the many obliterated by Mulcarn's new rule; however, help came in the most unlikely of places...
+
+		
+
+Tahhki was out on the seashore again, searching for a pocket of fish or crab holes; this was the ritual he and the other hunters had fallen into after the jungles nearby gave in to the cold. The hunt was not an exciting one, but it would feed his mate and their hatchlings. Seeing movement in the water, he did not hesitate; his spear flew straight and true.
+
+"OW!!" screamed a voice; Tahhki had never known a fish to speak, much less curse. Water gushing up from the waves, a giant toad sat up in the shallows. "MULCARNS DIAMOND HARD FROZEN NIPPLES! WHY DID YOU DO THAT?!" wailed the toadman. Tahhki stammered, unprepared for such a sudden burst of rage. "I'm sorry!" he said. "I thought you were a fish! Are you hurt?" "MY FOOT! SWEET SUCELLUS, THERE'S BLOOD EVERYWHERE...I'M GOING...I'M GOING TO," the Toadman said before fainting face-first into the waves. Tahhki, panicking, rushed over and began pulling the toadman to shore as he yelled to his fellow hunters for help.
+
+Days later the toadman awoke in a muddy hut; glancing down, he noticed his foot was wrapped in an abundance of bandages. Not only that, his arm, leg, fingers, and elbows were bandaged as well. A rustling at the door drew his attention to Tahhki as he entered the hut. "Oh good, you're awake. I've been worried sick!" he said.
+
+The frogman looked up at him. "I know why my foot is bandaged, Agares; I can FEEL why it is, but all this?" he said, waving vaguely at his semi-mummified body. "Ah! Yes! Well! You see! ... You are a mighty being, and we lizardmen are far too small to lift you, so when we needed to help you, we sort of...Dragged... You back to the village, over sand! ...Mostly...A few rocks here or there, and a roll down the sandbank. You know what, not important! We have no trained healers, so the chief suggested we just swaddle anything that looked bloody or bruised purple!" Tahhki stammered out, If a lizard could sweat, this one would be. "My skin tone is purple." the Toad stated flatly. "We ran out of bandages." Tahhki muttered. The Toadman stared blankly, slow, wide blinks, when suddenly he let out a sharp chirping laugh that built and built until the toadman fell to the bed; after many minutes of cackling, he sat back up, wheezing in delight. "Bless you, kind creatures, you are too good for this cruel world. Tell me, what is your story? How did you find yourself on my shores?" He bubbled.
+
+"It is kind of a long story," said Tahhki. "My kind live a very long time indeed, little lizard; I'm sure I have time to hear it all!" And so, the lizardman recounted his tribe's struggles to the stranger, all that they had overcome, and all that they now faced; Tahhki learned the toad's name, Podaltur, a traveling sage from the deep reefs; the two became close, trading stories and grilled fish in Tahhki's little kitchen.
+
+On their third day together, with Tahhkis hatchling bouncing on his knee, the toadman spoke with a serious frown: "Your situation is dire, friend. I wish to offer your village my service. I am a Temachtiani, a guide of sorts. I believe I can show your people a way out of the path of Mulcarn's new hell, a path into the sea. There are vents a mile offshore that spew sediment and ash... But it is warm, and there is food to be caught. I believe you can make a home there... With a little help." Tahhki sat in thoughtful silence, the whoosh of icy gales outside filling the gap in conversation; eventually, he spoke: "I am not the chief of our village; Mr. Podaltur, I have no authority or claim." Tahhki trailed off... "But I think I will follow you, wise Podaltur of the deep reefs, and I will talk to the others; there is a future in your path, a shared future."
+
+The Bezeri would endure the frozen age in the relative comfort of the warm waters, with great glacier sheets blocking the region off from the rest of the sea; they were shielded from the majority of hungry beasts.
+
+As the age of ice came to a close many years later, the Bezeri at first delighted in their rapid expansion into new warming waters, settling dozens of new sea havens, but it would not last; the age of ice had not been kind to the rest of Erebus; all that remained in the frozen oceans were the strongest and most brutal of beings: sea serpents, dragon turtles, and krakens - all found delight in these bite-sized lizardfolk...
+
+Still, they would endure for a time, building tricks and strategies to outwit the monsters - but on the day the Leviathan entered their territory, at the sight of such a beast, they despaired...
+
+Podaltur, who had once guided their ancestors to travel into the sea in the old stories, now would guide them yet again to return to the coast - but not to hide, no, to prepare.</English>
+		<French>The Bezeri are an ancient splinter tribe of the Mazatl Civilization. When the cold winds of the Age of Ice fell upon the Bezeri people, they seemed all but doomed to become one of the many obliterated by Mulcarn's new rule; however, help came in the most unlikely of places...
+
+		
+
+Tahhki was out on the seashore again, searching for a pocket of fish or crab holes; this was the ritual he and the other hunters had fallen into after the jungles nearby gave in to the cold. The hunt was not an exciting one, but it would feed his mate and their hatchlings. Seeing movement in the water, he did not hesitate; his spear flew straight and true.
+
+"OW!!" screamed a voice; Tahhki had never known a fish to speak, much less curse. Water gushing up from the waves, a giant toad sat up in the shallows. "MULCARNS DIAMOND HARD FROZEN NIPPLES! WHY DID YOU DO THAT?!" wailed the toadman. Tahhki stammered, unprepared for such a sudden burst of rage. "I'm sorry!" he said. "I thought you were a fish! Are you hurt?" "MY FOOT! SWEET SUCELLUS, THERE'S BLOOD EVERYWHERE...I'M GOING...I'M GOING TO," the Toadman said before fainting face-first into the waves. Tahhki, panicking, rushed over and began pulling the toadman to shore as he yelled to his fellow hunters for help.
+
+Days later the toadman awoke in a muddy hut; glancing down, he noticed his foot was wrapped in an abundance of bandages. Not only that, his arm, leg, fingers, and elbows were bandaged as well. A rustling at the door drew his attention to Tahhki as he entered the hut. "Oh good, you're awake. I've been worried sick!" he said.
+
+The frogman looked up at him. "I know why my foot is bandaged, Agares; I can FEEL why it is, but all this?" he said, waving vaguely at his semi-mummified body. "Ah! Yes! Well! You see! ... You are a mighty being, and we lizardmen are far too small to lift you, so when we needed to help you, we sort of...Dragged... You back to the village, over sand! ...Mostly...A few rocks here or there, and a roll down the sandbank. You know what, not important! We have no trained healers, so the chief suggested we just swaddle anything that looked bloody or bruised purple!" Tahhki stammered out, If a lizard could sweat, this one would be. "My skin tone is purple." the Toad stated flatly. "We ran out of bandages." Tahhki muttered. The Toadman stared blankly, slow, wide blinks, when suddenly he let out a sharp chirping laugh that built and built until the toadman fell to the bed; after many minutes of cackling, he sat back up, wheezing in delight. "Bless you, kind creatures, you are too good for this cruel world. Tell me, what is your story? How did you find yourself on my shores?" He bubbled.
+
+"It is kind of a long story," said Tahhki. "My kind live a very long time indeed, little lizard; I'm sure I have time to hear it all!" And so, the lizardman recounted his tribe's struggles to the stranger, all that they had overcome, and all that they now faced; Tahhki learned the toad's name, Podaltur, a traveling sage from the deep reefs; the two became close, trading stories and grilled fish in Tahhki's little kitchen.
+
+On their third day together, with Tahhkis hatchling bouncing on his knee, the toadman spoke with a serious frown: "Your situation is dire, friend. I wish to offer your village my service. I am a Temachtiani, a guide of sorts. I believe I can show your people a way out of the path of Mulcarn's new hell, a path into the sea. There are vents a mile offshore that spew sediment and ash... But it is warm, and there is food to be caught. I believe you can make a home there... With a little help." Tahhki sat in thoughtful silence, the whoosh of icy gales outside filling the gap in conversation; eventually, he spoke: "I am not the chief of our village; Mr. Podaltur, I have no authority or claim." Tahhki trailed off... "But I think I will follow you, wise Podaltur of the deep reefs, and I will talk to the others; there is a future in your path, a shared future."
+
+The Bezeri would endure the frozen age in the relative comfort of the warm waters, with great glacier sheets blocking the region off from the rest of the sea; they were shielded from the majority of hungry beasts.
+
+As the age of ice came to a close many years later, the Bezeri at first delighted in their rapid expansion into new warming waters, settling dozens of new sea havens, but it would not last; the age of ice had not been kind to the rest of Erebus; all that remained in the frozen oceans were the strongest and most brutal of beings: sea serpents, dragon turtles, and krakens - all found delight in these bite-sized lizardfolk...
+
+Still, they would endure for a time, building tricks and strategies to outwit the monsters - but on the day the Leviathan entered their territory, at the sight of such a beast, they despaired...
+
+Podaltur, who had once guided their ancestors to travel into the sea in the old stories, now would guide them yet again to return to the coast - but not to hide, no, to prepare.</French>
+		<German>The Bezeri are an ancient splinter tribe of the Mazatl Civilization. When the cold winds of the Age of Ice fell upon the Bezeri people, they seemed all but doomed to become one of the many obliterated by Mulcarn's new rule; however, help came in the most unlikely of places...
+
+		
+
+Tahhki was out on the seashore again, searching for a pocket of fish or crab holes; this was the ritual he and the other hunters had fallen into after the jungles nearby gave in to the cold. The hunt was not an exciting one, but it would feed his mate and their hatchlings. Seeing movement in the water, he did not hesitate; his spear flew straight and true.
+
+"OW!!" screamed a voice; Tahhki had never known a fish to speak, much less curse. Water gushing up from the waves, a giant toad sat up in the shallows. "MULCARNS DIAMOND HARD FROZEN NIPPLES! WHY DID YOU DO THAT?!" wailed the toadman. Tahhki stammered, unprepared for such a sudden burst of rage. "I'm sorry!" he said. "I thought you were a fish! Are you hurt?" "MY FOOT! SWEET SUCELLUS, THERE'S BLOOD EVERYWHERE...I'M GOING...I'M GOING TO," the Toadman said before fainting face-first into the waves. Tahhki, panicking, rushed over and began pulling the toadman to shore as he yelled to his fellow hunters for help.
+
+Days later the toadman awoke in a muddy hut; glancing down, he noticed his foot was wrapped in an abundance of bandages. Not only that, his arm, leg, fingers, and elbows were bandaged as well. A rustling at the door drew his attention to Tahhki as he entered the hut. "Oh good, you're awake. I've been worried sick!" he said.
+
+The frogman looked up at him. "I know why my foot is bandaged, Agares; I can FEEL why it is, but all this?" he said, waving vaguely at his semi-mummified body. "Ah! Yes! Well! You see! ... You are a mighty being, and we lizardmen are far too small to lift you, so when we needed to help you, we sort of...Dragged... You back to the village, over sand! ...Mostly...A few rocks here or there, and a roll down the sandbank. You know what, not important! We have no trained healers, so the chief suggested we just swaddle anything that looked bloody or bruised purple!" Tahhki stammered out, If a lizard could sweat, this one would be. "My skin tone is purple." the Toad stated flatly. "We ran out of bandages." Tahhki muttered. The Toadman stared blankly, slow, wide blinks, when suddenly he let out a sharp chirping laugh that built and built until the toadman fell to the bed; after many minutes of cackling, he sat back up, wheezing in delight. "Bless you, kind creatures, you are too good for this cruel world. Tell me, what is your story? How did you find yourself on my shores?" He bubbled.
+
+"It is kind of a long story," said Tahhki. "My kind live a very long time indeed, little lizard; I'm sure I have time to hear it all!" And so, the lizardman recounted his tribe's struggles to the stranger, all that they had overcome, and all that they now faced; Tahhki learned the toad's name, Podaltur, a traveling sage from the deep reefs; the two became close, trading stories and grilled fish in Tahhki's little kitchen.
+
+On their third day together, with Tahhkis hatchling bouncing on his knee, the toadman spoke with a serious frown: "Your situation is dire, friend. I wish to offer your village my service. I am a Temachtiani, a guide of sorts. I believe I can show your people a way out of the path of Mulcarn's new hell, a path into the sea. There are vents a mile offshore that spew sediment and ash... But it is warm, and there is food to be caught. I believe you can make a home there... With a little help." Tahhki sat in thoughtful silence, the whoosh of icy gales outside filling the gap in conversation; eventually, he spoke: "I am not the chief of our village; Mr. Podaltur, I have no authority or claim." Tahhki trailed off... "But I think I will follow you, wise Podaltur of the deep reefs, and I will talk to the others; there is a future in your path, a shared future."
+
+The Bezeri would endure the frozen age in the relative comfort of the warm waters, with great glacier sheets blocking the region off from the rest of the sea; they were shielded from the majority of hungry beasts.
+
+As the age of ice came to a close many years later, the Bezeri at first delighted in their rapid expansion into new warming waters, settling dozens of new sea havens, but it would not last; the age of ice had not been kind to the rest of Erebus; all that remained in the frozen oceans were the strongest and most brutal of beings: sea serpents, dragon turtles, and krakens - all found delight in these bite-sized lizardfolk...
+
+Still, they would endure for a time, building tricks and strategies to outwit the monsters - but on the day the Leviathan entered their territory, at the sight of such a beast, they despaired...
+
+Podaltur, who had once guided their ancestors to travel into the sea in the old stories, now would guide them yet again to return to the coast - but not to hide, no, to prepare.</German>
+		<Italian>The Bezeri are an ancient splinter tribe of the Mazatl Civilization. When the cold winds of the Age of Ice fell upon the Bezeri people, they seemed all but doomed to become one of the many obliterated by Mulcarn's new rule; however, help came in the most unlikely of places...
+
+		
+
+Tahhki was out on the seashore again, searching for a pocket of fish or crab holes; this was the ritual he and the other hunters had fallen into after the jungles nearby gave in to the cold. The hunt was not an exciting one, but it would feed his mate and their hatchlings. Seeing movement in the water, he did not hesitate; his spear flew straight and true.
+
+"OW!!" screamed a voice; Tahhki had never known a fish to speak, much less curse. Water gushing up from the waves, a giant toad sat up in the shallows. "MULCARNS DIAMOND HARD FROZEN NIPPLES! WHY DID YOU DO THAT?!" wailed the toadman. Tahhki stammered, unprepared for such a sudden burst of rage. "I'm sorry!" he said. "I thought you were a fish! Are you hurt?" "MY FOOT! SWEET SUCELLUS, THERE'S BLOOD EVERYWHERE...I'M GOING...I'M GOING TO," the Toadman said before fainting face-first into the waves. Tahhki, panicking, rushed over and began pulling the toadman to shore as he yelled to his fellow hunters for help.
+
+Days later the toadman awoke in a muddy hut; glancing down, he noticed his foot was wrapped in an abundance of bandages. Not only that, his arm, leg, fingers, and elbows were bandaged as well. A rustling at the door drew his attention to Tahhki as he entered the hut. "Oh good, you're awake. I've been worried sick!" he said.
+
+The frogman looked up at him. "I know why my foot is bandaged, Agares; I can FEEL why it is, but all this?" he said, waving vaguely at his semi-mummified body. "Ah! Yes! Well! You see! ... You are a mighty being, and we lizardmen are far too small to lift you, so when we needed to help you, we sort of...Dragged... You back to the village, over sand! ...Mostly...A few rocks here or there, and a roll down the sandbank. You know what, not important! We have no trained healers, so the chief suggested we just swaddle anything that looked bloody or bruised purple!" Tahhki stammered out, If a lizard could sweat, this one would be. "My skin tone is purple." the Toad stated flatly. "We ran out of bandages." Tahhki muttered. The Toadman stared blankly, slow, wide blinks, when suddenly he let out a sharp chirping laugh that built and built until the toadman fell to the bed; after many minutes of cackling, he sat back up, wheezing in delight. "Bless you, kind creatures, you are too good for this cruel world. Tell me, what is your story? How did you find yourself on my shores?" He bubbled.
+
+"It is kind of a long story," said Tahhki. "My kind live a very long time indeed, little lizard; I'm sure I have time to hear it all!" And so, the lizardman recounted his tribe's struggles to the stranger, all that they had overcome, and all that they now faced; Tahhki learned the toad's name, Podaltur, a traveling sage from the deep reefs; the two became close, trading stories and grilled fish in Tahhki's little kitchen.
+
+On their third day together, with Tahhkis hatchling bouncing on his knee, the toadman spoke with a serious frown: "Your situation is dire, friend. I wish to offer your village my service. I am a Temachtiani, a guide of sorts. I believe I can show your people a way out of the path of Mulcarn's new hell, a path into the sea. There are vents a mile offshore that spew sediment and ash... But it is warm, and there is food to be caught. I believe you can make a home there... With a little help." Tahhki sat in thoughtful silence, the whoosh of icy gales outside filling the gap in conversation; eventually, he spoke: "I am not the chief of our village; Mr. Podaltur, I have no authority or claim." Tahhki trailed off... "But I think I will follow you, wise Podaltur of the deep reefs, and I will talk to the others; there is a future in your path, a shared future."
+
+The Bezeri would endure the frozen age in the relative comfort of the warm waters, with great glacier sheets blocking the region off from the rest of the sea; they were shielded from the majority of hungry beasts.
+
+As the age of ice came to a close many years later, the Bezeri at first delighted in their rapid expansion into new warming waters, settling dozens of new sea havens, but it would not last; the age of ice had not been kind to the rest of Erebus; all that remained in the frozen oceans were the strongest and most brutal of beings: sea serpents, dragon turtles, and krakens - all found delight in these bite-sized lizardfolk...
+
+Still, they would endure for a time, building tricks and strategies to outwit the monsters - but on the day the Leviathan entered their territory, at the sight of such a beast, they despaired...
+
+Podaltur, who had once guided their ancestors to travel into the sea in the old stories, now would guide them yet again to return to the coast - but not to hide, no, to prepare.</Italian>
+		<Spanish>The Bezeri are an ancient splinter tribe of the Mazatl Civilization. When the cold winds of the Age of Ice fell upon the Bezeri people, they seemed all but doomed to become one of the many obliterated by Mulcarn's new rule; however, help came in the most unlikely of places...
+
+		
+
+Tahhki was out on the seashore again, searching for a pocket of fish or crab holes; this was the ritual he and the other hunters had fallen into after the jungles nearby gave in to the cold. The hunt was not an exciting one, but it would feed his mate and their hatchlings. Seeing movement in the water, he did not hesitate; his spear flew straight and true.
+
+"OW!!" screamed a voice; Tahhki had never known a fish to speak, much less curse. Water gushing up from the waves, a giant toad sat up in the shallows. "MULCARNS DIAMOND HARD FROZEN NIPPLES! WHY DID YOU DO THAT?!" wailed the toadman. Tahhki stammered, unprepared for such a sudden burst of rage. "I'm sorry!" he said. "I thought you were a fish! Are you hurt?" "MY FOOT! SWEET SUCELLUS, THERE'S BLOOD EVERYWHERE...I'M GOING...I'M GOING TO," the Toadman said before fainting face-first into the waves. Tahhki, panicking, rushed over and began pulling the toadman to shore as he yelled to his fellow hunters for help.
+
+Days later the toadman awoke in a muddy hut; glancing down, he noticed his foot was wrapped in an abundance of bandages. Not only that, his arm, leg, fingers, and elbows were bandaged as well. A rustling at the door drew his attention to Tahhki as he entered the hut. "Oh good, you're awake. I've been worried sick!" he said.
+
+The frogman looked up at him. "I know why my foot is bandaged, Agares; I can FEEL why it is, but all this?" he said, waving vaguely at his semi-mummified body. "Ah! Yes! Well! You see! ... You are a mighty being, and we lizardmen are far too small to lift you, so when we needed to help you, we sort of...Dragged... You back to the village, over sand! ...Mostly...A few rocks here or there, and a roll down the sandbank. You know what, not important! We have no trained healers, so the chief suggested we just swaddle anything that looked bloody or bruised purple!" Tahhki stammered out, If a lizard could sweat, this one would be. "My skin tone is purple." the Toad stated flatly. "We ran out of bandages." Tahhki muttered. The Toadman stared blankly, slow, wide blinks, when suddenly he let out a sharp chirping laugh that built and built until the toadman fell to the bed; after many minutes of cackling, he sat back up, wheezing in delight. "Bless you, kind creatures, you are too good for this cruel world. Tell me, what is your story? How did you find yourself on my shores?" He bubbled.
+
+"It is kind of a long story," said Tahhki. "My kind live a very long time indeed, little lizard; I'm sure I have time to hear it all!" And so, the lizardman recounted his tribe's struggles to the stranger, all that they had overcome, and all that they now faced; Tahhki learned the toad's name, Podaltur, a traveling sage from the deep reefs; the two became close, trading stories and grilled fish in Tahhki's little kitchen.
+
+On their third day together, with Tahhkis hatchling bouncing on his knee, the toadman spoke with a serious frown: "Your situation is dire, friend. I wish to offer your village my service. I am a Temachtiani, a guide of sorts. I believe I can show your people a way out of the path of Mulcarn's new hell, a path into the sea. There are vents a mile offshore that spew sediment and ash... But it is warm, and there is food to be caught. I believe you can make a home there... With a little help." Tahhki sat in thoughtful silence, the whoosh of icy gales outside filling the gap in conversation; eventually, he spoke: "I am not the chief of our village; Mr. Podaltur, I have no authority or claim." Tahhki trailed off... "But I think I will follow you, wise Podaltur of the deep reefs, and I will talk to the others; there is a future in your path, a shared future."
+
+The Bezeri would endure the frozen age in the relative comfort of the warm waters, with great glacier sheets blocking the region off from the rest of the sea; they were shielded from the majority of hungry beasts.
+
+As the age of ice came to a close many years later, the Bezeri at first delighted in their rapid expansion into new warming waters, settling dozens of new sea havens, but it would not last; the age of ice had not been kind to the rest of Erebus; all that remained in the frozen oceans were the strongest and most brutal of beings: sea serpents, dragon turtles, and krakens - all found delight in these bite-sized lizardfolk...
+
+Still, they would endure for a time, building tricks and strategies to outwit the monsters - but on the day the Leviathan entered their territory, at the sight of such a beast, they despaired...
+
+Podaltur, who had once guided their ancestors to travel into the sea in the old stories, now would guide them yet again to return to the coast - but not to hide, no, to prepare.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_BEZERI_STRATEGY</Tag>
+		<English>Complexity: Standard[NEWLINE]Bezeri are an amphibious faction of toads and lizardmen. They start on land with everyone else, and starting at any of the following tech:[LINK=TECH_FERAL_BOND]Feral Bond[\LINK], [LINK=TECH_SORCERY]Sorcery[\LINK], [LINK=TECH_FANATICISM]Fanaticism[\LINK], [LINK=TECH_IRON_WORKING]Iron Working[\LINK], [LINK=TECH_BOWYERS]Bowyers[\LINK], [LINK=TECH_STIRRUPS]Stirrups[\LINK], [LINK=TECH_ASTRONOMY]Astronomy[\LINK] the Bezeri are able to establish fully aquatic cities.
+
+Strategy: 
+
+[ICON_BULLET] The Bezeri are all born with water walking; this allows them to explore the seas immediately (though they are small fish in a big hungry ocean).
+[ICON_BULLET] The Bezeri [LINK=UNIT_WORKER_LIZARD_BEZERI]Shoreshaper[\LINK] is able to work land AND sea tiles, as well as build trails, build [LINK=IMPROVEMENT_HUNTING_REEF]hunting reefs[\LINK], build [LINK=IMPROVEMENT_CORAL_FORT]coral fortresses[\LINK] and grow kelp with [LINK=TECH_WAY_OF_THE_FORESTS]Fellowship of Leaves[\LINK]
+[ICON_BULLET] The Tlacamichini, or [LINK=UNIT_SHARK_HUNTER]'Shark Hunters'[\LINK], are the archery line for the Bezeri; they are unusual as they start with Blitz, high base movement, and can use ranged attacks repeatedly before attacking; however, these strengths come at the cost of being vulnerable on defense.
+[ICON_BULLET] The Temachtiani, [LINK=UNIT_TIDECALLER]Tidecallers[\LINK] as landwalkers call them, are the guides and elders of the Bezeri, and they are your extremely powerful adept line, starting with twincasting at level 1. however, they have a national limit of 12 adepts, 8 mages, 4 archmages. Unique spells are listed on their Civpedia page.
+[ICON_BULLET] The Bezeri are expert traders, able to squeeze every drop of value out of every deal; their palace as well as their barter houses all give value to your trade routes.
+[ICON_BULLET] The Bezeri have little use for cargo transport; instead, their naval line is comprised of domesticated sea beasts bred at the [LINK=BUILDING_FEEDING_GROUNDS]Feeding Grounds[\LINK] unique building.
+[ICON_BULLET] The Bezeri world spell [LINK=SPELL_DROWNING_WAVES]Drowning Waves[\LINK] is able to sink their lands under the sea, destroying resources and improvements, but potentially saving them from an invading army.
+[ICON_BULLET] The Bezeri are not able to build the heron throne, but you could steal it!
+[ICON_BULLET] The Bezeri lost their homes and fled to the land because of the [LINK=UNIT_LEVIATHAN]Leviathan[\LINK], a nightmarish beast that roams the oceans of Erebus. Seek your revenge and slay the beast! Only then will you earn the right to be the [LINK=TRAIT_CONQUERORSOFTHESEA2]rulers of the deep[\LINK].</English>
+		<French>Complexity: Standard[NEWLINE]Bezeri are an amphibious faction of toads and lizardmen. They start on land with everyone else, and starting at any of the following tech:[LINK=TECH_FERAL_BOND]Feral Bond[\LINK], [LINK=TECH_SORCERY]Sorcery[\LINK], [LINK=TECH_FANATICISM]Fanaticism[\LINK], [LINK=TECH_IRON_WORKING]Iron Working[\LINK], [LINK=TECH_BOWYERS]Bowyers[\LINK], [LINK=TECH_STIRRUPS]Stirrups[\LINK], [LINK=TECH_ASTRONOMY]Astronomy[\LINK] the Bezeri are able to establish fully aquatic cities.
+
+Strategy: 
+
+[ICON_BULLET] The Bezeri are all born with water walking; this allows them to explore the seas immediately (though they are small fish in a big hungry ocean).
+[ICON_BULLET] The Bezeri [LINK=UNIT_WORKER_LIZARD_BEZERI]Shoreshaper[\LINK] is able to work land AND sea tiles, as well as build trails, build [LINK=IMPROVEMENT_HUNTING_REEF]hunting reefs[\LINK], build [LINK=IMPROVEMENT_CORAL_FORT]coral fortresses[\LINK] and grow kelp with [LINK=TECH_WAY_OF_THE_FORESTS]Fellowship of Leaves[\LINK]
+[ICON_BULLET] The Tlacamichini, or [LINK=UNIT_SHARK_HUNTER]'Shark Hunters'[\LINK], are the archery line for the Bezeri; they are unusual as they start with Blitz, high base movement, and can use ranged attacks repeatedly before attacking; however, these strengths come at the cost of being vulnerable on defense.
+[ICON_BULLET] The Temachtiani, [LINK=UNIT_TIDECALLER]Tidecallers[\LINK] as landwalkers call them, are the guides and elders of the Bezeri, and they are your extremely powerful adept line, starting with twincasting at level 1. however, they have a national limit of 12 adepts, 8 mages, 4 archmages. Unique spells are listed on their Civpedia page.
+[ICON_BULLET] The Bezeri are expert traders, able to squeeze every drop of value out of every deal; their palace as well as their barter houses all give value to your trade routes.
+[ICON_BULLET] The Bezeri have little use for cargo transport; instead, their naval line is comprised of domesticated sea beasts bred at the [LINK=BUILDING_FEEDING_GROUNDS]Feeding Grounds[\LINK] unique building.
+[ICON_BULLET] The Bezeri world spell [LINK=SPELL_DROWNING_WAVES]Drowning Waves[\LINK] is able to sink their lands under the sea, destroying resources and improvements, but potentially saving them from an invading army.
+[ICON_BULLET] The Bezeri are not able to build the heron throne, but you could steal it!
+[ICON_BULLET] The Bezeri lost their homes and fled to the land because of the [LINK=UNIT_LEVIATHAN]Leviathan[\LINK], a nightmarish beast that roams the oceans of Erebus. Seek your revenge and slay the beast! Only then will you earn the right to be the [LINK=TRAIT_CONQUERORSOFTHESEA2]rulers of the deep[\LINK].</French>
+		<German>Complexity: Standard[NEWLINE]Bezeri are an amphibious faction of toads and lizardmen. They start on land with everyone else, and starting at any of the following tech:[LINK=TECH_FERAL_BOND]Feral Bond[\LINK], [LINK=TECH_SORCERY]Sorcery[\LINK], [LINK=TECH_FANATICISM]Fanaticism[\LINK], [LINK=TECH_IRON_WORKING]Iron Working[\LINK], [LINK=TECH_BOWYERS]Bowyers[\LINK], [LINK=TECH_STIRRUPS]Stirrups[\LINK], [LINK=TECH_ASTRONOMY]Astronomy[\LINK] the Bezeri are able to establish fully aquatic cities.
+
+Strategy: 
+
+[ICON_BULLET] The Bezeri are all born with water walking; this allows them to explore the seas immediately (though they are small fish in a big hungry ocean).
+[ICON_BULLET] The Bezeri [LINK=UNIT_WORKER_LIZARD_BEZERI]Shoreshaper[\LINK] is able to work land AND sea tiles, as well as build trails, build [LINK=IMPROVEMENT_HUNTING_REEF]hunting reefs[\LINK], build [LINK=IMPROVEMENT_CORAL_FORT]coral fortresses[\LINK] and grow kelp with [LINK=TECH_WAY_OF_THE_FORESTS]Fellowship of Leaves[\LINK]
+[ICON_BULLET] The Tlacamichini, or [LINK=UNIT_SHARK_HUNTER]'Shark Hunters'[\LINK], are the archery line for the Bezeri; they are unusual as they start with Blitz, high base movement, and can use ranged attacks repeatedly before attacking; however, these strengths come at the cost of being vulnerable on defense.
+[ICON_BULLET] The Temachtiani, [LINK=UNIT_TIDECALLER]Tidecallers[\LINK] as landwalkers call them, are the guides and elders of the Bezeri, and they are your extremely powerful adept line, starting with twincasting at level 1. however, they have a national limit of 12 adepts, 8 mages, 4 archmages. Unique spells are listed on their Civpedia page.
+[ICON_BULLET] The Bezeri are expert traders, able to squeeze every drop of value out of every deal; their palace as well as their barter houses all give value to your trade routes.
+[ICON_BULLET] The Bezeri have little use for cargo transport; instead, their naval line is comprised of domesticated sea beasts bred at the [LINK=BUILDING_FEEDING_GROUNDS]Feeding Grounds[\LINK] unique building.
+[ICON_BULLET] The Bezeri world spell [LINK=SPELL_DROWNING_WAVES]Drowning Waves[\LINK] is able to sink their lands under the sea, destroying resources and improvements, but potentially saving them from an invading army.
+[ICON_BULLET] The Bezeri are not able to build the heron throne, but you could steal it!
+[ICON_BULLET] The Bezeri lost their homes and fled to the land because of the [LINK=UNIT_LEVIATHAN]Leviathan[\LINK], a nightmarish beast that roams the oceans of Erebus. Seek your revenge and slay the beast! Only then will you earn the right to be the [LINK=TRAIT_CONQUERORSOFTHESEA2]rulers of the deep[\LINK].</German>
+		<Italian>Complexity: Standard[NEWLINE]Bezeri are an amphibious faction of toads and lizardmen. They start on land with everyone else, and starting at any of the following tech:[LINK=TECH_FERAL_BOND]Feral Bond[\LINK], [LINK=TECH_SORCERY]Sorcery[\LINK], [LINK=TECH_FANATICISM]Fanaticism[\LINK], [LINK=TECH_IRON_WORKING]Iron Working[\LINK], [LINK=TECH_BOWYERS]Bowyers[\LINK], [LINK=TECH_STIRRUPS]Stirrups[\LINK], [LINK=TECH_ASTRONOMY]Astronomy[\LINK] the Bezeri are able to establish fully aquatic cities.
+
+Strategy: 
+
+[ICON_BULLET] The Bezeri are all born with water walking; this allows them to explore the seas immediately (though they are small fish in a big hungry ocean).
+[ICON_BULLET] The Bezeri [LINK=UNIT_WORKER_LIZARD_BEZERI]Shoreshaper[\LINK] is able to work land AND sea tiles, as well as build trails, build [LINK=IMPROVEMENT_HUNTING_REEF]hunting reefs[\LINK], build [LINK=IMPROVEMENT_CORAL_FORT]coral fortresses[\LINK] and grow kelp with [LINK=TECH_WAY_OF_THE_FORESTS]Fellowship of Leaves[\LINK]
+[ICON_BULLET] The Tlacamichini, or [LINK=UNIT_SHARK_HUNTER]'Shark Hunters'[\LINK], are the archery line for the Bezeri; they are unusual as they start with Blitz, high base movement, and can use ranged attacks repeatedly before attacking; however, these strengths come at the cost of being vulnerable on defense.
+[ICON_BULLET] The Temachtiani, [LINK=UNIT_TIDECALLER]Tidecallers[\LINK] as landwalkers call them, are the guides and elders of the Bezeri, and they are your extremely powerful adept line, starting with twincasting at level 1. however, they have a national limit of 12 adepts, 8 mages, 4 archmages. Unique spells are listed on their Civpedia page.
+[ICON_BULLET] The Bezeri are expert traders, able to squeeze every drop of value out of every deal; their palace as well as their barter houses all give value to your trade routes.
+[ICON_BULLET] The Bezeri have little use for cargo transport; instead, their naval line is comprised of domesticated sea beasts bred at the [LINK=BUILDING_FEEDING_GROUNDS]Feeding Grounds[\LINK] unique building.
+[ICON_BULLET] The Bezeri world spell [LINK=SPELL_DROWNING_WAVES]Drowning Waves[\LINK] is able to sink their lands under the sea, destroying resources and improvements, but potentially saving them from an invading army.
+[ICON_BULLET] The Bezeri are not able to build the heron throne, but you could steal it!
+[ICON_BULLET] The Bezeri lost their homes and fled to the land because of the [LINK=UNIT_LEVIATHAN]Leviathan[\LINK], a nightmarish beast that roams the oceans of Erebus. Seek your revenge and slay the beast! Only then will you earn the right to be the [LINK=TRAIT_CONQUERORSOFTHESEA2]rulers of the deep[\LINK].</Italian>
+		<Spanish>Complexity: Standard[NEWLINE]Bezeri are an amphibious faction of toads and lizardmen. They start on land with everyone else, and starting at any of the following tech:[LINK=TECH_FERAL_BOND]Feral Bond[\LINK], [LINK=TECH_SORCERY]Sorcery[\LINK], [LINK=TECH_FANATICISM]Fanaticism[\LINK], [LINK=TECH_IRON_WORKING]Iron Working[\LINK], [LINK=TECH_BOWYERS]Bowyers[\LINK], [LINK=TECH_STIRRUPS]Stirrups[\LINK], [LINK=TECH_ASTRONOMY]Astronomy[\LINK] the Bezeri are able to establish fully aquatic cities.
+
+Strategy: 
+
+[ICON_BULLET] The Bezeri are all born with water walking; this allows them to explore the seas immediately (though they are small fish in a big hungry ocean).
+[ICON_BULLET] The Bezeri [LINK=UNIT_WORKER_LIZARD_BEZERI]Shoreshaper[\LINK] is able to work land AND sea tiles, as well as build trails, build [LINK=IMPROVEMENT_HUNTING_REEF]hunting reefs[\LINK], build [LINK=IMPROVEMENT_CORAL_FORT]coral fortresses[\LINK] and grow kelp with [LINK=TECH_WAY_OF_THE_FORESTS]Fellowship of Leaves[\LINK]
+[ICON_BULLET] The Tlacamichini, or [LINK=UNIT_SHARK_HUNTER]'Shark Hunters'[\LINK], are the archery line for the Bezeri; they are unusual as they start with Blitz, high base movement, and can use ranged attacks repeatedly before attacking; however, these strengths come at the cost of being vulnerable on defense.
+[ICON_BULLET] The Temachtiani, [LINK=UNIT_TIDECALLER]Tidecallers[\LINK] as landwalkers call them, are the guides and elders of the Bezeri, and they are your extremely powerful adept line, starting with twincasting at level 1. however, they have a national limit of 12 adepts, 8 mages, 4 archmages. Unique spells are listed on their Civpedia page.
+[ICON_BULLET] The Bezeri are expert traders, able to squeeze every drop of value out of every deal; their palace as well as their barter houses all give value to your trade routes.
+[ICON_BULLET] The Bezeri have little use for cargo transport; instead, their naval line is comprised of domesticated sea beasts bred at the [LINK=BUILDING_FEEDING_GROUNDS]Feeding Grounds[\LINK] unique building.
+[ICON_BULLET] The Bezeri world spell [LINK=SPELL_DROWNING_WAVES]Drowning Waves[\LINK] is able to sink their lands under the sea, destroying resources and improvements, but potentially saving them from an invading army.
+[ICON_BULLET] The Bezeri are not able to build the heron throne, but you could steal it!
+[ICON_BULLET] The Bezeri lost their homes and fled to the land because of the [LINK=UNIT_LEVIATHAN]Leviathan[\LINK], a nightmarish beast that roams the oceans of Erebus. Seek your revenge and slay the beast! Only then will you earn the right to be the [LINK=TRAIT_CONQUERORSOFTHESEA2]rulers of the deep[\LINK].</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_TUNDOSS_FAITHFUL_PROTECTOR</Tag>
+		<English>Tundoss, Faithful Protector</English>
+		<French>Tundoss, Faithful Protector</French>
+		<German>Tundoss, Faithful Protector</German>
+		<Italian>Tundoss, Faithful Protector</Italian>
+		<Spanish>Tundoss, Faithful Protector</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_PODALTUR</Tag>
+		<English>Podaltur</English>
+		<French>Podaltur</French>
+		<German>Podaltur</German>
+		<Italian>Podaltur</Italian>
+		<Spanish>Podaltur</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_CIMESIAT</Tag>
+		<English>Cimesiat</English>
+		<French>Cimesiat</French>
+		<German>Cimesiat</German>
+		<Italian>Cimesiat</Italian>
+		<Spanish>Cimesiat</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_TARGASSAT</Tag>
+		<English>Targassat</English>
+		<French>Targassat</French>
+		<German>Targassat</German>
+		<Italian>Targassat</Italian>
+		<Spanish>Targassat</Spanish>
+	</TEXT>
+	<TEXT> <!--  Buildings	-->
+		<Tag>TXT_KEY_BUILDING_PALACE_BEZERI</Tag>
+		<English>Bezeri Palace</English>
+		<French>Bezeri Palace</French>
+		<German>Bezeri Palace</German>
+		<Italian>Bezeri Palace</Italian>
+		<Spanish>Bezeri Palace</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FEEDING_GROUNDS</Tag>
+		<English>Feeding Grounds</English>
+		<French>Feeding Grounds</French>
+		<German>Feeding Grounds</German>
+		<Italian>Feeding Grounds</Italian>
+		<Spanish>Feeding Grounds</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_FEEDING_GROUNDS_PEDIA</Tag>
+		<English>Bezeri domesticate sea monsters by raising them in these feeding grounds; a cultural pastime for young and old is to help in tossing fish to the beasts as they exchange stories, hear the latest gossip, and watch the beasts splash and perform tricks for their meal.</English>
+		<French>Bezeri domesticate sea monsters by raising them in these feeding grounds; a cultural pastime for young and old is to help in tossing fish to the beasts as they exchange stories, hear the latest gossip, and watch the beasts splash and perform tricks for their meal.</French>
+		<German>Bezeri domesticate sea monsters by raising them in these feeding grounds; a cultural pastime for young and old is to help in tossing fish to the beasts as they exchange stories, hear the latest gossip, and watch the beasts splash and perform tricks for their meal.</German>
+		<Italian>Bezeri domesticate sea monsters by raising them in these feeding grounds; a cultural pastime for young and old is to help in tossing fish to the beasts as they exchange stories, hear the latest gossip, and watch the beasts splash and perform tricks for their meal.</Italian>
+		<Spanish>Bezeri domesticate sea monsters by raising them in these feeding grounds; a cultural pastime for young and old is to help in tossing fish to the beasts as they exchange stories, hear the latest gossip, and watch the beasts splash and perform tricks for their meal.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_BEZERI_OCEAN_CITY</Tag>
+		<English>Bezeri Ocean City</English>
+		<French>Bezeri Ocean City</French>
+		<German>Bezeri Ocean City</German>
+		<Italian>Bezeri Ocean City</Italian>
+		<Spanish>Bezeri Ocean City</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TOAD_ELDERS</Tag>
+		<English>Temachtiani Council</English>
+		<French>Temachtiani Council</French>
+		<German>Temachtiani Council</German>
+		<Italian>Temachtiani Council</Italian>
+		<Spanish>Temachtiani Council</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TOAD_ELDERS_PEDIA</Tag>
+		<English>The toad sages of the Bezeri are known as Temachtiani, or simply 'guides.' They hold no authority or power over the lizardfolk and would never claim otherwise; they view the sharing of wisdom as a sacred duty and will share with all who will listen, even landwalkers. Mostly this effort is wasted, however, as when the common folk of Erebus see a gigantic toad beast lurch out of the shallows, they run screaming for the hills, fearing a drowned or worse. The Bezeri Lizardkin, however, hang on the Temachtiani's every word, raised from a young age on stories of how these kindly toads guided their ancestors to the places they now call home. Whenever a new settlement is founded, a Temachtiani is always there to help survey the land and, as the Bezeri believe, bless the occasion.
+
+When they are not currently needed elsewhere, the Temachtiani like to gather in huts, exchanging new tidbits of lore and discoveries to help better serve the peoples of Erebus; at least, that is the intention anyway.	</English>
+		<French>The toad sages of the Bezeri are known as Temachtiani, or simply 'guides.' They hold no authority or power over the lizardfolk and would never claim otherwise; they view the sharing of wisdom as a sacred duty and will share with all who will listen, even landwalkers. Mostly this effort is wasted, however, as when the common folk of Erebus see a gigantic toad beast lurch out of the shallows, they run screaming for the hills, fearing a drowned or worse. The Bezeri Lizardkin, however, hang on the Temachtiani's every word, raised from a young age on stories of how these kindly toads guided their ancestors to the places they now call home. Whenever a new settlement is founded, a Temachtiani is always there to help survey the land and, as the Bezeri believe, bless the occasion.
+
+When they are not currently needed elsewhere, the Temachtiani like to gather in huts, exchanging new tidbits of lore and discoveries to help better serve the peoples of Erebus; at least, that is the intention anyway.</French>
+		<German>The toad sages of the Bezeri are known as Temachtiani, or simply 'guides.' They hold no authority or power over the lizardfolk and would never claim otherwise; they view the sharing of wisdom as a sacred duty and will share with all who will listen, even landwalkers. Mostly this effort is wasted, however, as when the common folk of Erebus see a gigantic toad beast lurch out of the shallows, they run screaming for the hills, fearing a drowned or worse. The Bezeri Lizardkin, however, hang on the Temachtiani's every word, raised from a young age on stories of how these kindly toads guided their ancestors to the places they now call home. Whenever a new settlement is founded, a Temachtiani is always there to help survey the land and, as the Bezeri believe, bless the occasion.
+
+When they are not currently needed elsewhere, the Temachtiani like to gather in huts, exchanging new tidbits of lore and discoveries to help better serve the peoples of Erebus; at least, that is the intention anyway.</German>
+		<Italian>The toad sages of the Bezeri are known as Temachtiani, or simply 'guides.' They hold no authority or power over the lizardfolk and would never claim otherwise; they view the sharing of wisdom as a sacred duty and will share with all who will listen, even landwalkers. Mostly this effort is wasted, however, as when the common folk of Erebus see a gigantic toad beast lurch out of the shallows, they run screaming for the hills, fearing a drowned or worse. The Bezeri Lizardkin, however, hang on the Temachtiani's every word, raised from a young age on stories of how these kindly toads guided their ancestors to the places they now call home. Whenever a new settlement is founded, a Temachtiani is always there to help survey the land and, as the Bezeri believe, bless the occasion.
+
+When they are not currently needed elsewhere, the Temachtiani like to gather in huts, exchanging new tidbits of lore and discoveries to help better serve the peoples of Erebus; at least, that is the intention anyway.</Italian>
+		<Spanish>The toad sages of the Bezeri are known as Temachtiani, or simply 'guides.' They hold no authority or power over the lizardfolk and would never claim otherwise; they view the sharing of wisdom as a sacred duty and will share with all who will listen, even landwalkers. Mostly this effort is wasted, however, as when the common folk of Erebus see a gigantic toad beast lurch out of the shallows, they run screaming for the hills, fearing a drowned or worse. The Bezeri Lizardkin, however, hang on the Temachtiani's every word, raised from a young age on stories of how these kindly toads guided their ancestors to the places they now call home. Whenever a new settlement is founded, a Temachtiani is always there to help survey the land and, as the Bezeri believe, bless the occasion.
+
+When they are not currently needed elsewhere, the Temachtiani like to gather in huts, exchanging new tidbits of lore and discoveries to help better serve the peoples of Erebus; at least, that is the intention anyway.</Spanish>
+	</TEXT>
+	<TEXT> <!-- Trait -->
+		<Tag>TXT_KEY_TRAIT_CONQUERORSOFTHESEA</Tag>
+		<English>Conquerors of the Sea</English>
+		<French>Conquerors of the Sea</French>
+		<German>Conquerors of the Sea</German>
+		<Italian>Conquerors of the Sea</Italian>
+		<Spanish>Conquerors of the Sea</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_TRAIT_CONQUERORSOFTHESEA_SHORT</Tag>
+		<English>Cts</English>
+		<French>Cts</French>
+		<German>Cts</German>
+		<Italian>Cts</Italian>
+		<Spanish>Cts</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CONQUERORSOFTHESEA_HELP</Tag>
+		<English> [NEWLINE][ICON_BULLET]Level 1: Slay the Leviathan, avenge your people![NEWLINE][ICON_BULLET]Level 2: Having learned how to defend themselves, the Bezeri can now use settlers to found cities in the ocean.[NEWLINE][ICON_BULLET]Level 3: The Leviathan is dead! Units gain [LINK=PROMOTION_CONQUERORSOFTHESEA]Conquerors of the Sea[\LINK] +15%[ICON_RESEARCH] +15%[ICON_GOLD] +15%[ICON_CULTURE]</English>
+		<French>[NEWLINE][ICON_BULLET]Level 1: Slay the Leviathan, avenge your people![NEWLINE][ICON_BULLET]Level 2: Having learned how to defend themselves, the Bezeri can now use settlers to found cities in the ocean.[NEWLINE][ICON_BULLET]Level 3: The Leviathan is dead! Units gain [LINK=PROMOTION_CONQUERORSOFTHESEA]Conquerors of the Sea[\LINK] +15%[ICON_RESEARCH] +15%[ICON_GOLD] +15%[ICON_CULTURE]</French>
+		<German>[NEWLINE][ICON_BULLET]Level 1: Slay the Leviathan, avenge your people![NEWLINE][ICON_BULLET]Level 2: Having learned how to defend themselves, the Bezeri can now use settlers to found cities in the ocean.[NEWLINE][ICON_BULLET]Level 3: The Leviathan is dead! Units gain [LINK=PROMOTION_CONQUERORSOFTHESEA]Conquerors of the Sea[\LINK] +15%[ICON_RESEARCH] +15%[ICON_GOLD] +15%[ICON_CULTURE]</German>
+		<Italian>[NEWLINE][ICON_BULLET]Level 1: Slay the Leviathan, avenge your people![NEWLINE][ICON_BULLET]Level 2: Having learned how to defend themselves, the Bezeri can now use settlers to found cities in the ocean.[NEWLINE][ICON_BULLET]Level 3: The Leviathan is dead! Units gain [LINK=PROMOTION_CONQUERORSOFTHESEA]Conquerors of the Sea[\LINK] +15%[ICON_RESEARCH] +15%[ICON_GOLD] +15%[ICON_CULTURE]</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]Level 1: Slay the Leviathan, avenge your people![NEWLINE][ICON_BULLET]Level 2: Having learned how to defend themselves, the Bezeri can now use settlers to found cities in the ocean.[NEWLINE][ICON_BULLET]Level 3: The Leviathan is dead! Units gain [LINK=PROMOTION_CONQUERORSOFTHESEA]Conquerors of the Sea[\LINK] +15%[ICON_RESEARCH] +15%[ICON_GOLD] +15%[ICON_CULTURE]</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_TRAIT_AMPHIBIAN_HELP</Tag>
+		<English>[NEWLINE][ICON_BULLET]This Civilization is able to found cities in the ocean.</English>
+		<French>[NEWLINE][ICON_BULLET]This Civilization is able to found cities in the ocean.</French>
+		<German>[NEWLINE][ICON_BULLET]This Civilization is able to found cities in the ocean.</German>
+		<Italian>[NEWLINE][ICON_BULLET]This Civilization is able to found cities in the ocean.</Italian>
+		<Spanish>[NEWLINE][ICON_BULLET]This Civilization is able to found cities in the ocean.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CONQUERORSOFTHESEA_PEDIA</Tag>
+		<English>The Bezeri lost their homes and fled to the land because of the Leviathan, a nightmarish beast that roams the oceans of Erebus. Seek your revenge and slay the beast! Only then will you earn the right to be the rulers of the deep.</English>
+		<French>The Bezeri lost their homes and fled to the land because of the Leviathan, a nightmarish beast that roams the oceans of Erebus. Seek your revenge and slay the beast! Only then will you earn the right to be the rulers of the deep.</French>
+		<German>The Bezeri lost their homes and fled to the land because of the Leviathan, a nightmarish beast that roams the oceans of Erebus. Seek your revenge and slay the beast! Only then will you earn the right to be the rulers of the deep.</German>
+		<Italian>The Bezeri lost their homes and fled to the land because of the Leviathan, a nightmarish beast that roams the oceans of Erebus. Seek your revenge and slay the beast! Only then will you earn the right to be the rulers of the deep.</Italian>
+		<Spanish>The Bezeri lost their homes and fled to the land because of the Leviathan, a nightmarish beast that roams the oceans of Erebus. Seek your revenge and slay the beast! Only then will you earn the right to be the rulers of the deep.</Spanish>
+	</TEXT>
+	<TEXT> 
+		<Tag>TXT_KEY_TRAITCLASS_VICTORIOUS</Tag>
+		<English>Victorious</English>
+		<French>Victorious</French>
+		<German>Victorious</German>
+		<Italian>Victorious</Italian>
+		<Spanish>Victorious</Spanish>
+	</TEXT>
+	<TEXT> <!--  Units -->
+		<Tag>TXT_KEY_UNIT_SHARK_HUNTER</Tag>
+		<English>Shark Hunters</English>
+		<French>Shark Hunters</French>
+		<German>Shark Hunters</German>
+		<Italian>Shark Hunters</Italian>
+		<Spanish>Shark Hunters</Spanish>
+	</TEXT>
+	<TEXT>
+	<Tag>TXT_KEY_UNIT_SHARK_HUNTER_STRATEGY</Tag>
+		<English>Shark Hunters are an all-in aggressive unit, very out of place for the usual archer defensive playstyle-if you sit a Shark Hunter on a hill and try to hold it like a regular archer, they will die almost instantly.
+
+With their base 2 movement and poison weapons, they are much better suited to hit-and-run tactics, dodging between the land and sea to evade counterattacks. Because of this, they benefit a lot from Mobility 1 and 2 when you unlock horseback riding.
+
+On top of that, they also are able to use the rare interaction of Blitz and ranged attacks, allowing you to fire multiple times per turn and then attack in!
+
+Another tactic is to use them as the artillery line for a traditional army, guardsmen promoted spearmen keeping thieves and assassins at bay as they whittle down defenders with high ranged damage.
+
+You may also use your Body 1 mages to boost their movement even further.
+
+Shark hunters have a high 35% damage cap on ranged damage, and Serpent hunters cap at 60%! This can bring even the chunkiest kraken into strike range if you bring enough firepower.
+		
+		</English>
+		<French>Shark Hunters are an all-in aggressive unit, very out of place for the usual archer defensive playstyle-if you sit a Shark Hunter on a hill and try to hold it like a regular archer, they will die almost instantly.
+
+With their base 2 movement and poison weapons, they are much better suited to hit-and-run tactics, dodging between the land and sea to evade counterattacks. Because of this, they benefit a lot from Mobility 1 and 2 when you unlock horseback riding.
+
+On top of that, they also are able to use the rare interaction of Blitz and ranged attacks, allowing you to fire multiple times per turn and then attack in!
+
+Another tactic is to use them as the artillery line for a traditional army, guardsmen promoted spearmen keeping thieves and assassins at bay as they whittle down defenders with high ranged damage.
+
+You may also use your Body 1 mages to boost their movement even further.
+
+Shark hunters have a high 35% damage cap on ranged damage, and Serpent hunters cap at 60%! This can bring even the chunkiest kraken into strike range if you bring enough firepower.
+		
+		</French>
+		<German>Shark Hunters are an all-in aggressive unit, very out of place for the usual archer defensive playstyle-if you sit a Shark Hunter on a hill and try to hold it like a regular archer, they will die almost instantly.
+
+With their base 2 movement and poison weapons, they are much better suited to hit-and-run tactics, dodging between the land and sea to evade counterattacks. Because of this, they benefit a lot from Mobility 1 and 2 when you unlock horseback riding.
+
+On top of that, they also are able to use the rare interaction of Blitz and ranged attacks, allowing you to fire multiple times per turn and then attack in!
+
+Another tactic is to use them as the artillery line for a traditional army, guardsmen promoted spearmen keeping thieves and assassins at bay as they whittle down defenders with high ranged damage.
+
+You may also use your Body 1 mages to boost their movement even further.
+
+Shark hunters have a high 35% damage cap on ranged damage, and Serpent hunters cap at 60%! This can bring even the chunkiest kraken into strike range if you bring enough firepower.
+		
+		</German>
+		<Italian>Shark Hunters are an all-in aggressive unit, very out of place for the usual archer defensive playstyle-if you sit a Shark Hunter on a hill and try to hold it like a regular archer, they will die almost instantly.
+
+With their base 2 movement and poison weapons, they are much better suited to hit-and-run tactics, dodging between the land and sea to evade counterattacks. Because of this, they benefit a lot from Mobility 1 and 2 when you unlock horseback riding.
+
+On top of that, they also are able to use the rare interaction of Blitz and ranged attacks, allowing you to fire multiple times per turn and then attack in!
+
+Another tactic is to use them as the artillery line for a traditional army, guardsmen promoted spearmen keeping thieves and assassins at bay as they whittle down defenders with high ranged damage.
+
+You may also use your Body 1 mages to boost their movement even further.
+
+Shark hunters have a high 35% damage cap on ranged damage, and Serpent hunters cap at 60%! This can bring even the chunkiest kraken into strike range if you bring enough firepower.
+		
+		</Italian>
+		<Spanish>Shark Hunters are an all-in aggressive unit, very out of place for the usual archer defensive playstyle-if you sit a Shark Hunter on a hill and try to hold it like a regular archer, they will die almost instantly.
+
+With their base 2 movement and poison weapons, they are much better suited to hit-and-run tactics, dodging between the land and sea to evade counterattacks. Because of this, they benefit a lot from Mobility 1 and 2 when you unlock horseback riding.
+
+On top of that, they also are able to use the rare interaction of Blitz and ranged attacks, allowing you to fire multiple times per turn and then attack in!
+
+Another tactic is to use them as the artillery line for a traditional army, guardsmen promoted spearmen keeping thieves and assassins at bay as they whittle down defenders with high ranged damage.
+
+You may also use your Body 1 mages to boost their movement even further.
+
+Shark hunters have a high 35% damage cap on ranged damage, and Serpent hunters cap at 60%! This can bring even the chunkiest kraken into strike range if you bring enough firepower.
+		
+		</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SHARK_HUNTER_PEDIA</Tag>
+		<English>The Tlacamichini, or 'Shark Hunters,' are the archery line for the Bezeri; they are unusual as they start with Blitz and can use ranged attacks repeatedly before attacking (if they have sufficient movement); these are your all-rounders and attack dogs.</English>
+		<French>The Tlacamichini, or 'Shark Hunters,' are the archery line for the Bezeri; they are unusual as they start with Blitz and can use ranged attacks repeatedly before attacking (if they have sufficient movement); these are your all-rounders and attack dogs.</French>
+		<German>The Tlacamichini, or 'Shark Hunters,' are the archery line for the Bezeri; they are unusual as they start with Blitz and can use ranged attacks repeatedly before attacking (if they have sufficient movement); these are your all-rounders and attack dogs.</German>
+		<Italian>The Tlacamichini, or 'Shark Hunters,' are the archery line for the Bezeri; they are unusual as they start with Blitz and can use ranged attacks repeatedly before attacking (if they have sufficient movement); these are your all-rounders and attack dogs.</Italian>
+		<Spanish>The Tlacamichini, or 'Shark Hunters,' are the archery line for the Bezeri; they are unusual as they start with Blitz and can use ranged attacks repeatedly before attacking (if they have sufficient movement); these are your all-rounders and attack dogs.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SERPENT_HUNTER</Tag>
+		<English>Serpent Hunters</English>
+		<French>Serpent Hunters</French>
+		<German>Serpent Hunters</German>
+		<Italian>Serpent Hunters</Italian>
+		<Spanish>Serpent Hunters</Spanish>
+	</TEXT>
+	<TEXT> <!--  HERO -->
+		<Tag>TXT_KEY_UNIT_SKAA_RAJ</Tag>
+		<English>Skaa'Raj</English>
+		<French>Skaa'Raj</French>
+		<German>Skaa'Raj</German>
+		<Italian>Skaa'Raj</Italian>
+		<Spanish>Skaa'Raj</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SKAA_RAJ_PEDIA</Tag>
+		<English>Deep beneath the waves no light nor sound breaks the oppressive stillness. The hunt was on. Long had Skaa'ral and his men waited and watched this beast and now was their chance. As the rest of the hunters look on, Skaa'ral waves them off and enters the submerged cave alone, armed only with a mithril javalin he had stolen on a surface raid mere days before.
+
+As the hours pass, hope fades and the group is forced to reflect on the circumstances that brought them here. Many recall the massive beast that time and time again defeated the defenses of even the mighty Bezer'ej itself to rob it's supplies. Others recall the voice of Skaa'raj with his call to arms to remove the threat.
+
+After half a day most have given up hope of their leaders return, and the group prepares to return to the city to mourn their loss. Yet even as they turn to leave, Skaa'raj emerges from the cave... but not alone.
+
+Covered in wounds that still flow freely, Skaa'raj does not swim, but rides triumphantly from the cave mouth mounted on a sea serpent that would give even the great leviathan pause.
+
+As Skaa'raj gives the signal to go home, only one of the group notices that the beast seems strangly subdued and responds to commands as if trained from birth to do so... As they turn for home once again he wonders what could possibly have occured in the cave...
+
+- armyofwhispers, April 2nd 2008</English>
+		<French>Deep beneath the waves no light nor sound breaks the oppressive stillness. The hunt was on. Long had Skaa'ral and his men waited and watched this beast and now was their chance. As the rest of the hunters look on, Skaa'ral waves them off and enters the submerged cave alone, armed only with a mithril javalin he had stolen on a surface raid mere days before.
+
+As the hours pass, hope fades and the group is forced to reflect on the circumstances that brought them here. Many recall the massive beast that time and time again defeated the defenses of even the mighty Bezer'ej itself to rob it's supplies. Others recall the voice of Skaa'raj with his call to arms to remove the threat.
+
+After half a day most have given up hope of their leaders return, and the group prepares to return to the city to mourn their loss. Yet even as they turn to leave, Skaa'raj emerges from the cave... but not alone.
+
+Covered in wounds that still flow freely, Skaa'raj does not swim, but rides triumphantly from the cave mouth mounted on a sea serpent that would give even the great leviathan pause.
+
+As Skaa'raj gives the signal to go home, only one of the group notices that the beast seems strangly subdued and responds to commands as if trained from birth to do so... As they turn for home once again he wonders what could possibly have occured in the cave...
+
+- armyofwhispers, April 2nd 2008</French>
+		<German>Deep beneath the waves no light nor sound breaks the oppressive stillness. The hunt was on. Long had Skaa'ral and his men waited and watched this beast and now was their chance. As the rest of the hunters look on, Skaa'ral waves them off and enters the submerged cave alone, armed only with a mithril javalin he had stolen on a surface raid mere days before.
+
+As the hours pass, hope fades and the group is forced to reflect on the circumstances that brought them here. Many recall the massive beast that time and time again defeated the defenses of even the mighty Bezer'ej itself to rob it's supplies. Others recall the voice of Skaa'raj with his call to arms to remove the threat.
+
+After half a day most have given up hope of their leaders return, and the group prepares to return to the city to mourn their loss. Yet even as they turn to leave, Skaa'raj emerges from the cave... but not alone.
+
+Covered in wounds that still flow freely, Skaa'raj does not swim, but rides triumphantly from the cave mouth mounted on a sea serpent that would give even the great leviathan pause.
+
+As Skaa'raj gives the signal to go home, only one of the group notices that the beast seems strangly subdued and responds to commands as if trained from birth to do so... As they turn for home once again he wonders what could possibly have occured in the cave...
+
+- armyofwhispers, April 2nd 2008</German>
+		<Italian>Deep beneath the waves no light nor sound breaks the oppressive stillness. The hunt was on. Long had Skaa'ral and his men waited and watched this beast and now was their chance. As the rest of the hunters look on, Skaa'ral waves them off and enters the submerged cave alone, armed only with a mithril javalin he had stolen on a surface raid mere days before.
+
+As the hours pass, hope fades and the group is forced to reflect on the circumstances that brought them here. Many recall the massive beast that time and time again defeated the defenses of even the mighty Bezer'ej itself to rob it's supplies. Others recall the voice of Skaa'raj with his call to arms to remove the threat.
+
+After half a day most have given up hope of their leaders return, and the group prepares to return to the city to mourn their loss. Yet even as they turn to leave, Skaa'raj emerges from the cave... but not alone.
+
+Covered in wounds that still flow freely, Skaa'raj does not swim, but rides triumphantly from the cave mouth mounted on a sea serpent that would give even the great leviathan pause.
+
+As Skaa'raj gives the signal to go home, only one of the group notices that the beast seems strangly subdued and responds to commands as if trained from birth to do so... As they turn for home once again he wonders what could possibly have occured in the cave...
+
+- armyofwhispers, April 2nd 2008</Italian>
+		<Spanish>Deep beneath the waves no light nor sound breaks the oppressive stillness. The hunt was on. Long had Skaa'ral and his men waited and watched this beast and now was their chance. As the rest of the hunters look on, Skaa'ral waves them off and enters the submerged cave alone, armed only with a mithril javalin he had stolen on a surface raid mere days before.
+
+As the hours pass, hope fades and the group is forced to reflect on the circumstances that brought them here. Many recall the massive beast that time and time again defeated the defenses of even the mighty Bezer'ej itself to rob it's supplies. Others recall the voice of Skaa'raj with his call to arms to remove the threat.
+
+After half a day most have given up hope of their leaders return, and the group prepares to return to the city to mourn their loss. Yet even as they turn to leave, Skaa'raj emerges from the cave... but not alone.
+
+Covered in wounds that still flow freely, Skaa'raj does not swim, but rides triumphantly from the cave mouth mounted on a sea serpent that would give even the great leviathan pause.
+
+As Skaa'raj gives the signal to go home, only one of the group notices that the beast seems strangly subdued and responds to commands as if trained from birth to do so... As they turn for home once again he wonders what could possibly have occured in the cave...
+
+- armyofwhispers, April 2nd 2008</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SKAARAJ_STRATEGY</Tag>
+		<English>Skaa'Raj is an early hero hunter unit able to capture beasts and defend your oceans. With his unique artifact, the Coral Curio, he is able to transport any sea monster and bring them with him onto land.
+
+On top of this, Skaa'Raj is also able to wield metal weapons, giving him more power as the game goes on.</English>
+		<French>Skaa'Raj is an early hero hunter unit able to capture beasts and defend your oceans. With his unique artifact, the Coral Curio, he is able to transport any sea monster and bring them with him onto land.
+
+On top of this, Skaa'Raj is also able to wield metal weapons, giving him more power as the game goes on.</French>
+		<German>Skaa'Raj is an early hero hunter unit able to capture beasts and defend your oceans. With his unique artifact, the Coral Curio, he is able to transport any sea monster and bring them with him onto land.
+
+On top of this, Skaa'Raj is also able to wield metal weapons, giving him more power as the game goes on.</German>
+		<Italian>Skaa'Raj is an early hero hunter unit able to capture beasts and defend your oceans. With his unique artifact, the Coral Curio, he is able to transport any sea monster and bring them with him onto land.
+
+On top of this, Skaa'Raj is also able to wield metal weapons, giving him more power as the game goes on.</Italian>
+		<Spanish>Skaa'Raj is an early hero hunter unit able to capture beasts and defend your oceans. With his unique artifact, the Coral Curio, he is able to transport any sea monster and bring them with him onto land.
+
+On top of this, Skaa'Raj is also able to wield metal weapons, giving him more power as the game goes on.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BUNYIP_SCHOOL</Tag>
+		<English>Bunyip School</English>
+		<French>Bunyip School</French>
+		<German>Bunyip School</German>
+		<Italian>Bunyip School</Italian>
+		<Spanish>Bunyip School</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BUNYIP_SCHOOL_PEDIA</Tag>
+		<English>A mouth with fins, Bunyips are surprisingly reliable beasts when domesticated; as long as you have a foe to point them at, the teeth will do the rest.</English>
+		<French>A mouth with fins, Bunyips are surprisingly reliable beasts when domesticated; as long as you have a foe to point them at, the teeth will do the rest.</French>
+		<German>A mouth with fins, Bunyips are surprisingly reliable beasts when domesticated; as long as you have a foe to point them at, the teeth will do the rest.</German>
+		<Italian>A mouth with fins, Bunyips are surprisingly reliable beasts when domesticated; as long as you have a foe to point them at, the teeth will do the rest.</Italian>
+		<Spanish>A mouth with fins, Bunyips are surprisingly reliable beasts when domesticated; as long as you have a foe to point them at, the teeth will do the rest.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_BUNYIP_SWARM</Tag>
+		<English>Bunyip Swarm</English>
+		<French>Bunyip Swarm</French>
+		<German>Bunyip Swarm</German>
+		<Italian>Bunyip Swarm</Italian>
+		<Spanish>Bunyip Swarm</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_LIZARD_WORKER_SHORESHAPER</Tag>
+		<English>Shoreshaper</English>
+		<French>Shoreshaper</French>
+		<German>Shoreshaper</German>
+		<Italian>Shoreshaper</Italian>
+		<Spanish>Shoreshaper</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_WORKER_SHORESHAPER_PEDIA</Tag>
+		<English>The Bezeri worker is able to work land AND sea tiles, as well as build ocean Trails, build Hunting Reefs (to search for ocean resources), build Coral Fortresses and Grow Kelp with [Fellowship of Leaves]</English>
+		<French>The Bezeri worker is able to work land AND sea tiles, as well as build ocean Trails, build Hunting Reefs (to search for ocean resources), build Coral Fortresses and Grow Kelp with [Fellowship of Leaves]</French>
+		<German>The Bezeri worker is able to work land AND sea tiles, as well as build ocean Trails, build Hunting Reefs (to search for ocean resources), build Coral Fortresses and Grow Kelp with [Fellowship of Leaves]</German>
+		<Italian>The Bezeri worker is able to work land AND sea tiles, as well as build ocean Trails, build Hunting Reefs (to search for ocean resources), build Coral Fortresses and Grow Kelp with [Fellowship of Leaves]</Italian>
+		<Spanish>The Bezeri worker is able to work land AND sea tiles, as well as build ocean Trails, build Hunting Reefs (to search for ocean resources), build Coral Fortresses and Grow Kelp with [Fellowship of Leaves]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_ADEPT_TIDECALLER_PEDIA</Tag>
+		<English>The Temachtiani, Tidecallers as landwalkers call them, are the guides and elders of the Bezeri, and they are your extremely powerful adept line, starting with twincasting at level 1. however, they have a national limit of 12 adepts, 8 mages, 4 archmages.
+		
+		Special spells:
+		
+		Water I [LINK=SPELL_EROSION]Erosion[\LINK].
+		Water II and Nature II: [LINK=SPELL_SEA_SNEAK]Sea Sneak.[\LINK]
+		Water III and Nature III: [LINK=SPELL_SURGING_TIDES]Surging Tides.[\LINK]</English>
+		<French>The Temachtiani, Tidecallers as landwalkers call them, are the guides and elders of the Bezeri, and they are your extremely powerful adept line, starting with twincasting at level 1. however, they have a national limit of 12 adepts, 8 mages, 4 archmages.
+		
+		Special spells:
+		
+		Water I [LINK=SPELL_EROSION]Erosion[\LINK].
+		Water II and Nature II: [LINK=SPELL_SEA_SNEAK]Sea Sneak.[\LINK]
+		Water III and Nature III: [LINK=SPELL_SURGING_TIDES]Surging Tides.[\LINK]</French>
+		<German>The Temachtiani, Tidecallers as landwalkers call them, are the guides and elders of the Bezeri, and they are your extremely powerful adept line, starting with twincasting at level 1. however, they have a national limit of 12 adepts, 8 mages, 4 archmages.
+		
+		Special spells:
+		
+		Water I [LINK=SPELL_EROSION]Erosion[\LINK].
+		Water II and Nature II: [LINK=SPELL_SEA_SNEAK]Sea Sneak.[\LINK]
+		Water III and Nature III: [LINK=SPELL_SURGING_TIDES]Surging Tides.[\LINK]</German>
+		<Italian>The Temachtiani, Tidecallers as landwalkers call them, are the guides and elders of the Bezeri, and they are your extremely powerful adept line, starting with twincasting at level 1. however, they have a national limit of 12 adepts, 8 mages, 4 archmages.
+		
+		Special spells:
+		
+		Water I [LINK=SPELL_EROSION]Erosion[\LINK].
+		Water II and Nature II: [LINK=SPELL_SEA_SNEAK]Sea Sneak.[\LINK]
+		Water III and Nature III: [LINK=SPELL_SURGING_TIDES]Surging Tides.[\LINK]</Italian>
+		<Spanish>The Temachtiani, Tidecallers as landwalkers call them, are the guides and elders of the Bezeri, and they are your extremely powerful adept line, starting with twincasting at level 1. however, they have a national limit of 12 adepts, 8 mages, 4 archmages.
+		
+		Special spells:
+		
+		Water I [LINK=SPELL_EROSION]Erosion[\LINK].
+		Water II and Nature II: [LINK=SPELL_SEA_SNEAK]Sea Sneak.[\LINK]
+		Water III and Nature III: [LINK=SPELL_SURGING_TIDES]Surging Tides.[\LINK]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TIDECALLER</Tag>
+		<English>Tidecaller</English>
+		<French>Tidecaller</French>
+		<German>Tidecaller</German>
+		<Italian>Tidecaller</Italian>
+		<Spanish>Tidecaller</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TIDEBINDER</Tag>
+		<English>Tidebinder</English>
+		<French>Tidebinder</French>
+		<German>Tidebinder</German>
+		<Italian>Tidebinder</Italian>
+		<Spanish>Tidebinder</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TIDEMASTER</Tag>
+		<English>Tidemaster</English>
+		<French>Tidemaster</French>
+		<German>Tidemaster</German>
+		<Italian>Tidemaster</Italian>
+		<Spanish>Tidemaster</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_KIN_BONDED_SEA_DRAKE</Tag>
+		<English>Kin-Bonded Sea Drake</English>
+		<French>Kin-Bonded Sea Drake</French>
+		<German>Kin-Bonded Sea Drake</German>
+		<Italian>Kin-Bonded Sea Drake</Italian>
+		<Spanish>Kin-Bonded Sea Drake</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_KIN_BONDED_SEA_DRAKE_PEDIA</Tag>
+		<English>Raised from a hatchling under the care of a specific Tlacamichini. This beast, normally a ravenous, brutal carnivore, is now no more than a thousand-fanged puppy. </English>
+		<French>Raised from a hatchling under the care of a specific Tlacamichini. This beast, normally a ravenous, brutal carnivore, is now no more than a thousand-fanged puppy.</French>
+		<German>Raised from a hatchling under the care of a specific Tlacamichini. This beast, normally a ravenous, brutal carnivore, is now no more than a thousand-fanged puppy.</German>
+		<Italian>Raised from a hatchling under the care of a specific Tlacamichini. This beast, normally a ravenous, brutal carnivore, is now no more than a thousand-fanged puppy.</Italian>
+		<Spanish>Raised from a hatchling under the care of a specific Tlacamichini. This beast, normally a ravenous, brutal carnivore, is now no more than a thousand-fanged puppy.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SEA_SERPENT_BROOD</Tag>
+		<English>Sea Serpent Brood</English>
+		<French>Sea Serpent Brood</French>
+		<German>Sea Serpent Brood</German>
+		<Italian>Sea Serpent Brood</Italian>
+		<Spanish>Sea Serpent Brood</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SEA_SERPENT_BROOD_PEDIA</Tag>
+		<English>
+
+Sea serpents under natural conditions will rampage across the region, murdering fish, men, birds, boats, bears, swimming elephants, other sea serpents, and finally, if nothing else remains, they start eating their own tail until new prey comes along or they oroboros themselves out of existence, cursed creatures.
+
+The Bezeri found a loophole to contain the serpents self-destruction, even defying nature by herding multiple serpents at once! The trick was food...so much food, a kingdom's supply chain of endless fish, and when that runs short, they set them loose on their unsuspecting neighbors, all the while feigning ignorance.</English>
+		<French>
+
+Sea serpents under natural conditions will rampage across the region, murdering fish, men, birds, boats, bears, swimming elephants, other sea serpents, and finally, if nothing else remains, they start eating their own tail until new prey comes along or they oroboros themselves out of existence, cursed creatures.
+
+The Bezeri found a loophole to contain the serpents self-destruction, even defying nature by herding multiple serpents at once! The trick was food...so much food, a kingdom's supply chain of endless fish, and when that runs short, they set them loose on their unsuspecting neighbors, all the while feigning ignorance.</French>
+		<German>
+
+Sea serpents under natural conditions will rampage across the region, murdering fish, men, birds, boats, bears, swimming elephants, other sea serpents, and finally, if nothing else remains, they start eating their own tail until new prey comes along or they oroboros themselves out of existence, cursed creatures.
+
+The Bezeri found a loophole to contain the serpents self-destruction, even defying nature by herding multiple serpents at once! The trick was food...so much food, a kingdom's supply chain of endless fish, and when that runs short, they set them loose on their unsuspecting neighbors, all the while feigning ignorance.</German>
+		<Italian>
+
+Sea serpents under natural conditions will rampage across the region, murdering fish, men, birds, boats, bears, swimming elephants, other sea serpents, and finally, if nothing else remains, they start eating their own tail until new prey comes along or they oroboros themselves out of existence, cursed creatures.
+
+The Bezeri found a loophole to contain the serpents self-destruction, even defying nature by herding multiple serpents at once! The trick was food...so much food, a kingdom's supply chain of endless fish, and when that runs short, they set them loose on their unsuspecting neighbors, all the while feigning ignorance.</Italian>
+		<Spanish>
+
+Sea serpents under natural conditions will rampage across the region, murdering fish, men, birds, boats, bears, swimming elephants, other sea serpents, and finally, if nothing else remains, they start eating their own tail until new prey comes along or they oroboros themselves out of existence, cursed creatures.
+
+The Bezeri found a loophole to contain the serpents self-destruction, even defying nature by herding multiple serpents at once! The trick was food...so much food, a kingdom's supply chain of endless fish, and when that runs short, they set them loose on their unsuspecting neighbors, all the while feigning ignorance.</Spanish>
+	</TEXT>
+	<TEXT> <!--  Bezeri Improvements -->
+		<Tag>TXT_KEY_IMPROVEMENT_CORAL_FORT</Tag>
+		<English>Coral Fort</English>
+		<French>Coral Fort</French>
+		<German>Coral Fort</German>
+		<Italian>Coral Fort</Italian>
+		<Spanish>Coral Fort</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CORAL_CASTLE</Tag>
+		<English>Coral Castle</English>
+		<French>Coral Castle</French>
+		<German>Coral Castle</German>
+		<Italian>Coral Castle</Italian>
+		<Spanish>Coral Castle</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_CORAL_CITADEL</Tag>
+		<English>Coral Citadel</English>
+		<French>Coral Citadel</French>
+		<German>Coral Citadel</German>
+		<Italian>Coral Citadel</Italian>
+		<Spanish>Coral Citadel</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_HUNTING_REEF</Tag>
+		<English>Hunting Reef</English>
+		<French>Hunting Reef</French>
+		<German>Hunting Reef</German>
+		<Italian>Hunting Reef</Italian>
+		<Spanish>Hunting Reef</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_HUNTING_REEF</Tag>
+		<English>Build Hunting Reef</English>
+		<French>Build Hunting Reef</French>
+		<German>Build Hunting Reef</German>
+		<Italian>Build Hunting Reef</Italian>
+		<Spanish>Build Hunting Reef</Spanish>
+	</TEXT>
+	<TEXT><!--  Bezeri Tech -->
+		<Tag>TXT_KEY_TECH_SEADWELLING</Tag>
+		<English>Seadwelling</English>
+		<French>Seadwelling</French>
+		<German>Seadwelling</German>
+		<Italian>Seadwelling</Italian>
+		<Spanish>Seadwelling</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_SEADWELLING_STRATEGY</Tag>
+		<English>Gives +1 movement on trails on land AND sea.</English>
+		<French>Gives +1 movement on trails on land AND sea.</French>
+		<German>Gives +1 movement on trails on land AND sea.</German>
+		<Italian>Gives +1 movement on trails on land AND sea.</Italian>
+		<Spanish>Gives +1 movement on trails on land AND sea.</Spanish>
+	</TEXT>
+	<TEXT><!--  Bezeri promotions -->
+		<Tag>TXT_KEY_PROMOTION_LIZARDMAN_BEZERI</Tag>
+		<English>Bezeri Lizardkin</English>
+		<French>Bezeri Lizardkin</French>
+		<German>Bezeri Lizardkin</German>
+		<Italian>Bezeri Lizardman</Italian>
+		<Spanish>Bezeri Lizardmin</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_CONQUERORSOFTHESEA</Tag>
+		<English>Conquerors of the Sea</English>
+		<French>Conquerors of the Sea</French>
+		<German>Conquerors of the Sea</German>
+		<Italian>Conquerors of the Sea</Italian>
+		<Spanish>Conquerors of the Sea</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EQUIPMENT_CORAL_CURIO</Tag>
+		<English>Coral Curio</English>
+		<French>Coral Curio</French>
+		<German>Coral Curio</German>
+		<Italian>Coral Curio</Italian>
+		<Spanish>Coral Curio</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_NO_FREE_RIDES</Tag>
+		<English>No Free Rides</English>
+		<French>No Free Rides</French>
+		<German>No Free Rides</German>
+		<Italian>No Free Rides</Italian>
+		<Spanish>No Free Rides</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EQUIPMENT_CORAL_CURIO_PEDIA</Tag>
+		<English>A tidemaster blessed Skaa'Raj, their most talented young hunter, with a Coral Orb, said to grant the ability to store any one sea monster inside it.</English>
+		<French>A tidemaster blessed Skaa'Raj, their most talented young hunter, with a Coral Orb, said to grant the ability to store any one sea monster inside it.</French>
+		<German>A tidemaster blessed Skaa'Raj, their most talented young hunter, with a Coral Orb, said to grant the ability to store any one sea monster inside it.</German>
+		<Italian>A tidemaster blessed Skaa'Raj, their most talented young hunter, with a Coral Orb, said to grant the ability to store any one sea monster inside it.</Italian>
+		<Spanish>A tidemaster blessed Skaa'Raj, their most talented young hunter, with a Coral Orb, said to grant the ability to store any one sea monster inside it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EQUIPMENT_CORAL_CURIO_HELP</Tag>
+		<English>A tidemaster blessed Skaa'Raj, their most talented young hunter, with a Coral Orb, said to grant the ability to store any one sea monster inside it.</English>
+		<French>A tidemaster blessed Skaa'Raj, their most talented young hunter, with a Coral Orb, said to grant the ability to store any one sea monster inside it.</French>
+		<German>A tidemaster blessed Skaa'Raj, their most talented young hunter, with a Coral Orb, said to grant the ability to store any one sea monster inside it.</German>
+		<Italian>A tidemaster blessed Skaa'Raj, their most talented young hunter, with a Coral Orb, said to grant the ability to store any one sea monster inside it.</Italian>
+		<Spanish>A tidemaster blessed Skaa'Raj, their most talented young hunter, with a Coral Orb, said to grant the ability to store any one sea monster inside it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPECIALUNIT_SEABEAST</Tag>
+		<English>Sea Monsters</English>
+		<French>Sea Monsters</French>
+		<German>Sea Monsters</German>
+		<Italian>Sea Monsters</Italian>
+		<Spanish>Sea Monsters</Spanish>
+	</TEXT>
+	<TEXT><!--  Bezeri Spells -->
+		<Tag>TXT_KEY_SPELL_DROWNING_WAVES</Tag>
+		<English>Drowning Waves</English>
+		<French>Drowning Waves</French>
+		<German>Drowning Waves</German>
+		<Italian>Drowning Waves</Italian>
+		<Spanish>Drowning Waves</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_DROWNING_WAVES_HELP</Tag>
+		<English>[ICON_BULLET] Pulls land tiles underwater, peaks to hills, hills to plains, plains to coast, killing non-swimming or flying units and washing away resources in your borders.</English>
+		<French>[ICON_BULLET] Pulls land tiles underwater, peaks to hills, hills to plains, plains to coast, killing non-swimming or flying units and washing away resources in your borders.</French>
+		<German>[ICON_BULLET] Pulls land tiles underwater, peaks to hills, hills to plains, plains to coast, killing non-swimming or flying units and washing away resources in your borders.</German>
+		<Italian>[ICON_BULLET] Pulls land tiles underwater, peaks to hills, hills to plains, plains to coast, killing non-swimming or flying units and washing away resources in your borders.</Italian>
+		<Spanish>[ICON_BULLET] Pulls land tiles underwater, peaks to hills, hills to plains, plains to coast, killing non-swimming or flying units and washing away resources in your borders.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_EROSION</Tag>
+		<English>Erosion</English>
+		<French>Erosion</French>
+		<German>Erosion</German>
+		<Italian>Erosion</Italian>
+		<Spanish>Erosion</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_SEA_SNEAK</Tag>
+		<English>Sea Sneak</English>
+		<French>Sea Sneak</French>
+		<German>Sea Sneak</German>
+		<Italian>Sea Sneak</Italian>
+		<Spanish>Sea Sneak</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SEA_STEALTH</Tag>
+		<English>Sea Stealth</English>
+		<French>Sea Stealth</French>
+		<German>Sea Stealth</German>
+		<Italian>Sea Stealth</Italian>
+		<Spanish>Sea Stealth</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SEA_SNEAK</Tag>
+		<English>Sea Sneak</English>
+		<French>Sea Sneak</French>
+		<German>Sea Sneak</German>
+		<Italian>Sea Sneak</Italian>
+		<Spanish>Sea Sneak</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_SEA_SNEAK_HELP</Tag>
+		<English>Sea Sneak gives stealth on water tiles</English>
+		<French>Sea Sneak gives stealth on water tiles</French>
+		<German>Sea Sneak gives stealth on water tiles</German>
+		<Italian>Sea Sneak gives stealth on water tiles</Italian>
+		<Spanish>Sea Sneak gives stealth on water tiles</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_SEA_SNEAK_HELP</Tag>
+		<English>[ICON_BULLET] Buffs units in the stack with a promotion for 3 turns that gives stealth when on water tiles.</English>
+		<French>[ICON_BULLET] Buffs units in the stack with a promotion for 3 turns that gives stealth when on water tiles.</French>
+		<German>[ICON_BULLET] Buffs units in the stack with a promotion for 3 turns that gives stealth when on water tiles.</German>
+		<Italian>[ICON_BULLET] Buffs units in the stack with a promotion for 3 turns that gives stealth when on water tiles.</Italian>
+		<Spanish>[ICON_BULLET] Buffs units in the stack with a promotion for 3 turns that gives stealth when on water tiles.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_EROSION_HELP</Tag>
+		<English>[ICON_BULLET](5% City Defence Damage) The Temachtiani guides the nearby water to weave and creep its way into the foundations of the city's walls, causing them to slowly collapse.</English>
+		<French>[ICON_BULLET](5% City Defence Damage) The Temachtiani guides the nearby water to weave and creep its way into the foundations of the city's walls, causing them to slowly collapse.</French>
+		<German>[ICON_BULLET](5% City Defence Damage) The Temachtiani guides the nearby water to weave and creep its way into the foundations of the city's walls, causing them to slowly collapse.</German>
+		<Italian>[ICON_BULLET](5% City Defence Damage) The Temachtiani guides the nearby water to weave and creep its way into the foundations of the city's walls, causing them to slowly collapse.</Italian>
+		<Spanish>[ICON_BULLET](5% City Defence Damage) The Temachtiani guides the nearby water to weave and creep its way into the foundations of the city's walls, causing them to slowly collapse.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_DROWNING_WAVES_PEDIA</Tag>
+		<English>[DANGER, QUICKSAVE BEFORE USE, EXPERIMENTAL!]
+
+The Bezeri world spell is an emergency defensive action; when activated, it will cause all land tiles to sink one level (besides cities) inside Bezeri cultural control, from peaks to hills, hills to plains, plains to coast.
+
+This will destroy all improvements and resources on land, drowning anyone and anything that cannot swim or fly.
+
+		
+
+This will nuke your economy, but it can be rebuilt with the hunting reef improvement to gain new resources and the grow kelp spell from [Fellowship of Leaves].
+
+As many negatives as this may have, the act of wiping out your attackers force in one turn and making your cities unreachable without boats is something that will turn the tide of any war.
+	    </English>
+		<French>[DANGER, QUICKSAVE BEFORE USE, EXPERIMENTAL!]
+
+The Bezeri world spell is an emergency defensive action; when activated, it will cause all land tiles to sink one level (besides cities) inside Bezeri cultural control, from peaks to hills, hills to plains, plains to coast.
+
+This will destroy all improvements and resources on land, drowning anyone and anything that cannot swim or fly.
+
+		
+
+This will nuke your economy, but it can be rebuilt with the hunting reef improvement to gain new resources and the grow kelp spell from [Fellowship of Leaves].
+
+As many negatives as this may have, the act of wiping out your attackers force in one turn and making your cities unreachable without boats is something that will turn the tide of any war.</French>
+		<German>[DANGER, QUICKSAVE BEFORE USE, EXPERIMENTAL!]
+
+The Bezeri world spell is an emergency defensive action; when activated, it will cause all land tiles to sink one level (besides cities) inside Bezeri cultural control, from peaks to hills, hills to plains, plains to coast.
+
+This will destroy all improvements and resources on land, drowning anyone and anything that cannot swim or fly.
+
+		
+
+This will nuke your economy, but it can be rebuilt with the hunting reef improvement to gain new resources and the grow kelp spell from [Fellowship of Leaves].
+
+As many negatives as this may have, the act of wiping out your attackers force in one turn and making your cities unreachable without boats is something that will turn the tide of any war.</German>
+		<Italian>[DANGER, QUICKSAVE BEFORE USE, EXPERIMENTAL!]
+
+The Bezeri world spell is an emergency defensive action; when activated, it will cause all land tiles to sink one level (besides cities) inside Bezeri cultural control, from peaks to hills, hills to plains, plains to coast.
+
+This will destroy all improvements and resources on land, drowning anyone and anything that cannot swim or fly.
+
+		
+
+This will nuke your economy, but it can be rebuilt with the hunting reef improvement to gain new resources and the grow kelp spell from [Fellowship of Leaves].
+
+As many negatives as this may have, the act of wiping out your attackers force in one turn and making your cities unreachable without boats is something that will turn the tide of any war.</Italian>
+		<Spanish>[DANGER, QUICKSAVE BEFORE USE, EXPERIMENTAL!]
+
+The Bezeri world spell is an emergency defensive action; when activated, it will cause all land tiles to sink one level (besides cities) inside Bezeri cultural control, from peaks to hills, hills to plains, plains to coast.
+
+This will destroy all improvements and resources on land, drowning anyone and anything that cannot swim or fly.
+
+		
+
+This will nuke your economy, but it can be rebuilt with the hunting reef improvement to gain new resources and the grow kelp spell from [Fellowship of Leaves].
+
+As many negatives as this may have, the act of wiping out your attackers force in one turn and making your cities unreachable without boats is something that will turn the tide of any war.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_SEEK_LEVIATHAN</Tag>
+		<English>Seek the Leviathan</English>
+		<French>Seek the Leviathan</French>
+		<German>Seek the Leviathan</German>
+		<Italian>Seek the Leviathan</Italian>
+		<Spanish>Seek the Leviathan</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_SEEK_LEVIATHAN_PEDIA</Tag>
+		<English>If Skaa'Raj faces the right direction, he can feel something, like a skittering, scritching, itch behind his eyes.
+		Skaa'Raj has been able to feel the Leviathan since birth, no matter the distance.</English>
+		<French>If Skaa'Raj faces the right direction, he can feel something, like a skittering, scritching, itch behind his eyes.
+		Skaa'Raj has been able to feel the Leviathan since birth, no matter the distance.</French>
+		<German>If Skaa'Raj faces the right direction, he can feel something, like a skittering, scritching, itch behind his eyes.
+		Skaa'Raj has been able to feel the Leviathan since birth, no matter the distance.</German>
+		<Italian>If Skaa'Raj faces the right direction, he can feel something, like a skittering, scritching, itch behind his eyes.
+		Skaa'Raj has been able to feel the Leviathan since birth, no matter the distance.</Italian>
+		<Spanish>If Skaa'Raj faces the right direction, he can feel something, like a skittering, scritching, itch behind his eyes.
+		Skaa'Raj has been able to feel the Leviathan since birth, no matter the distance.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_SEEK_LEVIATHAN_HELP</Tag>
+		<English>Skaa'Raj reveals the location of the Leviathan</English>
+		<French>Skaa'Raj reveals the location of the Leviathan</French>
+		<German>Skaa'Raj reveals the location of the Leviathan</German>
+		<Italian>Skaa'Raj reveals the location of the Leviathan</Italian>
+		<Spanish>Skaa'Raj reveals the location of the Leviathan</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SUNKEN_CITY</Tag>
+		<English>Create Aquatic City</English>
+		<French>Create Aquatic City</French>
+		<German>Create Aquatic City</German>
+		<Italian>Create Aquatic City</Italian>
+		<Spanish>Create Aquatic City</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_SURGING_TIDES</Tag>
+		<English>Surging Tides</English>
+		<French>Surging Tides</French>
+		<German>Surging Tides</German>
+		<Italian>Surging Tides</Italian>
+		<Spanish>Surging Tides</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_SURGING_TIDES_PEDIA</Tag>
+		<English>Everything came from the sea, all life, all earth, all magics.
+
+Everything can go back to the sea just the same.</English>
+		<French>Everything came from the sea, all life, all earth, all magics.
+
+Everything can go back to the sea just the same.</French>
+		<German>Everything came from the sea, all life, all earth, all magics.
+
+Everything can go back to the sea just the same.</German>
+		<Italian>Everything came from the sea, all life, all earth, all magics.
+
+Everything can go back to the sea just the same.</Italian>
+		<Spanish>Everything came from the sea, all life, all earth, all magics.
+
+Everything can go back to the sea just the same.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SPELL_SURGING_TIDES_HELP</Tag>
+		<English>[ICON_BULLET] Terraform this tile into a water tile, causes war when used in other civs cultural control</English>
+		<French>[ICON_BULLET] Terraform this tile into a water tile, causes war when used in other civs cultural control</French>
+		<German>[ICON_BULLET] Terraform this tile into a water tile, causes war when used in other civs cultural control</German>
+		<Italian>[ICON_BULLET] Terraform this tile into a water tile, causes war when used in other civs cultural control</Italian>
+		<Spanish>[ICON_BULLET] Terraform this tile into a water tile, causes war when used in other civs cultural control</Spanish>
+	</TEXT>
+	</Civ4GameText>

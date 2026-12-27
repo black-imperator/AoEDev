@@ -2055,6 +2055,9 @@ class RingworldTerrainGenerator(CvMapGeneratorUtil.TerrainGenerator):
 	def generateTerrain(self):
 		print "[RingW] -- RingworldTerrainGenerator:generateTerrain()"
 
+		# the BtS TerrainGenerator base class doesn't know about Taiga
+		self.terrainTaiga = mst.etTaiga
+
 		# build default terrain
 		terrainData = [0]*(self.iWidth*self.iHeight)
 		for x in range(self.iWidth):

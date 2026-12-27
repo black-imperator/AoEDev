@@ -140,6 +140,17 @@
 			<DefaultUnit>UNIT_MOKKA</DefaultUnit>
 			<iMercenaryWeight>0</iMercenaryWeight>
 		</UnitClassInfo>
+		<UnitClassInfo>		<!-- PERPENTACH -->
+			<Type>UNITCLASS_PERPENTACH</Type>
+			<Description>TXT_KEY_LEADER_PERPENTACH</Description>
+			<iMaxGlobalInstances>1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bUnique>1</bUnique>
+			<DefaultUnit>UNIT_PERPENTACH</DefaultUnit>
+			<iMercenaryWeight>0</iMercenaryWeight>
+		</UnitClassInfo>
 		<UnitClassInfo>		<!-- PUPPET -->
 			<Type>UNITCLASS_PUPPET</Type>
 			<Description>TXT_KEY_MULTI_PUPPET</Description>
@@ -160,6 +171,28 @@
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<bUnique>1</bUnique>
 			<DefaultUnit>UNIT_TUMTUM</DefaultUnit>
+			<iMercenaryWeight>0</iMercenaryWeight>
+		</UnitClassInfo>
+		<UnitClassInfo>		<!-- OS-GABELLA -->
+			<Type>UNITCLASS_OS_GABELLA</Type>
+			<Description>TXT_KEY_LEADER_OS-GABELLA</Description>
+			<iMaxGlobalInstances>1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bUnique>1</bUnique>
+			<DefaultUnit>UNIT_OS_GABELLA</DefaultUnit>
+			<iMercenaryWeight>0</iMercenaryWeight>
+		</UnitClassInfo>
+		<UnitClassInfo>		<!-- GOSEA -->
+			<Type>UNITCLASS_GOSEA</Type>
+			<Description>TXT_KEY_LEADER_GOSEA</Description>
+			<iMaxGlobalInstances>1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bUnique>1</bUnique>
+			<DefaultUnit>UNIT_GOSEA</DefaultUnit>
 			<iMercenaryWeight>0</iMercenaryWeight>
 		</UnitClassInfo>
 		<UnitClassInfo>		<!-- ROSIER_OATHTAKER -->
@@ -530,7 +563,7 @@
 			<Description>TXT_KEY_UNIT_SATYR_ELDER</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<DefaultUnit>UNIT_SATYR_ELDER</DefaultUnit>
 			<iMercenaryWeight>0</iMercenaryWeight>
@@ -2305,6 +2338,17 @@
 			<DefaultUnit>UNIT_SHARDIK</DefaultUnit>
 			<iMercenaryWeight>0</iMercenaryWeight>
 		</UnitClassInfo>
+		<UnitClassInfo>		<!-- AUXHOUND -->
+			<Type>UNITCLASS_AUXHOUND</Type>
+			<Description>TXT_KEY_UNIT_AUXHOUND</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bUnique>1</bUnique>
+			<DefaultUnit>UNIT_AUXHOUND</DefaultUnit>
+			<iMercenaryWeight>0</iMercenaryWeight>
+		</UnitClassInfo>
 		<UnitClassInfo>		<!-- WOLF -->
 			<Type>UNITCLASS_WOLF</Type>
 			<Description>TXT_KEY_UNIT_WOLF</Description>
@@ -2338,6 +2382,17 @@
 			<DefaultUnit>UNIT_DIRE_WOLF</DefaultUnit>
 			<iMercenaryWeight>0</iMercenaryWeight>
 		</UnitClassInfo>
+		<UnitClassInfo>		<!-- Winter Wolf -->
+			<Type>UNITCLASS_WINTER_WOLF</Type>
+			<Description>TXT_KEY_UNIT_WINTER_WOLF</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bUnique>1</bUnique>
+			<DefaultUnit>UNIT_WINTER_WOLF</DefaultUnit>
+			<iMercenaryWeight>0</iMercenaryWeight>
+		</UnitClassInfo>
 		<UnitClassInfo>		<!-- FENRIS -->
 			<Type>UNITCLASS_FENRIS</Type>
 			<Description>TXT_KEY_UNIT_WOLF</Description>
@@ -2347,6 +2402,28 @@
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<bUnique>1</bUnique>
 			<DefaultUnit>UNIT_FENRIS</DefaultUnit>
+			<iMercenaryWeight>0</iMercenaryWeight>
+		</UnitClassInfo>
+		<UnitClassInfo>		<!-- Scorpion Bat -->
+			<Type>UNITCLASS_SCORPION_BAT</Type>
+			<Description>TXT_KEY_UNIT_SCORPION_BAT</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bUnique>1</bUnique>
+			<DefaultUnit>UNIT_SCORPION_BAT</DefaultUnit>
+			<iMercenaryWeight>0</iMercenaryWeight>
+		</UnitClassInfo>
+		<UnitClassInfo>		<!-- Bat -->
+			<Type>UNITCLASS_BAT</Type>
+			<Description>TXT_KEY_UNIT_BAT</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bUnique>1</bUnique>
+			<DefaultUnit>UNIT_BAT</DefaultUnit>
 			<iMercenaryWeight>0</iMercenaryWeight>
 		</UnitClassInfo>
 		<UnitClassInfo>		<!-- Toad -->
@@ -3075,7 +3152,7 @@
 			<Description>TXT_KEY_UNIT_HIGH_PRIESTESS_OF_BHALL</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<bUnique>1</bUnique>
 			<DefaultUnit>UNIT_HIGH_PRIESTESS_OF_BHALL</DefaultUnit>
@@ -3781,6 +3858,17 @@
 			<iMercenaryWeight>0</iMercenaryWeight>
 		</UnitClassInfo>
 		<UnitClassInfo>
+			<Type>UNITCLASS_HELL_WORM</Type>
+			<Description>TXT_KEY_UNIT_HELL_WORM</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bUnique>1</bUnique>
+			<DefaultUnit>UNIT_HELL_WORM</DefaultUnit>
+			<iMercenaryWeight>0</iMercenaryWeight>
+		</UnitClassInfo>
+		<UnitClassInfo>
 			<Type>UNITCLASS_MOBILE_FORTRESS</Type>
 			<Description>TXT_KEY_UNIT_MOBILE_FORTRESS</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
@@ -4061,7 +4149,7 @@
 		</UnitClassInfo> -->
 		<!-- <UnitClassInfo> -->		<!-- Combat Overseer -->
 			<!-- <Type>UNITCLASS_COMBAT_OVERSEER</Type>
-			<Description>TXT_KEY_UNIT_COMBAT_OVERSEER</Description>
+			<Description>TXT_KEY_UNIT_COM_OVERSEER</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
@@ -4343,7 +4431,7 @@
 			<Description>TXT_KEY_UNIT_RUNEWYN</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<bUnique>1</bUnique>
 			<DefaultUnit>UNIT_RUNEWYN</DefaultUnit>
@@ -4354,7 +4442,7 @@
 			<Description>TXT_KEY_UNIT_SOLAR</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<bUnique>1</bUnique>
 			<DefaultUnit>UNIT_SOLAR</DefaultUnit>
@@ -4365,7 +4453,7 @@
 			<Description>TXT_KEY_UNIT_OATHBOUND</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
-			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iMaxPlayerInstances>4</iMaxPlayerInstances>
 			<iInstanceCostModifier>0</iInstanceCostModifier>
 			<bUnique>1</bUnique>
 			<DefaultUnit>UNIT_OATHBOUND</DefaultUnit>
@@ -4439,7 +4527,7 @@
 		</UnitClassInfo>
 		<UnitClassInfo>		<!-- Thief -->
 			<Type>UNITCLASS_THIEF</Type>
-			<Description>TXT_KEY_UNIT_THIER</Description>
+			<Description>TXT_KEY_UNIT_THIEF</Description>
 			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
 			<iMaxTeamInstances>-1</iMaxTeamInstances>
 			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
@@ -4652,6 +4740,50 @@
 			<bUnique>1</bUnique>
 			<iMercenaryWeight>0</iMercenaryWeight>
 		</UnitClassInfo>
+		<UnitClassInfo>		<!-- Blood Dragon -->
+			<Type>UNITCLASS_BLOOD_DRAGON</Type>
+			<Description>TXT_KEY_UNIT_BLOOD_DRAGON</Description>
+			<iMaxGlobalInstances>1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bUnique>1</bUnique>
+			<DefaultUnit>UNIT_BLOOD_DRAGON</DefaultUnit>
+			<iMercenaryWeight>0</iMercenaryWeight>
+		</UnitClassInfo>
+		<UnitClassInfo>		<!-- Elder Dragon -->
+			<Type>UNITCLASS_ELDER_DRAGON</Type>
+			<Description>TXT_KEY_UNIT_ELDER_DRAGON</Description>
+			<iMaxGlobalInstances>1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bUnique>1</bUnique>
+			<DefaultUnit>UNIT_ELDER_DRAGON</DefaultUnit>
+			<iMercenaryWeight>0</iMercenaryWeight>
+		</UnitClassInfo>
+		<UnitClassInfo>		<!-- DAWN DRAGON -->
+			<Type>UNITCLASS_DAWN_DRAGON</Type>
+			<Description>TXT_KEY_UNIT_DAWN_DRAGON</Description>
+			<iMaxGlobalInstances>1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bUnique>1</bUnique>
+			<DefaultUnit>UNIT_DAWN_DRAGON</DefaultUnit>
+			<iMercenaryWeight>0</iMercenaryWeight>
+		</UnitClassInfo>
+		<UnitClassInfo>		<!-- Pit Dragon -->
+			<Type>UNITCLASS_PIT_DRAGON</Type>
+			<Description>TXT_KEY_UNIT_PIT_DRAGON</Description>
+			<iMaxGlobalInstances>1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bUnique>1</bUnique>
+			<DefaultUnit>UNIT_PIT_DRAGON</DefaultUnit>
+			<iMercenaryWeight>0</iMercenaryWeight>
+		</UnitClassInfo>
 		<UnitClassInfo>		<!-- Seed Dragon -->
 			<Type>UNITCLASS_SEED_DRAGON</Type>
 			<Description>TXT_KEY_UNIT_SEED_DRAGON</Description>
@@ -4663,7 +4795,40 @@
 			<DefaultUnit>UNIT_SEED_DRAGON</DefaultUnit>
 			<iMercenaryWeight>0</iMercenaryWeight>
 		</UnitClassInfo>
-	<UnitClassInfo>		<!-- Kezef -->
+		<UnitClassInfo>		<!-- Shimmering Dragon -->
+			<Type>UNITCLASS_SHIMMERING_DRAGON</Type>
+			<Description>TXT_KEY_UNIT_SHIMMERING_DRAGON</Description>
+			<iMaxGlobalInstances>1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bUnique>1</bUnique>
+			<DefaultUnit>UNIT_SHIMMERING_DRAGON</DefaultUnit>
+			<iMercenaryWeight>0</iMercenaryWeight>
+		</UnitClassInfo>
+		<UnitClassInfo>		<!-- Fang Dragon -->
+			<Type>UNITCLASS_FANG_DRAGON</Type>
+			<Description>TXT_KEY_UNIT_FANG_DRAGON</Description>
+			<iMaxGlobalInstances>1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bUnique>1</bUnique>
+			<DefaultUnit>UNIT_FANG_DRAGON</DefaultUnit>
+			<iMercenaryWeight>0</iMercenaryWeight>
+		</UnitClassInfo>
+		<UnitClassInfo>		<!-- Dracolich -->
+			<Type>UNITCLASS_DRACOLICH</Type>
+			<Description>TXT_KEY_UNIT_DRACOLICH</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iInstanceCostModifier>0</iInstanceCostModifier>
+			<bUnique>1</bUnique>
+			<DefaultUnit>UNIT_DRACOLICH</DefaultUnit>
+			<iMercenaryWeight>0</iMercenaryWeight>
+		</UnitClassInfo>
+		<UnitClassInfo>		<!-- Kezef -->
 			<Type>UNITCLASS_KEZEF</Type>
 			<Description>TXT_KEY_UNIT_KEZEF</Description>
 			<iMaxGlobalInstances>1</iMaxGlobalInstances>

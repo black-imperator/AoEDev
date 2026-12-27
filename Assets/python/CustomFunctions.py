@@ -237,7 +237,7 @@ class CustomFunctions:
 		iGreen			= gc.getInfoTypeForString("COLOR_GREEN")
 		iRed			= gc.getInfoTypeForString("COLOR_RED")
 		for iBuilding in xrange(gc.getNumBuildingInfos()):
-			if iBuilding == self.Buildings["Demonic Citizens"]:								continue
+			if iBuilding == gc.getInfoTypeForString("BUILDING_DEMONIC_CITIZENS"):								continue
 			if pCity.getNumRealBuilding(iBuilding) <= 0:									continue
 			if gc.getBuildingInfo(iBuilding).getConquestProbability() == 100:				continue
 			if isLimitedWonderClass(gc.getBuildingInfo(iBuilding).getBuildingClassType()):	continue
@@ -259,8 +259,6 @@ class CustomFunctions:
 		gc				= CyGlobalContext()
 		git				= gc.getInfoTypeForString
 		iPlotTreshold	= gc.getDefineINT("PLOT_COUNTER_HELL_THRESHOLD")
-		iJungleChance	= 10
-		iSwampChance	= 25
 		iHLSeed			= 0
 
 		if iNumScions:
@@ -279,7 +277,10 @@ class CustomFunctions:
 				break
 
 		for i in xrange(CyMap().numPlots()):
-			pPlot			 	= CyMap().plotByIndex(i)
+			iJungleChance		= 10
+			iSwampChance		= 25
+			iHLSpread			= iHLSeed
+			pPlot				= CyMap().plotByIndex(i)
 			if pPlot == None: continue
 			iPlotCounter		= pPlot.getPlotCounter()
 			iBonus 				= pPlot.getBonusType(-1)
@@ -316,16 +317,16 @@ class CustomFunctions:
 
 				#### Haunted Lands Section
 				elif eCiv == self.Civilizations["Scions"]:
-					if iPlotEffect != self.Feature["Haunted Lands"] and iHLSeed > 0 and not bPeak and not bCity:
+					if iPlotEffect != self.Feature["Haunted Lands"] and iHLSpread > 0 and not bPeak and not bCity:
 						if   iFeature in (self.Feature["Forest"], self.Feature["Ancient Forest"], self.Feature["Jungle"]): 
-							iHLSeed *= 1.5
+							iHLSpread *= 1.5
 						elif iFeature == self.Feature["Flood Plains"] or iTerrain in (self.Terrain["Grass"], self.Terrain["Plains"], self.Terrain["Marsh"]):
-							iHLSeed = iHLSeed
+							iHLSpread = iHLSpread
 						elif iTerrain == self.Terrain["Desert"]:
-							iHLSeed *= 0.5
+							iHLSpread *= 0.5
 						else:
-							iHLSeed = 0
-						if CyGame().getSorenRandNum(1100, "Chance for HL") < iHLSeed:
+							iHLSpread = 0
+						if CyGame().getSorenRandNum(1100, "Chance for HL") < iHLSpread:
 							pPlot.setPlotEffectType(self.Feature["Haunted Lands"])
 
 			if iImprovement == self.Improvements["Swamp"] and iTerrain != self.Terrain["Marsh"]: pPlot.setImprovementType(-1)
@@ -348,8 +349,14 @@ class CustomFunctions:
 					elif iBonus == self.Resources["Marble"]:
 						pPlot.setBonusType(self.Resources["Sheut"])
 					elif iBonus in (self.Resources["Corn"], self.Resources["Rice"], self.Resources["Wheat"]):
-						pPlot.setBonusType(-1)
-						pPlot.setImprovementType(self.Improvements["Snake Pillar"])
+						# Don't evict a permanent improvement (lairs, wells, unique features).
+						# Lairs with iBasePlotCounterModify hellify their own plot, so without this
+						# guard a Barrow placed on a grain resource plants a Snake Pillar over itself.
+						# Mirrors the rule CvPlot::canHaveImprovement already enforces in the DLL.
+						iCurrentImprovement = pPlot.getImprovementType()
+						if iCurrentImprovement == -1 or not gc.getImprovementInfo(iCurrentImprovement).isPermanent():
+							pPlot.setBonusType(-1)
+							pPlot.setImprovementType(self.Improvements["Snake Pillar"])
 				elif iPlotCounter <= iPlotTreshold:
 					if iImprovement == self.Improvements["Snake Pillar"]:
 						pPlot.setImprovementType(-1)
@@ -367,7 +374,7 @@ class CustomFunctions:
 					CyGame().changeTrophyValue(t, 1)
 					addPopupWB(CyTranslator().getText("TXT_KEY_FFH_INTRO",()),'art/interface/popups/FfHIntro.dds')
 		# Global Unit Spawn
-		bOrthus			= not CyGame().isOption(self.GameOptions["No Orthus"])
+		bOrthus			= not CyGame().isOption(GameOptionTypes.GAMEOPTION_NO_ORTHUS)
 		lSpawnTurns		= [75, 100, 120] # Orthus, Zarcaz, Gyre
 		fSpeedMod		= float(gc.getGameSpeedInfo(gc.getGame().getGameSpeedType()).getGrowthPercent()) / 100
 		lSpawnTurns		= [int(iSpawnTurn * fSpeedMod) for iSpawnTurn in lSpawnTurns]
@@ -1656,24 +1663,25 @@ class CustomFunctions:
 		if iReligion in (self.Religions["Fellowship"],	self.Religions["Runes of Kilmorph"]):
 			return -1
 
-		lEvilProms = [	gc.getInfoTypeForString('PROMOTION_UNHOLY_TAINT'), gc.getInfoTypeForString('PROMOTION_GULAGARM_POISONED'),
-						self.Promotions["Effects"]["Vampire"],
-						self.Promotions["Generic"]["Chaos I"],			self.Promotions["Generic"]["Chaos II"],			self.Promotions["Generic"]["Chaos III"],
-						self.Promotions["Generic"]["Death I"],			self.Promotions["Generic"]["Death II"],			self.Promotions["Generic"]["Death III"],
-						self.Promotions["Generic"]["Dimensional I"],	self.Promotions["Generic"]["Dimensional II"],	self.Promotions["Generic"]["Dimensional III"],
-						self.Promotions["Generic"]["Entropy I"],		self.Promotions["Generic"]["Entropy II"],		self.Promotions["Generic"]["Entropy III"],
-						self.Promotions["Generic"]["Shadow I"],			self.Promotions["Generic"]["Shadow II"],		self.Promotions["Generic"]["Shadow III"]]
-		for iProm in lEvilProms:
-			if pUnit.isHasPromotion(iProm):					return iMane
-
-		lGoodProms = []
-		for iProm in lGoodProms:
-			if pUnit.isHasPromotion(iProm):					return iAngel
-
-		if bCanBeFrozen:
-			lFrozenProms = [self.Promotions["Effects"]["Winterborn"],	self.Promotions["Effects"]["Wintered"]]
-			for iProm in lFrozenProms:
-				if pUnit.isHasPromotion(iProm):				return iFrozenSoul
+	# promotions are handled directly by deathlist
+	#	lEvilProms = [	gc.getInfoTypeForString('PROMOTION_UNHOLY_TAINT'), gc.getInfoTypeForString('PROMOTION_GULAGARM_POISONED'),
+	#					self.Promotions["Effects"]["Vampire"],
+	#					self.Promotions["Generic"]["Chaos I"],			self.Promotions["Generic"]["Chaos II"],			self.Promotions["Generic"]["Chaos III"],
+	#					self.Promotions["Generic"]["Death I"],			self.Promotions["Generic"]["Death II"],			self.Promotions["Generic"]["Death III"],
+	#					self.Promotions["Generic"]["Dimensional I"],	self.Promotions["Generic"]["Dimensional II"],	self.Promotions["Generic"]["Dimensional III"],
+	#					self.Promotions["Generic"]["Entropy I"],		self.Promotions["Generic"]["Entropy II"],		self.Promotions["Generic"]["Entropy III"],
+	#					self.Promotions["Generic"]["Shadow I"],			self.Promotions["Generic"]["Shadow II"],		self.Promotions["Generic"]["Shadow III"]]
+	#	for iProm in lEvilProms:
+	#		if pUnit.isHasPromotion(iProm):					return iMane
+#
+#		lGoodProms = []
+#		for iProm in lGoodProms:
+#			if pUnit.isHasPromotion(iProm):					return iAngel
+#
+#		if bCanBeFrozen:
+#			lFrozenProms = [self.Promotions["Effects"]["Winterborn"],	self.Promotions["Effects"]["Wintered"]]
+#			for iProm in lFrozenProms:
+#				if pUnit.isHasPromotion(iProm):				return iFrozenSoul
 
 		if pPlayer.isBarbarian():
 			if CyGame().getSorenRandNum(100, "Barb") < 80:	return -1
@@ -1740,9 +1748,9 @@ class CustomFunctions:
 		for iX,iY in RANGE2:
 			pClearPlot = CyMap().plot(iX+pBestPlot.getX(),iY+pBestPlot.getY())
 			for i in xrange(pClearPlot.getNumUnits()):
-				pUnit = pPlot.getUnit(i)
+				pUnit = pClearPlot.getUnit(i)
 				if pUnit.isBarbarian() and not gc.getUnitClassInfo(pUnit.getUnitClassType()).isUnique():
-					pUnit.kill()
+					pUnit.kill(False,-1)
 		# Spawning Civilization
 		CyGame().addPlayerAdvanced(iInfernalPlayer, -1, iLeader, self.Civilizations["Infernal"], iPlayer)
 		iFounderTeam	= gc.getPlayer(iPlayer).getTeam()
@@ -1814,7 +1822,11 @@ class CustomFunctions:
 		pInfernalPlayer.AI_changeAttitudeExtra(iPlayer,4)
 		
 		if bReassign:
-			CyMessageControl().sendModNetMessage(CvUtil.reassignPlayer, iPlayer, iInfernalPlayer, 0, 0)
+			# spawnDemonLord already runs inside the onModNetMessage handler, i.e. on every
+			# machine. Broadcasting another net message here would emit one reassign per
+			# client, and reassignPlayerAdvanced is an involution, so an even number of
+			# clients undid the swap. Apply it directly instead.
+			CyGame().reassignPlayerAdvanced(iPlayer, iInfernalPlayer, -1)
 
 	### TODO: Dictionaries
 	# Check if equipment can`t be removed
@@ -2217,7 +2229,7 @@ class CustomFunctions:
 
 	### TODO: Dictionaries
 	def doInsane(self, iPlayer):
-		if CyGame().getSorenRandNum(1, "Insane Trait Roll") != 0: return
+		if CyGame().getSorenRandNum(50, "Insane Trait Roll") != 0: return
 		gc			= CyGlobalContext()
 		pPlayer		= gc.getPlayer(iPlayer)
 		pCapital	= pPlayer.getCapitalCity()
@@ -2240,13 +2252,44 @@ class CustomFunctions:
 				pPlayer.setHasTrait((iTrait),True,-1,True,True)
 			else:
 				pPlayer.setHasTrait((iTrait),True)
-		if randFlag < 10: pPlayer.setHasFlag(gc.getInfoTypeForString("FLAG_PERPENTACH_BODY_SWITCH"),True)
+		if randFlag < 10: 
+			pPlayer.setHasFlag(gc.getInfoTypeForString("FLAG_PERPENTACH_BODY_SWITCH"),True)
+			if pCapital.isNone():return
+			iColor		= CyGame().getSorenRandNum(123, "Insane Color Pick")
+			szMessage	= CyTranslator().getText("TXT_KEY_INSANE_HELP", (gc.getTraitInfo(lTraits[0]).getDescription(), gc.getTraitInfo(lTraits[1]).getDescription(), gc.getTraitInfo(lTraits[2]).getDescription(),))
+			iMessage	= InterfaceMessageTypes.MESSAGE_TYPE_MINOR_EVENT
+			lIcon		= ["Art/Interface/Buttons/General/happy_person.dds", "Art/Interface/mainscreen/cityscreen/angry_citizen.dds", "Art/Interface/Buttons/General/unhealthy_person.dds", "Art/Interface/Buttons/WorldBuilder/Crab.dds"]
+			iIcon		= lIcon[CyGame().getSorenRandNum(len(lIcon), "Insane Icon Pick")]
+			CyInterface().addMessage(iPlayer, True, 25, szMessage, '', 3, iIcon, ColorTypes(iColor), pCapital.getX(), pCapital.getY(), True, True)
+	def doPossessed(self, iPlayer):
+		if CyGame().getSorenRandNum(100, "Possessed Trait Roll") > 10: return
+		gc			= CyGlobalContext()
+		pPlayer		= gc.getPlayer(iPlayer)
+		pCapital	= pPlayer.getCapitalCity()
+		iInsane		= gc.getInfoTypeForString("TRAIT_POSSESSED")
+		lTraits		= []
+		for iTrait in xrange(gc.getNumTraitInfos()):
+			if not gc.getTraitInfo(iTrait).getTraitClass()==gc.getInfoTypeForString("TRAITCLASS_DEMON_PACT"):	continue
+			if iTrait == iInsane:							continue
+			if not gc.isNoCrash():
+				pPlayer.setHasTrait((iTrait),False,-1,True,True)
+			else:
+				pPlayer.setHasTrait((iTrait),False)
+			lTraits.append(iTrait)
+		if len(lTraits) >= 2:
+			lTraits = sorted(lTraits, key=lambda x: CyGame().getSorenRandNum(67, "Possessed Trait"))
+			lTraits = lTraits[:2]
+		for iTrait in lTraits:
+			if not gc.isNoCrash():
+				pPlayer.setHasTrait((iTrait),True,-1,True,True)
+			else:
+				pPlayer.setHasTrait((iTrait),True)
 		if pCapital.isNone():return
-		iColor		= CyGame().getSorenRandNum(123, "Insane Color Pick")
-		szMessage	= CyTranslator().getText("TXT_KEY_INSANE_HELP", (gc.getTraitInfo(lTraits[0]).getDescription(), gc.getTraitInfo(lTraits[1]).getDescription(), gc.getTraitInfo(lTraits[2]).getDescription(),))
+		iColor		= CyGame().getSorenRandNum(123, "Possessed Color Pick")
+		szMessage	= CyTranslator().getText("TXT_KEY_POSSESSED_HELP", (gc.getTraitInfo(lTraits[0]).getDescription(), gc.getTraitInfo(lTraits[1]).getDescription(),))
 		iMessage	= InterfaceMessageTypes.MESSAGE_TYPE_MINOR_EVENT
 		lIcon		= ["Art/Interface/Buttons/General/happy_person.dds", "Art/Interface/mainscreen/cityscreen/angry_citizen.dds", "Art/Interface/Buttons/General/unhealthy_person.dds", "Art/Interface/Buttons/WorldBuilder/Crab.dds"]
-		iIcon		= lIcon[CyGame().getSorenRandNum(len(lIcon), "Insane Icon Pick")]
+		iIcon		= lIcon[CyGame().getSorenRandNum(len(lIcon), "Possessed Icon Pick")]
 		CyInterface().addMessage(iPlayer, True, 25, szMessage, '', 3, iIcon, ColorTypes(iColor), pCapital.getX(), pCapital.getY(), True, True)
 
 	def doAdaptive(self, iPlayer, iTurn):
@@ -2341,7 +2384,79 @@ class CustomFunctions:
 			popupInfo.addPythonButton(CyTranslator().getText(lText[2], ()), lWidget[2])
 			popupInfo.addPopup(iPlayer)
 		else:
-			CyMessageControl().sendModNetMessage(101, 2, iPlayer, iElection,-1) # based on iAIValue of events (always fair)
+			self.doRepublicElection(2, iPlayer, iElection) # based on iAIValue of events (always fair)
+
+	def doRepublicElection(self, iButtonId, iPlayer, iElection):
+		gc			= CyGlobalContext()
+		git			= gc.getInfoTypeForString
+		pPlayer		= gc.getPlayer(iPlayer)
+		iRnd		= CyGame().getSorenRandNum(100, "Republic Election")
+		iShift		= iButtonId
+		if iRnd < 20 and iButtonId != 2: # 20% to fail if someone is supported
+			CyInterface().addMessage(iPlayer,True,25,CyTranslator().getText("TXT_KEY_EVENT_REPUBLIC_ELECTION_OPPOSITION_PARTY_WINS", ()),'',3,'Art/Interface/Buttons/Civics/Republic.dds',git("COLOR_RED"),pPlayer.getCapitalCity().getX(),pPlayer.getCapitalCity().getY(),True,True)
+			return
+		lRepublicTraits		= [git("TRAIT_AGGRESSIVE_REPUBLIC"),git("TRAIT_DEFENDER_REPUBLIC"),git("TRAIT_FINANCIAL_REPUBLIC"),git("TRAIT_EXPANSIVE_REPUBLIC"),git("TRAIT_SPIRITUAL_REPUBLIC"),git("TRAIT_ORGANIZED_REPUBLIC"),git("TRAIT_INDUSTRIOUS_REPUBLIC"),git("TRAIT_PHILOSOPHICAL_REPUBLIC")]
+		lTraits				= [git("TRAIT_AGGRESSIVE"),git("TRAIT_DEFENDER"),git("TRAIT_FINANCIAL"),git("TRAIT_EXPANSIVE"),git("TRAIT_SPIRITUAL"),git("TRAIT_ORGANIZED"),git("TRAIT_INDUSTRIOUS"),git("TRAIT_PHILOSOPHICAL")]
+		lRepublicTraitsText = ["TXT_KEY_EVENT_REPUBLIC_ELECTION_HAWK_WINS","TXT_KEY_EVENT_REPUBLIC_ELECTION_DOVE_WINS","TXT_KEY_EVENT_REPUBLIC_ELECTION_LANDOWNER_WINS","TXT_KEY_EVENT_REPUBLIC_ELECTION_PEASANT_WINS","TXT_KEY_EVENT_REPUBLIC_ELECTION_CHURCH_WINS","TXT_KEY_EVENT_REPUBLIC_ELECTION_STATE_WINS","TXT_KEY_EVENT_REPUBLIC_ELECTION_LABOR_WINS","TXT_KEY_EVENT_REPUBLIC_ELECTION_ACADEMIA_WINS"]
+		lRepublicAltText	= ["TXT_KEY_EVENT_REPUBLIC_ELECTION_HAWK_WINS_ALREADY_AGGRESSIVE","TXT_KEY_EVENT_REPUBLIC_ELECTION_DOVE_WINS_ALREADY_DEFENSIVE","TXT_KEY_EVENT_REPUBLIC_ELECTION_LANDOWNER_WINS_ALREADY_FINANCIAL","TXT_KEY_EVENT_REPUBLIC_ELECTION_PEASANT_WINS_ALREADY_EXPANSIVE","TXT_KEY_EVENT_REPUBLIC_ELECTION_CHURCH_WINS_ALREADY_SPIRITUAL","TXT_KEY_EVENT_REPUBLIC_ELECTION_STATE_WINS_ALREADY_ORGANIZED","TXT_KEY_EVENT_REPUBLIC_ELECTION_LABOR_WINS_ALREADY_INDUSTRIOUS","TXT_KEY_EVENT_REPUBLIC_ELECTION_ACADEMIA_WINS_ALREADY_PHILOSOPHICAL"]
+		if iRnd < 50 and iButtonId == 2: # 50/50 for every party to win if no one is supported
+			iShift = 0
+		elif iButtonId == 2:
+			iShift = 1
+		iElectionIndex = iElection * 2 + iShift # Based on Election Type and Button pressed: Hawk = 0, Dove = 1, Landowner = 2, Pesants = 3, Church = 4, State = 5, Labor = 6, Academia = 7
+		bRepeatTrait = 0
+		iTrait = lTraits[iElectionIndex]
+		iRepublicTrait = lRepublicTraits[iElectionIndex]
+		if pPlayer.hasTrait(iTrait) or pPlayer.hasTrait(iRepublicTrait):
+			bRepeatTrait = 1
+		if bRepeatTrait == 0: # Trait Rewards
+			if not gc.isNoCrash():
+				pPlayer.setHasTrait((iRepublicTrait),True,-1,True,True)
+			else:
+				pPlayer.setHasTrait((iRepublicTrait),True)
+			CyInterface().addMessage(iPlayer,True,25,CyTranslator().getText(lRepublicTraitsText[iElectionIndex], ()),'',3,'Art/Interface/Buttons/Civics/Republic.dds',git("COLOR_GREEN"),pPlayer.getCapitalCity().getX(),pPlayer.getCapitalCity().getY(),True,True)
+		else: # Alt Rewards
+			if iElectionIndex == 0: # Hawk wins
+				iRewardUnit = pPlayer.getPlayerUnit(git('UNITCLASS_COMMANDER'))
+				if iRewardUnit == -1:
+					iRewardUnit = git('UNIT_COMMANDER')
+				pPlayer.initUnit(iRewardUnit, pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			if iElectionIndex == 1: # Dove wins
+				for iLoopPlayer in range(gc.getMAX_CIV_PLAYERS()):
+					loopPlayer = gc.getPlayer(iLoopPlayer)
+					if loopPlayer.isAlive():
+						if loopPlayer.getTeam() != pPlayer.getTeam():
+							loopPlayer.AI_changeAttitudeExtra(iPlayer, 3)
+							pPlayer.AI_changeAttitudeExtra(iLoopPlayer, 3)
+			if iElectionIndex == 2: # Landowner wins
+				iRewardUnit = pPlayer.getPlayerUnit(git('UNITCLASS_MERCHANT'))
+				if iRewardUnit == -1:
+					iRewardUnit = git('UNIT_MERCHANT')
+				pPlayer.initUnit(iRewardUnit, pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			if iElectionIndex == 3: # Pesants win
+				(loopCity, iter) = pPlayer.firstCity(False)
+				while(loopCity):
+					loopCity.changeHappinessTimer(30)
+					loopCity.changeEspionageHealthCounter(-5)
+					(loopCity, iter) = pPlayer.nextCity(iter, False)
+			if iElectionIndex == 4: # Church wins
+				iRewardUnit = pPlayer.getPlayerUnit(git('UNITCLASS_PROPHET'))
+				if iRewardUnit == -1:
+					iRewardUnit = git('UNIT_PROPHET')
+				pPlayer.initUnit(iRewardUnit, pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			if iElectionIndex == 5: # State wins
+				pPlayer.changeGoldenAgeTurns(CyGame().goldenAgeLength())
+			if iElectionIndex == 6: # Labor wins
+				iRewardUnit = pPlayer.getPlayerUnit(git('UNITCLASS_ENGINEER'))
+				if iRewardUnit == -1:
+					iRewardUnit = git('UNIT_ENGINEER')
+				pPlayer.initUnit(iRewardUnit, pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			if iElectionIndex == 7: # Academia wins
+				iRewardUnit = pPlayer.getPlayerUnit(git('UNITCLASS_SCIENTIST'))
+				if iRewardUnit == -1:
+					iRewardUnit = git('UNIT_SCIENTIST')
+				pPlayer.initUnit(iRewardUnit, pPlayer.getCapitalCity().getX(), pPlayer.getCapitalCity().getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+			CyInterface().addMessage(iPlayer,True,25,CyTranslator().getText(lRepublicAltText[iElectionIndex], ()),'',3,'Art/Interface/Buttons/Civics/Republic.dds',git("COLOR_GREEN"),pPlayer.getCapitalCity().getX(),pPlayer.getCapitalCity().getY(),True,True)
 
 	def doBaneDivine(self, iPlayer):
 		gc				= CyGlobalContext()
@@ -2702,7 +2817,7 @@ class CustomFunctions:
 			if not bChanneling3:	continue
 			iSphere3	= gc.getPromotionInfo(iSphere2).getPromotionNextLevel()
 			pUnit.setHasPromotion(iSphere3, True)
-
+			
 	### TODO: Dictionaries
 	def unitCreatedAspect(self, pUnit):
 		if CyGame().getSorenRandNum(100, "Aspect") >= 5:	return
@@ -2911,6 +3026,8 @@ class CustomFunctions:
 		iInfernal		= self.Civilizations["Infernal"]
 		iMercurians		= self.Civilizations["Mercurians"]
 		iFrozen			= self.Civilizations["Frozen"]
+		if (pUnit.getDeathListTarget()!=-1):
+			return
 		if CyGame().countKnownTechNumTeams(self.Techs["Infernal Pact"]) > 0 and CyGame().getNumCivActive(iInfernal) > 0:
 			bCanBeMane	= True
 		if CyGame().getBuildingClassCreatedCount(self.Buildings["Mercurian Gate"]) > 0 and CyGame().getNumCivActive(iMercurians) > 0:
@@ -2927,21 +3044,24 @@ class CustomFunctions:
 		iPlayer		= pUnit.getOwner()
 
 		if   bCanBeMane and iUnitType == iMane:
-			if not gc.isNoCrash():
-				CyGame().addtoDeathList(gc.getInfoTypeForString('DEATHLIST_DEMON_CONVERSION'), pUnit)
-			else:
-				self.giftUnit(iMane, iInfernal, 0, pPlot, iPlayer)
+			pUnit.setDeathListTarget(gc.getInfoTypeForString('DEATHLIST_DEMON_CONVERSION'))
+		#	if not gc.isNoCrash():
+		#		CyGame().addtoDeathList(gc.getInfoTypeForString('DEATHLIST_DEMON_CONVERSION'), pUnit)
+		#	else:
+		#		self.giftUnit(iMane, iInfernal, 0, pPlot, iPlayer)
 		elif bCanBeAngel and iUnitType == iAngel:
-			if not gc.isNoCrash():
-				CyGame().addtoDeathList(gc.getInfoTypeForString('DEATHLIST_ANGEL_CONVERSION'), pUnit)
-			else:
-				self.giftUnit(iAngel, iMercurians, pUnit.getExperienceTimes100(), pPlot, iPlayer)
+			pUnit.setDeathListTarget(gc.getInfoTypeForString('DEATHLIST_ANGEL_CONVERSION'))
+		 #	if not gc.isNoCrash():
+		#		CyGame().addtoDeathList(gc.getInfoTypeForString('DEATHLIST_ANGEL_CONVERSION'), pUnit)
+		#	else:
+		#		self.giftUnit(iAngel, iMercurians, pUnit.getExperienceTimes100(), pPlot, iPlayer)
 		elif bCanBeFrozen and iUnitType == iFrozenSoul:
+			pUnit.setDeathListTarget(gc.getInfoTypeForString('DEATHLIST_FROZEN_CONVERSION'))
 			# TODO: Deathlist for Frozen Souls
 			# if not gc.isNoCrash():
 			# 	CyGame().addtoDeathList(gc.getInfoTypeForString('DEATHLIST_FROZEN_CONVERSION'), pUnit)
 			# else:
-			self.giftUnit(iFrozenSoul, iFrozen, 0, pPlot, iPlayer)
+			#self.giftUnit(iFrozenSoul, iFrozen, 0, pPlot, iPlayer)
 
 	def unitKilledGuide(self, pUnit):
 		gc		= CyGlobalContext()
@@ -3028,7 +3148,6 @@ class CustomFunctions:
 		gc			= CyGlobalContext()
 		lRelTechs	= [	self.Techs["Corruption of Spirit"],		self.Techs["Orders from Heaven"],	self.Techs["Way of the Forests"],	self.Techs["Way of the Earthmother"],
 						self.Techs["Message from the Deep"],	self.Techs["Honor"],				self.Techs["Deception"],			self.Techs["White Hand"]]
-
 		if not iTechType in lRelTechs:						return
 		pPlayer		= gc.getPlayer(iPlayer)
 		if not self.canReceiveReligionUnit(pPlayer):		return
@@ -3047,7 +3166,7 @@ class CustomFunctions:
 	### TODO: Dictionaries
 	def infernalPact(self, iTechType, iPlayer):
 		gc			= CyGlobalContext()
-		if gc.getGame().isOption(self.GameOptions["No Hyborem or Basium"]):	return
+		if gc.getGame().isOption(GameOptionTypes.GAMEOPTION_NO_HYBOREM_OR_BASIUM):	return
 		pPlayer		= gc.getPlayer(iPlayer)
 		iLeader		= pPlayer.getLeaderType()
 
@@ -3497,7 +3616,7 @@ class CustomFunctions:
 			if iCount < 3:							continue
 			pTeam.setHasTech(iTech, True, iPlayer, False, True)
 
-			szText		= CyTranslator().getText("TXT_KEY_MESSAGE_EYES_AND_EARS_NETWORK_FREE_TECH", ())
+			szText		= CyTranslator().getText("TXT_KEY_MESSAGE_EYES_AND_EARS_NETWORK_FREE_TECH", (gc.getTechInfo(iTech).getDescription(),))
 			szSound		= 'AS2D_TECH_DING'
 			iMessage	= InterfaceMessageTypes.MESSAGE_TYPE_MINOR_EVENT
 			szArt		= 'Art/Interface/Buttons/Buildings/Eyesandearsnetwork.dds'

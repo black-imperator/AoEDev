@@ -4182,12 +4182,12 @@
 				<ImprovementType>NONE</ImprovementType>
 			</ImprovementsRequired>
 			<Events>
-				<Event>EVENT_CONTINUE</Event>
+				<Event>EVENT_PENGUINS</Event>
 			</Events>
 			<bRecurring>1</bRecurring>
 			<bShowPlot>1</bShowPlot>
 			<PythonCanDo>canTriggerPenguins</PythonCanDo>
-			<PythonCallback>doPenguins</PythonCallback>
+			<!--<PythonCallback>doPenguins</PythonCallback>-->
 		</EventTriggerInfo>
 		<EventTriggerInfo>
 			<Type>EVENTTRIGGER_PESTILENCE_PASTURE</Type>
@@ -6356,6 +6356,8 @@
 			<Events>
 				<Event>EVENT_WITCH_1</Event>
 				<Event>EVENT_WITCH_2</Event>
+				<Event>EVENT_WITCH_AMURITES</Event>
+				<Event>EVENT_WITCH_SHEAIM</Event>
 			</Events>
 			<bRecurring>1</bRecurring>
 			<bPickCity>1</bPickCity>
@@ -8402,7 +8404,7 @@
 				</TriggerText>
 			</TriggerTexts>
 			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>5</iWeight>
+			<iWeight>1000</iWeight>
 			<iMaxOurLandmass>-1</iMaxOurLandmass>
 			<iNumUnits>1</iNumUnits>
 			<iUnitExperienceWeight>1</iUnitExperienceWeight>

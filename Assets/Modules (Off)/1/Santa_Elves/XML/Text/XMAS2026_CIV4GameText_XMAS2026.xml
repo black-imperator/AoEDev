@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text - Risna -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+    <TEXT>
+        <Tag>TXT_KEY_CIV_SANTA_ELVES_NAME</Tag>
+        <English>Santalfar</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_CIV_SANTA_ELVES_STRATEGY</Tag>
+        <English>
+Complexity: Basic
+Santa's Elves
+
+This civilization was originally intended for a christmas challenge, but is playable like any normaly civilization. Because of this, they are very similar to the Ljosalfar, but with two additions. They get extra yields on taiga/tundra/glaciers, and they have a unique building - the Toy Factory!
+        </English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_CIV_SANTA_ELVES_PEDIA</Tag>
+        <English>
+After being saved by Santa, this band of Ljosalfar joined him in his endeavors of making Erebus a more merry place.
+        </English>
+    </TEXT>
+<TEXT>
+<Tag>TXT_KEY_LEADER_SANTA</Tag>
+<English>Santa</English>
+<French>Santa</French>
+<German>Santa</German>
+<Italian>Santa</Italian>
+<Spanish>Santa</Spanish>
+</TEXT>
+<TEXT>
+    <Tag>TXT_KEY_TRAIT_MERRY</Tag>
+    <English>Merry</English>
+<French>Merry</French>
+<German>Merry</German>
+<Italian>Merry</Italian>
+<Spanish>Merry</Spanish>
+</TEXT>
+<TEXT>
+<Tag>TXT_KEY_TRAIT_MERRY_SHORT</Tag>
+<English>Merry</English>
+<French>Merry</French>
+<German>Merry</German>
+<Italian>Merry</Italian>
+<Spanish>Merry</Spanish>
+</TEXT>
+<TEXT>
+<Tag>TEXT_SPELL_SANTA_PRESENTS</Tag>
+<English>Santa's Presents</English>
+</TEXT>
+<TEXT>
+<Tag>TEXT_SPELL_SANTA_PRESENTS_HELP</Tag>
+<English>[ICON_BULLET]For every population in a city, a treasure chest will spawn.</English>
+</TEXT>
+<TEXT>
+<Tag>TEXT_SPELL_SANTA_PRESENTS_PEDIA</Tag>
+<English>Merry Christmas! Santa brought some presents.</English>
+</TEXT>
+</Civ4GameText>

@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Soren Johnson (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Leader Trait Infos -->
+<Civ4TraitInfos xmlns="x-schema:XMAS2026_CIV4CivilizationsSchema.xml">
+    <TraitInfos>
+<TraitInfo>
+  <Type>TRAIT_MERRY</Type>
+  <Description>TXT_KEY_TRAIT_MERRY</Description>
+  <ShortDescription>TXT_KEY_TRAIT_MERRY_SHORT</ShortDescription>
+  <iHealth>0</iHealth>
+  <iHappiness>3</iHappiness>
+  <iMaxAnarchy>-1</iMaxAnarchy>
+  <iUpkeepModifier>0</iUpkeepModifier>
+  <iLevelExperienceModifier>0</iLevelExperienceModifier>
+  <iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
+  <iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
+  <iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
+  <iMaxGlobalBuildingProductionModifier>0</iMaxGlobalBuildingProductionModifier>
+  <iMaxTeamBuildingProductionModifier>0</iMaxTeamBuildingProductionModifier>
+  <iMaxPlayerBuildingProductionModifier>0</iMaxPlayerBuildingProductionModifier>
+  <ExtraYieldThresholds/>
+  <TradeYieldModifiers/>
+  <CommerceChanges/>
+  <CommerceModifiers/>
+  <FreePromotions/>
+  <FreePromotionUnitCombats/>
+</TraitInfo>
+           </TraitInfos>
+</Civ4TraitInfos>

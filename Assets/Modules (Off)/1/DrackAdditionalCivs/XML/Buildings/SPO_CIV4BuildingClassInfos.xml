@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Building Class Infos -->
+<!-- Created by Drackzahn -->
+<Civ4BuildingClassInfos xmlns="x-schema:DRACKA_CIV4BuildingsSchema.xml">
+	<BuildingClassInfos>
+        <BuildingClassInfo> <!-- Spo Mycelium I -->
+			<Type>BUILDINGCLASS_SPO_MYCELIUM_I</Type>
+			<Description>TXT_KEY_BUILDING_SPO_MYCELIUM_I</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<bUnique>1</bUnique>
+			<DefaultBuilding>BUILDING_SPO_MYCELIUM_I</DefaultBuilding>
+			<VictoryThresholds/>
+		</BuildingClassInfo>
+        <BuildingClassInfo> <!-- Spo Mycelium II -->
+			<Type>BUILDINGCLASS_SPO_MYCELIUM_II</Type>
+			<Description>TXT_KEY_BUILDING_SPO_MYCELIUM_II</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<bUnique>1</bUnique>
+			<DefaultBuilding>BUILDING_SPO_MYCELIUM_II</DefaultBuilding>
+			<VictoryThresholds/>
+		</BuildingClassInfo>
+        <BuildingClassInfo> <!-- Spo Mycelium III -->
+			<Type>BUILDINGCLASS_SPO_MYCELIUM_III</Type>
+			<Description>TXT_KEY_BUILDING_SPO_MYCELIUM_III</Description>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>-1</iMaxTeamInstances>
+			<iMaxPlayerInstances>-1</iMaxPlayerInstances>
+			<iExtraPlayerInstances>0</iExtraPlayerInstances>
+			<bNoLimit>0</bNoLimit>
+			<bMonument>0</bMonument>
+			<bUnique>1</bUnique>
+			<DefaultBuilding>BUILDING_SPO_MYCELIUM_III</DefaultBuilding>
+			<VictoryThresholds/>
+		</BuildingClassInfo>
+    </BuildingClassInfos>
+</Civ4BuildingClassInfos>

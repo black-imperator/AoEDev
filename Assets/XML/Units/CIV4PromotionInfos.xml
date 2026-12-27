@@ -104,10 +104,8 @@
 			<iCollateralLimitCap>0</iCollateralLimitCap>
 			<iCollateralLimitBoost>0</iCollateralLimitBoost>
 			<iCollateralTargetsLimit>0</iCollateralTargetsLimit>
-			<iCombatConversionChance>0</iCombatConversionChance>
 			<iCombatDmgCapBoost>0</iCombatDmgCapBoost>
 			<iCombatExtraDuration>0</iCombatExtraDuration>
-			<iCombatUnitGenerationChance>0</iCombatUnitGenerationChance>
 			<iCommandLimit>0</iCommandLimit>
 			<iCommandRange>0</iCommandRange>
 			<iCommandXPShareRate>0</iCommandXPShareRate>
@@ -456,6 +454,7 @@
 					<iBonusRange>0</iBonusRange>
 				</CityBonus>
 			</CityBonuses>
+			<DeathList>DEATHLIST_ANGEL_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Avatar -->
 			<Type>PROMOTION_AVATAR</Type>
@@ -743,6 +742,7 @@
 				<iNoBadExploreImprovement>5</iNoBadExploreImprovement>
 				</NoBadExploreImprovement>
 			</NoBadExploreImprovements>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Dragon -->
 			<Type>PROMOTION_DRAGON</Type>
@@ -1643,6 +1643,7 @@
 				<Promotion>PROMOTION_SIDAR_PERCEPTION</Promotion>
 			</PromotionExcludes>
 			<PromotionNextLevel>PROMOTION_GREATER_SHADE</PromotionNextLevel>
+			<DeathList>DEATHLIST_LAROTH</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Shade (Greater) -->
 			<Type>PROMOTION_GREATER_SHADE</Type>
@@ -1695,6 +1696,7 @@
 			</UnitCombats>
 			<Button>Art/interface/buttons/races/Race_Shade_Saturated.dds</Button>
 			<iExtraPerception>3</iExtraPerception>
+			<DeathList>DEATHLIST_LAROTH</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Trollkin -->
 			<Type>PROMOTION_TROLLKIN</Type>
@@ -1793,6 +1795,12 @@
 					<iResist>25</iResist>
 				</DamageTypeResist>
 			</DamageTypeResists>
+			<PlotEffectDoubleMoves>
+				<PlotEffectDoubleMove>
+					<PlotEffectType>PLOT_EFFECT_HAUNTED_LANDS</PlotEffectType>
+					<bPlotEffectDoubleMove>1</bPlotEffectDoubleMove>
+				</PlotEffectDoubleMove>
+			</PlotEffectDoubleMoves>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Vahua -->						<!-- End Racial Promotions -->
 			<Type>PROMOTION_VAHUA</Type>
@@ -1906,8 +1914,10 @@
 				<Promotion>PROMOTION_LEASH_1</Promotion>
 				<Promotion>PROMOTION_LEASH_2</Promotion>
 				<Promotion>PROMOTION_DEADLY_MISHAP</Promotion>
+				<Promotion>PROMOTION_DEADLY_MISHAP_LESSER</Promotion>
 				<Promotion>PROMOTION_DEADLY_MISHAP_DUMMY</Promotion>
 				<Promotion>PROMOTION_WEIRD_WRACKED</Promotion>
+				<Promotion>PROMOTION_WEIRD_WRACKED_LESSER</Promotion>
 				<Promotion>PROMOTION_WANDERING_CURSE</Promotion>
 				<Promotion>PROMOTION_ACHERON_LEASHED</Promotion>
 			</PromotionExcludes>
@@ -1917,8 +1927,10 @@
 				<Promotion>PROMOTION_LEASH_1</Promotion>
 				<Promotion>PROMOTION_LEASH_2</Promotion>
 				<Promotion>PROMOTION_DEADLY_MISHAP</Promotion>
+				<Promotion>PROMOTION_DEADLY_MISHAP_LESSER</Promotion>
 				<Promotion>PROMOTION_DEADLY_MISHAP_DUMMY</Promotion>
 				<Promotion>PROMOTION_WEIRD_WRACKED</Promotion>
+				<Promotion>PROMOTION_WEIRD_WRACKED_LESSER</Promotion>
 				<Promotion>PROMOTION_WANDERING_CURSE</Promotion>
 				<Promotion>PROMOTION_ACHERON_LEASHED</Promotion>
 			</PromotionOverwrites>
@@ -2117,8 +2129,8 @@
 			<Sound>AS2D_IF_LEVELUP</Sound>
 			<TechPrereq>TECH_NEVER</TechPrereq>
 			<Button>Art/Interface/Buttons/Equipment/EquipTrickyDagger.dds</Button>
-			<iExtraCombatStr>-2</iExtraCombatStr>
-			<iExtraCombatDefense>-2</iExtraCombatDefense>
+			<iExtraCombatStr>-1</iExtraCombatStr>
+			<iExtraCombatDefense>-1</iExtraCombatDefense>
 			<iFirstStrikesChange>2</iFirstStrikesChange>
 			<bEquipment>1</bEquipment>
 		</PromotionInfo>
@@ -2323,6 +2335,7 @@
 				</BonusAffinity>
 			</BonusAffinities>
 			<PyPerTurn>perTurnArmaWeapon(pCaster)</PyPerTurn>
+			<DeathList>DEATHLIST_ANGEL_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Arma Neutral weapon-->
 			<Type>PROMOTION_ARMA_NEUTRAL_WEAPON</Type>
@@ -2372,6 +2385,7 @@
 					<iResist>50</iResist>
 				</DamageTypeResist>
 			</DamageTypeResists>
+			<DeathList>DEATHLIST_ANGEL_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Arma Neutral armor-->
 			<Type>PROMOTION_ARMA_NEUTRAL_ARMOR</Type>
@@ -2457,6 +2471,55 @@
 					<iCombat>2</iCombat>
 				</DamageTypeCombat>
 			</DamageTypeCombats>
+			<BonusAffinities>
+				<BonusAffinity>
+					<BonusType>BONUS_CARCEREM</BonusType>
+					<iAffinity>1</iAffinity>
+				</BonusAffinity>
+			</BonusAffinities>
+			<DeathListCombat>DEATHLIST_BASIUM</DeathListCombat>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Lorum diaboli -->
+			<Type>PROMOTION_LORUM_DIABOLI</Type>
+			<Description>TXT_KEY_EQUIPMENT_LORUM_DIABOLI</Description>
+			<Help>TXT_KEY_EQUIPMENT_CLAVA_VINDEX_HELP</Help>
+			<Civilopedia>TXT_KEY_EQUIPMENT_LORUM_DIABOLI_PEDIA</Civilopedia>
+			<iAsset>50</iAsset>
+			<Button>Art/Interface/Buttons/Equipment/lorum_diaboli.dds</Button>
+			<bEquipment>1</bEquipment>
+			<PromotionCombatMods>
+				<PromotionCombatMod>
+					<PromotionType>PROMOTION_DEMON</PromotionType>
+					<iCombatMod>100</iCombatMod>
+				</PromotionCombatMod>
+				<PromotionCombatMod>
+					<PromotionType>PROMOTION_ICE_DEMON</PromotionType>
+					<iCombatMod>100</iCombatMod>
+				</PromotionCombatMod>
+			</PromotionCombatMods>
+			<PythonPostCombatLost>postCombatClavaVindex(pCaster, pOpponent)</PythonPostCombatLost>
+			<PythonPostCombatWon>postCombatClavaVindex(pCaster, pOpponent)</PythonPostCombatWon>
+			<CityBonuses>
+				<CityBonus>
+					<bApplySelf>1</bApplySelf>
+					<bApplyTeam>1</bApplyTeam>
+					<fCrime>-6</fCrime>
+					<iBonusRange>2</iBonusRange>
+				</CityBonus>
+			</CityBonuses>
+			<DamageTypeCombats>
+				<DamageTypeCombat>
+					<DamageType>DAMAGE_HOLY</DamageType>
+					<iCombat>1</iCombat>
+				</DamageTypeCombat>
+			</DamageTypeCombats>
+			<BonusAffinities>
+				<BonusAffinity>
+					<BonusType>BONUS_CARCEREM</BonusType>
+					<iAffinity>1</iAffinity>
+				</BonusAffinity>
+			</BonusAffinities>
+			<DeathListCombat>DEATHLIST_LORUM</DeathListCombat>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Compelling Jewel -->
 			<Type>PROMOTION_COMPELLING_JEWEL</Type>
@@ -2503,6 +2566,159 @@
 					<iBonusRange>3</iBonusRange>
 				</CityBonus>
 			</CityBonuses>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Dragon's Tears -->
+			<Type>PROMOTION_DRAGONS_TEARS</Type>
+			<Description>TXT_KEY_EQUIPMENT_DRAGONS_TEARS</Description>
+			<Civilopedia>TXT_KEY_EQUIPMENT_DRAGON_TEARS_PEDIA</Civilopedia>
+			<Button>Art/Interface/Buttons/Equipment/DragonTears.dds</Button>
+			<bEquipment>1</bEquipment>
+			<iSameTileHealChange>30</iSameTileHealChange>
+			<PromotionExcludes>
+				<Promotion>PROMOTION_CRAZED</Promotion>
+				<Promotion>PROMOTION_DISEASED</Promotion>
+				<Promotion>PROMOTION_WITHERED</Promotion>
+				<Promotion>PROMOTION_POISONED</Promotion>
+				<Promotion>PROMOTION_PLAGUED</Promotion>
+			</PromotionExcludes>
+			<PromotionOverwrites>
+				<Promotion>PROMOTION_CRAZED</Promotion>
+				<Promotion>PROMOTION_DISEASED</Promotion>
+				<Promotion>PROMOTION_WITHERED</Promotion>
+				<Promotion>PROMOTION_POISONED</Promotion>
+				<Promotion>PROMOTION_PLAGUED</Promotion>
+			</PromotionOverwrites>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Trove of Shells -->
+			<Type>PROMOTION_TROVE_OF_SHELLS</Type>
+			<Description>TXT_KEY_EQUIPMENT_TROVE_OF_SHELLS</Description>
+			<Civilopedia>TXT_KEY_EQUIPMENT_TROVE_OF_SHELLS_PEDIA</Civilopedia>
+			<Help>TXT_KEY_EQUIPMENT_TROVE_OF_SHELLS_HELP</Help>
+			<Button>Art/Interface/Buttons/Equipment/TroveofShells.dds</Button>
+			<bEquipment>1</bEquipment>
+			<bWaterWalking>1</bWaterWalking>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Chalice of Sacrifice -->
+			<Type>PROMOTION_CHALICE_OF_SACRIFICE</Type>
+			<Description>TXT_KEY_EQUIPMENT_CHALICE_OF_SACRIFICE</Description>
+			<Civilopedia>TXT_KEY_EQUIPMENT_CHALICE_OF_SACRIFICE_PEDIA</Civilopedia>
+			<Button>Art/Interface/Buttons/Equipment/ChaliceofBlood.dds</Button>
+			<bEquipment>1</bEquipment>
+			<iCombatHealPercent>20</iCombatHealPercent>
+			<AuraBonuses>
+				<AuraBonus>
+					<bApplyEnemy>1</bApplyEnemy>
+					<bApplyRival>1</bApplyRival>
+					<iBonusRange>3</iBonusRange>
+					<Promotion>PROMOTION_BLOOD_DRAGON_AURA_LESSER</Promotion>
+				</AuraBonus>
+			</AuraBonuses>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Misery Stone -->
+			<Type>PROMOTION_MISERY_STONE</Type>
+			<Description>TXT_KEY_EQUIPMENT_MISERY_STONE</Description>
+			<Civilopedia>TXT_KEY_EQUIPMENT_MISERY_STONE_PEDIA</Civilopedia>
+			<Button>Art/Interface/Buttons/Equipment/MiseryStone.dds</Button>
+			<bEquipment>1</bEquipment>
+			<iMovesChange>-1</iMovesChange>
+			<AuraBonuses>
+				<AuraBonus>
+					<bApplyEnemy>1</bApplyEnemy>
+					<bApplyRival>1</bApplyRival>
+					<iBonusRange>3</iBonusRange>
+					<Promotion>PROMOTION_TERRIFIED</Promotion>
+				</AuraBonus>
+			</AuraBonuses>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Pure Sheut Stone Shard-->
+			<Type>PROMOTION_SHEUT_STONE_GREATER</Type>
+			<Description>TXT_KEY_PROMOTION_SHEUT_STONE_GREATER</Description>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ANIMAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_BEAST</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<PromotionExcludes>
+				<Promotion>PROMOTION_SHEUT_STONE</Promotion>
+			</PromotionExcludes>
+			<PromotionOverwrites>
+				<Promotion>PROMOTION_SHEUT_STONE</Promotion>
+			</PromotionOverwrites>
+			<Button>Art/Interface/Buttons/Promotions/PureSheutShard.dds</Button>
+			<iMinLevel>-1</iMinLevel>
+			<DamageTypeCombats>
+				<DamageTypeCombat>
+					<DamageType>DAMAGE_DEATH</DamageType>
+					<iCombat>2</iCombat>
+				</DamageTypeCombat>
+			</DamageTypeCombats>
+			<DamageTypeResists>
+				<DamageTypeResist>
+					<DamageType>DAMAGE_DEATH</DamageType>
+					<iResist>50</iResist>
+				</DamageTypeResist>
+				<DamageTypeResist>
+					<DamageType>DAMAGE_HOLY</DamageType>
+					<iResist>-20</iResist>
+				</DamageTypeResist>
+			</DamageTypeResists>
+			<iMovesChange>-1</iMovesChange>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Seed of the First Grove -->
+			<Type>PROMOTION_BLOOMSEED</Type>
+			<Description>TXT_KEY_EQUIPMENT_BLOOMSEED</Description>
+			<Civilopedia>TXT_KEY_EQUIPMENT_BLOOMSEED_PEDIA</Civilopedia>
+			<Help>TXT_KEY_EQUIPMENT_BLOOMSEED_HELP</Help>
+			<Button>Art/Interface/Buttons/Equipment/BloomSeed.dds</Button>
+			<bEquipment>1</bEquipment>
+			<BonusAffinities>
+				<BonusAffinity>
+					<BonusType>BONUS_MANA_LIFE</BonusType>
+					<iAffinity>1</iAffinity>
+				</BonusAffinity>
+			</BonusAffinities>
+			<PyPerTurn>effectAutoBloomSeed(pCaster)</PyPerTurn>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Heron Throne -->
 			<Type>PROMOTION_HERON_THRONE</Type>
@@ -2802,6 +3018,7 @@
 			<Description>TXT_KEY_EQUIPMENT_INFERNAL_GRIMOIRE</Description>
 			<Button>Art/Interface/Buttons/Equipment/InfernalGrimoire.dds</Button>
 			<bEquipment>1</bEquipment>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Jade Torc -->
 			<Type>PROMOTION_JADE_TORC</Type>
@@ -4487,11 +4704,19 @@
 					<TerrainType>TERRAIN_DESERT</TerrainType>
 					<iTerrainAttack>10</iTerrainAttack>
 				</TerrainAttack>
+				<TerrainAttack>
+					<TerrainType>TERRAIN_BURNING_SANDS</TerrainType>
+					<iTerrainAttack>5</iTerrainAttack>
+				</TerrainAttack>
 			</TerrainAttacks>
 			<TerrainDefenses>
 				<TerrainDefense>
 					<TerrainType>TERRAIN_DESERT</TerrainType>
 					<iTerrainDefense>10</iTerrainDefense>
+				</TerrainDefense>
+				<TerrainDefense>
+					<TerrainType>TERRAIN_BURNING_SANDS</TerrainType>
+					<iTerrainDefense>5</iTerrainDefense>
 				</TerrainDefense>
 			</TerrainDefenses>
 			<UnitCombats>
@@ -6373,6 +6598,7 @@
 			</PrereqCivilizations>
 			<PrereqTerrains>
 				<PrereqTerrain>TERRAIN_DESERT</PrereqTerrain>
+				<PrereqTerrain>TERRAIN_BURNING_SANDS</PrereqTerrain>
 			</PrereqTerrains>
 			<UnitCombats>
 				<UnitCombat>
@@ -6696,7 +6922,7 @@
 			</UnitCombats>
 			<bGraphicalOnly>1</bGraphicalOnly>
 			<Button>Art/Interface/Buttons/Promotions/Ambush1.dds</Button>
-			<iExtraCombatDefense>1</iExtraCombatDefense>
+			<iExtraCombatStr>1</iExtraCombatStr>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Ambush II (Effect)  -->
 			<Type>PROMOTION_AMBUSH2_EFFECT</Type>
@@ -6757,7 +6983,7 @@
 			</UnitCombats>
 			<bGraphicalOnly>1</bGraphicalOnly>
 			<Button>Art/Interface/Buttons/Promotions/Ambush2.dds</Button>
-			<iExtraCombatDefense>1</iExtraCombatDefense>
+			<iExtraCombatStr>1</iExtraCombatStr>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Arcane Crew -->
 			<Type>PROMOTION_ARCANE_CREW</Type>
@@ -6776,12 +7002,6 @@
 		<PromotionInfo>		<!-- Archery I -->
 			<Type>PROMOTION_ARCHERY1</Type>
 			<Description>TXT_KEY_PROMOTION_ARCHERY1</Description>
-			<PrereqPromotionANDs>
-				<PrereqPromotionAND>
-					<PromotionType>PROMOTION_DRILL1</PromotionType>
-					<iPrereqApplications>1</iPrereqApplications>
-				</PrereqPromotionAND>
-			</PrereqPromotionANDs>
 			<iAirCombat>1</iAirCombat>
 			<iAirCombatLimitBoost>10</iAirCombatLimitBoost>
 			<UnitCombats>
@@ -6802,7 +7022,7 @@
 					<iPrereqApplications>1</iPrereqApplications>
 				</PrereqPromotionAND>
 				<PrereqPromotionAND>
-					<PromotionType>PROMOTION_DRILL2</PromotionType>
+					<PromotionType>PROMOTION_DRILL1</PromotionType>
 					<iPrereqApplications>1</iPrereqApplications>
 				</PrereqPromotionAND>
 			</PrereqPromotionANDs>
@@ -6826,7 +7046,7 @@
 					<iPrereqApplications>1</iPrereqApplications>
 				</PrereqPromotionAND>
 				<PrereqPromotionAND>
-					<PromotionType>PROMOTION_DRILL3</PromotionType>
+					<PromotionType>PROMOTION_DRILL2</PromotionType>
 					<iPrereqApplications>1</iPrereqApplications>
 				</PrereqPromotionAND>
 			</PrereqPromotionANDs>
@@ -7177,23 +7397,11 @@
 					<iMaxApplications>0</iMaxApplications>
 				</UnitCombat>
 				<UnitCombat>
-					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
-					<iMaxApplications>0</iMaxApplications>
-				</UnitCombat>
-				<UnitCombat>
-					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-					<iMaxApplications>0</iMaxApplications>
-				</UnitCombat>
-				<UnitCombat>
 					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
 					<iMaxApplications>0</iMaxApplications>
 				</UnitCombat>
 				<UnitCombat>
 					<UnitCombatType>UNITCOMBAT_ANIMAL</UnitCombatType>
-					<iMaxApplications>0</iMaxApplications>
-				</UnitCombat>
-				<UnitCombat>
-					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
 					<iMaxApplications>0</iMaxApplications>
 				</UnitCombat>
 				<UnitCombat>
@@ -8671,7 +8879,7 @@
 			<bEffectProm>1</bEffectProm>
 			<iChanceMiscast>50</iChanceMiscast>
 			<iDamageOnRemove>50</iDamageOnRemove>
-			<iPromotionDuration>3</iPromotionDuration>
+			<iExpireChance>10</iExpireChance>
 			<UnitCombats>
 				<UnitCombat>
 					<UnitCombatType>UNITCOMBAT_WORKER</UnitCombatType>
@@ -8723,7 +8931,69 @@
 				</UnitCombat>
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/DeadlyMishap.dds</Button>
-			<bRemovedByCombat>1</bRemovedByCombat>
+			<iAIWeight>-50</iAIWeight>
+			<iMinLevel>-1</iMinLevel>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Deadly Mishap -->
+			<Type>PROMOTION_DEADLY_MISHAP_LESSER</Type>
+			<Description>TXT_KEY_PROMOTION_DEADLY_MISHAP_LESSER</Description>
+			<Help>TXT_KEY_PROMOTION_DEADLY_MISHAP_HELP</Help>
+			<Sound>NONE</Sound>
+			<bEffectProm>1</bEffectProm>
+			<iChanceMiscast>25</iChanceMiscast>
+			<iDamageOnRemove>25</iDamageOnRemove>
+			<iExpireChance>10</iExpireChance>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_WORKER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ANIMAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_BEAST</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Promotions/DeadlyMishap.dds</Button>
 			<iAIWeight>-50</iAIWeight>
 			<iMinLevel>-1</iMinLevel>
 		</PromotionInfo>
@@ -8734,7 +9004,7 @@
 			<Sound>NONE</Sound>
 			<iChanceMiscast>50</iChanceMiscast>
 			<iDamageOnRemove>50</iDamageOnRemove>
-			<iPromotionDuration>3</iPromotionDuration>
+			<iExpireChance>10</iExpireChance>
 			<UnitCombats>
 				<UnitCombat>
 					<UnitCombatType>UNITCOMBAT_WORKER</UnitCombatType>
@@ -8786,7 +9056,6 @@
 				</UnitCombat>
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/DeadlyMishap.dds</Button>
-			<bRemovedByCombat>1</bRemovedByCombat>
 			<iAIWeight>-50</iAIWeight>
 			<iMinLevel>-1</iMinLevel>
 		</PromotionInfo>
@@ -8970,6 +9239,7 @@
 			<iInvisibleLevel>3</iInvisibleLevel>
 			<PrereqTerrains>
 				<PrereqTerrain>TERRAIN_DESERT</PrereqTerrain>
+				<PrereqTerrain>TERRAIN_BURNING_SANDS</PrereqTerrain>
 			</PrereqTerrains>
 			<PrereqUnits>
 				<PrereqUnit>UNIT_SHADOW_MALAKIM</PrereqUnit>
@@ -8992,6 +9262,7 @@
 			<bNoXP>1</bNoXP>
 			<PrereqTerrains>
 				<PrereqTerrain>TERRAIN_DESERT</PrereqTerrain>
+				<PrereqTerrain>TERRAIN_BURNING_SANDS</PrereqTerrain>
 			</PrereqTerrains>
 			<iWithdrawalChange>10</iWithdrawalChange>
 			<UnitCombats>
@@ -9762,6 +10033,7 @@
 			</PrereqCivilizations>
 			<PrereqTerrains>
 				<PrereqTerrain>TERRAIN_DESERT</PrereqTerrain>
+				<PrereqTerrain>TERRAIN_BURNING_SANDS</PrereqTerrain>
 			</PrereqTerrains>
 			<iExtraPerception>1</iExtraPerception>
 			<bAlwaysHeal>1</bAlwaysHeal>
@@ -9831,6 +10103,85 @@
 				</UnitCombat>
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/Dunespeak.dds</Button>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- HellSpeak -->
+			<Type>PROMOTION_HELLSPEAK</Type>
+			<Description>TXT_KEY_PROMOTION_HELLSPEAK</Description>
+			<bAutoAcquire>1</bAutoAcquire>
+			<bMustMaintain>1</bMustMaintain>
+			<bNoXP>1</bNoXP>
+			<PrereqbAllowNULLUnitCombat>1</PrereqbAllowNULLUnitCombat>
+			<PrereqCivilizations>
+				<PrereqCivilization>CIVILIZATION_MALAKIM</PrereqCivilization>
+			</PrereqCivilizations>
+			<PrereqReligions>
+				<PrereqReligion>RELIGION_THE_ASHEN_VEIL</PrereqReligion>
+			</PrereqReligions>
+			<DamageTypeResists>
+				<DamageTypeResist>
+					<DamageType>DAMAGE_FIRE</DamageType>
+					<iResist>25</iResist>
+				</DamageTypeResist>
+			</DamageTypeResists>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_WORKER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ANIMAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_BEAST</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/TerrainFeatures/Flames.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Eastwinds -->
 			<Type>PROMOTION_EASTWINDS</Type>
@@ -9981,6 +10332,7 @@
 		<PromotionInfo>		<!-- Enraged -->
 			<Type>PROMOTION_ENRAGED</Type>
 			<Description>TXT_KEY_PROMOTION_ENRAGED</Description>
+			<Help>TXT_KEY_PROMOTION_ENRAGED_HELP</Help>
 			<bAllowAttacks>1</bAllowAttacks>
 			<bFreeUnit>1</bFreeUnit>
 			<bNoSupply>1</bNoSupply>
@@ -10483,6 +10835,111 @@
 					<iCombat>1</iCombat>
 				</DamageTypeCombat>
 			</DamageTypeCombats>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Sea Stealth  -->
+			<Type>PROMOTION_SEA_STEALTH</Type>
+			<Description>TXT_KEY_PROMOTION_SEA_STEALTH</Description>
+			<PrereqPromotionORs>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_TROVE_OF_SHELLS</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+			</PrereqPromotionORs>
+			<bAutoAcquire>1</bAutoAcquire>
+			<bMustMaintain>1</bMustMaintain>
+			<bNoXP>1</bNoXP>
+			<iInvisibleLevel>3</iInvisibleLevel>
+			<iChanceFirstStrikesChange>1</iChanceFirstStrikesChange>
+			<PrereqTerrains>
+				<PrereqTerrain>TERRAIN_COAST</PrereqTerrain>
+				<PrereqTerrain>TERRAIN_OCEAN</PrereqTerrain>
+				<PrereqTerrain>TERRAIN_OCEAN_DEEP</PrereqTerrain>
+				<PrereqTerrain>TERRAIN_BLIGHTED_COAST</PrereqTerrain>
+				<PrereqTerrain>TERRAIN_BLACKWATER</PrereqTerrain>
+			</PrereqTerrains>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_WORKER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Promotions/ForestStealth.dds</Button>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Grass Stalker - used by Chislev Greenstalkers -->
+			<Type>PROMOTION_GRASS_STALKER</Type>
+			<Description>TXT_KEY_PROMOTION_GRASS_STALKER</Description>
+			<Help>TXT_KEY_PROMOTION_GRASS_STALKER_HELP</Help>
+			<Button>Art/Interface/Buttons/Promotions/Greenstalker.dds</Button>
+			<iMinLevel>-1</iMinLevel>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Grassland Stalking - used by Chislev Greenstalkers.  -->
+			<Type>PROMOTION_GRASS_STALKING</Type>
+			<Description>TXT_KEY_PROMOTION_GRASS_STALKING</Description>
+			<PrereqPromotionANDs>
+				<PrereqPromotionAND>
+					<PromotionType>PROMOTION_GRASS_STALKER</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionAND>
+			</PrereqPromotionANDs>
+			<bAutoAcquire>1</bAutoAcquire>
+			<bMustMaintain>1</bMustMaintain>
+			<bNoXP>1</bNoXP>
+			<iExtraPerception>2</iExtraPerception>
+			<iWithdrawalChange>15</iWithdrawalChange>
+			<PrereqTerrains>
+				<PrereqTerrain>TERRAIN_GRASS</PrereqTerrain>
+			</PrereqTerrains>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Promotions/Greenstalking.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Fort Captain -->
 			<Type>PROMOTION_FORTCAPTAIN</Type>
@@ -11763,7 +12220,6 @@
 			<PrereqPlotEffects>
 				<PrereqPlotEffect>PLOT_EFFECT_HAUNTED_LANDS</PrereqPlotEffect>
 			</PrereqPlotEffects>
-			<iMovesChange>1</iMovesChange>
 			<iWithdrawalChange>15</iWithdrawalChange>
 			<PlotEffectAttacks>
 				<PlotEffectAttack>
@@ -12194,6 +12650,7 @@
 				<PrereqCivilization>CIVILIZATION_ORC</PrereqCivilization>
 			</PrereqCivilizations>
 			<bAutoAcquire>1</bAutoAcquire>
+			<bMustMaintain>1</bMustMaintain>
 			<bNoXP>1</bNoXP>
 			<PromotionExcludes>
 				<Promotion>PROMOTION_HIDDEN_NATIONALITY</Promotion>
@@ -12201,8 +12658,10 @@
 			<PromotionOverwrites>
 				<Promotion>PROMOTION_HIDDEN_NATIONALITY</Promotion>
 			</PromotionOverwrites>
+			<PromotionDegradesTo>
+				<Promotion>PROMOTION_HIDDEN_NATIONALITY</Promotion>
+			</PromotionDegradesTo>
 			<Button>Art/Interface/Buttons/Promotions/HiddenNationality.dds</Button>
-			<iMinLevel>-1</iMinLevel>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Homeland -->
 			<Type>PROMOTION_HOMELAND</Type>
@@ -12629,10 +13088,6 @@
 					<iMaxApplications>0</iMaxApplications>
 				</UnitCombat>
 				<UnitCombat>
-					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
-					<iMaxApplications>0</iMaxApplications>
-				</UnitCombat>
-				<UnitCombat>
 					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
 					<iMaxApplications>0</iMaxApplications>
 				</UnitCombat>
@@ -12642,10 +13097,6 @@
 				</UnitCombat>
 				<UnitCombat>
 					<UnitCombatType>UNITCOMBAT_ANIMAL</UnitCombatType>
-					<iMaxApplications>0</iMaxApplications>
-				</UnitCombat>
-				<UnitCombat>
-					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
 					<iMaxApplications>0</iMaxApplications>
 				</UnitCombat>
 				<UnitCombat>
@@ -13981,10 +14432,6 @@
 					<iMaxApplications>0</iMaxApplications>
 				</UnitCombat>
 				<UnitCombat>
-					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
-					<iMaxApplications>0</iMaxApplications>
-				</UnitCombat>
-				<UnitCombat>
 					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
 					<iMaxApplications>0</iMaxApplications>
 				</UnitCombat>
@@ -13994,10 +14441,6 @@
 				</UnitCombat>
 				<UnitCombat>
 					<UnitCombatType>UNITCOMBAT_ANIMAL</UnitCombatType>
-					<iMaxApplications>0</iMaxApplications>
-				</UnitCombat>
-				<UnitCombat>
-					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
 					<iMaxApplications>0</iMaxApplications>
 				</UnitCombat>
 				<UnitCombat>
@@ -14059,6 +14502,132 @@
 			<bNoXP>1</bNoXP>
 			<Button>Art/Interface/Buttons/Promotions/Shimmering_Core.dds</Button>
 		</PromotionInfo>
+		<PromotionInfo>		<!-- Tear Core -->
+			<Type>PROMOTION_TEAR_CORE</Type>
+			<Description>TXT_KEY_PROMOTION_TEAR_CORE</Description>
+			<bNoXP>1</bNoXP>
+			<AuraBonuses>
+				<AuraBonus>
+					<bApplyEnemy>1</bApplyEnemy>
+					<bApplyRival>1</bApplyRival>
+					<bApplyTeam>1</bApplyTeam>
+					<bApplySelf>1</bApplySelf>
+					<iBonusRange>1</iBonusRange>
+					<Promotion>PROMOTION_IMMUNE_DISEASE</Promotion>
+				</AuraBonus>
+			</AuraBonuses>
+			<Button>Art/Interface/Buttons/Promotions/SacredTear.dds</Button>
+		</PromotionInfo>
+		<PromotionInfo> <!-- Magnetic Field -->
+			<Type>PROMOTION_MAGNETIC_FIELD</Type>
+			<Description>TXT_KEY_PROMOTION_MAGNETIC_FIELD</Description>
+			<bNoXP>1</bNoXP>
+			<Button>Art/Interface/Buttons/Units/Lightning Elemental.dds</Button>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Shimmering Human Form -->
+			<Type>PROMOTION_SHIMMERING_HUMAN_FORM</Type>
+			<Description>TXT_KEY_PROMOTION_SHIMMERING_HUMAN_FORM</Description>
+			<bNoXP>1</bNoXP>
+			<ReplaceArtType>ART_DEF_UNIT_SHIMMERING_HUMAN</ReplaceArtType>
+			<Button>Art/Interface/Buttons/Units/ShimmeringHuman.dds</Button>
+			<iPromotionDuration>2</iPromotionDuration>
+			<bOnlyDefensive>1</bOnlyDefensive>
+			<TempUnitCombat>UNITCOMBAT_MELEE</TempUnitCombat>
+			<CityBonuses>
+				<CityBonus>
+					<bApplyEnemy>1</bApplyEnemy>
+					<bApplyRival>1</bApplyRival>
+					<bApplyTeam>1</bApplyTeam>
+					<bApplySelf>1</bApplySelf>
+					<fHappy>3</fHappy>
+					<fHealth>10</fHealth>
+					<iBonusRange>4</iBonusRange>
+				</CityBonus>
+			</CityBonuses>
+			<bDispellable>1</bDispellable>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Blood Core -->
+			<Type>PROMOTION_BLOOD_CORE</Type>
+			<Description>TXT_KEY_PROMOTION_BLOOD_CORE</Description>
+			<bNoXP>1</bNoXP>
+			<AuraBonuses>
+				<AuraBonus>
+					<bApplyEnemy>1</bApplyEnemy>
+					<bApplyRival>1</bApplyRival>
+					<iBonusRange>3</iBonusRange>
+					<Promotion>PROMOTION_BLOOD_DRAGON_AURA</Promotion>
+				</AuraBonus>
+			</AuraBonuses>
+			<Button>Art/Interface/Buttons/Promotions/BloodCore.dds</Button>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Brilliant Core -->
+			<Type>PROMOTION_BRILLIANT_CORE</Type>
+			<Description>TXT_KEY_PROMOTION_BRILLIANT_CORE</Description>
+			<bNoXP>1</bNoXP>
+			<Button>Art/Interface/Buttons/Promotions/BrilliantCore.dds</Button>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Empty Core -->
+			<Type>PROMOTION_EMPTY_CORE</Type>
+			<Description>TXT_KEY_PROMOTION_EMPTY_CORE</Description>
+			<bNoXP>1</bNoXP>
+			<AuraBonuses>
+				<AuraBonus>
+					<bApplyEnemy>1</bApplyEnemy>
+					<bApplyRival>1</bApplyRival>
+					<iBonusRange>2</iBonusRange>
+					<Promotion>PROMOTION_TERRIFIED</Promotion>
+				</AuraBonus>
+			</AuraBonuses>
+			<Button>Art/Interface/Buttons/Promotions/EmptyCore.dds</Button>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- True Core -->
+			<Type>PROMOTION_TRUE_CORE</Type>
+			<Description>TXT_KEY_PROMOTION_TRUE_CORE</Description>
+			<bNoXP>1</bNoXP>
+			<PromotionCombatMods>
+				<PromotionCombatMod>
+					<PromotionType>PROMOTION_AVATAR</PromotionType>
+					<iCombatMod>70</iCombatMod>
+				</PromotionCombatMod>
+				<PromotionCombatMod>
+					<PromotionType>PROMOTION_DRAGON</PromotionType>
+					<iCombatMod>15</iCombatMod>
+				</PromotionCombatMod>
+			</PromotionCombatMods>
+			<Button>Art/Interface/Buttons/Promotions/TrueCore.dds</Button>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Blood Dragon Aura -->
+			<Type>PROMOTION_BLOOD_DRAGON_AURA</Type>
+			<Description>TXT_KEY_PROMOTION_BLOOD_DRAGON_AURA</Description>
+			<bNoXP>1</bNoXP>
+			<iEnemyHealChange>-10</iEnemyHealChange>
+			<iNeutralHealChange>-10</iNeutralHealChange>
+			<iFriendlyHealChange>-10</iFriendlyHealChange>
+			<iPromotionDuration>2</iPromotionDuration>
+			<bDispellable>1</bDispellable>
+			<Button>Art/Interface/Buttons/Promotions/BloodCore.dds</Button>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Blood Dragon Aura Lesser -->
+			<Type>PROMOTION_BLOOD_DRAGON_AURA_LESSER</Type>
+			<Description>TXT_KEY_PROMOTION_BLOOD_DRAGON_AURA_LESSER</Description>
+			<bNoXP>1</bNoXP>
+			<iEnemyHealChange>-5</iEnemyHealChange>
+			<iNeutralHealChange>-5</iNeutralHealChange>
+			<iFriendlyHealChange>-5</iFriendlyHealChange>
+			<iPromotionDuration>2</iPromotionDuration>
+			<bDispellable>1</bDispellable>
+			<Button>Art/Interface/Buttons/Promotions/BloodCore.dds</Button>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Blood Dragon Human Form -->
+			<Type>PROMOTION_BLOOD_HUMAN_FORM</Type>
+			<Description>TXT_KEY_PROMOTION_BLOOD_HUMAN_FORM</Description>
+			<bNoXP>1</bNoXP>
+			<ReplaceArtType>ART_DEF_UNIT_BLOOD_DRAGON_HUMAN</ReplaceArtType>
+			<Button>Art/Interface/Buttons/Units/BloodyHuman.dds</Button>
+			<TempUnitCombat>UNITCOMBAT_MELEE</TempUnitCombat>
+			<iPromotionDuration>2</iPromotionDuration>
+			<bDispellable>1</bDispellable>
+		</PromotionInfo>
 		<PromotionInfo>		<!-- Form of Lighthouse -->
 			<Type>PROMOTION_FORM_OF_LIGHTHOUSE</Type>
 			<Description>TXT_KEY_PROMOTION_FORM_OF_LIGHTHOUSE</Description>
@@ -14068,6 +14637,13 @@
 			<iPromotionDuration>1</iPromotionDuration>
 			<iVisibilityChange>5</iVisibilityChange>
 			<iExtraPerception>5</iExtraPerception>
+			<UnitCombatMods>
+				<UnitCombatMod>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iUnitCombatMod>-50</iUnitCombatMod>
+				</UnitCombatMod>
+			</UnitCombatMods>
+			<bDispellable>1</bDispellable>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Form of Water -->
 			<Type>PROMOTION_FORM_OF_WATER</Type>
@@ -14078,6 +14654,7 @@
 			<ReplaceArtType>ART_DEF_UNIT_SCALED_DRAGON_WATER</ReplaceArtType>
 			<Button>Art/Interface/Buttons/Promotions/Shimmering_Core.dds</Button>
 			<iPromotionDuration>1</iPromotionDuration>
+			<bDispellable>1</bDispellable>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Form of Turtle -->
 			<Type>PROMOTION_FORM_OF_TURTLE</Type>
@@ -14088,6 +14665,7 @@
 			<ReplaceArtType>ART_DEF_UNIT_GIANT_TORTOISE</ReplaceArtType>
 			<Button>Art/Interface/Buttons/Promotions/Shimmering_Core.dds</Button>
 			<iPromotionDuration>1</iPromotionDuration>
+			<bDispellable>1</bDispellable>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Form of Bird -->
 			<Type>PROMOTION_FORM_OF_BIRD</Type>
@@ -14102,6 +14680,7 @@
 			<iMovesChange>2</iMovesChange>
 			<iCombatPercent>-50</iCombatPercent>
 			<bFlying>1</bFlying>
+			<bDispellable>1</bDispellable>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Monk Enlightenment -->
 			<Type>PROMOTION_MONK_ENLIGHTENMENT</Type>
@@ -14225,6 +14804,7 @@
 			<SecondaryUnitCombats>
 				<SecondaryUnitCombat>UNITCOMBAT_MELEE</SecondaryUnitCombat>
 			</SecondaryUnitCombats>
+			<DeathList>DEATHLIST_ANGEL_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Monstrous Creature -->
 			<Type>PROMOTION_MONSTROUS_CREATURE</Type>
@@ -14480,6 +15060,7 @@
 			<Button>Art/Interface/Buttons/Promotions/Civs/Scions/Necromancer.dds</Button>
 			<iCombatHealPercent>10</iCombatHealPercent>
 			<iFreeXPFromCombat>1</iFreeXPFromCombat>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Necromancy -->
 			<Type>PROMOTION_NECROMANCY</Type>
@@ -14655,16 +15236,28 @@
 					<TerrainType>TERRAIN_DESERT</TerrainType>
 					<iTerrainAttack>20</iTerrainAttack>
 				</TerrainAttack>
+				<TerrainAttack>
+					<TerrainType>TERRAIN_BURNING_SANDS</TerrainType>
+					<iTerrainAttack>10</iTerrainAttack>
+				</TerrainAttack>
 			</TerrainAttacks>
 			<TerrainDefenses>
 				<TerrainDefense>
 					<TerrainType>TERRAIN_DESERT</TerrainType>
 					<iTerrainDefense>20</iTerrainDefense>
 				</TerrainDefense>
+				<TerrainDefense>
+					<TerrainType>TERRAIN_BURNING_SANDS</TerrainType>
+					<iTerrainDefense>10</iTerrainDefense>
+				</TerrainDefense>
 			</TerrainDefenses>
 			<TerrainDoubleMoves>
 				<TerrainDoubleMove>
 					<TerrainType>TERRAIN_DESERT</TerrainType>
+					<bTerrainDoubleMove>1</bTerrainDoubleMove>
+				</TerrainDoubleMove>
+				<TerrainDoubleMove>
+					<TerrainType>TERRAIN_BURNING_SANDS</TerrainType>
 					<bTerrainDoubleMove>1</bTerrainDoubleMove>
 				</TerrainDoubleMove>
 			</TerrainDoubleMoves>
@@ -14706,16 +15299,28 @@
 					<TerrainType>TERRAIN_DESERT</TerrainType>
 					<iTerrainAttack>20</iTerrainAttack>
 				</TerrainAttack>
+				<TerrainAttack>
+					<TerrainType>TERRAIN_BURNING_SANDS</TerrainType>
+					<iTerrainAttack>10</iTerrainAttack>
+				</TerrainAttack>
 			</TerrainAttacks>
 			<TerrainDefenses>
 				<TerrainDefense>
 					<TerrainType>TERRAIN_DESERT</TerrainType>
 					<iTerrainDefense>20</iTerrainDefense>
 				</TerrainDefense>
+				<TerrainDefense>
+					<TerrainType>TERRAIN_BURNING_SANDS</TerrainType>
+					<iTerrainDefense>10</iTerrainDefense>
+				</TerrainDefense>
 			</TerrainDefenses>
 			<TerrainDoubleMoves>
 				<TerrainDoubleMove>
 					<TerrainType>TERRAIN_DESERT</TerrainType>
+					<bTerrainDoubleMove>1</bTerrainDoubleMove>
+				</TerrainDoubleMove>
+				<TerrainDoubleMove>
+					<TerrainType>TERRAIN_BURNING_SANDS</TerrainType>
 					<bTerrainDoubleMove>1</bTerrainDoubleMove>
 				</TerrainDoubleMove>
 			</TerrainDoubleMoves>
@@ -15065,6 +15670,7 @@
 			<bNoXP>1</bNoXP>
 			<PrereqTerrains>
 				<PrereqTerrain>TERRAIN_DESERT</PrereqTerrain>
+				<PrereqTerrain>TERRAIN_BURNING_SANDS</PrereqTerrain>
 			</PrereqTerrains>
 			<iMovesChange>-1</iMovesChange>
 			<UnitCombats>
@@ -15475,6 +16081,7 @@
 			<Button>Art/Interface/Buttons/Promotions/ProphecyMark.dds</Button>
 			<iMinLevel>-1</iMinLevel>
 			<iModifyGlobalCounter>1</iModifyGlobalCounter>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Questing -->
 			<Type>PROMOTION_QUESTING</Type>
@@ -16108,6 +16715,7 @@
 					<iResist>-10</iResist>
 				</DamageTypeResist>
 			</DamageTypeResists>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Dressed to Kill - Fine Clothes -->
 			<Type>PROMOTION_DRESSEDTOKILL</Type>
@@ -17528,6 +18136,7 @@
 		<PromotionInfo>		<!-- Suppressed Rage -->
 			<Type>PROMOTION_SUPPRESSED_RAGE</Type>
 			<Description>TXT_KEY_PROMOTION_SUPPRESSED_RAGE</Description>
+			<Help>TXT_KEY_PROMOTION_SUPPRESSED_RAGE_HELP</Help>
 			<bEffectProm>1</bEffectProm>
 			<iPromotionRandomApplyChance>100</iPromotionRandomApplyChance>
 			<Button>Art/Interface/Buttons/Promotions/Crazed.dds</Button>
@@ -17589,7 +18198,6 @@
 		<PromotionInfo>		<!-- Terrified -->
 			<Type>PROMOTION_TERRIFIED</Type>
 			<Description>TXT_KEY_PROMOTION_TERRIFIED</Description>
-			<Help>TXT_KEY_PROMOTION_TERRIFIED_HELP</Help>
 			<iPromotionDuration>3</iPromotionDuration>
 			<iMovesChange>-1</iMovesChange>
 			<bPrereqAlive>1</bPrereqAlive>
@@ -17934,6 +18542,7 @@
 					<iResist>25</iResist>
 				</DamageTypeResist>
 			</DamageTypeResists>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Unleashed -->
 			<Type>PROMOTION_UNLEASHED</Type>
@@ -18202,6 +18811,7 @@
 			<iCombatPercent>10</iCombatPercent>
 			<Button>Art/Interface/Buttons/Promotions/Vampire.dds</Button>
 			<iMinLevel>-1</iMinLevel>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 			<PromotionInfo>		<!-- Vampire (Graveleech) -->
 			<Type>PROMOTION_VAMPIRE_EFFECT</Type>
@@ -18561,6 +19171,88 @@
 			<Description>TXT_KEY_PROMOTION_GREATER_GRAVELEECH</Description>
 		<Button>Art/Interface/Buttons/Units/graveleech.dds</Button>
 		</PromotionInfo>
+		<PromotionInfo>		<!-- Wellspring of Undeath -->
+			<Type>PROMOTION_WELLSPRING_OF_UNDEATH</Type>
+			<Description>TXT_KEY_TRAIT_WELLSPRING_OF_UNDEATH</Description>
+			<iEnemyHealChange>5</iEnemyHealChange>
+			<iNeutralHealChange>5</iNeutralHealChange>
+			<iFriendlyHealChange>5</iFriendlyHealChange>
+			<bLeveledImmortality>1</bLeveledImmortality>
+			<bAutoAcquire>1</bAutoAcquire>
+			<bNoXP>1</bNoXP>
+			<bMustMaintain>1</bMustMaintain>
+			<PrereqTraits>
+				<PrereqTrait>TRAIT_WELLSPRING_OF_UNDEATH</PrereqTrait>
+			</PrereqTraits>
+			<PrereqPromotionANDs>
+				<PrereqPromotionAND>
+					<PromotionType>PROMOTION_UNDEAD</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionAND>
+			</PrereqPromotionANDs>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ANIMAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_BEAST</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Improvements/bradelineswell.dds</Button>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Undead Honour Guard -->
+			<Type>PROMOTION_UNDEAD_HONOUR_GUARD</Type>
+			<Description>TXT_KEY_PROMOTION_UNDEAD_HONOUR_GUARD</Description>
+			<iAsset>10</iAsset>
+			<bNoXP>1</bNoXP>
+			<iCombatPercent>25</iCombatPercent>
+			<iExtraPerception>1</iExtraPerception>
+			<Button>Art/Interface/Buttons/Units/Dtesh/Sentinel.dds</Button>
+			<ExtraArtType>ART_DEF_UNIT_SENTINEL</ExtraArtType>
+			<bCompanion>1</bCompanion>
+		</PromotionInfo>
 		<PromotionInfo>		<!-- Vile Touch -->
 			<Type>PROMOTION_VILE_TOUCH</Type>
 			<Description>TXT_KEY_PROMOTION_VILE_TOUCH</Description>
@@ -18864,6 +19556,60 @@
 			<iAIWeight>100</iAIWeight>
 			<iMinLevel>-1</iMinLevel>
 		</PromotionInfo>
+		<PromotionInfo>		<!-- Water Walking - WATER II -->
+			<Type>PROMOTION_WATER_WALKING_DURATION</Type>
+			<Description>TXT_KEY_PROMOTION_WATER_WALKING_SPELL</Description>
+			<bAmphib>1</bAmphib>
+			<bRiver>1</bRiver>
+			<Button>Art/Interface/Buttons/Promotions/Waterwalking.dds</Button>
+			<bWaterWalking>1</bWaterWalking>
+			<iAIWeight>100</iAIWeight>
+			<bDispellable>1</bDispellable>
+			<iPromotionDuration>10</iPromotionDuration>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_BEAST</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<iMinLevel>-1</iMinLevel>
+		</PromotionInfo>
 		<PromotionInfo>		<!-- Water Walking - Rinwell -->
 			<Type>PROMOTION_WATER_WALKING_RINWELL</Type>
 			<Description>TXT_KEY_PROMOTION_WATER_WALKING</Description>
@@ -19048,6 +19794,79 @@
 			<iExpireChance>10</iExpireChance>
 			<iMinLevel>-1</iMinLevel>
 			<PromotionRandomApply>PROMOTION_DEADLY_MISHAP</PromotionRandomApply>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Weird Wracked Lesser -->
+			<Type>PROMOTION_WEIRD_WRACKED_LESSER</Type>
+			<Description>TXT_KEY_PROMOTION_WEIRD_WRACKED_LESSER</Description>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<iChanceMiscast>10</iChanceMiscast>
+			<iPromotionRandomApplyChance>20</iPromotionRandomApplyChance>
+			<iWithdrawalChange>-15</iWithdrawalChange>
+			<iEnemyHealChange>-5</iEnemyHealChange>
+			<iNeutralHealChange>-5</iNeutralHealChange>
+			<iFriendlyHealChange>-5</iFriendlyHealChange>
+			<iCombatPercent>-5</iCombatPercent>
+			<iExperiencePercent>0</iExperiencePercent>
+			<iNoBadExplore>-25</iNoBadExplore>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ANIMAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_BEAST</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Spells/BlindingFlash.dds</Button>
+			<iBetterDefenderThanPercent>25</iBetterDefenderThanPercent>
+			<iExpireChance>10</iExpireChance>
+			<iMinLevel>-1</iMinLevel>
+			<PromotionRandomApply>PROMOTION_DEADLY_MISHAP_LESSER</PromotionRandomApply>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Werewolf -->
 			<Type>PROMOTION_WEREWOLF</Type>
@@ -20518,6 +21337,7 @@
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/Body3.dds</Button>
 			<iAIWeight>150</iAIWeight>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Bounty Hunter -->
 			<Type>PROMOTION_BOUNTY_HUNTER</Type>
@@ -20731,7 +21551,7 @@
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Channeling 2 Decay -->
 			<Type>PROMOTION_CHANNELING2_DECAY</Type>
-			<Description>TXT_KEY_PROMOTION_CHANNELING2</Description>
+			<Description>TXT_KEY_PROMOTION_CHANNELING2_DECAY</Description>
 			<Help>TXT_KEY_PROMOTION_CHANNELING2_PEDIA</Help>
 			<PrereqPromotionANDs>
 				<PrereqPromotionAND>
@@ -20895,6 +21715,7 @@
 			<Button>Art/Interface/Buttons/Promotions/Chaos2.dds</Button>
 			<iAIWeight>100</iAIWeight>
 			<PromotionNextLevel>PROMOTION_CHAOS3</PromotionNextLevel>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Chaos III -->
 			<Type>PROMOTION_CHAOS3</Type>
@@ -20966,6 +21787,7 @@
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/Chaos3.dds</Button>
 			<iAIWeight>150</iAIWeight>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- City Garrison I -->
 			<Type>PROMOTION_CITY_GARRISON1</Type>
@@ -23378,7 +24200,12 @@
 		<PromotionInfo>		<!-- Crafting Tradition -->
 			<Type>PROMOTION_CRAFTING_TRADITION</Type>
 			<Description>TXT_KEY_PROMOTION_CRAFTING_TRADITION</Description>
-			<iMinLevel>-1</iMinLevel>
+			<bAutoAcquire>1</bAutoAcquire>
+			<bNoXP>1</bNoXP>
+			<PrereqTraits>
+				<PrereqTrait>TRAIT_INDUSTRIOUS</PrereqTrait>
+				<PrereqTrait>TRAIT_INDUSTRIOUS_REPUBLIC</PrereqTrait>
+			</PrereqTraits>
 			<UnitCombats>
 				<UnitCombat>
 					<UnitCombatType>UNITCOMBAT_WORKER</UnitCombatType>
@@ -23481,6 +24308,7 @@
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/Creation2.dds</Button>
 			<PromotionNextLevel>PROMOTION_CREATION3</PromotionNextLevel>
+			<DeathList>DEATHLIST_ANGEL_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Creation III -->
 			<Type>PROMOTION_CREATION3</Type>
@@ -23551,6 +24379,7 @@
 				</UnitCombat>
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/Creation3.dds</Button>
+			<DeathList>DEATHLIST_ANGEL_CONVERSION</DeathList>
 			<!-- <PromotionNextLevel>PROMOTION_MASTER_OF_CREATION</PromotionNextLevel> -->
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Dark Empathy -->
@@ -23592,6 +24421,7 @@
 				<PrereqBonus>BONUS_MANA_DEATH</PrereqBonus>
 			</PrereqBonusANDs>
 			<PromotionNextLevel>PROMOTION_DEATH2</PromotionNextLevel>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Death II -->
 			<Type>PROMOTION_DEATH2</Type>
@@ -23664,6 +24494,7 @@
 			<Button>Art/Interface/Buttons/Promotions/Death2.dds</Button>
 			<iAIWeight>100</iAIWeight>
 			<PromotionNextLevel>PROMOTION_DEATH3</PromotionNextLevel>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Death III -->
 			<Type>PROMOTION_DEATH3</Type>
@@ -23735,6 +24566,7 @@
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/Death3.dds</Button>
 			<iAIWeight>150</iAIWeight>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Deceitful -->
 			<Type>PROMOTION_DECEITFUL</Type>
@@ -23983,6 +24815,7 @@
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/Dimensional2.dds</Button>
 			<PromotionNextLevel>PROMOTION_DIMENSIONAL3</PromotionNextLevel>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Dimensional III -->
 			<Type>PROMOTION_DIMENSIONAL3</Type>
@@ -24052,6 +24885,7 @@
 					<iMaxApplications>0</iMaxApplications>
 				</UnitCombat>
 			</UnitCombats>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 			<Button>Art/Interface/Buttons/Promotions/Dimensional3.dds</Button>
 		</PromotionInfo>	
 		<PromotionInfo>		<!-- Dimensional II - Kinetic Blast formerly Force II -->
@@ -24620,6 +25454,7 @@
 			<Button>Art/Interface/Buttons/Promotions/Enchantment2.dds</Button>
 			<iAIWeight>100</iAIWeight>
 			<PromotionNextLevel>PROMOTION_ENCHANTMENT3</PromotionNextLevel>
+			<DeathList>DEATHLIST_ANGEL_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Enchantment III -->
 			<Type>PROMOTION_ENCHANTMENT3</Type>
@@ -24691,6 +25526,7 @@
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/Enchantment3.dds</Button>
 			<iAIWeight>150</iAIWeight>
+			<DeathList>DEATHLIST_ANGEL_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Entropy I -->
 			<Type>PROMOTION_ENTROPY1</Type>
@@ -24715,6 +25551,7 @@
 				<PrereqBonus>BONUS_MANA_ENTROPY</PrereqBonus>
 			</PrereqBonusANDs>
 			<PromotionNextLevel>PROMOTION_ENTROPY2</PromotionNextLevel>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Entropy II -->
 			<Type>PROMOTION_ENTROPY2</Type>
@@ -24787,6 +25624,7 @@
 			<Button>Art/Interface/Buttons/Promotions/Entropy2.dds</Button>
 			<iAIWeight>100</iAIWeight>
 			<PromotionNextLevel>PROMOTION_ENTROPY3</PromotionNextLevel>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Entropy III -->
 			<Type>PROMOTION_ENTROPY3</Type>
@@ -24858,6 +25696,7 @@
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/Entropy3.dds</Button>
 			<iAIWeight>150</iAIWeight>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Expanded Hull -->
 			<Type>PROMOTION_EXPANDED_HULL</Type>
@@ -25388,6 +26227,7 @@
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/Fire3.dds</Button>
 			<iAIWeight>150</iAIWeight>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- First Aid -->
 			<Type>PROMOTION_FIRST_AID</Type>
@@ -26708,6 +27548,7 @@
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/Ice3.dds</Button>
 			<iAIWeight>150</iAIWeight>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Implacable -->
 			<Type>PROMOTION_IMPLACABLE</Type>
@@ -26980,6 +27821,7 @@
 			<Button>Art/Interface/Buttons/Promotions/Law2.dds</Button>
 			<iAIWeight>100</iAIWeight>
 			<PromotionNextLevel>PROMOTION_LAW3</PromotionNextLevel>
+			<DeathList>DEATHLIST_ANGEL_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Law III -->
 			<Type>PROMOTION_LAW3</Type>
@@ -27051,6 +27893,7 @@
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/Law3.dds</Button>
 			<iAIWeight>150</iAIWeight>
+			<DeathList>DEATHLIST_ANGEL_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Life I-->
 			<Type>PROMOTION_LIFE1</Type>
@@ -27075,6 +27918,7 @@
 				<PrereqBonus>BONUS_MANA_LIFE</PrereqBonus>
 			</PrereqBonusANDs>
 			<PromotionNextLevel>PROMOTION_LIFE2</PromotionNextLevel>
+			<DeathList>DEATHLIST_ANGEL_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Life II-->
 			<Type>PROMOTION_LIFE2</Type>
@@ -27147,6 +27991,7 @@
 			<Button>Art/Interface/Buttons/Promotions/Life2.dds</Button>
 			<iAIWeight>100</iAIWeight>
 			<PromotionNextLevel>PROMOTION_LIFE3</PromotionNextLevel>
+			<DeathList>DEATHLIST_ANGEL_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Life III -->
 			<Type>PROMOTION_LIFE3</Type>
@@ -27219,6 +28064,7 @@
 			<Button>Art/Interface/Buttons/Promotions/Life3.dds</Button>
 			<PromotionNextLevel>PROMOTION_MASTER_OF_LIFE</PromotionNextLevel>
 			<iAIWeight>150</iAIWeight>
+			<DeathList>DEATHLIST_ANGEL_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Lightning Resistance -->
 			<Type>PROMOTION_LIGHTNING_RESISTANCE</Type>
@@ -27398,7 +28244,7 @@
 					<fCrime>10</fCrime>
 					<fFood>-3</fFood>
 					<fHealth>-3</fHealth>
-					<iBonusRange>4</iBonusRange>
+					<iBonusRange>3</iBonusRange>
 				</CityBonus>
 			</CityBonuses>
 			<PrereqUnits>
@@ -27417,13 +28263,13 @@
 					<fProduction>2</fProduction>
 					<fGPP>2</fGPP>
 					<fGold>0</fGold>
-					<iBonusRange>20</iBonusRange>
+					<bFullMap>1</bFullMap>
 				</CityBonus>
 			</CityBonuses>
-			<iExtraSupport>-1</iExtraSupport>
 			<bAutoAcquire>1</bAutoAcquire>
 			<bMustMaintain>1</bMustMaintain>
 			<bNoXP>1</bNoXP>
+			<iExtraSupport>-1</iExtraSupport>
 			<bFreeUnit>1</bFreeUnit>
 			<bNoSupply>1</bNoSupply>
 			<PrereqCivilizations>
@@ -27454,7 +28300,7 @@
 					<fProduction>4</fProduction>
 					<fGPP>4</fGPP>
 					<fCulture>2</fCulture>
-					<iBonusRange>20</iBonusRange>
+					<bFullMap>1</bFullMap>
 				</CityBonus>
 			</CityBonuses>
 			<PromotionOverwrites>
@@ -27463,7 +28309,6 @@
 			<PromotionExcludes>
 				<Promotion>PROMOTION_GRIGORI_FORT_COMMANDER_INFLUENCE</Promotion>
 			</PromotionExcludes>
-			<iExtraSupport>-1</iExtraSupport>
 			<bAutoAcquire>1</bAutoAcquire>
 			<bMustMaintain>1</bMustMaintain>
 			<bNoXP>1</bNoXP>
@@ -27502,8 +28347,7 @@
 					<fProduction>6</fProduction>
 					<fGPP>6</fGPP>
 					<fCulture>4</fCulture>
-					<fTradeRoutes>1</fTradeRoutes>
-					<iBonusRange>20</iBonusRange>
+					<bFullMap>1</bFullMap>
 				</CityBonus>
 			</CityBonuses>
 			<PromotionOverwrites>
@@ -27514,7 +28358,6 @@
 				<Promotion>PROMOTION_GRIGORI_FORT_COMMANDER_INFLUENCE</Promotion>
 				<Promotion>PROMOTION_GRIGORI_FORT_COMMANDER_INFLUENCE2</Promotion>
 			</PromotionExcludes>
-			<iExtraSupport>-1</iExtraSupport>
 			<bAutoAcquire>1</bAutoAcquire>
 			<bMustMaintain>1</bMustMaintain>
 			<bNoXP>1</bNoXP>
@@ -27621,7 +28464,7 @@
 					<iResist>-25</iResist>
 				</DamageTypeResist>
 			</DamageTypeResists>
-			<Button>Art/Interface/Buttons/Promotions/EQHighQualityBronzeMelee.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/Bronzeweapons.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Iron Weapons Militia Grigori -->
 			<Type>PROMOTION_IRON_WEAPONS_MILITIA</Type>
@@ -27658,7 +28501,7 @@
 					<iCombatMod>10</iCombatMod>
 				</PromotionCombatMod>
 			</PromotionCombatMods>
-			<Button>Art/Interface/Buttons/Promotions/EQHighQualitySteelMelee.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/Ironweapons.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Mithril Weapons Militia Grigori -->
 			<Type>PROMOTION_MITHRIL_WEAPONS_MILITIA</Type>
@@ -27695,7 +28538,7 @@
 				</PromotionCombatMod>
 			</PromotionCombatMods>
 			<ReplaceArtType>ART_DEF_UNIT_PIKEMAN</ReplaceArtType>
-			<Button>Art/Interface/Buttons/Promotions/EQHighQualityMithrilMelee.dds</Button>
+			<Button>Art/Interface/Buttons/Promotions/Mithrilweapons.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Price of Power Influence -->
 			<Type>PROMOTION_PRICE_OF_POWER_INFLUENCE</Type>
@@ -28183,6 +29026,7 @@
 				<PrereqBonus>BONUS_MANA_MIND</PrereqBonus>
 			</PrereqBonusANDs>
 			<PromotionNextLevel>PROMOTION_MIND2</PromotionNextLevel>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Mind II -->
 			<Type>PROMOTION_MIND2</Type>
@@ -28255,6 +29099,7 @@
 			<Button>Art/Interface/Buttons/Promotions/Mind2.dds</Button>
 			<iAIWeight>100</iAIWeight>
 			<PromotionNextLevel>PROMOTION_MIND3</PromotionNextLevel>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Mind III -->
 			<Type>PROMOTION_MIND3</Type>
@@ -28326,6 +29171,7 @@
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/Mind3.dds</Button>
 			<iAIWeight>150</iAIWeight>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Mobility I -->
 			<Type>PROMOTION_MOBILITY1</Type>
@@ -29649,6 +30495,7 @@
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/Shadow3.dds</Button>
 			<iAIWeight>200</iAIWeight>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Shock I -->
 			<Type>PROMOTION_SHOCK</Type>
@@ -30968,6 +31815,7 @@
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/Spirit3.dds</Button>
 			<iAIWeight>150</iAIWeight>
+			<DeathList>DEATHLIST_ANGEL_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Stigmata -->
 			<Type>PROMOTION_STIGMATA</Type>
@@ -31175,6 +32023,7 @@
 				<PrereqBonus>BONUS_MANA_SUN</PrereqBonus>
 			</PrereqBonusANDs>
 			<PromotionNextLevel>PROMOTION_SUN2</PromotionNextLevel>
+			<DeathList>DEATHLIST_ANGEL_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Sun II -->
 			<Type>PROMOTION_SUN2</Type>
@@ -31247,6 +32096,7 @@
 			<Button>Art/Interface/Buttons/Promotions/Sun2.dds</Button>
 			<iAIWeight>100</iAIWeight>
 			<PromotionNextLevel>PROMOTION_SUN3</PromotionNextLevel>
+			<DeathList>DEATHLIST_ANGEL_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Sun III -->
 			<Type>PROMOTION_SUN3</Type>
@@ -31318,6 +32168,7 @@
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/Sun3.dds</Button>
 			<iAIWeight>200</iAIWeight>
+			<DeathList>DEATHLIST_ANGEL_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Tactics I -->
 			<Type>PROMOTION_TACTICS1</Type>
@@ -32008,6 +32859,7 @@
 					<iResist>-40</iResist>
 				</DamageTypeResist>
 			</DamageTypeResists>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Wicked -->
 			<Type>PROMOTION_WICKED</Type>
@@ -32068,6 +32920,7 @@
 					<iCombat>3</iCombat>
 				</DamageTypeCombat>
 			</DamageTypeCombats>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Touch of Life -->
 			<Type>PROMOTION_TOUCH_OF_LIFE</Type>
@@ -32849,9 +33702,10 @@
 		<PromotionInfo>		<!-- Elephant Blood-->
 			<Type>PROMOTION_ELEPHANT_BLOOD</Type>
 			<Description>TXT_KEY_PROMOTION_ELEPHANT_BLOOD</Description>
-			<iExperiencePercent>20</iExperiencePercent>
-			<iExtraCombatStr>1</iExtraCombatStr>
-			<iExtraCombatDefense>1</iExtraCombatDefense>
+			<iCombatPercent>15</iCombatPercent>
+			<iCollateralExtraTargets>2</iCollateralExtraTargets>
+			<iCollateralLimitBoost>20</iCollateralLimitBoost>
+			<iCollateralDamageChange>10</iCollateralDamageChange>
 			<UnitCombats>
 				<UnitCombat>
 					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
@@ -32910,7 +33764,7 @@
 			<Description>TXT_KEY_PROMOTION_GRIFFON_BLOOD</Description>
 			<iVisibilityChange>1</iVisibilityChange>
 			<iExtraPerception>1</iExtraPerception>
-			<bIgnoreTerrainCosts>1</bIgnoreTerrainCosts>
+			<bClimbPeaks>1</bClimbPeaks>
 			<UnitCombats>
 				<UnitCombat>
 					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
@@ -33097,7 +33951,7 @@
 			<Type>PROMOTION_TIGER_BLOOD</Type>
 			<Help>TXT_KEY_PROMOTION_LION_BLOOD_HELP</Help>
 			<Description>TXT_KEY_PROMOTION_TIGER_BLOOD</Description>
-			<iChanceFirstStrikesChange>2</iChanceFirstStrikesChange>
+			<iChanceFirstStrikesChange>1</iChanceFirstStrikesChange>
 			<UnitCombats>
 				<UnitCombat>
 					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
@@ -33941,7 +34795,7 @@
 				<CityBonus>
 					<bApplyRival>1</bApplyRival>
 					<fCulture>-0.4</fCulture>
-					<iBonusRange>3</iBonusRange>
+					<iBonusRange>2</iBonusRange>
 				</CityBonus>
 			</CityBonuses>
 			<iMinLevel>-1</iMinLevel>
@@ -34040,7 +34894,7 @@
 					<bApplyEnemy>1</bApplyEnemy>
 					<bApplyRival>1</bApplyRival>
 					<fHealth>-0.75</fHealth>
-					<iBonusRange>3</iBonusRange>
+					<iBonusRange>2</iBonusRange>
 				</CityBonus>
 			</CityBonuses>
 			<iMinLevel>-1</iMinLevel>
@@ -41435,7 +42289,7 @@
 					<bApplyEnemy>1</bApplyEnemy>
 					<fHappy>-2</fHappy>
 					<fHealth>-2</fHealth>
-					<iBonusRange>4</iBonusRange>
+					<iBonusRange>3</iBonusRange>
 				</CityBonus>
 			</CityBonuses>
 			<Button>Art/Interface/Buttons/Promotions/Blank_promo.dds</Button>
@@ -41661,7 +42515,7 @@
 					<bApplyEnemy>1</bApplyEnemy>
 					<bApplyRival>1</bApplyRival>
 					<fHappy>-2</fHappy>
-					<iBonusRange>4</iBonusRange>
+					<iBonusRange>3</iBonusRange>
 				</CityBonus>
 			</CityBonuses>
 			<bNoXP>1</bNoXP>
@@ -41975,6 +42829,7 @@
 					<iCombat>1</iCombat>
 				</DamageTypeCombat>
 			</DamageTypeCombats>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!--Servant of the Flame-->
 			<Type>PROMOTION_SERVANT_OF_THE_FLAME</Type>
@@ -42703,6 +43558,7 @@
 			</CityBonuses>
 			<Button>Art/units/Civs/Mazatl/coatl_fixed/CoatlannButton.dds</Button>
 			<ExtraArtType>ART_DEF_UNIT_COUATL</ExtraArtType>
+			<bCompanion>1</bCompanion>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Pixie Companion -->
 			<Type>PROMOTION_PIXIE_COMPANION</Type>
@@ -42721,6 +43577,7 @@
 			</CityBonuses>
 			<Button>Art/units/spawns/fairy/fairy.dds</Button>
 			<ExtraArtType>ART_DEF_UNIT_PIXIE</ExtraArtType>
+			<bCompanion>1</bCompanion>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Loireag Companion -->
 			<Type>PROMOTION_LOIREAG_COMPANION</Type>
@@ -42738,6 +43595,7 @@
 			</CityBonuses>
 			<Button>Art/units/spawns/fairy/fairy.dds</Button>
 			<ExtraArtType>ART_DEF_UNIT_LOIREAG</ExtraArtType>
+			<bCompanion>1</bCompanion>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- PseudoDragon Companion -->
 			<Type>PROMOTION_PSEUDODRAGON_COMPANION</Type>
@@ -42747,6 +43605,7 @@
 			<bNoXP>1</bNoXP>
 					<Button>Art/Interface/Buttons/Units/Eurabatres.dds</Button>
 			<ExtraArtType>ART_DEF_UNIT_PSEUDODRAGON</ExtraArtType>
+			<bCompanion>1</bCompanion>
 			<DamageTypeCombats>
 				<DamageTypeCombat>
 					<DamageType>DAMAGE_POISON</DamageType>
@@ -42764,9 +43623,12 @@
 			<iMinLevel>-1</iMinLevel>
 					<Button>Art/Interface/Buttons/promotions/companions/amicus.dds</Button>
 			<ExtraArtType>ART_DEF_UNIT_AMICUS</ExtraArtType>
-				<fFreeXPCap>50</fFreeXPCap>
+			<bCompanion>1</bCompanion>
+	  <!-- <fFreeXPCap>50</fFreeXPCap>
+			<iFreeXPPerTurn>0.5</iFreeXPPerTurn> -->
+			<iExperiencePercent>20</iExperiencePercent>
+			<iFreeXPFromCombat>1</iFreeXPFromCombat>
 			<iNoBadExplore>10</iNoBadExplore>
-			<iFreeXPPerTurn>0.5</iFreeXPPerTurn>
 			<UnitCombats>
 				<UnitCombat>
 					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
@@ -42814,8 +43676,20 @@
 			<bNoXP>1</bNoXP>
 					<Button>Art/Interface/Buttons/promotions/companions/appeleur.dds</Button>
 			<ExtraArtType>ART_DEF_UNIT_APPELEUR</ExtraArtType>
+			<bCompanion>1</bCompanion>
 			<iWithdrawalChange>20</iWithdrawalChange>
 			<iNoBadExplore>20</iNoBadExplore>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Auxhound Companion -->
+			<Type>PROMOTION_AUXHOUND_COMPANION</Type>
+			<Description>TXT_KEY_PROMOTION_AUXHOUND_COMPANION</Description>
+			<iSlaveGenerationChance>2</iSlaveGenerationChance>
+			<CaptureUnitClass>EQUIPMENTCLASS_TREASURE</CaptureUnitClass>
+			<Button>Art/Interface/Buttons/Units/Auxhound.dds</Button>
+			<ExtraArtType>ART_DEF_UNIT_AUXHOUND</ExtraArtType>
+			<iAsset>10</iAsset>
+			<bCompanion>1</bCompanion>
+			<bNoXP>1</bNoXP>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Swan Form -->
 			<Type>PROMOTION_SWAN_FORM</Type>
@@ -43717,7 +44591,7 @@
 			<iNeutralHealChange>20</iNeutralHealChange>
 			<iFriendlyHealChange>20</iFriendlyHealChange>
 			<PrereqInCity>1</PrereqInCity>
-			<Button>Modules/NormalModules/CaptainGolemUpgrades/Art/Interface/Buttons/Promotions/golem_medic.dds</Button>
+			<Button>Modules/1/CaptainGolemUpgrades/Art/Interface/Buttons/Promotions/golem_medic.dds</Button>
 			<bValidate>1</bValidate>
 		</PromotionInfo> -->
 		<PromotionInfo>		<!-- Golem Upgrade Force -->
@@ -44773,6 +45647,7 @@
 			<bPrereqAlive>1</bPrereqAlive>
 			<iAIWeight>-100</iAIWeight>
 			<iMinLevel>-1</iMinLevel>
+			<DeathList>DEATHLIST_DEMON_CONVERSION</DeathList>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- RazorWeed Blade-->
 			<Type>PROMOTION_RAZORWEED_BLADE</Type>
@@ -45348,7 +46223,6 @@
 			<Type>PROMOTION_FLAGSHIP_NAV_2</Type>
 			<Description>TXT_KEY_PROMOTION_FLAGSHIP_NAV_2</Description>
 			<PromotionNextLevel>PROMOTION_FLAGSHIP_NAV_3</PromotionNextLevel>
-			<iMovesChange>1</iMovesChange>
 			<UnitCombats>
 				<UnitCombat>
 					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
@@ -45381,6 +46255,7 @@
 					<iPrereqApplications>1</iPrereqApplications>
 				</PrereqPromotionAND>
 			</PrereqPromotionANDs>
+			<iMovesChange>1</iMovesChange>
 			<MinionPromotions>
 				<PromotionType>PROMOTION_MINION_NAV_3</PromotionType>
 			</MinionPromotions>
@@ -45533,7 +46408,7 @@
 				</UnitCombat>
 			</UnitCombats>
 			<iMinLevel>-1</iMinLevel>
-			<iMovesChange>1</iMovesChange>
+			<iWithdrawalChange>20</iWithdrawalChange>
 			<Button>Art/Modules/Admirals/Buttons/Minion_Nav_2.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Minion - Navigation III -->
@@ -45554,7 +46429,7 @@
 				</UnitCombat>
 			</UnitCombats>
 			<iMinLevel>-1</iMinLevel>
-			<iWithdrawalChange>20</iWithdrawalChange>
+			<iMovesChange>1</iMovesChange>
 			<Button>Art/Modules/Admirals/Buttons/Minion_Nav_3.dds</Button>
 		</PromotionInfo>
 		<PromotionInfo>		<!-- Minion - Field Repairs I -->
@@ -45719,6 +46594,1053 @@
 			</UnitCombats>
 			<Button>Art/Interface/Buttons/Promotions/warbeastminion2.dds</Button>
 			<iMinLevel>-1</iMinLevel>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Teleport Block -->										
+			<Type>PROMOTION_ESCAPE_BLOCK</Type>
+			<Description>TXT_KEY_PROMOTION_ESCAPE_BLOCK</Description>
+			<bGraphicalOnly>1</bGraphicalOnly>
+			<Button>Art/Interface/Buttons/Promotions/Dimensional1.dds</Button>
+			<iMinLevel>-1</iMinLevel>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Oak Weapons - Wood Promotions -->
+			<Type>PROMOTION_OAK_WEAPONS</Type>
+			<Description>TXT_KEY_PROMOTION_OAK_WEAPONS</Description>
+			<bAutoAcquire>1</bAutoAcquire>
+			<bNoXP>1</bNoXP>
+			<PrereqbAllowNULLUnitCombat>1</PrereqbAllowNULLUnitCombat>
+			<PrereqInCity>1</PrereqInCity>
+			<PrereqWeaponTier>1</PrereqWeaponTier>
+			<PromotionExcludes>
+				<Promotion>PROMOTION_BRONZE_WEAPONS</Promotion>
+				<Promotion>PROMOTION_FINE_EQUIPMENT_MELEE</Promotion>
+				<Promotion>PROMOTION_FINE_BOWS_ARCHER</Promotion>
+			</PromotionExcludes>
+			<PromotionOverwrites>
+				<Promotion>PROMOTION_BRONZE_WEAPONS</Promotion>
+				<Promotion>PROMOTION_FINE_EQUIPMENT_MELEE</Promotion>
+			</PromotionOverwrites>
+			<PromotionReplacedBy>
+				<Promotion>PROMOTION_YEW_WEAPONS</Promotion>
+				<Promotion>PROMOTION_DUSKWOOD_WEAPONS</Promotion>
+			</PromotionReplacedBy>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Promotions/OakWeapon.dds</Button>
+			<bValidate>1</bValidate>
+			<iExtraCombatStr>1</iExtraCombatStr>
+			<iExtraCombatDefense>1</iExtraCombatDefense>
+			<iAirCombat>1</iAirCombat>
+			<bValidate>1</bValidate>
+			<PrereqBonusANDs>
+				<PrereqBonus>BONUS_OAK</PrereqBonus>
+			</PrereqBonusANDs>
+			<DamageTypeResists>
+				<DamageTypeResist>
+					<DamageType>DAMAGE_FIRE</DamageType>
+					<iResist>-25</iResist>
+				</DamageTypeResist>
+			</DamageTypeResists>
+		</PromotionInfo>	
+		<PromotionInfo>		<!-- Yew Weapons -->
+			<Type>PROMOTION_YEW_WEAPONS</Type>
+			<Description>TXT_KEY_PROMOTION_YEW_WEAPONS</Description>
+			<bAutoAcquire>1</bAutoAcquire>
+			<bNoXP>1</bNoXP>
+			<PrereqbAllowNULLUnitCombat>1</PrereqbAllowNULLUnitCombat>
+			<PrereqInCity>1</PrereqInCity>
+			<PrereqWeaponTier>2</PrereqWeaponTier>
+			<PromotionExcludes>
+				<Promotion>PROMOTION_IRON_WEAPONS</Promotion>
+				<Promotion>PROMOTION_OAK_WEAPONS</Promotion>
+				<Promotion>PROMOTION_BRONZE_WEAPONS</Promotion>
+				<Promotion>PROMOTION_FINE_EQUIPMENT_MELEE</Promotion>
+				<Promotion>PROMOTION_FINE_BOWS_ARCHER</Promotion>
+			</PromotionExcludes>
+			<PromotionOverwrites>
+				<Promotion>PROMOTION_IRON_WEAPONS</Promotion>
+				<Promotion>PROMOTION_BRONZE_WEAPONS</Promotion>
+				<Promotion>PROMOTION_HIGH_QUALITY_BRONZE_MELEE</Promotion>
+				<Promotion>PROMOTION_FINE_EQUIPMENT_MELEE</Promotion>
+				<Promotion>PROMOTION_FINE_BOWS_ARCHER</Promotion>
+			</PromotionOverwrites>
+			<PromotionReplacedBy>
+				<Promotion>PROMOTION_DUSKWOOD_WEAPONS</Promotion>
+			</PromotionReplacedBy>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Promotions/YewWeapon.dds</Button>
+			<bValidate>1</bValidate>
+			<iExtraCombatStr>2</iExtraCombatStr>
+			<iExtraCombatDefense>2</iExtraCombatDefense>
+			<iAirCombat>2</iAirCombat>
+			<PrereqBonusANDs>
+				<PrereqBonus>BONUS_YEW</PrereqBonus>
+			</PrereqBonusANDs>
+			<DamageTypeResists>
+				<DamageTypeResist>
+					<DamageType>DAMAGE_FIRE</DamageType>
+					<iResist>-25</iResist>
+				</DamageTypeResist>
+			</DamageTypeResists>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Duskwood Weapons -->
+			<Type>PROMOTION_DUSKWOOD_WEAPONS</Type>
+			<Description>TXT_KEY_PROMOTION_DUSKWOOD_WEAPONS</Description>
+			<bAutoAcquire>1</bAutoAcquire>
+			<bNoXP>1</bNoXP>
+			<PrereqbAllowNULLUnitCombat>1</PrereqbAllowNULLUnitCombat>
+			<PrereqInCity>1</PrereqInCity>
+			<PrereqWeaponTier>3</PrereqWeaponTier>
+			<PromotionExcludes>
+				<Promotion>PROMOTION_OAK_WEAPONS</Promotion>
+				<Promotion>PROMOTION_YEW_WEAPONS</Promotion>
+				<Promotion>PROMOTION_MITHRIL_WEAPONS</Promotion>
+				<Promotion>PROMOTION_BRONZE_WEAPONS</Promotion>
+				<Promotion>PROMOTION_IRON_WEAPONS</Promotion>
+				<Promotion>PROMOTION_FINE_EQUIPMENT_MELEE</Promotion>
+				<Promotion>PROMOTION_FINE_BOWS_ARCHER</Promotion>
+				<Promotion>PROMOTION_RUSTED</Promotion>
+			</PromotionExcludes>
+			<PromotionOverwrites>
+				<Promotion>PROMOTION_IRON_WEAPONS</Promotion>
+				<Promotion>PROMOTION_BRONZE_WEAPONS</Promotion>
+				<Promotion>PROMOTION_MITHRIL_WEAPONS</Promotion>
+				<Promotion>PROMOTION_IRON_WEAPONS</Promotion>
+				<Promotion>PROMOTION_HIGH_QUALITY_STEEL_MELEE</Promotion>
+				<Promotion>PROMOTION_HIGH_QUALITY_BRONZE_MELEE</Promotion>
+				<Promotion>PROMOTION_FINE_EQUIPMENT_MELEE</Promotion>
+				<Promotion>PROMOTION_FINE_BOWS_ARCHER</Promotion>
+				<Promotion>PROMOTION_RUSTED</Promotion>
+			</PromotionOverwrites>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Promotions/DuskwoodWeapon.dds</Button>
+			<bValidate>1</bValidate>
+			<iExtraCombatStr>4</iExtraCombatStr>
+			<iExtraCombatDefense>4</iExtraCombatDefense>
+			<iAirCombat>4</iAirCombat>
+			<iAirRangeChange>1</iAirRangeChange>
+			<PrereqBonusANDs>
+				<PrereqBonus>BONUS_DUSKWOOD</PrereqBonus>
+			</PrereqBonusANDs>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Oak Hull - Wood Ship Promotions -->
+			<Type>PROMOTION_OAK_HULL</Type>
+			<Description>TXT_KEY_PROMOTION_OAK_HULL</Description>
+			<bAutoAcquire>1</bAutoAcquire>
+			<bNoXP>1</bNoXP>
+			<PrereqbAllowNULLUnitCombat>1</PrereqbAllowNULLUnitCombat>
+			<PrereqInCity>1</PrereqInCity>
+			<PrereqWeaponTier>1</PrereqWeaponTier>
+			<PromotionExcludes>
+				<Promotion>PROMOTION_BRONZE_WEAPONS</Promotion>
+			</PromotionExcludes>
+			<PromotionOverwrites>
+				<Promotion>PROMOTION_BRONZE_WEAPONS</Promotion>
+			</PromotionOverwrites>
+			<PromotionReplacedBy>
+				<Promotion>PROMOTION_YEW_HULL</Promotion>
+				<Promotion>PROMOTION_DUSKWOOD_HULL</Promotion>
+			</PromotionReplacedBy>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Worldbuilder/WoodOak.dds</Button>
+			<bValidate>1</bValidate>
+			<PrereqBonusANDs>
+				<PrereqBonus>BONUS_OAK</PrereqBonus>
+			</PrereqBonusANDs>
+			<DamageTypeResists>
+				<DamageTypeResist>
+					<DamageType>DAMAGE_PHYSICAL</DamageType>
+					<iResist>20</iResist>
+				</DamageTypeResist>
+			</DamageTypeResists>
+		</PromotionInfo>	
+		<PromotionInfo>		<!-- Yew Hull -->
+			<Type>PROMOTION_YEW_HULL</Type>
+			<Description>TXT_KEY_PROMOTION_YEW_HULL</Description>
+			<bAutoAcquire>1</bAutoAcquire>
+			<bNoXP>1</bNoXP>
+			<PrereqbAllowNULLUnitCombat>1</PrereqbAllowNULLUnitCombat>
+			<PrereqInCity>1</PrereqInCity>
+			<PrereqWeaponTier>2</PrereqWeaponTier>
+			<PromotionExcludes>
+				<Promotion>PROMOTION_IRON_WEAPONS</Promotion>
+				<Promotion>PROMOTION_OAK_HULL</Promotion>
+				<Promotion>PROMOTION_BRONZE_WEAPONS</Promotion>
+			</PromotionExcludes>
+			<PromotionOverwrites>
+				<Promotion>PROMOTION_OAK_HULL</Promotion>
+				<Promotion>PROMOTION_IRON_WEAPONS</Promotion>
+				<Promotion>PROMOTION_BRONZE_WEAPONS</Promotion>
+			</PromotionOverwrites>
+			<PromotionReplacedBy>
+				<Promotion>PROMOTION_DUSKWOOD_HULL</Promotion>
+			</PromotionReplacedBy>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Worldbuilder/WoodYew.dds</Button>
+			<bValidate>1</bValidate>
+			<PrereqBonusANDs>
+				<PrereqBonus>BONUS_YEW</PrereqBonus>
+			</PrereqBonusANDs>
+			<DamageTypeResists>
+				<DamageTypeResist>
+					<DamageType>DAMAGE_PHYSICAL</DamageType>
+					<iResist>25</iResist>
+				</DamageTypeResist>
+			</DamageTypeResists>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Duskwood Hull -->
+			<Type>PROMOTION_DUSKWOOD_HULL</Type>
+			<Description>TXT_KEY_PROMOTION_DUSKWOOD_HULL</Description>
+			<bAutoAcquire>1</bAutoAcquire>
+			<bNoXP>1</bNoXP>
+			<PrereqbAllowNULLUnitCombat>1</PrereqbAllowNULLUnitCombat>
+			<PrereqInCity>1</PrereqInCity>
+			<PrereqWeaponTier>3</PrereqWeaponTier>
+			<PromotionExcludes>
+				<Promotion>PROMOTION_OAK_HULL</Promotion>
+				<Promotion>PROMOTION_YEW_HULL</Promotion>
+				<Promotion>PROMOTION_MITHRIL_WEAPONS</Promotion>
+				<Promotion>PROMOTION_BRONZE_WEAPONS</Promotion>
+				<Promotion>PROMOTION_IRON_WEAPONS</Promotion>
+				<Promotion>PROMOTION_RUSTED</Promotion>
+			</PromotionExcludes>
+			<PromotionOverwrites>
+				<Promotion>PROMOTION_OAK_HULL</Promotion>
+				<Promotion>PROMOTION_YEW_HULL</Promotion>
+				<Promotion>PROMOTION_BRONZE_WEAPONS</Promotion>
+				<Promotion>PROMOTION_IRON_WEAPONS</Promotion>
+				<Promotion>PROMOTION_MITHRIL_WEAPONS</Promotion>
+				<Promotion>PROMOTION_RUSTED</Promotion>
+			</PromotionOverwrites>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Worldbuilder/WoodDusk.dds</Button>
+			<bValidate>1</bValidate>
+			<PrereqBonusANDs>
+				<PrereqBonus>BONUS_DUSKWOOD</PrereqBonus>
+			</PrereqBonusANDs>
+			<DamageTypeResists>
+				<DamageTypeResist>
+					<DamageType>DAMAGE_PHYSICAL</DamageType>
+					<iResist>35</iResist>
+				</DamageTypeResist>
+			</DamageTypeResists>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Carcerum Engravings -->
+			<Type>PROMOTION_CARCERUM_ENGRAVINGS</Type>
+			<Description>TXT_KEY_PROMOTION_CARCEREM_ENGRAVINGS</Description>
+			<Help>TXT_KEY_EQUIPMENT_CLAVA_VINDEX_HELP</Help>
+			<PythonPostCombatWon>postCombatClavaVindex(pCaster, pOpponent)</PythonPostCombatWon>
+			<PromotionCombatMods>
+				<PromotionCombatMod>
+					<PromotionType>PROMOTION_DEMON</PromotionType>
+					<iCombatMod>25</iCombatMod>
+				</PromotionCombatMod>
+				<PromotionCombatMod>
+					<PromotionType>PROMOTION_ICE_DEMON</PromotionType>
+					<iCombatMod>25</iCombatMod>
+				</PromotionCombatMod>
+				<PromotionCombatMod>
+					<PromotionType>PROMOTION_ANGEL</PromotionType>
+					<iCombatMod>25</iCombatMod>
+				</PromotionCombatMod>
+				<PromotionCombatMod>
+					<PromotionType>PROMOTION_AASIMAR</PromotionType>
+					<iCombatMod>25</iCombatMod>
+				</PromotionCombatMod>
+				<PromotionCombatMod>
+					<PromotionType>PROMOTION_CAMBION</PromotionType>
+					<iCombatMod>25</iCombatMod>
+				</PromotionCombatMod>
+			</PromotionCombatMods>
+			<UnitCombats>                                                   			
+				<UnitCombat>                                                
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>                  			
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Promotions/CarceremRunes.dds</Button>
+			<iMinLevel>-1</iMinLevel>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Living Metal -->
+			<Type>PROMOTION_LIVING_METAL</Type>
+			<Description>TXT_KEY_PROMOTION_LIVING_METAL</Description>
+			<UnitCombats>                                                   			
+				<UnitCombat>                                                
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>                  			
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<bAlwaysHeal>1</bAlwaysHeal>
+			<iEnemyHealChange>15</iEnemyHealChange>
+			<iNeutralHealChange>15</iNeutralHealChange>
+			<iFriendlyHealChange>15</iFriendlyHealChange>
+			<iCollateralDamageProtection>25</iCollateralDamageProtection>
+			<PromotionExcludes>
+				<Promotion>PROMOTION_RUSTED</Promotion>
+			</PromotionExcludes>
+			<PromotionOverwrites>
+				<Promotion>PROMOTION_RUSTED</Promotion>
+			</PromotionOverwrites>
+			<Button>Art/Interface/Buttons/Promotions/ImbuedLivingIvory.dds</Button>
+			<iMinLevel>-1</iMinLevel>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Golden Glyphs -->
+			<Type>PROMOTION_GOLDEN_GLYPHS</Type>
+			<Description>TXT_KEY_PROMOTION_GOLDEN_GLYPHS</Description>
+			<iChanceMiscast>-25</iChanceMiscast>
+			<iMagicalPower>100</iMagicalPower>
+			<PromotionSummonPerk>PROMOTION_LICH_DURATION</PromotionSummonPerk>
+			<UnitCombats>                                                   			
+				<UnitCombat>                                                
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>                  			
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Promotions/SeraphimBinding.dds</Button>
+			<iMinLevel>-1</iMinLevel>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Treasure Nose -->
+			<Type>PROMOTION_TREASURE_NOSE</Type>
+			<Description>TXT_KEY_PROMOTION_TREASURE_NOSE</Description>
+			<iSlaveGenerationChance>2</iSlaveGenerationChance>
+			<CaptureUnitClass>EQUIPMENTCLASS_TREASURE</CaptureUnitClass>
+			<Button>Art/Interface/Buttons/Equipment/Treasure.dds</Button>
+			<iMinLevel>-1</iMinLevel>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Promotion for Spread the Word spells on Jotnar and Anscarca -->
+			<Type>PROMOTION_RELIGION_LINK_PROMO</Type>
+			<Description>TXT_KEY_PROMOTION_RELIGION_LINK_PROMO</Description>
+			<Button></Button>
+			<bEffectProm>1</bEffectProm>
+			<iMinLevel>-1</iMinLevel>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Blank Banner -->
+			<Type>PROMOTION_BLANK_BANNER</Type>
+			<Description>TXT_KEY_PROMOTION_BLANK_BANNER</Description>
+			<iMinLevel>-1</iMinLevel>
+			<iAsset>5</iAsset>
+			<PromotionExcludes>
+				<Promotion>PROMOTION_PACIFIST</Promotion>
+			</PromotionExcludes>
+			<PromotionOverwrites>
+				<Promotion>PROMOTION_PACIFIST</Promotion>
+			</PromotionOverwrites>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Promotions/OrderBanner.dds</Button>
+			<PromotionCombatMods>
+				<PromotionCombatMod>
+					<PromotionType>PROMOTION_DEMON</PromotionType>
+					<iCombatMod>25</iCombatMod>
+				</PromotionCombatMod>
+				<PromotionCombatMod>
+					<PromotionType>PROMOTION_ICE_DEMON</PromotionType>
+					<iCombatMod>25</iCombatMod>
+				</PromotionCombatMod>
+			</PromotionCombatMods>
+			<bPrereqAliveCapture>1</bPrereqAliveCapture>
+			<iSlaveGenerationChance>1</iSlaveGenerationChance>
+			<CapturePromotions>
+				<PromotionType>PROMOTION_SEEKING_REDEMPTION</PromotionType>
+			</CapturePromotions>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Seeking Redemption -->
+			<Type>PROMOTION_SEEKING_REDEMPTION</Type>
+			<Description>TXT_KEY_PROMOTION_SEEKING_REDEMPTION</Description>
+			<iCombatPercent>-20</iCombatPercent>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_WORKER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ANIMAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_BEAST</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Promotions/SeekRedemption.dds</Button>
+			<DamageTypeResists>
+				<DamageTypeResist>
+					<DamageType>DAMAGE_HOLY</DamageType>
+					<iResist>20</iResist>
+				</DamageTypeResist>
+				<DamageTypeResist>
+					<DamageType>DAMAGE_UNHOLY</DamageType>
+					<iResist>20</iResist>
+				</DamageTypeResist>
+			</DamageTypeResists>
+			<iMinLevel>-1</iMinLevel>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Path To Redemption -->
+			<Type>PROMOTION_PATH_TO_REDEMPTION</Type>
+			<Description>TXT_KEY_PROMOTION_PATH_TO_REDEMPTION</Description>
+			<PrereqPromotionORs>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_BLANK_BANNER</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+			</PrereqPromotionORs>
+			<PromotionExcludes>
+				<Promotion>PROMOTION_SEEKING_REDEMPTION</Promotion>
+			</PromotionExcludes>
+			<PromotionOverwrites>
+				<Promotion>PROMOTION_SEEKING_REDEMPTION</Promotion>
+			</PromotionOverwrites>
+			<bAutoAcquire>1</bAutoAcquire>
+			<bNoXP>1</bNoXP>
+			<iMinLevel>6</iMinLevel>	
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_WORKER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ANIMAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_BEAST</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Promotions/PathRedemption.dds</Button>
+			<DamageTypeCombats>
+				<DamageTypeCombat>
+					<DamageType>DAMAGE_HOLY</DamageType>
+					<iCombat>1</iCombat>
+				</DamageTypeCombat>
+			</DamageTypeCombats>	
+			<DamageTypeResists>
+				<DamageTypeResist>
+					<DamageType>DAMAGE_HOLY</DamageType>
+					<iResist>50</iResist>
+				</DamageTypeResist>
+				<DamageTypeResist>
+					<DamageType>DAMAGE_UNHOLY</DamageType>
+					<iResist>50</iResist>
+				</DamageTypeResist>
+			</DamageTypeResists>
+			<PromotionNextLevel>PROMOTION_REDEEMED</PromotionNextLevel>
+		</PromotionInfo>	
+		<PromotionInfo>		<!-- Redeemed -->
+			<Type>PROMOTION_REDEEMED</Type>
+			<Description>TXT_KEY_PROMOTION_PATH_TO_REDEMPTION</Description>
+			<PrereqPromotionORs>
+				<PrereqPromotionOR>
+					<PromotionType>PROMOTION_BLANK_BANNER</PromotionType>
+					<iPrereqApplications>1</iPrereqApplications>
+				</PrereqPromotionOR>
+			</PrereqPromotionORs>
+			<PromotionExcludes>
+				<Promotion>PROMOTION_SEEKING_REDEMPTION</Promotion>
+			</PromotionExcludes>
+			<PromotionOverwrites>
+				<Promotion>PROMOTION_SEEKING_REDEMPTION</Promotion>
+			</PromotionOverwrites>
+			<bAutoAcquire>1</bAutoAcquire>
+			<bNoXP>1</bNoXP>
+			<iMinLevel>12</iMinLevel>	
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_WORKER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ANIMAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_BEAST</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Promotions/PathRedemption.dds</Button>
+			<DamageTypeCombats>
+				<DamageTypeCombat>
+					<DamageType>DAMAGE_HOLY</DamageType>
+					<iCombat>3</iCombat>
+				</DamageTypeCombat>
+			</DamageTypeCombats>	
+			<DamageTypeResists>
+				<DamageTypeResist>
+					<DamageType>DAMAGE_HOLY</DamageType>
+					<iResist>50</iResist>
+				</DamageTypeResist>
+				<DamageTypeResist>
+					<DamageType>DAMAGE_UNHOLY</DamageType>
+					<iResist>50</iResist>
+				</DamageTypeResist>
+			</DamageTypeResists>
+			<DeathList>DEATHLIST_ANGEL_CONVERSION</DeathList>
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Resolute -->
+			<Type>PROMOTION_RESOLUTE</Type>
+			<Description>TXT_KEY_PROMOTION_RESOLUTE</Description>
+			<iMinLevel>-1</iMinLevel>
+			<iAsset>5</iAsset>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Promotions/Resolute1.dds</Button>
+			<TerrainAttacks>
+				<TerrainAttack>
+					<TerrainType>TERRAIN_BROKEN_LANDS</TerrainType>
+					<iTerrainAttack>20</iTerrainAttack>
+				</TerrainAttack>
+				<TerrainAttack>
+					<TerrainType>TERRAIN_FIELDS_OF_PERDITION</TerrainType>
+					<iTerrainAttack>20</iTerrainAttack>
+				</TerrainAttack>
+				<TerrainAttack>
+					<TerrainType>TERRAIN_BURNING_SANDS</TerrainType>
+					<iTerrainAttack>20</iTerrainAttack>
+				</TerrainAttack>
+			</TerrainAttacks>
+			<TerrainDefenses>
+				<TerrainDefense>
+					<TerrainType>TERRAIN_BROKEN_LANDS</TerrainType>
+					<iTerrainDefense>20</iTerrainDefense>
+				</TerrainDefense>
+				<TerrainDefense>
+					<TerrainType>TERRAIN_FIELDS_OF_PERDITION</TerrainType>
+					<iTerrainDefense>20</iTerrainDefense>
+				</TerrainDefense>
+				<TerrainDefense>
+					<TerrainType>TERRAIN_BURNING_SANDS</TerrainType>
+					<iTerrainDefense>20</iTerrainDefense>
+				</TerrainDefense>
+			</TerrainDefenses>
+			<PromotionNextLevel>PROMOTION_RESOLUTE2</PromotionNextLevel>
+		</PromotionInfo>		
+		<PromotionInfo>		<!-- Resolute2 -->
+			<Type>PROMOTION_RESOLUTE2</Type>
+			<Description>TXT_KEY_PROMOTION_RESOLUTE2</Description>
+			<iMinLevel>-1</iMinLevel>
+			<iAsset>5</iAsset>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Promotions/Resolute2.dds</Button>
+			<PromotionCombatMods>
+				<PromotionCombatMod>
+					<PromotionType>PROMOTION_DEMON</PromotionType>
+					<iCombatMod>25</iCombatMod>
+				</PromotionCombatMod>
+				<PromotionCombatMod>
+					<PromotionType>PROMOTION_ICE_DEMON</PromotionType>
+					<iCombatMod>25</iCombatMod>
+				</PromotionCombatMod>
+			</PromotionCombatMods>
+			<DamageTypeCombats>
+				<DamageTypeCombat>
+					<DamageType>DAMAGE_HOLY</DamageType>
+					<iCombat>2</iCombat>
+				</DamageTypeCombat>
+			</DamageTypeCombats>	
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Holy Defender -->
+			<Type>PROMOTION_HOLY_DEFENDER</Type>
+			<Description>TXT_KEY_PROMOTION_HOLY_DEFENDER</Description>
+			<iMinLevel>-1</iMinLevel>
+			<iAsset>5</iAsset>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<PlotEffectDoubleMoves>
+				<PlotEffectDoubleMove>
+					<PlotEffectType>PLOT_EFFECT_BLESSED_LANDS</PlotEffectType>
+					<bPlotEffectDoubleMove>1</bPlotEffectDoubleMove>
+				</PlotEffectDoubleMove>
+			</PlotEffectDoubleMoves>
+			<PlotEffectAttacks>
+				<PlotEffectAttack>
+					<PlotEffectType>PLOT_EFFECT_BLESSED_LANDS</PlotEffectType>
+					<iPlotEffectAttack>30</iPlotEffectAttack>
+				</PlotEffectAttack>
+			</PlotEffectAttacks>
+			<PlotEffectDefenses>
+				<PlotEffectDefense>
+					<PlotEffectType>PLOT_EFFECT_BLESSED_LANDS</PlotEffectType>
+					<iPlotEffectDefense>30</iPlotEffectDefense>
+				</PlotEffectDefense>
+			</PlotEffectDefenses>
+			<Button>Art/Interface/Buttons/Promotions/HolyDefenders.dds</Button>
+		</PromotionInfo>		
+		<PromotionInfo>		<!-- Brigit Affinity -->
+			<Type>PROMOTION_BRIGIT_AFFINITY</Type>
+			<Description>TXT_KEY_PROMOTION_BRIGIT_AFFINITY</Description>
+			<iMinLevel>-1</iMinLevel>
+			<iAsset>5</iAsset>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats><Affinities>
+				<Affinity>AFFINITY_BRIGIT</Affinity>
+			</Affinities>
+			<Button>Art/Interface/Buttons/Promotions/HolyFire.dds</Button>
+		</PromotionInfo>		
+		<PromotionInfo>		<!-- Righteous Defence -->
+			<Type>PROMOTION_RIGHTEOUS_DEFENCE</Type>
+			<Description>TXT_KEY_PROMOTION_RIGHTEOUS_DEFENCE</Description>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_WORKER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Spells/RighteousDefence.dds</Button>
+			<bDispellable>1</bDispellable>
+			<bValidate>1</bValidate>
+			<iAIWeight>100</iAIWeight>
+			<iMinLevel>-1</iMinLevel>
+			<iExtraCombatDefense>2</iExtraCombatDefense>
+			<iDefensiveStrikeChance>15</iDefensiveStrikeChance>
+			<iDefensiveStrikeDamage>15</iDefensiveStrikeDamage>
+			<iCombatPercentDefense>10</iCombatPercentDefense>
+			<PromotionDegradesTo>
+				<Promotion>PROMOTION_RIGHTEOUS_DEFENCE_EXHAUSTION</Promotion>
+			</PromotionDegradesTo>
+			<iPromotionDuration>3</iPromotionDuration>	
+		</PromotionInfo>
+		<PromotionInfo>		<!-- Righteous Defence -->
+			<Type>PROMOTION_RIGHTEOUS_DEFENCE_EXHAUSTION</Type>
+			<Description>TXT_KEY_PROMOTION_RIGHTEOUS_DEFENCE_EXHAUSTION</Description>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_WORKER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<iMaxApplications>0</iMaxApplications>
+				</UnitCombat>
+			</UnitCombats>
+			<Button>Art/Interface/Buttons/Spells/RighteousDefence.dds</Button>
+			<bDispellable>1</bDispellable>
+			<bValidate>1</bValidate>
+			<iAIWeight>100</iAIWeight>
+			<iMinLevel>-1</iMinLevel>
+			<iCombatPercentDefense>-10</iCombatPercentDefense>
+			<iPromotionDuration>3</iPromotionDuration>	
 		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>

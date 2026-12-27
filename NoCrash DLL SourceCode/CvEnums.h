@@ -877,6 +877,7 @@ enum GameOptionTypes				// Exposed to Python
 	GAMEOPTION_DOUBLE_GLOBAL_COUNTER,
 	GAMEOPTION_NO_GLOBAL_COUNTER,
 	GAMEOPTION_NO_HYBOREM_OR_BASIUM,
+	GAMEOPTION_LAIR_CIVILIZATIONS,
 	GAMEOPTION_NO_LAIRS,
 	GAMEOPTION_NO_PLOT_COUNTER,
 	GAMEOPTION_NO_CRIME,
@@ -955,8 +956,11 @@ enum GameOptionTypes				// Exposed to Python
 	GAMEOPTION_NO_INFLATION,
 	GAMEOPTION_DARK_FORESTS,
 	GAMEOPTION_DELAYED_LAIRS,
+	GAMEOPTION_CAN_GIFT,
 	GAMEOPTION_NO_AUTOCAST,
 	GAMEOPTION_NO_NATIONAL_LIMIT,
+	GAMEOPTION_UNIQUE_IS_GOOD,
+	GAMEOPTION_NO_IDW,
 
 
 
@@ -2026,6 +2030,10 @@ enum TechTypes						// Exposed to Python
 enum SpecialistClassTypes
 {
 	NO_SPECIALISTCLASS = -1,
+};
+enum SpecialistArtstyleTypes
+{
+	NO_SPECIALISTARTSTYLE = -1,
 };
 
 enum SpecialistTypes			// Exposed to Python
@@ -3493,6 +3501,17 @@ enum SpellClassTypes		// Exposed to Python
 {
 	NO_SPELLCLASS = -1,
 };
+
+enum DeathListTypes		// Exposed to Python
+{
+	NO_DEATHLIST = -1,
+};
+
+enum CultTypes		// Exposed to Python
+{
+	NO_CULT = -1,
+};
+
 
 //PromotionClass
 enum PromotionClassTypes		// Exposed to Python

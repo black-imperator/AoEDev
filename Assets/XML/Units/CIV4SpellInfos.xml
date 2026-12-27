@@ -1133,7 +1133,7 @@
 			<Sound>AS3D_SPELL_SPECTRE</Sound>
 			<Button>Art/Interface/Buttons/Units/Spectre.dds</Button>
 		</SpellInfo>
-		<SpellInfo>			<!-- Death 3 - Summon Wraith -->
+		<SpellInfo>			<!-- Death 3 - Summon Wraith 50-->
 			<Type>SPELL_SUMMON_WRAITH</Type>
 			<Description>TXT_KEY_SPELL_SUMMON_WRAITH</Description>
 			<Civilopedia>TXT_KEY_SPELL_SUMMON_WRAITH_PEDIA</Civilopedia>
@@ -1192,6 +1192,7 @@
 			<Description>TXT_KEY_SPELL_ESCAPE</Description>
 			<Civilopedia>TXT_KEY_SPELL_ESCAPE_PEDIA</Civilopedia>
 			<Help>TXT_KEY_SPELL_ESCAPE_HELP</Help>
+			<PyHelp>getHelpEscape</PyHelp>
 			<SpellClasses>
 				<SpellClass>
 					<SpellClassType>SPELLCLASS_DIMENSIONAL</SpellClassType>
@@ -1387,7 +1388,7 @@
 			<Sound>AS3D_SPELL_REPAIR</Sound>
 			<Button>Art/Interface/Buttons/Spells/Repair.dds</Button>
 		</SpellInfo>
-		<SpellInfo>			<!-- Enchtanment 2 - Flaming Arrows -->
+		<SpellInfo>			<!-- Enchtanment 2 - Flaming Arrows 60-->
 			<Type>SPELL_FLAMING_ARROWS</Type>
 			<Description>TXT_KEY_SPELL_FLAMING_ARROWS</Description>
 			<Civilopedia>TXT_KEY_SPELL_FLAMING_ARROWS_PEDIA</Civilopedia>
@@ -1677,7 +1678,7 @@
 			<Sound>AS3D_SPELL_CONTAGION</Sound>
 			<Button>Art/Interface/Buttons/Spells/DisruptMagic.dds</Button>
 		</SpellInfo>
-		<SpellInfo>			<!-- Force 3 - Wall of Force -->
+		<SpellInfo>			<!-- Force 3 - Wall of Force 70-->
 			<Type>SPELL_WALL_OF_FORCE</Type>
 			<Description>TXT_KEY_MULTI_WALL_OF_FORCE</Description>
 			<Civilopedia>TXT_KEY_MULTI_WALL_OF_FORCE_PEDIA</Civilopedia>
@@ -1939,7 +1940,7 @@
 			<bGraphicalOnly>1</bGraphicalOnly>
 			<Button>Art/Interface/Buttons/Spells/endautocastSanctify.dds</Button>
 		</SpellInfo>
-		<SpellInfo>			<!-- Life 2 - Banishment -->
+		<SpellInfo>			<!-- Life 2 - Banishment 80-->
 			<Type>SPELL_DESTROY_UNDEAD</Type>
 			<Description>TXT_KEY_SPELL_DESTROY_UNDEAD</Description>
 			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
@@ -1970,7 +1971,7 @@
 			<Sound>AS3D_SPELL_DESTROY_UNDEAD</Sound>
 			<Button>Art/Interface/Buttons/Spells/Destroy Undead.dds</Button>
 		</SpellInfo>
-		<SpellInfo>			<!-- Life 3 - Resurrection -->
+		<SpellInfo>			<!-- Life 3 - Resurrection 81-->
 			<Type>SPELL_RESURRECTION</Type>
 			<Description>TXT_KEY_SPELL_RESURRECTION</Description>
 			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
@@ -1986,7 +1987,6 @@
 			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
 			<bResurrect>1</bResurrect>
 			<bHasCasted>1</bHasCasted>
-			<iDelay>7</iDelay>
 			<Effect>EFFECT_RESURRECTION</Effect>
 			<Sound>AS3D_SPELL_CURE_DISEASE</Sound>
 			<Button>Art/Interface/Buttons/Spells/Resurrection.dds</Button>
@@ -2624,12 +2624,13 @@
 			</SpellClasses>
 			<PromotionPrereq1>PROMOTION_WATER2</PromotionPrereq1>
 			<bAllowAI>1</bAllowAI>
+			<bIsAutoCastable>1</bIsAutoCastable>
 			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
 			<bHasCasted>1</bHasCasted>
 			<AddPromotions>
-				<AddPromotion>PROMOTION_WATER_WALKING</AddPromotion>
+				<AddPromotion>PROMOTION_WATER_WALKING_DURATION</AddPromotion>
 			</AddPromotions>
-			<bBuffCasterOnly>1</bBuffCasterOnly>
+			<bImmuneNeutral>1</bImmuneNeutral>
 			<Effect>EFFECT_CREATION</Effect>
 			<Sound>AS3D_SPELL_WATER</Sound>
 			<Button>Art/Interface/Buttons/Promotions/Waterwalking.dds</Button>
@@ -3929,6 +3930,126 @@
 			<bGraphicalOnly>1</bGraphicalOnly>
 			<Button>Art/Interface/Buttons/Spells/Repair.dds</Button>
 		</SpellInfo>
+		<SpellInfo>			<!-- Spread the Word - AV -->
+			<Type>SPELL_JOT_SPREAD_AV</Type>
+			<Description>TXT_KEY_SPELL_JOT_SPREAD_STATE</Description>
+			<Civilopedia>TXT_KEY_SPELL_JOT_SPREAD_STATE_PEDIA</Civilopedia>
+			<TechPrereq>TECH_CORRUPTION_OF_SPIRIT</TechPrereq>
+			<PromotionPrereq1>PROMOTION_RELIGION_LINK_PROMO</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<bInCityOnly>1</bInCityOnly>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>0</bDisplayWhenDisabled>
+			<SpreadReligion>RELIGION_THE_ASHEN_VEIL</SpreadReligion>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS2D_ASHEN_DINK</Sound>
+			<Button>Art/Interface/Buttons/Religions/Ashen.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Spread the Word - CoE -->
+			<Type>SPELL_JOT_SPREAD_COE</Type>
+			<Description>TXT_KEY_SPELL_JOT_SPREAD_STATE</Description>
+			<Civilopedia>TXT_KEY_SPELL_JOT_SPREAD_STATE_PEDIA</Civilopedia>
+			<PromotionPrereq1>PROMOTION_RELIGION_LINK_PROMO</PromotionPrereq1>
+			<TechPrereq>TECH_DECEPTION</TechPrereq>
+			<bAllowAI>1</bAllowAI>
+			<bInCityOnly>1</bInCityOnly>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>0</bDisplayWhenDisabled>
+			<SpreadReligion>RELIGION_COUNCIL_OF_ESUS</SpreadReligion>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS2D_COUNCIL_OF_ESUS_DINK</Sound>
+			<Button>Art/Interface/Buttons/Religions/CouncilOfEsus.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Spread the Word - Empyrean -->
+			<Type>SPELL_JOT_SPREAD_TE</Type>
+			<Description>TXT_KEY_SPELL_JOT_SPREAD_STATE</Description>
+			<Civilopedia>TXT_KEY_SPELL_JOT_SPREAD_STATE_PEDIA</Civilopedia>
+			<PromotionPrereq1>PROMOTION_RELIGION_LINK_PROMO</PromotionPrereq1>
+			<TechPrereq>TECH_HONOR</TechPrereq>
+			<bAllowAI>1</bAllowAI>
+			<bInCityOnly>1</bInCityOnly>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>0</bDisplayWhenDisabled>
+			<SpreadReligion>RELIGION_THE_EMPYREAN</SpreadReligion>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS2D_EMPYREAN_DINK</Sound>
+			<Button>Art/Interface/Buttons/Religions/Empyrean.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Spread the Word - FoL -->
+			<Type>SPELL_JOT_SPREAD_FOL</Type>
+			<Description>TXT_KEY_SPELL_JOT_SPREAD_STATE</Description>
+			<Civilopedia>TXT_KEY_SPELL_JOT_SPREAD_STATE_PEDIA</Civilopedia>
+			<PromotionPrereq1>PROMOTION_RELIGION_LINK_PROMO</PromotionPrereq1>
+			<TechPrereq>TECH_WAY_OF_THE_FORESTS</TechPrereq>
+			<bAllowAI>1</bAllowAI>
+			<bInCityOnly>1</bInCityOnly>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>0</bDisplayWhenDisabled>
+			<SpreadReligion>RELIGION_FELLOWSHIP_OF_LEAVES</SpreadReligion>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS2D_LEAVES_DINK</Sound>
+			<Button>Art/Interface/Buttons/Religions/Fellowship.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Spread the Word - OO -->
+			<Type>SPELL_JOT_SPREAD_OO</Type>
+			<Description>TXT_KEY_SPELL_JOT_SPREAD_STATE</Description>
+			<Civilopedia>TXT_KEY_SPELL_JOT_SPREAD_STATE_PEDIA</Civilopedia>
+			<PromotionPrereq1>PROMOTION_RELIGION_LINK_PROMO</PromotionPrereq1>
+			<TechPrereq>TECH_MESSAGE_FROM_THE_DEEP</TechPrereq>
+			<bAllowAI>1</bAllowAI>
+			<bInCityOnly>1</bInCityOnly>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>0</bDisplayWhenDisabled>
+			<SpreadReligion>RELIGION_OCTOPUS_OVERLORDS</SpreadReligion>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS2D_OVERLORDS_DINK</Sound>
+			<Button>Art/Interface/Buttons/Religions/Overlords.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Spread the Word - Order -->
+			<Type>SPELL_JOT_SPREAD_TO</Type>
+			<Description>TXT_KEY_SPELL_JOT_SPREAD_STATE</Description>
+			<Civilopedia>TXT_KEY_SPELL_JOT_SPREAD_STATE_PEDIA</Civilopedia>
+			<PromotionPrereq1>PROMOTION_RELIGION_LINK_PROMO</PromotionPrereq1>
+			<TechPrereq>TECH_ORDERS_FROM_HEAVEN</TechPrereq>
+			<bAllowAI>1</bAllowAI>
+			<bInCityOnly>1</bInCityOnly>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>0</bDisplayWhenDisabled>
+			<SpreadReligion>RELIGION_THE_ORDER</SpreadReligion>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS2D_ORDER_DINK</Sound>
+			<Button>Art/Interface/Buttons/Religions/Order.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Spread the Word - RoK -->
+			<Type>SPELL_JOT_SPREAD_ROK</Type>
+			<Description>TXT_KEY_SPELL_JOT_SPREAD_STATE</Description>
+			<Civilopedia>TXT_KEY_SPELL_JOT_SPREAD_STATE_PEDIA</Civilopedia>
+			<PromotionPrereq1>PROMOTION_RELIGION_LINK_PROMO</PromotionPrereq1>
+			<TechPrereq>TECH_WAY_OF_THE_EARTHMOTHER</TechPrereq>
+			<bAllowAI>1</bAllowAI>
+			<bInCityOnly>1</bInCityOnly>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>0</bDisplayWhenDisabled>
+			<SpreadReligion>RELIGION_RUNES_OF_KILMORPH</SpreadReligion>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS2D_RUNES_DINK</Sound>
+			<Button>Art/Interface/Buttons/Religions/Runes.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Spread the Word - White Hand -->
+			<Type>SPELL_JOT_SPREAD_HAND</Type>
+			<Description>TXT_KEY_SPELL_JOT_SPREAD_STATE</Description>
+			<Civilopedia>TXT_KEY_SPELL_JOT_SPREAD_STATE_PEDIA</Civilopedia>
+			<PromotionPrereq1>PROMOTION_RELIGION_LINK_PROMO</PromotionPrereq1>
+			<TechPrereq>TECH_WHITE_HAND</TechPrereq>
+			<bAllowAI>1</bAllowAI>
+			<bInCityOnly>1</bInCityOnly>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>0</bDisplayWhenDisabled>
+			<SpreadReligion>RELIGION_WHITE_HAND</SpreadReligion>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS2D_RUNES_DINK</Sound>
+			<Button>Art/Civs/WhiteHand/hand.dds</Button>
+		</SpellInfo>
 		<SpellInfo>			<!-- WH - Found Temple of the Hand -->		<!-- END RELIGIOUS ABILITIES -->
 			<Type>SPELL_FOUND_TEMPLE_OF_THE_HAND</Type>
 			<Description>TXT_KEY_SPELL_FOUND_TEMPLE_OF_THE_HAND</Description>
@@ -4281,6 +4402,7 @@
 			<Description>TXT_KEY_SPELL_HUNTERS_PRIZE</Description>
 			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
 			<Help>TXT_KEY_SPELL_ESCAPE_HELP</Help>
+			<PyHelp>getHelpEscape</PyHelp>
 			<PromotionPrereq1>PROMOTION_TAME</PromotionPrereq1>
 			<bAllowAI>1</bAllowAI>
 			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
@@ -6295,7 +6417,6 @@
 			<Type>SPELL_DEFILE_CRYPT</Type>
 			<Description>TXT_KEY_SPELL_DEFILE_CRYPT</Description>
 			<Civilopedia>TXT_KEY_SPELL_DEFILE_CRYPT_PEDIA</Civilopedia>
-			<Help>TXT_KEY_SPELL_DEFILE_CRYPT_HELP</Help>
 			<PromotionPrereq1>PROMOTION_DTESH_AFFINITY_ENABLER</PromotionPrereq1>
 			<TechPrereq>TECH_KNOWLEDGE_OF_THE_ETHER</TechPrereq>
 			<CivilizationPrereq>CIVILIZATION_DTESH</CivilizationPrereq>
@@ -6497,7 +6618,7 @@
 			<PromotionPrereq1>PROMOTION_WEREWOLF</PromotionPrereq1>
 			<bAllowAI>1</bAllowAI>
 			<iAIWeight>50</iAIWeight>
-			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bDisplayWhenDisabled>0</bDisplayWhenDisabled>
 			<bHasCasted>1</bHasCasted>
 			<bIsAutoCastable>1</bIsAutoCastable>
 			<bAbility>1</bAbility>
@@ -6880,6 +7001,11 @@
 			<bAbility>1</bAbility>
 			<bSacrificeCaster>1</bSacrificeCaster>
 			<iCost>-10</iCost>
+			<AdditionalCostFlag>FLAG_SLAVE_MARKET</AdditionalCostFlag>
+			<iAdditionalCostFlagChange>-5</iAdditionalCostFlagChange>
+			<Flag>FLAG_SLAVE_MARKET</Flag>
+			<iFlagChange>-1</iFlagChange>
+			<bGlobalFlagChange>1</bGlobalFlagChange>
 			<Effect>EFFECT_SPELL1</Effect>
 			<Sound>AS3D_ILL_BELL</Sound>
 			<bGraphicalOnly>1</bGraphicalOnly>
@@ -8415,10 +8541,10 @@
 			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
 			<bHasCasted>1</bHasCasted>
 			<bResistable>1</bResistable>
-			<iRange>2</iRange>
+			<iRange>1</iRange>
 			<iResistModify>-10</iResistModify>
 			<AddPromotions>
-				<AddPromotion>PROMOTION_WEIRD_WRACKED</AddPromotion>
+				<AddPromotion>PROMOTION_WEIRD_WRACKED_LESSER</AddPromotion>
 			</AddPromotions>
 			<RemovePromotions>
 				<RemovePromotion>PROMOTION_BLESSED</RemovePromotion>
@@ -8986,12 +9112,16 @@
 			<TechPrereq>TECH_BRONZE_WORKING</TechPrereq>
 			<bInBordersOnly>1</bInBordersOnly>
 			<bIsAutoCastable>1</bIsAutoCastable>
+			<bAllowAI>1</bAllowAI>
+			<iAIWeight>75</iAIWeight>
 			<bInCityOnly>1</bInCityOnly>
 			<bDisplayWhenDisabled>0</bDisplayWhenDisabled>
 			<bHasCasted>1</bHasCasted>
+			<iDelay>0</iDelay>
+			<iCost>45</iCost>
 			<iChangePopulation>-1</iChangePopulation>
 			<PyResult>spellIgnitePyre(pCaster)</PyResult>
-			<PyRequirement>reqIgnitePyre(pCaster)</PyRequirement>
+			<PyRequirement>reqIgnitePyre2(pCaster)</PyRequirement>
 			<Effect>EFFECT_WITHER</Effect>
 			<Sound>AS3D_SPELL_CONSUME_SOUL</Sound>
 			<Button>Art/Interface/Buttons/Units/Pyre Zombie.dds</Button>
@@ -9710,6 +9840,111 @@
 			<bGraphicalOnly>1</bGraphicalOnly>
 			<Button>Art/Interface/Buttons/Equipment/DragonsHoard.dds</Button>
 		</SpellInfo>
+		<SpellInfo>			<!-- Drop The Vial of Dragons Tears -->
+			<Type>SPELL_DROP_DRAGONS_TEARS</Type>
+			<Description>TXT_KEY_SPELL_DROP_DRAGONS_TEARS</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<PromotionPrereq1>PROMOTION_DRAGONS_TEARS</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<bInBordersOnly>1</bInBordersOnly>
+			<bInCityOnly>1</bInCityOnly>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bHasCasted>1</bHasCasted>
+			<RemovePromotions>
+				<RemovePromotion>PROMOTION_DRAGONS_TEARS</RemovePromotion>
+			</RemovePromotions>
+			<bBuffCasterOnly>1</bBuffCasterOnly>
+			<CreateBuildingType>BUILDING_THE_DRAGON_TEAR_FOUNTAIN</CreateBuildingType>
+			<bAbility>1</bAbility>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS3D_SPELL_BLESS</Sound>
+			<bGraphicalOnly>1</bGraphicalOnly>
+			<Button>Art/Interface/Buttons/Equipment/DragonTears.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Drop The Trove of Shells -->
+			<Type>SPELL_DROP_TROVE_OF_SHELLS</Type>
+			<Description>TXT_KEY_SPELL_DROP_TROVE_OF_SHELLS</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<PromotionPrereq1>PROMOTION_TROVE_OF_SHELLS</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<bInBordersOnly>1</bInBordersOnly>
+			<bInCityOnly>1</bInCityOnly>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bHasCasted>1</bHasCasted>
+			<RemovePromotions>
+				<RemovePromotion>PROMOTION_TROVE_OF_SHELLS</RemovePromotion>
+			</RemovePromotions>
+			<bBuffCasterOnly>1</bBuffCasterOnly>
+			<CreateBuildingType>BUILDING_THE_TROVE_OF_SHELLS</CreateBuildingType>
+			<bAbility>1</bAbility>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS3D_SPELL_BLESS</Sound>
+			<bGraphicalOnly>1</bGraphicalOnly>
+			<Button>Art/Interface/Buttons/Equipment/TroveofShells.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Drop The Chalice of Sacrifice -->
+			<Type>SPELL_DROP_CHALICE_OF_SACRIFICE</Type>
+			<Description>TXT_KEY_SPELL_DROP_CHALICE_OF_SACRIFICE</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<PromotionPrereq1>PROMOTION_CHALICE_OF_SACRIFICE</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<bInBordersOnly>1</bInBordersOnly>
+			<bInCityOnly>1</bInCityOnly>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bHasCasted>1</bHasCasted>
+			<RemovePromotions>
+				<RemovePromotion>PROMOTION_CHALICE_OF_SACRIFICE</RemovePromotion>
+			</RemovePromotions>
+			<bBuffCasterOnly>1</bBuffCasterOnly>
+			<CreateBuildingType>BUILDING_THE_CHALICE_OF_SACRIFICE</CreateBuildingType>
+			<bAbility>1</bAbility>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS3D_SPELL_SACRIFICE</Sound>
+			<bGraphicalOnly>1</bGraphicalOnly>
+			<Button>Art/Interface/Buttons/Equipment/ChaliceofBlood.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Drop The Misery Stone -->
+			<Type>SPELL_DROP_MISERY_STONE</Type>
+			<Description>TXT_KEY_SPELL_DROP_MISERY_STONE</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<PromotionPrereq1>PROMOTION_MISERY_STONE</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<bInBordersOnly>1</bInBordersOnly>
+			<bInCityOnly>1</bInCityOnly>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bHasCasted>1</bHasCasted>
+			<RemovePromotions>
+				<RemovePromotion>PROMOTION_MISERY_STONE</RemovePromotion>
+			</RemovePromotions>
+			<bBuffCasterOnly>1</bBuffCasterOnly>
+			<CreateBuildingType>BUILDING_THE_MISERY_STONE</CreateBuildingType>
+			<bAbility>1</bAbility>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS3D_SPELL_REVOLT</Sound>
+			<bGraphicalOnly>1</bGraphicalOnly>
+			<Button>Art/Interface/Buttons/Equipment/MiseryStone.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Drop The Seed of the First Grove -->
+			<Type>SPELL_DROP_BLOOMSEED</Type>
+			<Description>TXT_KEY_SPELL_DROP_BLOOMSEED</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<PromotionPrereq1>PROMOTION_BLOOMSEED</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<bInBordersOnly>1</bInBordersOnly>
+			<bInCityOnly>1</bInCityOnly>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bHasCasted>1</bHasCasted>
+			<RemovePromotions>
+				<RemovePromotion>PROMOTION_BLOOMSEED</RemovePromotion>
+			</RemovePromotions>
+			<bBuffCasterOnly>1</bBuffCasterOnly>
+			<CreateBuildingType>BUILDING_THE_BLOOMSEED</CreateBuildingType>
+			<bAbility>1</bAbility>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS3D_SPELL_BLOOM</Sound>
+			<bGraphicalOnly>1</bGraphicalOnly>
+			<Button>Art/Interface/Buttons/Equipment/BloomSeed.dds</Button>
+		</SpellInfo>
 		<SpellInfo>			<!-- Drop The Heron Throne -->
 			<Type>SPELL_DROP_HERON_THRONE</Type>
 			<Description>TXT_KEY_SPELL_DROP_HERON_THRONE</Description>
@@ -10035,6 +10270,41 @@
 			<Sound>AS3D_SPELL_DEMON</Sound>
 			<Button>Art/Interface/Buttons/Spells/Roar.dds</Button>
 		</SpellInfo>
+		<SpellInfo>
+			<!-- Repulse Metal -->
+			<Type>SPELL_BREATH_REPULSE_METAL</Type>
+			<Description>TXT_KEY_SPELL_BREATH_REPULSE_METAL</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<PromotionPrereq1>PROMOTION_MAGNETIC_FIELD</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<bIsAutoCastable>1</bIsAutoCastable>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bHasCasted>1</bHasCasted>
+			<bResistable>1</bResistable>
+			<iRange>1</iRange>
+			<iResistModify>10</iResistModify>
+			<SpellClasses>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_EARTH</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_DEBUFF</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+			</SpellClasses>
+			<bImmuneTeam>1</bImmuneTeam>
+			<bImmuneNeutral>1</bImmuneNeutral>
+			<bAbility>1</bAbility>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS3D_SPELL_BREATH_FIRE</Sound>
+			<Button>Art/Interface/Buttons/Spells/repulsemetal.dds</Button>
+			<RemovePromotions>
+				<RemovePromotion>PROMOTION_BRONZE_WEAPONS</RemovePromotion>
+				<RemovePromotion>PROMOTION_IRON_WEAPONS</RemovePromotion>
+				<RemovePromotion>PROMOTION_MITHRIL_WEAPONS</RemovePromotion>
+			</RemovePromotions>
+		</SpellInfo>
 		<SpellInfo>			<!-- Scaled Dragon - Lighthouse -->
 			<Type>SPELL_SCALEDRDAGON_LIGHTHOUSE</Type>
 			<Description>TXT_KEY_SPELL_FORM_OF_LIGHTHOUSE</Description>
@@ -10054,13 +10324,100 @@
 			<Sound>AS3D_WATER_FLOW</Sound>
 			<Button>Art/Interface/Buttons/Improvements/Tower.dds</Button>
 		</SpellInfo>
+		<SpellInfo>			<!-- Blood Dragon - Human Form -->
+			<Type>SPELL_BLOOD_DRAGON_HUMAN</Type>
+			<Description>TXT_KEY_SPELL_BLOODY_FORM</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<PromotionPrereq1>PROMOTION_BLOOD_CORE</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bHasCasted>1</bHasCasted>
+			<bAbility>1</bAbility>
+			<AddPromotions>
+				<AddPromotion>PROMOTION_BLOOD_HUMAN_FORM</AddPromotion>
+			</AddPromotions>
+			<bBuffCasterOnly>1</bBuffCasterOnly>
+			<Effect>EFFECT_WIND_SWIRL</Effect>
+			<Sound>AS3D_WATER_FLOW</Sound>
+			<Button>Art/Interface/Buttons/Units/BloodyHuman.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Blood Dragon Offering of Sacrifice -->
+			<Type>SPELL_OFFERING_OF_SACRIFICE</Type>
+			<Description>TXT_KEY_SPELL_OFFERING_OF_SACRIFICE</Description>
+			<Civilopedia>TXT_KEY_SPELL_OFFERING_OF_SACRIFICE_PEDIA</Civilopedia>
+			<Help>TXT_KEY_SPELL_OFFERING_OF_SACRIFICE_HELP</Help>
+			<PromotionPrereq1>PROMOTION_BLOOD_DRAGON_AURA</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<iAIWeight>999</iAIWeight>
+			<bHasCasted>1</bHasCasted>
+			<bSacrificeCaster>1</bSacrificeCaster>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<PyRequirement>reqBloodDragonSac(pCaster) </PyRequirement>
+			<PyResult>spellBloodDragonSac(pCaster)</PyResult>
+			<Effect>EFFECT_SACRIFICE</Effect>
+			<Sound>AS3D_SPELL_FEAST</Sound>
+			<Button>Art/Interface/Buttons/Spells/BloodSacrifice.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Swarm of Scorpion Bats -->
+			<Type>SPELL_SWARM_OF_SCORPIONBATS</Type>
+			<Description>TXT_KEY_SPELL_SWARM_OF_SCORPIONBATS</Description>
+			<Civilopedia>TXT_KEY_UNIT_SWARM_OF_SCORPIONBATS_PEDIA</Civilopedia>
+			<PromotionPrereq1>PROMOTION_BLOOD_CORE</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bHasCasted>1</bHasCasted>
+			<bIsAutoCastable>1</bIsAutoCastable>
+			<CreateUnitType>UNIT_SCORPION_BAT</CreateUnitType>
+			<iCreateUnitNum>1</iCreateUnitNum>
+			<CreateUnitPromotion>PROMOTION_FREE_UNIT</CreateUnitPromotion>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS3D_SPELL_LOCUSTS</Sound>
+			<Button>Art/Interface/Buttons/Units/Batty.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Feed the Chalice -->
+			<Type>SPELL_FEED_THE_CHALICE_OF_SACRIFICE</Type>
+			<Description>TXT_KEY_SPELL_FEED_THE_CHALICE_OF_SACRIFICE</Description>
+			<Civilopedia>TXT_KEY_UNIT_SWARM_OF_SCORPIONBATS_PEDIA</Civilopedia>
+			<BuildingPrereq>BUILDING_THE_CHALICE_OF_SACRIFICE</BuildingPrereq>
+			<bAllowAI>1</bAllowAI>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bHasCasted>1</bHasCasted>
+			<bSacrificeCaster>1</bSacrificeCaster>
+			<CreateUnitType>UNIT_SCORPION_BAT</CreateUnitType>
+			<bPermanentUnitCreate>1</bPermanentUnitCreate>
+			<bCasterNoDuration>1</bCasterNoDuration>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS3D_SPELL_LOCUSTS</Sound>             
+			<Button>Art/Interface/Buttons/Units/Batty.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Shimmering Dragon - Human Form -->
+			<Type>SPELL_SHIMMERINGDRAGON_HUMAN</Type>
+			<Description>TXT_KEY_SPELL_SHIMMERING_FORM</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<PromotionPrereq1>PROMOTION_TEAR_CORE</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bHasCasted>1</bHasCasted>
+			<bAbility>1</bAbility>
+			<AddPromotions>
+				<AddPromotion>PROMOTION_SHIMMERING_HUMAN_FORM</AddPromotion>
+			</AddPromotions>
+			<bBuffCasterOnly>1</bBuffCasterOnly>
+			<Effect>EFFECT_WIND_SWIRL</Effect>
+			<Sound>AS3D_WATER_FLOW</Sound>
+			<Button>Art/Interface/Buttons/Units/ShimmeringHuman.dds</Button>
+		</SpellInfo>
 		<SpellInfo>			<!-- Scaled Dragon - Water -->
 			<Type>SPELL_SCALEDRDAGON_WATER</Type>
 			<Description>TXT_KEY_SPELL_FORM_OF_WATER</Description>
 			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
 			<PromotionPrereq1>PROMOTION_SHIMMERING_CORE</PromotionPrereq1>
 			<bAllowAI>1</bAllowAI>
-			<iAIWeight>100</iAIWeight>
+			<iAIWeight>50</iAIWeight>
 			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
 			<bHasCasted>1</bHasCasted>
 			<bIsAutoCastable>1</bIsAutoCastable>
@@ -10091,6 +10448,27 @@
 			<Effect>EFFECT_WIND_SWIRL</Effect>
 			<Sound>AS3D_WATER_FLOW</Sound>
 			<Button>Art/Interface/Buttons/Units/War Tortoise.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Elder Dragon - Reality Break -->
+			<Type>SPELL_ELDER_DRAGON_REALITY_BREAK</Type>
+			<Description>TXT_KEY_SPELL_ELDER_DRAGON_REALITY_BREAK</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<PromotionPrereq1>PROMOTION_TRUE_CORE</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<iAIWeight>50</iAIWeight>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bHasCasted>1</bHasCasted>
+			<bAbility>1</bAbility>
+			<bCausesWar>1</bCausesWar>
+			<iRange>2</iRange>
+			<iDamage>40</iDamage>
+			<iDamageLimit>95</iDamageLimit>
+			<DamageType>DAMAGE_PHYSICAL</DamageType>
+			<PyRequirement>reqRealityBreak(pCaster)</PyRequirement>
+			<PyResult>spellRealityBreak(pCaster)</PyResult>
+			<Effect>EFFECT_MAELSTROM</Effect>
+			<Sound>AS3D_SPELL_DESTROY_UNDEAD</Sound>
+			<Button>Art/Interface/Buttons/promotions/TrueCore.dds</Button>
 		</SpellInfo>
 		<SpellInfo>			<!-- Foxmens Feather Form -->
 			<Type>SPELL_FOXMEN_FEATHER</Type>
@@ -10138,15 +10516,22 @@
 			<bInCityOnly>1</bInCityOnly>
 			<bHasCasted>1</bHasCasted>
 			<bAbility>1</bAbility>
-			<iCost>30</iCost>
+			<bAllowAI>1</bAllowAI>
+			<iAIWeight>50</iAIWeight>
+			<iCost>40</iCost>
+			<AdditionalCostFlag>FLAG_SLAVE_MARKET</AdditionalCostFlag>
+			<iAdditionalCostFlagChange>5</iAdditionalCostFlagChange>
+			<Flag>FLAG_SLAVE_MARKET</Flag>
+			<iFlagChange>1</iFlagChange>
+			<bGlobalFlagChange>1</bGlobalFlagChange>
 			<PyResult>spellSlaveTradeBuy(pCaster)</PyResult>
-			<PyRequirement>reqSlaveTradeBuy(pCaster)</PyRequirement>
+			<!-- <PyRequirement>reqSlaveTradeBuy(pCaster)</PyRequirement> -->
 			<Effect>EFFECT_SPELL1</Effect>
 			<Sound>AS3D_ILL_BELL</Sound>
 			<bGraphicalOnly>1</bGraphicalOnly>
 			<Button>Art/Interface/Buttons/Units/Slave.dds</Button>
 		</SpellInfo>
-		<SpellInfo>			<!-- Mekara Slave Trade (Buy) -->  <!-- even slavers are squeemish about selling to Mekara -->
+		<!--<SpellInfo>			<!{1}** Mekara Slave Trade (Buy) **{1}>  <!{1}** even slavers are squeemish about selling to Mekara **{1}>
 			<Type>SPELL_SLAVE_TRADE_BUY_MEKARA</Type>
 			<Description>TXT_KEY_SPELL_SLAVE_TRADE_BUY_MEKARA</Description>
 			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
@@ -10163,7 +10548,7 @@
 			<Sound>AS3D_ILL_BELL</Sound>
 			<bGraphicalOnly>1</bGraphicalOnly>
 			<Button>Art/Interface/Buttons/Units/Slave.dds</Button>
-		</SpellInfo>
+		</SpellInfo>-->
 		<SpellInfo>			<!-- Slave Trade (Sell) -->
 			<Type>SPELL_SLAVE_TRADE_SELL</Type>
 			<Description>TXT_KEY_SPELL_SLAVE_TRADE_SELL</Description>
@@ -10173,7 +10558,14 @@
 			<bHasCasted>1</bHasCasted>
 			<bAbility>1</bAbility>
 			<bSacrificeCaster>1</bSacrificeCaster>
+			<bAllowAI>1</bAllowAI>
+			<iAIWeight>10</iAIWeight>
 			<iCost>-10</iCost>
+			<AdditionalCostFlag>FLAG_SLAVE_MARKET</AdditionalCostFlag>
+			<iAdditionalCostFlagChange>-5</iAdditionalCostFlagChange>
+			<Flag>FLAG_SLAVE_MARKET</Flag>
+			<iFlagChange>-1</iFlagChange>
+			<bGlobalFlagChange>1</bGlobalFlagChange>
 			<Effect>EFFECT_SPELL1</Effect>
 			<Sound>AS3D_ILL_BELL</Sound>
 			<bGraphicalOnly>1</bGraphicalOnly>
@@ -10220,6 +10612,111 @@
 			<Sound>AS3D_SPELL_TRAIN</Sound>
 			<bGraphicalOnly>1</bGraphicalOnly>
 			<Button>Art/Interface/Buttons/Equipment/DragonsHoard.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Take Vial of Dragons Tears (Building) -->
+			<Type>SPELL_TAKE_DRAGONS_TEARS_BUILDING</Type>
+			<Description>TXT_KEY_SPELL_TAKE_DRAGONS_TEARS</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<Help>TXT_KEY_SPELL_TAKE_EQUIPMENT_HELP</Help>
+			<BuildingPrereq>BUILDING_THE_DRAGON_TEAR_FOUNTAIN</BuildingPrereq>
+			<bInBordersOnly>1</bInBordersOnly>
+			<bInCityOnly>1</bInCityOnly>
+			<bHasCasted>1</bHasCasted>
+			<AddPromotions>
+				<AddPromotion>PROMOTION_DRAGONS_TEARS</AddPromotion>
+			</AddPromotions>
+			<bBuffCasterOnly>1</bBuffCasterOnly>
+			<bAbility>1</bAbility>
+			<PyResult>spellTakeEquipmentBuilding(pCaster,'BUILDING_THE_DRAGON_TEAR_FOUNTAIN')</PyResult>
+			<PyRequirement>reqTakeEquipmentBuilding(pCaster,'BUILDING_THE_DRAGON_TEAR_FOUNTAIN')</PyRequirement>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS3D_SPELL_TRAIN</Sound>
+			<bGraphicalOnly>1</bGraphicalOnly>
+			<Button>Art/Interface/Buttons/Equipment/DragonsTears.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Take Trove of Shells (Building) -->
+			<Type>SPELL_TAKE_TROVE_OF_SHELLS_BUILDING</Type>
+			<Description>TXT_KEY_SPELL_TAKE_TROVE_OF_SHELLS</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<Help>TXT_KEY_SPELL_TAKE_EQUIPMENT_HELP</Help>
+			<BuildingPrereq>BUILDING_THE_TROVE_OF_SHELLS</BuildingPrereq>
+			<bInBordersOnly>1</bInBordersOnly>
+			<bInCityOnly>1</bInCityOnly>
+			<bHasCasted>1</bHasCasted>
+			<AddPromotions>
+				<AddPromotion>PROMOTION_TROVE_OF_SHELLS</AddPromotion>
+			</AddPromotions>
+			<bBuffCasterOnly>1</bBuffCasterOnly>
+			<bAbility>1</bAbility>
+			<PyResult>spellTakeEquipmentBuilding(pCaster,'BUILDING_THE_TROVE_OF_SHELLS')</PyResult>
+			<PyRequirement>reqTakeEquipmentBuilding(pCaster,'BUILDING_THE_TROVE_OF_SHELLS')</PyRequirement>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS3D_SPELL_TRAIN</Sound>
+			<bGraphicalOnly>1</bGraphicalOnly>
+			<Button>Art/Interface/Buttons/Equipment/TroveofShells.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Take Chalice of Sacrifice (Building) -->
+			<Type>SPELL_TAKE_CHALICE_OF_SACRIFICE_BUILDING</Type>
+			<Description>TXT_KEY_SPELL_TAKE_CHALICE_OF_SACRIFICE</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<Help>TXT_KEY_SPELL_TAKE_EQUIPMENT_HELP</Help>
+			<BuildingPrereq>BUILDING_THE_CHALICE_OF_SACRIFICE</BuildingPrereq>
+			<bInBordersOnly>1</bInBordersOnly>
+			<bInCityOnly>1</bInCityOnly>
+			<bHasCasted>1</bHasCasted>
+			<AddPromotions>
+				<AddPromotion>PROMOTION_CHALICE_OF_SACRIFICE</AddPromotion>
+			</AddPromotions>
+			<bBuffCasterOnly>1</bBuffCasterOnly>
+			<bAbility>1</bAbility>
+			<PyResult>spellTakeEquipmentBuilding(pCaster,'BUILDING_THE_CHALICE_OF_SACRIFICE')</PyResult>
+			<PyRequirement>reqTakeEquipmentBuilding(pCaster,'BUILDING_THE_CHALICE_OF_SACRIFICE')</PyRequirement>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS3D_SPELL_TRAIN</Sound>
+			<bGraphicalOnly>1</bGraphicalOnly>
+			<Button>Art/Interface/Buttons/Equipment/ChaliceofBlood.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Take Misery Stone (Building) -->
+			<Type>SPELL_TAKE_MISERY_STONE_BUILDING</Type>
+			<Description>TXT_KEY_SPELL_TAKE_MISERY_STONE</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<Help>TXT_KEY_SPELL_TAKE_EQUIPMENT_HELP</Help>
+			<BuildingPrereq>BUILDING_THE_MISERY_STONE</BuildingPrereq>
+			<bInBordersOnly>1</bInBordersOnly>
+			<bInCityOnly>1</bInCityOnly>
+			<bHasCasted>1</bHasCasted>
+			<AddPromotions>
+				<AddPromotion>PROMOTION_MISERY_STONE</AddPromotion>
+			</AddPromotions>
+			<bBuffCasterOnly>1</bBuffCasterOnly>
+			<bAbility>1</bAbility>
+			<PyResult>spellTakeEquipmentBuilding(pCaster,'BUILDING_THE_MISERY_STONE')</PyResult>
+			<PyRequirement>reqTakeEquipmentBuilding(pCaster,'BUILDING_THE_MISERY_STONE')</PyRequirement>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS3D_SPELL_TRAIN</Sound>
+			<bGraphicalOnly>1</bGraphicalOnly>
+			<Button>Art/Interface/Buttons/Equipment/Miserystone.dds</Button>
+		</SpellInfo>
+		<SpellInfo>			<!-- Take Seed of the First Grove (Building) -->
+			<Type>SPELL_TAKE_BLOOMSEED_BUILDING</Type>
+			<Description>TXT_KEY_SPELL_TAKE_BLOOMSEED</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<Help>TXT_KEY_SPELL_TAKE_EQUIPMENT_HELP</Help>
+			<BuildingPrereq>BUILDING_THE_BLOOMSEED</BuildingPrereq>
+			<bInBordersOnly>1</bInBordersOnly>
+			<bInCityOnly>1</bInCityOnly>
+			<bHasCasted>1</bHasCasted>
+			<AddPromotions>
+				<AddPromotion>PROMOTION_BLOOMSEED</AddPromotion>
+			</AddPromotions>
+			<bBuffCasterOnly>1</bBuffCasterOnly>
+			<bAbility>1</bAbility>
+			<PyResult>spellTakeEquipmentBuilding(pCaster,'BUILDING_THE_BLOOMSEED')</PyResult>
+			<PyRequirement>reqTakeEquipmentBuilding(pCaster,'BUILDING_THE_BLOOMSEED')</PyRequirement>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS3D_SPELL_TRAIN</Sound>
+			<bGraphicalOnly>1</bGraphicalOnly>
+			<Button>Art/Interface/Buttons/Equipment/BloomSeed.dds</Button>
 		</SpellInfo>
 		<SpellInfo>			<!-- Take Heron Throne (Building) -->
 			<Type>SPELL_TAKE_HERON_THRONE_BUILDING</Type>
@@ -12808,7 +13305,7 @@
 			<Type>SPELL_SACRIFICE</Type>
 			<Description>TXT_KEY_SPELL_SACRIFICE</Description>
 			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
-			<Help>TXT_KEY_SPELL_SACRIFICE_HELP</Help>
+			<Help>TXT_KEY_SPELL_SACRIFICE_YIELDS_HELP</Help>
 			<bAllowAI>1</bAllowAI>
 			<bInCityOnly>1</bInCityOnly>
 			<bHasCasted>1</bHasCasted>
@@ -12847,5 +13344,75 @@
 			<Sound>AS3D_SPELL_SPRING</Sound>
 			<Button>Art/Interface/Buttons/Units/Toad.dds</Button>
 		</SpellInfo>
+		<SpellInfo>			<!-- Brigit 3 Purifying Fire -->
+			<Type>SPELL_PURIFYING_FIRE</Type>
+			<Description>TXT_KEY_SPELL_PURIFYING_FIRE</Description>
+			<Civilopedia>TEXT_MUST_BE_WRITTEN</Civilopedia>
+			<bBypassFeaturePrereq>1</bBypassFeaturePrereq>
+			<PrereqTraits>
+				<PrereqTrait>TRAIT_SHINING3</PrereqTrait>
+			</PrereqTraits>
+			<SpellClasses>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_FIRE</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_BUFF</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_DEBUFF</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_TERRAFORMING</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+			</SpellClasses>
+			<PromotionPrereq1>PROMOTION_DIVINE</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<bIsAutoCastable>1</bIsAutoCastable>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bHasCasted>1</bHasCasted>
+			<iRange>1</iRange>
+			<bDispel>1</bDispel>
+			<CreateFeatureType>FEATURE_FLAMES</CreateFeatureType>
+			<PyResult>spellDispelMagic(pCaster)</PyResult>
+			<Effect>EFFECT_SPELL1</Effect>
+			<Sound>AS3D_SPELL_DISPEL_MAGIC</Sound>
+			<Button>Art/Interface/Buttons/Spells/PurifyFlame.dds</Button>
+		</SpellInfo>
+			<SpellInfo>			<!-- Brigit 2 Righteous Defence -->
+			<Type>SPELL_RIGHTEOUS_DEFENCE</Type>
+			<Description>TXT_KEY_SPELL_RIGHTEOUS_DEFENCE</Description>
+			<Civilopedia>TXT_KEY_SPELL_RIGHTEOUS_DEFENCE_PEDIA</Civilopedia>
+			<PrereqTraits>
+				<PrereqTrait>TRAIT_SHINING2</PrereqTrait>
+			</PrereqTraits>
+			<SpellClasses>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_FIRE</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+				<SpellClass>
+					<SpellClassType>SPELLCLASS_BUFF</SpellClassType>
+					<bSpellClass>1</bSpellClass>
+				</SpellClass>
+			</SpellClasses>
+			<PromotionPrereq1>PROMOTION_DIVINE</PromotionPrereq1>
+			<bAllowAI>1</bAllowAI>
+			<bDisplayWhenDisabled>1</bDisplayWhenDisabled>
+			<bHasCasted>1</bHasCasted>
+			<AddPromotions>
+				<AddPromotion>PROMOTION_RIGHTEOUS_DEFENCE</AddPromotion>
+			</AddPromotions>
+			<iNumTargets>3</iNumTargets>
+		
+			<Effect>EFFECT_ENCHANTED_BLADE</Effect>
+			<Sound>AS3D_SWORD_CHECK</Sound>
+			<Button>Art/Interface/Buttons/Spells/RighteousDefence.dds</Button>
+		</SpellInfo>
+	
 	</SpellInfos>
 </Civ4SpellInfos>

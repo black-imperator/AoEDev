@@ -1,0 +1,142 @@
+<?xml version="1.0"?>
+<!-- Created with the FfH editor by Kael -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Unit Infos -->
+<Civ4UnitInfos xmlns="x-schema:DRACKA_CIV4UnitSchema.xml">
+	<UnitInfos>
+        <UnitInfo>        <!-- Militia Grigori -->
+			<Type>UNIT_MILITIA_GRIGORI</Type>
+			<Builds>
+				<Build>
+					<BuildType>BUILD_REMOVE_MUSHROOMS</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+			</Builds>
+		</UnitInfo>
+        <UnitInfo>        <!-- Mud Golem -->
+			<Type>UNIT_MUD_GOLEM</Type>
+			<Builds>
+				<Build>
+					<BuildType>BUILD_REMOVE_MUSHROOMS</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+			</Builds>
+		</UnitInfo>
+        <UnitInfo>        <!-- Worker Malakim -->
+			<Type>UNIT_WORKER_MALAKIM</Type>
+			<Builds>
+				<Build>
+					<BuildType>BUILD_REMOVE_MUSHROOMS</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+			</Builds>
+		</UnitInfo>
+        <UnitInfo>        <!-- Lizard Worker  Mazatl/Cualli -->
+			<Type>UNIT_WORKER_LIZARD</Type>
+			<Builds>
+				<Build>
+					<BuildType>BUILD_REMOVE_MUSHROOMS</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+			</Builds>
+		</UnitInfo>
+        <UnitInfo>        <!-- Operator -->
+			<Type>UNIT_OPERATOR</Type>
+			<Builds>
+				<Build>
+					<BuildType>BUILD_REMOVE_MUSHROOMS</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+			</Builds>
+		</UnitInfo>
+        <UnitInfo>        <!-- Overseer -->
+			<Type>UNIT_OVERSEER_V2</Type>
+			<Builds>
+				<Build>
+					<BuildType>BUILD_REMOVE_MUSHROOMS</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+			</Builds>
+		</UnitInfo>
+        <UnitInfo>        <!-- Worker -->
+			<Type>UNIT_WORKER</Type>
+			<Builds>
+				<Build>
+					<BuildType>BUILD_REMOVE_MUSHROOMS</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+			</Builds>
+		</UnitInfo>
+        <UnitInfo>        <!-- Gretchin -->
+			<Type>UNIT_GRETCHIN</Type>
+			<Builds>
+				<Build>
+					<BuildType>BUILD_REMOVE_MUSHROOMS</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+			</Builds>
+		</UnitInfo>
+        <UnitInfo>        <!-- Moleman Worker -->
+			<Type>UNIT_MOLEMAN_WORKER</Type>
+            <AndDependencyTypes>
+				<DependencyType>MODULE_MOLEMANCIV</DependencyType>
+			</AndDependencyTypes>
+			<Builds>
+				<Build>
+					<BuildType>BUILD_REMOVE_MUSHROOMS</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+			</Builds>
+		</UnitInfo>
+        <UnitInfo>        <!-- Jotnar Citizens -->
+			<Type>UNIT_JOT_ADULT</Type>
+            <AndDependencyTypes>
+				<DependencyType>MODULE_JOTNAR</DependencyType>
+			</AndDependencyTypes>
+			<Builds>
+				<Build>
+					<BuildType>BUILD_REMOVE_MUSHROOMS</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+			</Builds>
+		</UnitInfo>
+        <UnitInfo>        <!-- Bezeri Worker -->
+			<Type>UNIT_WORKER_LIZARD_BEZERI</Type>
+            <AndDependencyTypes>
+				<DependencyType>MODULE_VICIOUSSEAS</DependencyType>
+			</AndDependencyTypes>
+			<Builds>
+				<Build>
+					<BuildType>BUILD_REMOVE_MUSHROOMS</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+			</Builds>
+		</UnitInfo>
+        <UnitInfo>        <!-- Dream Aifon Worker -->
+			<Type>UNIT_WORKER_DREAM_AIFON</Type>
+            <AndDependencyTypes>
+				<DependencyType>MODULE_VICIOUSSEAS</DependencyType>
+			</AndDependencyTypes>
+			<Builds>
+				<Build>
+					<BuildType>BUILD_REMOVE_MUSHROOMS</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+			</Builds>
+		</UnitInfo>
+		<UnitInfo>        <!-- Treesinger Aos Ni Sira -->
+			<Type>UNIT_AOSNISIRA_WORKER</Type>
+            <AndDependencyTypes>
+				<DependencyType>MODULE_DRACKAOSNISIRA</DependencyType>
+			</AndDependencyTypes>
+			<Builds>
+				<Build>
+					<BuildType>BUILD_REMOVE_MUSHROOMS</BuildType>
+					<bBuild>1</bBuild>
+				</Build>
+			</Builds>
+		</UnitInfo>
+    </UnitInfos>
+</Civ4UnitInfos>

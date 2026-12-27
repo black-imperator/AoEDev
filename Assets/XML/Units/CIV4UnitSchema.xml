@@ -15,6 +15,7 @@
 	<ElementType name="ImprovementName" content="textOnly"/>
 	<ElementType name="iYield" content="textOnly" dt:type="int"/>
 	<ElementType name="iMagicalPower" content="textOnly" dt:type="int"/>
+	<ElementType name="iMinMagicalPower" content="textOnly" dt:type="int"/>
 	<ElementType name="iDominionCapacity" content="textOnly" dt:type="int"/>
 	<ElementType name="TerrainType" content="textOnly"/>
 	<ElementType name="FeatureType" content="textOnly"/>
@@ -336,6 +337,7 @@
 	<ElementType name="iNumCityCostModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iPlayerPopCostModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iPopCost" content="textOnly" dt:type="int"/>
+	<ElementType name="iPrereqPopulation" content="textOnly" dt:type="int"/>
 	<ElementType name="iHurryCostModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iAdvancedStartCost" content="textOnly" dt:type="int"/>
 	<ElementType name="iAdvancedStartCostIncrease" content="textOnly" dt:type="int"/>
@@ -753,6 +755,8 @@
 	<ElementType name="PyHelp" content="textOnly"/>
 	<ElementType name="bMayResurrect" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNeverResurrect" content="textOnly" dt:type="boolean"/>
+	<ElementType name="DeathList" content="textOnly"/>
+	<ElementType name="DeathListCombat" content="textOnly"/>
 	<ElementType name="DamageType" content="textOnly"/>
 	<ElementType name="DamageTypeCombat" content="eltOnly">
 		<element type="DamageType"/>
@@ -804,6 +808,15 @@
 	</ElementType>
 	<ElementType name="AppearanceTechs" content="eltOnly">
 		<element type="AppearanceTech" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="StrBoostTechType" content="textOnly"/>
+	<ElementType name="iStrBoost" content="textOnly" dt:type="int"/>
+	<ElementType name="StrBoostTech" content="eltOnly">
+		<element type="StrBoostTechType"/>
+		<element type="iStrBoost"/>
+	</ElementType>
+	<ElementType name="StrBoostTechs" content="eltOnly">
+		<element type="StrBoostTech" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="Quote" content="textOnly"/>
 	<ElementType name="Quotes" content="eltOnly">
@@ -913,6 +926,7 @@
 		<element type="iPlayerPopCostModifier"/>
 		<element type="iHurryCostModifier"/>
 		<element type="iPopCost"/>
+		<element type="iPrereqPopulation"/>
 		<element type="iAdvancedStartCost"/>
 		<element type="iAdvancedStartCostIncrease"/>
 		<element type="iMinAreaSize"/>
@@ -1073,6 +1087,7 @@
 		<element type="iPillageInfluenceModifier"/>
 		<element type="iAppearanceProb"/>
 		<element type="AppearanceTechs"/>
+		<element type="StrBoostTechs"/>
 		<element type="iCommandLimit"/>
 		<element type="iCommandRange"/>
 		<element type="iPrereqBroadAlignment"/>
@@ -1256,8 +1271,6 @@
 	</ElementType>
 	<ElementType name="iWorkRateChange" content="textOnly" dt:type="int"/><!--  Can increase/decrease the Workrate of a Unit. -->
 	<ElementType name="CaptureUnitClass" content="textOnly"/>
-	<ElementType name="iCombatConversionChance" content="textOnly" dt:type="int"/>
-	<ElementType name="iCombatUnitGenerationChance" content="textOnly" dt:type="int"/>
 	<ElementType name="iSlaveGenerationChance" content="textOnly" dt:type="int"/>
 	<ElementType name="iGiftableXP" content="textOnly" dt:type="float"/>
 	<ElementType name="iCombatExtraDuration" content="textOnly" dt:type="int"/>
@@ -1305,6 +1318,7 @@
 	<ElementType name="bApplyTeam" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bFullMap" content="textOnly" dt:type="boolean"/>
 	<ElementType name="fCulture" content="textOnly" dt:type="float"/>
+	<ElementType name="fScience" content="textOnly" dt:type="float"/>
 	<ElementType name="fCrime" content="textOnly" dt:type="float"/>
 	<ElementType name="fDefense" content="textOnly" dt:type="float"/>
 	<ElementType name="fDiplo" content="textOnly" dt:type="float"/>
@@ -1331,6 +1345,7 @@
 		<element type="bApplyTeam"/>
 		<element type="bFullMap"/>
 		<element type="fCulture"/>
+		<element type="fScience"/>
 		<element type="fCrime"/>
 		<element type="fDefense"/>
 		<element type="fDiplo"/>
@@ -1545,6 +1560,8 @@
 	<ElementType name="bPrereqAlive" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bPrereqAliveCapture" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bRace" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bMentalEffect" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bCompanion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bGraphicalSwap" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bRemovedByCasting" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bRemovedByCombat" content="textOnly" dt:type="boolean"/>
@@ -1738,6 +1755,7 @@
 		<element type="iRangedCombatPercentInBorders"/>
 		<element type="iRangedCombatPercentGlobalCounter"/>
 		<element type="iMagicalPower"/>
+		<element type="iMinMagicalPower"/>
 		<element type="iDominionCapacity"/>
 		<element type="iAsset"/>
 		<element type="iBeakerSacrifice"/>
@@ -1747,10 +1765,8 @@
 		<element type="iCollateralLimitCap"/>
 		<element type="iCollateralLimitBoost"/>
 		<element type="iCollateralTargetsLimit"/>
-		<element type="iCombatConversionChance"/>
 		<element type="iCombatDmgCapBoost"/>
 		<element type="iCombatExtraDuration"/>
-		<element type="iCombatUnitGenerationChance"/>
 		<element type="iLeashRange"/>
 		<element type="iLeashChance"/>
 		<element type="iCommandLimit"/>
@@ -1953,6 +1969,8 @@
 		<element type="bPrereqAlive"/>
 		<element type="bPrereqAliveCapture"/>
 		<element type="bRace"/>
+		<element type="bMentalEffect"/>
+		<element type="bCompanion"/>
 		<element type="bGraphicalSwap"/>
 		<element type="bRemovedByCasting"/>
 		<element type="bRemovedByCombat"/>
@@ -2016,6 +2034,8 @@
 		<element type="bInquisition"/>
 		<element type="bMayResurrect"/>
 		<element type="bNeverResurrect"/>
+		<element type="DeathList"/>
+		<element type="DeathListCombat"/>
 		<element type="DamageTypeCombats"/>
 		<element type="BonusAffinities"/>
 		<element type="SpellClassExtraPowers"/>

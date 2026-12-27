@@ -1,0 +1,79 @@
+;THIS IS A TEMPLATE, PLEASE USE IT
+;comments start with a semicolon and are ignored, and here for your convenience
+
+;User-readable name of the module, please keep the folder name and module name
+;starting with the same letter(s) to help avoid load sequencing issues.
+[name]
+Xtra Esus Units
+
+;This is you!
+[author]
+Wonderblunder
+
+;Use this for versions of your own module. 1.0, 1.1, A, etc.
+[version]
+0.3
+
+;What version of AoE this module was last updated for. This template was introduced v387.
+;Refer to the SVN ver, or version.txt in the mod folder (assuming Black Imperator updated it...)
+[aoeversion]
+387
+
+;Use this to allow the user to sort by tags. Comma separated. Valid tags are:
+;Civ(N)      | Entirely new civs
+;Civ(E)      | When your module heavily edits a civ
+;Art         | Graphical packs and the like
+;Joke        | Meme and joke packs
+;Mech        | Mechanical system introduced or overhaul to one
+;Lead        | New leaders or content specifically tied to leaders
+;Bal         | Balance adjustments
+;Event       | Adds new or adjusts events
+[tags]
+Mech
+
+;List any modules you support as a soft optional dependency that you want to be loaded after.
+;This isn't needed if you're ADDING something based on the other mod, but only if you want to overwrite with higher priority than the other mod.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-soft]
+
+;List any modules you require as a HARD dependency here.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-hard]
+
+;If this module should NOT be run alongside another (e.g. you both overhaul the same leader)
+;As dependency, use the exact folder name of that module, NOT the [name] field!
+[incompatible]
+
+;This shows up as a tooltip when the user mouses over it in the launcher.
+;Please keep it as short as possible, ideally even shorter than this line here.
+[shortdesc]
+Adds more religious units for Esus and allows Apothic Thrones to upgrade over time
+
+;Longer description to tell how awesome your stuff is.
+[desc]
+Added the Proprietor, Death Merchant, Enforcer, and Whisper as religious units you can build if you have the Council of Esus as your state religion. Each has its own specific use and are meant to add some extra flair to the religion and its themes.
+
+Proprietor:
+- Convert Crime into culture
+- Steal Culture for your Capital
+- Steal GPP for your Capital
+
+Death Merchant:
+- Convert Crime into gold
+- Boost military production
+- Boost Crime
+
+Whisper
+- Slightly weaker assassin that can cast shadow spells for themselves and your unit stacks
+
+Enforcer
+- Melee unit that gains strength the more Crime a city you own has
+
+Additionally, once you research Guilds, you can spend gold to upgrade your Aphotic Thrones.
+
+V0.2
+-Added the Crime Lord promotion
+-Proprietor's culture bomb and the Death Merchant's gold bomb now halves existing Crime when used
+
+v0.3
+-Fixed the upgrade Aphotic Throne action from being enabled even if there are no Aphotic Thrones in a city

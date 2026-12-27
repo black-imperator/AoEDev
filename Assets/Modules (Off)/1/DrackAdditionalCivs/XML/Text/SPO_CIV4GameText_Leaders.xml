@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text - Risna -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+    <TEXT>
+        <Tag>TXT_KEY_LEADER_SPO_SYLVA</Tag>
+        <English>Sylva</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_LEADER_SPO_SYLVA_PEDIA</Tag>
+        <English>
+"Thank you for sharing your food with us." The travelling adventurer said with a smile as he began eating, same as his friends. The Elf smiled as she sat down as well and began eating. "You are welcome to join us. Here we share whatever we have."
+
+The Adventurer shook his head. "Nah, we are on a travel to-" As he looked at Sylva, the elven leader of the city, he suddenly felt warm, comforted and protected. 'The Spo is taking effect~' Her voice echoed in his mind, yet she had not opened her mouth to speak. 'You will soon understand. The Spo is spreading in you.'
+
+"You... You have put something in the food?!" He shouted, but soon felt sorry for raising his voice. Sylva shook her head. 'Yes, and no. There is Spo in the food, but you were already infected after coming here. The spores are in the air.' Her voice echoed again in their heads. Without the need for her to explain, they knew of some empty, new houses that were built just recently in the town. They knew where the markets where and what jobs needed to be done before the next winter. The idea of leaving slowly faded from their minds.
+        </English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_LEADER_SPO_ARILLA</Tag>
+        <English>Arilla</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_LEADER_SPO_ARILLA_PEDIA</Tag>
+        <English>
+The Vampire shouted in frustration. No matter how many he killed, they keep coming. They always seemed to know exactly where he was and where he was running. Trap after trap he ran into. Slowly he began getting tired. Wound after wound they were able to inflict on him.
+
+Eventually, as he was resting in a small house after killing its inhabitants, the door was opened. An elf entered, her body covered in fungi. Before the vampire could stand up, an arrow hit his chest.
+"Sira and Bartiso were good people. May their souls rest in the greater Spo, embraced by our ancestors. You however, will not join our collective." Another arrow hit his vitals. He shot out magic from his hand, trying to burn her, yet the magic faded as it hit her body. The elf simply shook her head. "I wasted enough words on you. Your body will be nothing but soil for the Spo to grow on." Then a last arrow penetrated his head.
+        </English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_LEADER_SPO_MARPA</Tag>
+        <English>Marpa</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_LEADER_SPO_MARPA_PEDIA</Tag>
+        <English>
+It was the 3rd month of siege. The mages were unable to send out messages.
+"They are sending in a delegate now, my king." The knight said to the fat king. He was not happy with the thought of a lesser being entering his castle, but he had no choice left.
+The woman that entered was just wearing a robe, covering in fungi and dirt. Her hair was a mess and her eyes were scanning the luxury room. 
+
+"I am Marpa." She said, standing in front of the throne without kneeling. "Are you the leader?" The king asked while covering his nose with a piece of cloth. She was smelling heavily of the forest, of the fields and of mushrooms.
+Marpa shook her head. "No. We have no leader. We don't need one. We are all just lost children that found unity in the Spo." She looked at him and offered her hand. "You have stole our food and worked us to the bones, yet we offer you to join us. Not as a king, not as a ruler, but as a man." The king shook his head and the knights raised their swords towards her.
+
+The woman shook her head. "You can't kill me. I am with the Spo. My soul will return to the Spo and be reborn as a part of something greater than you could imagine. We already came to the conclusion that you would deny us."
+Fights brought out all in the castle. "Thank you for showing me where my people had to go."
+        </English>
+    </TEXT>
+</Civ4GameText>

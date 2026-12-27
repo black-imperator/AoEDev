@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_TECH_INDUSTRY</Tag>
+		<English>Industry</English>
+		<French>Industrie</French>
+		<German>Industrie</German>
+		<Italian>Industria</Italian>
+		<Spanish>Industria</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_INDUSTRY_QUOTE</Tag>
+		<English>The clang of hammers and the hum of machinery echo through our halls, and with each creation, we shape our destiny. In the face of change, our craftsmanship and ingenuity propel us forward. In our hands, the future is forged.[NEWLINE][NEWLINE]Ludovico Ferrarese, Head Craftsman of the Tarantum Ironworks</English>
+		<French>The clang of hammers and the hum of machinery echo through our halls, and with each creation, we shape our destiny. In the face of change, our craftsmanship and ingenuity propel us forward. In our hands, the future is forged.[NEWLINE][NEWLINE]Ludovico Ferrarese, Head Craftsman of the Tarantum Ironworks</French>
+		<German>The clang of hammers and the hum of machinery echo through our halls, and with each creation, we shape our destiny. In the face of change, our craftsmanship and ingenuity propel us forward. In our hands, the future is forged.[NEWLINE][NEWLINE]Ludovico Ferrarese, Head Craftsman of the Tarantum Ironworks</German>
+		<Italian>The clang of hammers and the hum of machinery echo through our halls, and with each creation, we shape our destiny. In the face of change, our craftsmanship and ingenuity propel us forward. In our hands, the future is forged.[NEWLINE][NEWLINE]Ludovico Ferrarese, Head Craftsman of the Tarantum Ironworks</Italian>
+		<Spanish>The clang of hammers and the hum of machinery echo through our halls, and with each creation, we shape our destiny. In the face of change, our craftsmanship and ingenuity propel us forward. In our hands, the future is forged.[NEWLINE][NEWLINE]Ludovico Ferrarese, Head Craftsman of the Tarantum Ironworks</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TECH_INDUSTRY_STRATEGY</Tag>
+		<English>The industry technology provides the endgame civic of the same name. It provides massive boni to industrial improvement yields and is best suited for a military victory.</English>
+		<French>The industry technology provides the endgame civic of the same name. It provides massive boni to industrial improvement yields and is best suited for a military victory.</French>
+		<German>The industry technology provides the endgame civic of the same name. It provides massive boni to industrial improvement yields and is best suited for a military victory.</German>
+		<Italian>The industry technology provides the endgame civic of the same name. It provides massive boni to industrial improvement yields and is best suited for a military victory.</Italian>
+		<Spanish>The industry technology provides the endgame civic of the same name. It provides massive boni to industrial improvement yields and is best suited for a military victory.</Spanish>
+	</TEXT>
+
+</Civ4GameText>

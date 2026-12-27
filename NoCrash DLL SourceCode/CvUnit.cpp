@@ -26,6 +26,9 @@
 #include "FProfiler.h"
 #include "CvPopupInfo.h"
 #include "CvArtFileMgr.h"
+#include "CvSaveManifest.h"
+#include "CvTaggedStream.h"
+#include "CvSaveSizeProbe.h"
 
 // Public Functions...
 
@@ -88,6 +91,7 @@ CvUnit::CvUnit()
 	m_pSlaveUnitList.clear();
 	m_pMinionUnitList.clear();
 	m_cbCityBonuses.clear();
+	m_cbTerraformingData.clear();
 	m_cbAuraBonuses.clear();
 	m_piYieldFromWin = NULL;
 	m_piYieldForLoss = NULL;
@@ -165,6 +169,32 @@ void CvUnit::reloadEntity()
 	}
 //FfH: End Add
 
+}
+
+
+void CvUnit::applyTraitFreePromotions(TraitTypes eTrait)
+{
+	if (getUnitCombatType() == NO_UNITCOMBAT)
+	{
+		return;
+	}
+	if (!GET_PLAYER(getOwnerINLINE()).hasTrait(eTrait))
+	{
+		return;
+	}
+	for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+	{
+		if (GC.getTraitInfo(eTrait).isFreePromotion(iI))
+		{
+			for (int iJ = 0; iJ < GC.getNumUnitCombatInfos(); iJ++)
+			{
+				if ((isUnitCombat((UnitCombatTypes)iJ) && GC.getTraitInfo(eTrait).isFreePromotionUnitCombat(iJ)))
+				{
+					setHasPromotion(((PromotionTypes)iI), true);
+				}
+			}
+		}
+	}
 }
 
 
@@ -344,27 +374,9 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 		}
 	}
 	FAssertMsg((GC.getNumTraitInfos() > 0), "GC.getNumTraitInfos() is less than or equal to zero but is expected to be larger than zero in CvUnit::init");
-	if (getUnitCombatType() != NO_UNITCOMBAT)
+	for (int iI = 0; iI < GC.getNumTraitInfos(); iI++)
 	{
-		for (int iI = 0; iI < GC.getNumTraitInfos(); iI++)
-		{
-			if (GET_PLAYER(getOwnerINLINE()).hasTrait((TraitTypes)iI))
-			{
-				for (int iJ = 0; iJ < GC.getNumPromotionInfos(); iJ++)
-				{
-					if (GC.getTraitInfo((TraitTypes)iI).isFreePromotion(iJ))
-					{
-						for (int ik = 0; ik < GC.getNumUnitCombatInfos(); ik++)
-						{
-							if ((isUnitCombat((UnitCombatTypes)ik) && GC.getTraitInfo((TraitTypes)iI).isFreePromotionUnitCombat(ik)))
-							{
-								setHasPromotion(((PromotionTypes)iJ), true);
-							}
-						}
-					}
-				}
-			}
-		}
+		applyTraitFreePromotions((TraitTypes)iI);
 	}
 	for (int iI = 0; iI < GC.getNumSpellClassInfos(); iI++)
 	{
@@ -420,12 +432,12 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 				if (GET_TEAM(getTeam()).isHasMet(GET_PLAYER((PlayerTypes)iI).getTeam()))
 				{
 					szBuffer = gDLL->getText("TXT_KEY_MISC_SOMEONE_CREATED_UNIT", GET_PLAYER(getOwnerINLINE()).getNameKey(), getNameKey());
-					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_WONDER_UNIT_BUILD", MESSAGE_TYPE_MAJOR_EVENT, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+					GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_WONDER_UNIT_BUILD", MESSAGE_TYPE_MAJOR_EVENT, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 				}
 				else
 				{
 					szBuffer = gDLL->getText("TXT_KEY_MISC_UNKNOWN_CREATED_UNIT", getNameKey());
-					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_WONDER_UNIT_BUILD", MESSAGE_TYPE_MAJOR_EVENT, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"));
+					GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_WONDER_UNIT_BUILD", MESSAGE_TYPE_MAJOR_EVENT, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"));
 				}
 			}
 		}
@@ -590,6 +602,7 @@ void CvUnit::uninit()
 	m_pSlaveUnitList.clear();
 	m_pMinionUnitList.clear();
 	m_cbCityBonuses.clear();
+	m_cbTerraformingData.clear();
 	m_cbAuraBonuses.clear();
 	SAFE_DELETE_ARRAY(m_piYieldFromWin);
 	SAFE_DELETE_ARRAY(m_piYieldForLoss);
@@ -640,6 +653,8 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iID = iID;
 	m_iGroupID = FFreeList::INVALID_INDEX;
 	m_iHotKeyNumber = -1;
+	m_bInSetHasPromotion = false;
+	m_iPromotionChangeCount = 0;
 	m_iX = INVALID_PLOT_COORD;
 	m_iY = INVALID_PLOT_COORD;
 	m_iLastMoveTurn = 0;
@@ -744,6 +759,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_bMadeInterception = false;
 	m_bPromotionReady = false;
 	m_bDeathDelay = false;
+	m_bDeathDelayConvert = false;
 	m_bCombatFocus = false;
 	m_bInfoBarDirty = false;
 	m_bBlockading = false;
@@ -902,6 +918,8 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_pMinionUnitList.clear();
 	m_iNumCityBonuses = 0;
 	m_cbCityBonuses.clear();
+	m_iNumTerraformingData = 0;
+	m_cbTerraformingData.clear();
 	m_iNumAuraBonuses = 0;
 	m_cbAuraBonuses.clear();
 	if (!bConstructorCall)
@@ -1076,6 +1094,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 /**	Tweak									END													**/
 /*************************************************************************************************/
 	m_iRace = NO_PROMOTION;
+	m_iOriginalCiv = NO_CIVILIZATION;
 	m_iGraphicalAddOnPromotion = NO_PROMOTION;
 	m_iReligion = NO_RELIGION;
 	m_iResist = 0;
@@ -1088,6 +1107,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iUnitArtStyleType = NO_UNIT_ARTSTYLE;
 	m_iWorkRateModify = 0;
 	m_iWorkRateModifier = 0;
+	m_eDeathListTarget = NO_DEATHLIST;
 /*************************************************************************************************/
 /**	AutoCast								24/05/10									Snarko	**/
 /**																								**/
@@ -1240,12 +1260,8 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 /*************************************************************************************************/
 //Magic Rework
 	m_iExtraMagicalPower = 0;
-//	m_iExtraDominionCapacity = 0;
-//	m_piSpellClassExtraPower = new int[GC.getNumSpellClassInfos()];
-//	for (int iI = 0; iI < GC.getNumSpellClassInfos(); iI++)
-	//{
-	//	m_piSpellClassExtraPower[iI] = 0;
-	//}
+	m_iMinMagicalPower = 0;
+	//	m_iExtraDominionCapacity = 0;
 }
 
 
@@ -1539,6 +1555,9 @@ void CvUnit::convert(CvUnit* pUnit)
 
 	setName(pUnit->getNameNoDesc());
 	setLeaderUnitType(pUnit->getLeaderUnitType());
+	//transfer of deathlist on conversion
+	setDeathListTarget(pUnit->getDeathListTarget());
+	pUnit->setDeathListTarget(NO_DEATHLIST);
 
 	//FfH: Added by Kael 10/03/2008
 	if (!isWorldUnitClass((UnitClassTypes)(m_pUnitInfo->getUnitClassType())) && isWorldUnitClass((UnitClassTypes)(pUnit->getUnitClassType())))
@@ -1561,7 +1580,21 @@ void CvUnit::convert(CvUnit* pUnit)
 	if (pTransportUnit != NULL)
 	{
 		pUnit->setTransportUnit(NULL);
+/*************************************************************************************************/
+/**	Bugfix										08/23/26							Issue #151	**/
+/**																								**/
+/**				Never inherit a transport which is not standing on our own plot					**/
+/*************************************************************************************************/
+/**								---- Start Original Code ----									**
 		setTransportUnit(pTransportUnit);
+/**								----  End Original Code  ----									**/
+		if (pTransportUnit->atPlot(pPlot))
+		{
+			setTransportUnit(pTransportUnit);
+		}
+/*************************************************************************************************/
+/**	Bugfix									END													**/
+/*************************************************************************************************/
 	}
 
 	std::vector<CvUnit*> aCargoUnits;
@@ -1579,7 +1612,29 @@ void CvUnit::convert(CvUnit* pUnit)
 /**								----  End Original Code  ----									**/
 		if (aCargoUnits[i] != this)
 		{
-			aCargoUnits[i]->setTransportUnit(this);
+/*************************************************************************************************/
+/**	Bugfix										08/23/26							Issue #151	**/
+/**																								**/
+/**		Cargo may only be handed over if it stands on the same plot as the replacement unit.		**/
+/**		betray() and doCombatCapture() spawn the replacement elsewhere, and every cargo helper	**/
+/**		locates cargo by walking the transport's own plot, so a cross plot link is unreachable:	**/
+/**		the cargo can never be unloaded, carried again, or killed with its transport.			**/
+/*************************************************************************************************/
+			if (aCargoUnits[i]->atPlot(pPlot))
+			{
+				aCargoUnits[i]->setTransportUnit(this);
+			}
+			else
+			{
+				aCargoUnits[i]->setTransportUnit(NULL);
+				if (!aCargoUnits[i]->plot()->isValidDomainForLocation(*aCargoUnits[i]) && !aCargoUnits[i]->jumpToNearestValidPlot(false))
+				{
+					aCargoUnits[i]->kill(true);
+				}
+			}
+/*************************************************************************************************/
+/**	Bugfix									END													**/
+/*************************************************************************************************/
 		}
 		else
 		{
@@ -1608,12 +1663,12 @@ void CvUnit::convert(CvUnit* pUnit)
 /**	Tweak									END													**/
 /*************************************************************************************************/
 
-	pUnit->kill(true);
+	pUnit->kill(true,NO_PLAYER,true);
 }
 
 
 // Python must NOT kill the unit during this process
-void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
+void CvUnit::kill(bool bDelay, PlayerTypes ePlayer, bool bPostConvert)
 {
 	PROFILE_FUNC();
 
@@ -1624,6 +1679,8 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 	CvWString szBuffer;
 	PlayerTypes eCapturingPlayer;
 	UnitTypes eCaptureUnitType;
+	DeathListTypes eActiveDeathList = NO_DEATHLIST;
+	bool bValidDeathlist=true;
 	int iRace = getRace();
 
 	pPlot = plot();
@@ -1642,10 +1699,44 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 	// When placed after delay death check, setting recon plot was failing to update vision. Why... I'm not 100% sure. Null unit on second call, is my guess.
 	setReconPlot(NULL);
 	setBlockading(false);
+	if (getDeathListTarget() != NO_DEATHLIST && !bPostConvert)
+	{
+		if (GC.getDeathListInfo(getDeathListTarget()).isRequiresLivingCiv())
+		{
+			bValidDeathlist = false;
+			for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
+			{
+				if (GET_PLAYER((PlayerTypes)iPlayer).getCivilizationType() == GC.getDeathListInfo(getDeathListTarget()).getCivReceiver())
+				{
+					bValidDeathlist = true;
+				}
+			}
+		}
+		if (bValidDeathlist && !CvString(GC.getDeathListInfo(getDeathListTarget()).getPythonPrereq()).empty())
+		{
+			CyUnit* pyUnit = new CyUnit(this);
+			CyPlot* pyPlot = new CyPlot(pPlot);
+			CyArgsList argsList;
+			argsList.add(gDLL->getPythonIFace()->makePythonObject(pyUnit));
+			argsList.add(gDLL->getPythonIFace()->makePythonObject(pyPlot));
+			long lResult = 0;
+			gDLL->getPythonIFace()->callFunction(PYSpellModule, GC.getDeathListInfo(getDeathListTarget()).getPythonPrereq(), argsList.makeFunctionArgs(), &lResult);
+			delete pyUnit;
+			delete pyPlot;
+			if (!(lResult == 0))
+			{
+				eActiveDeathList = getDeathListTarget();
+			}
+		}
+		else if (bValidDeathlist)
+		{
+			eActiveDeathList = getDeathListTarget();
 
+		}
+	}
 	// DeathPython - Xienwolf - 12/07/08 - Relocated Immortal Rebirth to pre-empt announcement of death
 	// Runs a Python function on the death of a unit, be careful not to call kill on the unit during the python unless you disable the python call
-	if (isImmortal())
+	if (isImmortal() && !bPostConvert && (eActiveDeathList==NO_DEATHLIST || !GC.getDeathListInfo(eActiveDeathList).isBypassImmortal()))
 	{
 		if (doImmortalRebirth())
 		{
@@ -1654,14 +1745,14 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 				if (GET_PLAYER((PlayerTypes)iI).isAlive())
 				{
 					szBuffer = gDLL->getText("TXT_KEY_MISC_UNIT_REBORN", getNameKey(), getVisualCivAdjective(GET_PLAYER((PlayerTypes)iI).getTeam()));
-					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_MAJOR_EVENT);
+					GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_MAJOR_EVENT);
 				}
 			}
 			m_bDeathDelay = false;
 		   return;
 		}
 	}
-	if (!CvString(GC.getUnitInfo(getUnitType()).getPyDeath()).empty() && !isDisablePyDeath())
+	if (!CvString(GC.getUnitInfo(getUnitType()).getPyDeath()).empty() && !isDisablePyDeath() && !bPostConvert)
 	{
 		setDisablePyDeath(true);
 		CyUnit* pyCaster = new CyUnit(this);
@@ -1778,7 +1869,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 		}
 
 	}
-	if (ePlayer != NO_PLAYER) //never applies on delayed death
+	if (ePlayer != NO_PLAYER && !bPostConvert) //never applies on delayed death
 	{
 		
 		TraitTriggeredData kTriggerData;
@@ -1831,7 +1922,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 				if (GET_PLAYER((PlayerTypes)iI).isAlive())
 				{
 					szBuffer = gDLL->getText("TXT_KEY_MISC_GENERAL_KILLED", getNameKey());
-					gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_MAJOR_EVENT);
+					GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_MAJOR_EVENT);
 				}
 			}
 		}
@@ -1842,7 +1933,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 	// Point of no return; everything before this should be OK to trigger repeatedly, after, trigger only once
 	if (bDelay)
 	{
-		startDelayedDeath();
+		startDelayedDeath(bPostConvert);
 		return;
 	}
 
@@ -1858,6 +1949,55 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 
 
 	// Xienwolf - 10/03/08 - Removes all Promotions to ensure nothing added elsewhere via promotion is forgottten (& place equipment)
+		// addDeadUnit() returns NULL once a list holds FLTA_MAX_BUCKETS (8192) entries, so both
+	// blocks below skip recording rather than write through NULL.
+	if (canResurrect() && eActiveDeathList == NO_DEATHLIST && !bPostConvert)
+	{
+		DeadUnitData* data = GET_PLAYER(getOwner()).addDeadUnit();
+		if (data != NULL)
+		{
+			data->iDeathList = -1; //getDeathListTarget();
+			data->iDeathTurn = GC.getGameINLINE().getTurnSlice();
+			data->iExperience = getExperience();
+			data->iLevel = getLevel();
+			data->iOriginalOwner = getOwner();
+			data->iUnitType = getUnitType();
+			data->piPromotions = new int[GC.getNumPromotionInfos()];
+			for (int i = 0; i < GC.getNumPromotionInfos(); i++)
+			{
+				if (!GC.getPromotionInfo((PromotionTypes)i).isEquipment())
+				{
+					data->piPromotions[i] = countHasPromotion((PromotionTypes)i);
+				}
+			}
+		}
+	}
+
+	// Only units dying under an active death list are recorded here. This used to test
+	// != NULL, which is true for NO_DEATHLIST (-1): every death added an entry that nothing
+	// ever removed, until the 8193rd death in a session crashed on the NULL from add().
+	if (eActiveDeathList != NO_DEATHLIST && !bPostConvert)
+	{
+		DeadUnitData* data = GC.getGameINLINE().addDeadUnit();
+		if (data != NULL)
+		{
+			data->iDeathList = eActiveDeathList;
+			data->iDeathTurn = GC.getGameINLINE().getTurnSlice();
+			data->iExperience = getExperience();
+			data->iLevel = getLevel();
+			data->iOriginalOwner = getOwner();
+			data->iUnitType = getUnitType();
+			data->piPromotions = new int[GC.getNumPromotionInfos()];
+			for (int i = 0; i < GC.getNumPromotionInfos(); i++)
+			{
+				if (!GC.getPromotionInfo((PromotionTypes)i).isEquipment())
+				{
+					data->piPromotions[i] = countHasPromotion((PromotionTypes)i);
+				}
+			}
+		}
+	}
+
 	for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
 	{
 		if (isHasPromotion((PromotionTypes)iI))
@@ -1900,14 +2040,14 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 			GET_PLAYER(getOwnerINLINE()).changeAvailableBuild(-1, iI);
 		}
 	}
-	if (isWorldUnitClass((UnitClassTypes)(m_pUnitInfo->getUnitClassType())) && GC.getGameINLINE().getUnitClassCreatedCount((UnitClassTypes)(m_pUnitInfo->getUnitClassType())) == 1)
+	if (isWorldUnitClass((UnitClassTypes)(m_pUnitInfo->getUnitClassType())) && GC.getGameINLINE().getUnitClassCreatedCount((UnitClassTypes)(m_pUnitInfo->getUnitClassType())) == 1 && !bPostConvert)
 	{
 		for (int iI = 0; iI < MAX_PLAYERS; iI++)
 		{
 			if (GET_PLAYER((PlayerTypes)iI).isAlive() && GET_PLAYER((PlayerTypes)iI).isHuman() && getOwner() != iI)
 			{
 				szBuffer = gDLL->getText("TXT_KEY_MISC_SOMEONE_KILLED_UNIT", getNameKey());
-				gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_WONDER_UNIT_BUILD", MESSAGE_TYPE_MAJOR_EVENT, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+				GC.getGame().addMessage(((PlayerTypes)iI), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_WONDER_UNIT_BUILD", MESSAGE_TYPE_MAJOR_EVENT, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 			}
 		}
 	}
@@ -2055,7 +2195,13 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 		}
 	}
 
-
+	// Bugfix: setXY() below only strips the ranged CityBonus effects, so a dying unit
+	// used to leave its FullMap CityBonus contributions on every city forever.  Remove
+	// them here (FullMap only, or setXY would subtract the ranged ones a second time).
+	if (getNumCityBonuses() > 0)
+	{
+		applyCityBonusEffects(false, true, true);
+	}
 	setXY(INVALID_PLOT_COORD, INVALID_PLOT_COORD, true);
 
 	joinGroup(NULL, false, false);
@@ -2085,7 +2231,7 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer)
 			if (pkCapturedUnit != NULL)
 			{
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_CAPTURED_UNIT", GC.getUnitInfo(eCaptureUnitType).getTextKeyWide());
-				gDLL->getInterfaceIFace()->addMessage(eCapturingPlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITCAPTURE", MESSAGE_TYPE_INFO, pkCapturedUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+				GC.getGame().addMessage(eCapturingPlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITCAPTURE", MESSAGE_TYPE_INFO, pkCapturedUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 				// Add a captured mission
 				CvMissionDefinition kMission;
@@ -2205,7 +2351,7 @@ void CvUnit::doTurn()
 			}
 			if (bValid == false)
 			{
-				gDLL->getInterfaceIFace()->addMessage((PlayerTypes)getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), gDLL->getText("TXT_KEY_MESSAGE_UNIT_ABANDON", getNameKey()), GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, m_pUnitInfo->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), plot()->getX_INLINE(), plot()->getY_INLINE());
+				GC.getGame().addMessage((PlayerTypes)getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), gDLL->getText("TXT_KEY_MESSAGE_UNIT_ABANDON", getNameKey()), GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, m_pUnitInfo->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), plot()->getX_INLINE(), plot()->getY_INLINE());
 				kill(true);
 				GC.getGameINLINE().decrementUnitCreatedCount(getUnitType());
 				GC.getGameINLINE().decrementUnitClassCreatedCount((UnitClassTypes)(m_pUnitInfo->getUnitClassType()));
@@ -2233,7 +2379,7 @@ void CvUnit::doTurn()
 		if (isImmuneToCapture())
 		{
 			CvWString szBuffer = gDLL->getText("TXT_KEY_LOYAL_TRIGGERED", getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_MELTDOWN", MESSAGE_TYPE_INFO,
+			GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_MELTDOWN", MESSAGE_TYPE_INFO,
 				m_pUnitInfo->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), getX_INLINE(), getY_INLINE());
 
 			for (int iJ = 0; iJ < GC.getNumPromotionInfos(); iJ++)
@@ -2248,7 +2394,7 @@ void CvUnit::doTurn()
 		else if (GC.getGameINLINE().isOption(GAMEOPTION_NO_BARBARIANS))
 		{
 			CvWString szBuffer = gDLL->getText("TXT_KEY_LOYAL_TO_DEATH", getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_MELTDOWN", MESSAGE_TYPE_INFO,
+			GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_MELTDOWN", MESSAGE_TYPE_INFO,
 				m_pUnitInfo->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_HIGHLIGHT_TEXT"), getX_INLINE(), getY_INLINE());
 
 			kill(true);
@@ -2949,10 +3095,10 @@ void CvUnit::updateAirCombat(bool bQuick)
 		if (isDead())
 		{
 			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_SHOT_DOWN_ENEMY", pInterceptor->getNameKey(), getNameKey(), getVisualCivAdjective(pInterceptor->getTeam()));
-			gDLL->getInterfaceIFace()->addMessage(pInterceptor->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			GC.getGame().addMessage(pInterceptor->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_SHOT_DOWN", getNameKey(), pInterceptor->getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, pInterceptor->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, pInterceptor->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 /*************************************************************************************************/
 /**	FoodFromAnimals						01/04/08		Written: DomPedroII	Imported: Xienwolf	**/
 /**																								**/
@@ -2969,36 +3115,36 @@ void CvUnit::updateAirCombat(bool bQuick)
 		else if (kAirMission.getDamage(BATTLE_UNIT_ATTACKER) > 0)
 		{
 			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_HURT_ENEMY_AIR", pInterceptor->getNameKey(), getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_ATTACKER)), getVisualCivAdjective(pInterceptor->getTeam()));
-			gDLL->getInterfaceIFace()->addMessage(pInterceptor->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			GC.getGame().addMessage(pInterceptor->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_AIR_UNIT_HURT", getNameKey(), pInterceptor->getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_ATTACKER)));
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, pInterceptor->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, pInterceptor->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		}
 
 		if (pInterceptor->isDead())
 		{
 			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_SHOT_DOWN_ENEMY", getNameKey(), pInterceptor->getNameKey(), pInterceptor->getVisualCivAdjective(getTeam()));
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, pInterceptor->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, pInterceptor->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_SHOT_DOWN", pInterceptor->getNameKey(), getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(pInterceptor->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			GC.getGame().addMessage(pInterceptor->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		}
 		else if (kAirMission.getDamage(BATTLE_UNIT_DEFENDER) > 0)
 		{
 			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DAMAGED_ENEMY_AIR", getNameKey(), pInterceptor->getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_DEFENDER)), pInterceptor->getVisualCivAdjective(getTeam()));
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, pInterceptor->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, pInterceptor->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_AIR_UNIT_DAMAGED", pInterceptor->getNameKey(), getNameKey(), -(kAirMission.getDamage(BATTLE_UNIT_DEFENDER)));
-			gDLL->getInterfaceIFace()->addMessage(pInterceptor->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			GC.getGame().addMessage(pInterceptor->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		}
 
 		if (0 == kAirMission.getDamage(BATTLE_UNIT_ATTACKER) + kAirMission.getDamage(BATTLE_UNIT_DEFENDER))
 		{
 			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ABORTED_ENEMY_AIR", pInterceptor->getNameKey(), getNameKey(), getVisualCivAdjective(getTeam()));
-			gDLL->getInterfaceIFace()->addMessage(pInterceptor->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, pInterceptor->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			GC.getGame().addMessage(pInterceptor->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPT", MESSAGE_TYPE_INFO, pInterceptor->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_AIR_UNIT_ABORTED", getNameKey(), pInterceptor->getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			GC.getGame().addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_INTERCEPTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		}
 	}
 
@@ -3208,9 +3354,11 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 			}
 		}
 
-		if (isDead() || pDefender->isDead())
+		// A reborn immortal is not isDead(), so without the ImmortDeath terms the winner
+		// would be denied combat experience for a fight it actually won.
+		if (isDead() || pDefender->isDead() || isImmortDeath() || pDefender->isImmortDeath())
 		{
-			if (isDead())
+			if (isDead() || isImmortDeath())
 			{
 				int iExperience = defenseXPValue();
 				iExperience = ((iExperience * iAttackerStrength) / iDefenderStrength);
@@ -3221,7 +3369,10 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 			}
 			else
 			{
-				flankingStrikeCombat(pPlot, iAttackerStrength, iAttackerFirepower, iAttackerKillOdds, iDefenderDamage, pDefender);
+				if (pDefender->isDead())      // flanking strikes follow an actual kill, not a rebirth
+				{
+					flankingStrikeCombat(pPlot, iAttackerStrength, iAttackerFirepower, iAttackerKillOdds, iDefenderDamage, pDefender);
+				}
 
 				int iExperience = pDefender->attackXPValue();
 				iExperience = ((iExperience * iDefenderStrength) / iAttackerStrength);
@@ -3244,12 +3395,8 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 			pDefender->changeCombatFirstStrikes(-1);
 		}
 
-		// Maybe one tier too high? Should be outside the combat while loop?? Blaze
-		// Immortal Respawn fix : Cyth 3/5/2010
-		if(isImmortDeath() || pDefender->isImmortDeath())
-		{
-			break;
-		}
+		// Immortal Respawn fix : Cyth 3/5/2010 - folded into the death check above, which
+		// now breaks on a rebirth too and awards the winner its experience first.
 
 	}
 }
@@ -3334,10 +3481,6 @@ void CvUnit::updateCombat(bool bQuick)
 
 	//FAssertMsg((pPlot == pDefender->plot()), "There is not expected to be a defender or the defender's plot is expected to be pPlot (the attack plot)");
 
-	//FfH: Added by Kael 07/30/2007
-	if (!isImmuneToDefensiveStrike())
-		pDefender->doDefensiveStrike(this);
-
 	if (pDefender->isFear() && !isImmuneToFear())
 	{
 		if (GC.getGameINLINE().getSorenRandNum(100, "Im afeared!") < pDefender->calcFearChance(this))
@@ -3345,7 +3488,7 @@ void CvUnit::updateCombat(bool bQuick)
 			setMadeAttack(true);
 			changeMoves(std::max(GC.getMOVE_DENOMINATOR(), pPlot->movementCost(this, plot())));
 			szBuffer = gDLL->getText("TXT_KEY_MESSAGE_IM_AFEARED", getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)getOwner()), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, "Art/Interface/Buttons/Promotions/Fear.dds", (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+			GC.getGame().addMessage(((PlayerTypes)getOwner()), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, "Art/Interface/Buttons/Promotions/Fear.dds", (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 			bFinish = true;
 		}
 	}
@@ -3361,6 +3504,13 @@ void CvUnit::updateCombat(bool bQuick)
 			}
 
 			setMadeAttack(true);
+
+			//FfH: Added by Kael 07/30/2007
+			//Moved inside the one-time combat setup block: updateCombat is re-entered
+			//on the bFinish pass and once per frame while blocked by the isFighting()
+			//check above, which made the strike proc repeatedly for a single attack.
+			if (!isImmuneToDefensiveStrike())
+				pDefender->doDefensiveStrike(this);
 
 			//rotate to face plot
 			DirectionTypes newDirection = estimateDirection(this->plot(), pDefender->plot());
@@ -3413,7 +3563,7 @@ void CvUnit::updateCombat(bool bQuick)
 					szMessage = gDLL->getText("TXT_KEY_MISC_YOU_UNITS_UNDER_ATTACK_UNKNOWN");
 				}
 
-				gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_COMBAT", MESSAGE_TYPE_DISPLAY_ONLY, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true);
+				GC.getGame().addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_COMBAT", MESSAGE_TYPE_DISPLAY_ONLY, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true);
 			}
 /**								----  End Original Code  ----									**/
 /*************************************************************************************************/
@@ -3595,12 +3745,12 @@ void CvUnit::updateCombat(bool bQuick)
 			if (isSuicide())// if suicide unit (mainly fireballs and meteors), do not produce defeatsound when it dies. Instead, fireball sound
 			{
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WEAKENED_ENEMY", getNameKey(), pDefender->getNameKey(), GET_PLAYER(pDefender->getVisualOwner(getTeam())).getCivilizationAdjectiveKey());
-				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_SPELL_FIREBALL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+				GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_SPELL_FIREBALL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			}
 			else
 			{
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DIED_ATTACKING", getNameKey(), pDefender->getNameKey(), GET_PLAYER(pDefender->getVisualOwner(getTeam())).getCivilizationAdjectiveKey());
-				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+				GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			}
 /************************************************************************************************/
 /* Influence Driven War                   06/06/10                                 Valkrionn    */
@@ -3608,7 +3758,7 @@ void CvUnit::updateCombat(bool bQuick)
 /* Original Author Moctezuma              End                                                   */
 /************************************************************************************************/
 			float fInfluenceRatio = 0.0;
-			if(GET_PLAYER(getOwner()).isInfluenceAllowed())
+			if(GET_PLAYER(getOwner()).isInfluenceAllowed() && !GC.getGame().isOption(GAMEOPTION_NO_IDW))
 			{
 				if(canDeathInfluenceWar() && pDefender->canInfluenceWar())
 				{
@@ -3628,7 +3778,7 @@ void CvUnit::updateCombat(bool bQuick)
 /**	END																							**/
 /*************************************************************************************************/
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_KILLED_ENEMY_UNIT", pDefender->getNameKey(), getNameKey(), getVisualCivAdjective(pDefender->getTeam()));
-			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			GC.getGame().addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 //FfH: Added by Kael 07/30/2007
 			pDefender->combatWon(this, false);
@@ -3698,7 +3848,7 @@ void CvUnit::updateCombat(bool bQuick)
 /* Original Author Moctezuma              End                                                   */
 /************************************************************************************************/
 			float fInfluenceRatio = 0.0;
-			if(GET_PLAYER(getOwner()).isInfluenceAllowed())
+			if(GET_PLAYER(getOwner()).isInfluenceAllowed() && !GC.getGame().isOption(GAMEOPTION_NO_IDW))
 			{
 				if(pDefender->canDeathInfluenceWar() && canInfluenceWar())
 				{
@@ -3718,7 +3868,7 @@ void CvUnit::updateCombat(bool bQuick)
 /**	END																							**/
 /*************************************************************************************************/
 
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WAS_DESTROYED", pDefender->getNameKey(), getNameKey(), GET_PLAYER(getVisualOwner(pDefender->getTeam())).getCivilizationAdjectiveKey());
 /*************************************************************************************************/
 /**	Tweak									END													**/
@@ -3737,7 +3887,7 @@ void CvUnit::updateCombat(bool bQuick)
 /*************************************************************************************************/
 /**	END																							**/
 /*************************************************************************************************/
-			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			GC.getGame().addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 //FfH: Added by Kael 05/15/2007
 			combatWon(pDefender, true);
@@ -3820,12 +3970,23 @@ void CvUnit::updateCombat(bool bQuick)
 		}
 		else
 		{
+			// An immortal that lost is reborn instead of dying (CvUnit::kill -> doImmortalRebirth),
+			// so neither isDead() branch above runs and the withdrawal branches below do not apply.
+			// The attack was therefore never charged for.  Harmless for a normal unit, which cannot
+			// attack again after setMadeAttack(true), but a Blitz unit keeps a full movement bar and
+			// can attack an immortal an unlimited number of times in one turn.
+			if (isImmortDeath() || pDefender->isImmortDeath())
+			{
+				changeMoves(std::max(GC.getMOVE_DENOMINATOR(), pPlot->movementCost(this, plot())));
+				checkRemoveSelectionAfterAttack();
+			}
+
 
 //FfH Promotions: Modified by Kael 08/12/2007
 //			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WITHDRAW", getNameKey(), pDefender->getNameKey());
-//			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+//			GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 //			szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_UNIT_WITHDRAW", getNameKey(), pDefender->getNameKey());
-//			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+//			GC.getGame().addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 //
 //			changeMoves(std::max(GC.getMOVE_DENOMINATOR(), pPlot->movementCost(this, plot())));
 //			checkRemoveSelectionAfterAttack();
@@ -3880,11 +4041,26 @@ void CvUnit::updateCombat(bool bQuick)
 /*************************************************************************************************/
 /**	Tweak									END													**/
 /*************************************************************************************************/
+/*************************************************************************************************/
+/**	Bugfix									08/27/26											**/
+/**																									**/
+/**			Attacking a defender that withdraws must still cost the attacker movement		**/
+/*************************************************************************************************/
+				bool bAdvance = (pPlot->getNumVisibleEnemyDefenders(this) == 0) && canAdvance(pPlot, 0);
+
+				if (!bAdvance)
+				{
+					changeMoves(std::max(GC.getMOVE_DENOMINATOR(), pPlot->movementCost(this, plot())));
+				}
+
 				checkRemoveSelectionAfterAttack();
 				if (pPlot->getNumVisibleEnemyDefenders(this) == 0)
 				{
-					getGroup()->groupMove(pPlot, true, ((canAdvance(pPlot, 0)) ? this : NULL));
+					getGroup()->groupMove(pPlot, true, ((bAdvance) ? this : NULL));
 				}
+/*************************************************************************************************/
+/**	Bugfix									END													**/
+/*************************************************************************************************/
 				getGroup()->clearMissionQueue();
 /*************************************************************************************************/
 /**	Xienwolf Tweak							02/14/09											**/
@@ -3892,12 +4068,12 @@ void CvUnit::updateCombat(bool bQuick)
 /**						Displays identity of Opponent in a better fashion						**/
 /*************************************************************************************************/
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_FLED", pDefender->getNameKey(), getNameKey(), GET_PLAYER(getVisualOwner(getTeam())).getCivilizationAdjectiveKey());
-				gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+				GC.getGame().addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_UNIT_FLED", pDefender->getNameKey(), getNameKey(), GET_PLAYER(pDefender->getVisualOwner(getTeam())).getCivilizationAdjectiveKey());
 /*************************************************************************************************/
 /**	Tweak									END													**/
 /*************************************************************************************************/
-				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+				GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			}
 			if (isFleeWithdrawl())
 			{
@@ -3934,12 +4110,12 @@ void CvUnit::updateCombat(bool bQuick)
 /**						Displays identity of Opponent in a better fashion						**/
 /*************************************************************************************************/
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_WITHDRAW", getNameKey(), pDefender->getNameKey(), GET_PLAYER(pDefender->getVisualOwner(getTeam())).getCivilizationAdjectiveKey());
-				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+				GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_OUR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 				szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_UNIT_WITHDRAW", getNameKey(), pDefender->getNameKey(), GET_PLAYER(pDefender->getVisualOwner(getTeam())).getCivilizationAdjectiveKey());
 /*************************************************************************************************/
 /**	Tweak									END													**/
 /*************************************************************************************************/
-				gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+				GC.getGame().addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_THEIR_WITHDRAWL", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 				changeMoves(std::max(GC.getMOVE_DENOMINATOR(), pPlot->movementCost(this, plot())));
 				checkRemoveSelectionAfterAttack();
 				getGroup()->clearMissionQueue();
@@ -5789,7 +5965,7 @@ void CvUnit::attackForDamage(CvUnit *pDefender, int attackerDamageChange, int de
 				szMessage = gDLL->getText("TXT_KEY_MISC_YOU_UNITS_UNDER_ATTACK_UNKNOWN");
 			}
 
-			gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_COMBAT", MESSAGE_TYPE_DISPLAY_ONLY, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true);
+			GC.getGame().addMessage(pDefender->getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szMessage, "AS2D_COMBAT", MESSAGE_TYPE_DISPLAY_ONLY, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true);
 		}
 /**								----  End Original Code  ----									**/
 /*************************************************************************************************/
@@ -6132,7 +6308,10 @@ bool CvUnit::canGift(bool bTestVisible, bool bTestTransport)
 {
 
 //FfH: Added by Kael 04/22/2008 (to disable gifting)
-	return false;
+	if (!GC.getGameINLINE().isOption(GAMEOPTION_CAN_GIFT))
+	{
+		return false;
+	}
 //FfH: End Add
 
 	CvPlot* pPlot = plot();
@@ -6254,7 +6433,7 @@ void CvUnit::gift(bool bTestTransport)
 /************************************************************************************************/
 
 	szBuffer = gDLL->getText("TXT_KEY_MISC_GIFTED_UNIT_TO_YOU", GET_PLAYER(eOwner).getNameKey(), pGiftUnit->getNameKey());
-	gDLL->getInterfaceIFace()->addMessage(pGiftUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO, pGiftUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pGiftUnit->getX_INLINE(), pGiftUnit->getY_INLINE(), true, true);
+	GC.getGame().addMessage(pGiftUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO, pGiftUnit->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pGiftUnit->getX_INLINE(), pGiftUnit->getY_INLINE(), true, true);
 
 	// Python Event
 	CvEventReporter::getInstance().unitGifted(pGiftUnit, getOwnerINLINE(), plot());
@@ -7259,7 +7438,7 @@ bool CvUnit::nuke(int iX, int iY)
 			if (GET_PLAYER((PlayerTypes)iI).isAlive())
 			{
 				szBuffer = gDLL->getText("TXT_KEY_MISC_NUKE_INTERCEPTED", GET_PLAYER(getOwnerINLINE()).getNameKey(), getNameKey(), GET_TEAM(eBestTeam).getName().GetCString());
-				gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), (((PlayerTypes)iI) == getOwnerINLINE()), GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NUKE_INTERCEPTED", MESSAGE_TYPE_MAJOR_EVENT, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+				GC.getGame().addMessage(((PlayerTypes)iI), (((PlayerTypes)iI) == getOwnerINLINE()), GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NUKE_INTERCEPTED", MESSAGE_TYPE_MAJOR_EVENT, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 			}
 		}
 
@@ -7367,7 +7546,7 @@ bool CvUnit::nuke(int iX, int iY)
 		if (GET_PLAYER((PlayerTypes)iI).isAlive())
 		{
 			szBuffer = gDLL->getText("TXT_KEY_MISC_NUKE_LAUNCHED", GET_PLAYER(getOwnerINLINE()).getNameKey(), getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)iI), (((PlayerTypes)iI) == getOwnerINLINE()), GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NUKE_EXPLODES", MESSAGE_TYPE_MAJOR_EVENT, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			GC.getGame().addMessage(((PlayerTypes)iI), (((PlayerTypes)iI) == getOwnerINLINE()), GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NUKE_EXPLODES", MESSAGE_TYPE_MAJOR_EVENT, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 		}
 	}
 
@@ -7705,10 +7884,10 @@ bool CvUnit::airBomb(int iX, int iY)
 		pCity->changeDefenseModifier(-airBombCurrRate());
 
 		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DEFENSES_REDUCED_TO", pCity->getNameKey(), pCity->getDefenseModifier(false), getNameKey());
-		gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+		GC.getGame().addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 
 		szBuffer = gDLL->getText("TXT_KEY_MISC_ENEMY_DEFENSES_REDUCED_TO", getNameKey(), pCity->getNameKey(), pCity->getDefenseModifier(false));
-		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE());
+		GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE());
 	}
 	else
 	{
@@ -7718,12 +7897,12 @@ bool CvUnit::airBomb(int iX, int iY)
 					GC.getGameINLINE().getSorenRandNum(GC.getImprovementInfo(pPlot->getImprovementType()).getAirBombDefense(), "Air Bomb - Defense"))
 			{
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getNameKey(), GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
-				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+				GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 				if (pPlot->isOwned())
 				{
 					szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_IMP_WAS_DESTROYED", GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide(), getNameKey(), getVisualCivAdjective(pPlot->getTeam()));
-					gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+					GC.getGame().addMessage(pPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 				}
 
 				pPlot->setImprovementType((ImprovementTypes)GET_PLAYER(pPlot->getOwner()).getPlayerImprovement((ImprovementClassTypes)GC.getImprovementInfo(pPlot->getImprovementType()).getImprovementClassPillage()));
@@ -7741,7 +7920,7 @@ bool CvUnit::airBomb(int iX, int iY)
 			else
 			{
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_FAIL_DESTROY_IMP", getNameKey(), GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
-				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+				GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMB_FAILS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			}
 		}
 /*************************************************************************************************/
@@ -7751,12 +7930,12 @@ bool CvUnit::airBomb(int iX, int iY)
 		{
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getNameKey(), GC.getRouteInfo(pPlot->getRouteType()).getTextKeyWide());
 
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			GC.getGame().addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 			if (pPlot->isOwned())
 			{
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_IMP_WAS_DESTROYED", GC.getRouteInfo(pPlot->getRouteType()).getTextKeyWide(), getNameKey(), GET_PLAYER(getOwnerINLINE()).getCivilizationAdjectiveKey());
-				gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+				GC.getGame().addMessage(pPlot->getOwnerINLINE(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 			}
 
 			pPlot->setRouteType(NO_ROUTE, true);
@@ -7908,10 +8087,10 @@ bool CvUnit::bombard()
 	{
 		szBuffer = gDLL->getText("TXT_KEY_MISC_DEFENSES_IN_CITY_REDUCED_TO", pBombardCity->getNameKey(), pBombardCity->getDefenseModifier(false), GET_PLAYER((PlayerTypes)GC.getORC_PLAYER()).getNameKey());
 	}
-	gDLL->getInterfaceIFace()->addMessage(pBombardCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pBombardCity->getX_INLINE(), pBombardCity->getY_INLINE(), true, true);
+	GC.getGame().addMessage(pBombardCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARDED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pBombardCity->getX_INLINE(), pBombardCity->getY_INLINE(), true, true);
 
 	szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_REDUCE_CITY_DEFENSES", getNameKey(), pBombardCity->getNameKey(), pBombardCity->getDefenseModifier(false));
-	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pBombardCity->getX_INLINE(), pBombardCity->getY_INLINE());
+	GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BOMBARD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pBombardCity->getX_INLINE(), pBombardCity->getY_INLINE());
 	CLLNode<IDInfo>* pUnitNode;
 	CvUnit* pLoopUnit;
 	for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
@@ -7937,8 +8116,8 @@ bool CvUnit::bombard()
 								if (pLoopUnit->canAcquirePromotion(ePromotion))
 								{
 									pLoopUnit->setHasPromotion(ePromotion, true);
-									gDLL->getInterfaceIFace()->addMessage((PlayerTypes)pLoopUnit->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GC.getPromotionInfo(ePromotion).getDescription(), "", MESSAGE_TYPE_INFO, GC.getPromotionInfo(ePromotion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
-									gDLL->getInterfaceIFace()->addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GC.getPromotionInfo(ePromotion).getDescription(), "", MESSAGE_TYPE_INFO, GC.getPromotionInfo(ePromotion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+									GC.getGame().addMessage((PlayerTypes)pLoopUnit->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GC.getPromotionInfo(ePromotion).getDescription(), "", MESSAGE_TYPE_INFO, GC.getPromotionInfo(ePromotion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+									GC.getGame().addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GC.getPromotionInfo(ePromotion).getDescription(), "", MESSAGE_TYPE_INFO, GC.getPromotionInfo(ePromotion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 								}
 							}
 						}
@@ -8208,7 +8387,7 @@ bool CvUnit::pillage()
 				float fInfluenceRatio = 0.0f;
 				if (atWar(pPlot->getTeam(), getTeam()))
 				{
-					if (pPlot->canBeInfluenced())
+					if (pPlot->canBeInfluenced() && !GC.getGame().isOption(GAMEOPTION_NO_IDW))
 					{
 						fInfluenceRatio = doPillageInfluence();
 					}
@@ -8236,7 +8415,7 @@ bool CvUnit::pillage()
 				/*************************************************************************************************/
 				/**	END																							**/
 				/*************************************************************************************************/
-				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+				GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 				if (pPlot->isOwned())
 				{
@@ -8256,7 +8435,7 @@ bool CvUnit::pillage()
 					/*************************************************************************************************/
 					/**	END																							**/
 					/*************************************************************************************************/
-					gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+					GC.getGame().addMessage(pPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 				}
 			}
 		}
@@ -8639,7 +8818,7 @@ bool CvUnit::sabotage()
 /*************************************************************************************************/
 		if (pPlot->getImprovementOwner() != NO_PLAYER)
 		{
-			pPlot->addCultureControl(pPlot->getImprovementOwner(), (ImprovementTypes)GET_PLAYER(pPlot->getImprovementOwner()).getPlayerImprovement((ImprovementClassTypes)GC.getImprovementInfo(pPlot->getImprovementType()).getImprovementClassPillage()), true);
+			pPlot->addCultureControl(pPlot->getImprovementOwner(), pPlot->getImprovementType(), true);
 		}
 /*************************************************************************************************/
 /**	Improvements Mods	END								**/
@@ -8652,12 +8831,12 @@ bool CvUnit::sabotage()
 		if (pNearestCity != NULL)
 		{
 			szBuffer = gDLL->getText("TXT_KEY_MISC_SPY_SABOTAGED", getNameKey(), pNearestCity->getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_SABOTAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_SABOTAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 			if (pPlot->isOwned())
 			{
 				szBuffer = gDLL->getText("TXT_KEY_MISC_SABOTAGE_NEAR", pNearestCity->getNameKey());
-				gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_SABOTAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+				GC.getGame().addMessage(pPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_SABOTAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 			}
 		}
 
@@ -8671,11 +8850,11 @@ bool CvUnit::sabotage()
 		if (pPlot->isOwned())
 		{
 			szBuffer = gDLL->getText("TXT_KEY_MISC_SPY_CAUGHT_AND_KILLED", GET_PLAYER(getOwnerINLINE()).getCivilizationAdjective(), getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(pPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSE", MESSAGE_TYPE_INFO);
+			GC.getGame().addMessage(pPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSE", MESSAGE_TYPE_INFO);
 		}
 
 		szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_SPY_CAUGHT", getNameKey());
-		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSED", MESSAGE_TYPE_INFO);
+		GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSED", MESSAGE_TYPE_INFO);
 
 		if (plot()->isActiveVisible(false))
 		{
@@ -8841,10 +9020,10 @@ bool CvUnit::destroy()
 		finishMoves();
 
 		szBuffer = gDLL->getText("TXT_KEY_MISC_SPY_DESTROYED_PRODUCTION", getNameKey(), pCity->getProductionNameKey(), pCity->getNameKey());
-		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DESTROY", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE());
+		GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DESTROY", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE());
 
 		szBuffer = gDLL->getText("TXT_KEY_MISC_CITY_PRODUCTION_DESTROYED", pCity->getProductionNameKey(), pCity->getNameKey());
-		gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DESTROY", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+		GC.getGame().addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DESTROY", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 
 		if (plot()->isActiveVisible(false))
 		{
@@ -8854,10 +9033,10 @@ bool CvUnit::destroy()
 	else
 	{
 		szBuffer = gDLL->getText("TXT_KEY_MISC_SPY_CAUGHT_AND_KILLED", GET_PLAYER(getOwnerINLINE()).getCivilizationAdjective(), getNameKey());
-		gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSE", MESSAGE_TYPE_INFO);
+		GC.getGame().addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSE", MESSAGE_TYPE_INFO);
 
 		szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_SPY_CAUGHT", getNameKey());
-		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSED", MESSAGE_TYPE_INFO);
+		GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSED", MESSAGE_TYPE_INFO);
 
 		if (plot()->isActiveVisible(false))
 		{
@@ -8998,10 +9177,10 @@ bool CvUnit::stealPlans()
 		finishMoves();
 
 		szBuffer = gDLL->getText("TXT_KEY_MISC_SPY_STOLE_PLANS", getNameKey(), pCity->getNameKey());
-		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_STEALPLANS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE());
+		GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_STEALPLANS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE());
 
 		szBuffer = gDLL->getText("TXT_KEY_MISC_PLANS_STOLEN", pCity->getNameKey());
-		gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_STEALPLANS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
+		GC.getGame().addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_STEALPLANS", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE(), true, true);
 
 		if (plot()->isActiveVisible(false))
 		{
@@ -9011,10 +9190,10 @@ bool CvUnit::stealPlans()
 	else
 	{
 		szBuffer = gDLL->getText("TXT_KEY_MISC_SPY_CAUGHT_AND_KILLED", GET_PLAYER(getOwnerINLINE()).getCivilizationAdjective(), getNameKey());
-		gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSE", MESSAGE_TYPE_INFO);
+		GC.getGame().addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSE", MESSAGE_TYPE_INFO);
 
 		szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_SPY_CAUGHT", getNameKey());
-		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSED", MESSAGE_TYPE_INFO);
+		GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSED", MESSAGE_TYPE_INFO);
 
 		if (plot()->isActiveVisible(false))
 		{
@@ -9079,7 +9258,7 @@ bool CvUnit::found()
 		gDLL->getInterfaceIFace()->lookAt(plot()->getPoint(), CAMERALOOKAT_NORMAL);
 	}
 
-	GET_PLAYER(getOwnerINLINE()).found(getX_INLINE(), getY_INLINE());
+	GET_PLAYER(getOwnerINLINE()).found(getX_INLINE(), getY_INLINE(),this);
 
 	if (plot()->isActiveVisible(false))
 	{
@@ -9240,7 +9419,7 @@ bool CvUnit::spread(ReligionTypes eReligion)
 		else
 		{
 			szBuffer = gDLL->getText("TXT_KEY_MISC_RELIGION_FAILED_TO_SPREAD", getNameKey(), GC.getReligionInfo(eReligion).getChar(), pCity->getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NOSPREAD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE());
+			GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NOSPREAD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE());
 			bSuccess = false;
 		}
 
@@ -9410,7 +9589,7 @@ bool CvUnit::spreadCorporation(CorporationTypes eCorporation)
 		else
 		{
 			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_CORPORATION_FAILED_TO_SPREAD", getNameKey(), GC.getCorporationInfo(eCorporation).getChar(), pCity->getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NOSPREAD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE());
+			GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_NOSPREAD", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE());
 		}
 	}
 
@@ -10187,7 +10366,7 @@ bool CvUnit::espionage(EspionageMissionTypes eMission, int iData)
 					setXY(pCapital->getX_INLINE(), pCapital->getY_INLINE(), false, false, false);
 
 					CvWString szBuffer = gDLL->getText("TXT_KEY_ESPIONAGE_SPY_SUCCESS", getNameKey(), pCapital->getNameKey());
-					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pCapital->getX_INLINE(), pCapital->getY_INLINE(), true, true);
+					GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_POSITIVE_DINK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pCapital->getX_INLINE(), pCapital->getY_INLINE(), true, true);
 				}
 			}
 
@@ -10239,7 +10418,7 @@ bool CvUnit::testSpyIntercepted(PlayerTypes eTargetPlayer, int iModifier)
 	}
 
 	CvWString szBuffer = gDLL->getText(szFormatReveal.GetCString(), GET_PLAYER(getOwnerINLINE()).getCivilizationAdjectiveKey(), getNameKey(), kTargetPlayer.getCivilizationAdjectiveKey(), szCityName.GetCString());
-	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+	GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 
 	if (GC.getGameINLINE().getSorenRandNum(100, "Spy Reveal identity") < GC.getDefineINT("ESPIONAGE_SPY_REVEAL_IDENTITY_PERCENT"))
 	{
@@ -10248,12 +10427,12 @@ bool CvUnit::testSpyIntercepted(PlayerTypes eTargetPlayer, int iModifier)
 			GET_PLAYER(eTargetPlayer).AI_changeMemoryCount(getOwnerINLINE(), MEMORY_SPY_CAUGHT, 1);
 		}
 
-		gDLL->getInterfaceIFace()->addMessage(eTargetPlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+		GC.getGame().addMessage(eTargetPlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 	}
 	else
 	{
 		szBuffer = gDLL->getText(szFormatNoReveal.GetCString(), getNameKey(), kTargetPlayer.getCivilizationAdjectiveKey(), szCityName.GetCString());
-		gDLL->getInterfaceIFace()->addMessage(eTargetPlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+		GC.getGame().addMessage(eTargetPlayer, true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_EXPOSE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 	}
 
 	if (plot()->isActiveVisible(false))
@@ -11754,6 +11933,10 @@ HandicapTypes CvUnit::getHandicapType() const
 
 CivilizationTypes CvUnit::getCivilizationType() const
 {
+	if (getOriginalCiv() != NO_CIVILIZATION)
+	{
+		return(CivilizationTypes) getOriginalCiv();
+	}
 	return GET_PLAYER(getOwnerINLINE()).getCivilizationType();
 }
 
@@ -13787,7 +13970,10 @@ int CvUnit::airCombatDamage(const CvUnit* pDefender) const
 	FAssertMsg(iOurStrength > 0, "Air combat strength is expected to be greater than zero");
 	iTheirStrength = pDefender->maxCombatStr(pPlot, this);
 
-	iStrengthFactor = ((iOurStrength + iTheirStrength + 1) / 2);
+	// Bugfix: floored. This is the only thing keeping the damage division below off
+	// zero, and (0 + 0 + 1) / 2 is 0 by integer division. Any strength at all makes
+	// the sum at least 2, so this changes nothing in a real fight.
+	iStrengthFactor = std::max(1, ((iOurStrength + iTheirStrength + 1) / 2));
 
 	iDamage = std::max(1, ((GC.getDefineINT("AIR_COMBAT_DAMAGE") * (iOurStrength + iStrengthFactor)) / (iTheirStrength + iStrengthFactor)));
 
@@ -13822,7 +14008,10 @@ int CvUnit::rangeCombatDamage(const CvUnit* pDefender) const
 /**		Ranged attack damage more dependant on unit strength and has random element				**/
 /*************************************************************************************************/
 /**								---- Start Original Code ----									**
-	iStrengthFactor = ((iOurStrength + iTheirStrength + 1) / 2);
+	// Bugfix: floored. This is the only thing keeping the damage division below off
+	// zero, and (0 + 0 + 1) / 2 is 0 by integer division. Any strength at all makes
+	// the sum at least 2, so this changes nothing in a real fight.
+	iStrengthFactor = std::max(1, ((iOurStrength + iTheirStrength + 1) / 2));
 
 	iDamage = std::max(1, ((GC.getDefineINT("RANGE_COMBAT_DAMAGE") * (iOurStrength + iStrengthFactor)) / (iTheirStrength + iStrengthFactor)));
 /**								----  End Original Code  ----									**/
@@ -14243,11 +14432,26 @@ bool CvUnit::canMoveAllTerrain() const
 {
 
 //FfH Flying: Added by Kael 07/30/2007
-	if (isFlying() || isWaterWalking())
+	if (isFlying())
 	{
 		return true;
 	}
 //FfH: End Add
+/*************************************************************************************************/
+/**	Bugfix (Issue #156)					08/28/26											**/
+/**		Water walking says nothing about a ship, which already floats - but it was the only		**/
+/**		thing standing between a DOMAIN_SEA unit and dry land, because canMoveAllTerrain()		**/
+/**		short-circuits the sea/land guard in canMoveInto().  AoE grants water walking			**/
+/**		automatically from the plot a unit stands on (Rinwell and others), so a galley			**/
+/**		sitting on a naval fort picked it up and sailed onto the continent.						**/
+/*************************************************************************************************/
+	if (isWaterWalking() && getDomainType() != DOMAIN_SEA)
+	{
+		return true;
+	}
+/*************************************************************************************************/
+/**	Bugfix								END													**/
+/*************************************************************************************************/
 
 	return m_pUnitInfo->isCanMoveAllTerrain();
 }
@@ -15757,7 +15961,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 					{
 						if (isHuman())
 						{
-							gDLL->getInterfaceIFace()->addMessage(getOwner(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), gDLL->getText("TXT_KEY_MESSAGE_LAIR_DESTROYED"), "AS2D_CITYRAZE", MESSAGE_TYPE_MAJOR_EVENT, GC.getImprovementInfo((ImprovementTypes)iImprovement).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pNewPlot->getX(), pNewPlot->getY(), true, true);
+							GC.getGame().addMessage(getOwner(), false, GC.getDefineINT("EVENT_MESSAGE_TIME"), gDLL->getText("TXT_KEY_MESSAGE_LAIR_DESTROYED"), "AS2D_CITYRAZE", MESSAGE_TYPE_MAJOR_EVENT, GC.getImprovementInfo((ImprovementTypes)iImprovement).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pNewPlot->getX(), pNewPlot->getY(), true, true);
 						}
 						pNewPlot->setImprovementType(NO_IMPROVEMENT);
 					}
@@ -15878,7 +16082,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 					{
 						eTempImprovement = pNewPlot->getImprovementType();
 						szBuffer = gDLL->getText("TXT_KEY_MISC_IMP_DESTROYED", GC.getImprovementInfo(pNewPlot->getImprovementType()).getTextKeyWide(), getNameKey(), getVisualCivAdjective(pNewPlot->getTeam()));
-						gDLL->getInterfaceIFace()->addMessage(pNewPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), true, true);
+						GC.getGame().addMessage(pNewPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), true, true);
 						pNewPlot->setImprovementType((ImprovementTypes)GET_PLAYER(pNewPlot->getOwner()).getPlayerImprovement((ImprovementClassTypes)(GC.getImprovementInfo(pNewPlot->getImprovementType()).getImprovementClassPillage())));
 					}
 				}
@@ -15954,7 +16158,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 								float fInfluenceRatio = 0.0f;
 								if (atWar(pNewPlot->getTeam(), getTeam()))
 								{
-									if (pNewPlot->canBeInfluenced())
+									if (pNewPlot->canBeInfluenced() && !GC.getGame().isOption(GAMEOPTION_NO_IDW))
 									{
 										fInfluenceRatio = doPillageInfluence();
 									}
@@ -15982,7 +16186,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 /*************************************************************************************************/
 /**	END																							**/
 /*************************************************************************************************/
-								gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE());
+								GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE());
 
 								if (pNewPlot->isOwned())
 								{
@@ -16001,7 +16205,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 /*************************************************************************************************/
 /**	END																							**/
 /*************************************************************************************************/
-									gDLL->getInterfaceIFace()->addMessage(pNewPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), true, true);
+									GC.getGame().addMessage(pNewPlot->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE(), true, true);
 								}
 								CvEventReporter::getInstance().unitPillage(this, pNewPlot->getImprovementType(), NO_ROUTE, getOwnerINLINE());
 								pNewPlot->setImprovementType((ImprovementTypes)GET_PLAYER(pNewPlot->getOwner()).getPlayerImprovement((ImprovementClassTypes)(GC.getImprovementInfo(pNewPlot->getImprovementType()).getImprovementClassPillage())));
@@ -17410,7 +17614,7 @@ void CvUnit::setSpellExtraRange(int iNewValue)
 void CvUnit::changeSpellExtraRange(int iChange)
 {
 	setSpellExtraRange(getSpellExtraRange() + iChange);
-}
+}/*
 int CvUnit::getCombatConversionChance() const
 {
 	return m_iCombatConversionChance;
@@ -17434,7 +17638,7 @@ void CvUnit::setCombatUnitGenerationChance(int iNewValue)
 void CvUnit::changeCombatUnitGenerationChance(int iChange)
 {
 	setCombatUnitGenerationChance(getCombatUnitGenerationChance() + iChange);
-}
+}*/
 int CvUnit::getSlaveGenerationChance() const
 {
 	return m_iSlaveGenerationChance;
@@ -18243,22 +18447,115 @@ void CvUnit::changeCityBonuses(bool bApply, std::list<CityBonuses> cbCityBonus)
 	}
 	else
 	{
+		// Bugfix: the rotation used to spin forever whenever the requested bonus
+		// was not held by the unit (and dereferenced front() on an empty list).
+		// Rotate at most once around the list, then drop the request either way.
 		while (!cbCityBonus.empty())
 		{
-			if (m_cbCityBonuses.front().compare(cbCityBonus.front()))
+			bool bFound = false;
+			for (size_t i = 0; i < m_cbCityBonuses.size(); ++i)
 			{
-				m_iNumCityBonuses--;
-				cbCityBonus.pop_front();
-				m_cbCityBonuses.pop_front();
-			}
-			else
-			{
+				if (m_cbCityBonuses.front().compare(cbCityBonus.front()))
+				{
+					bFound = true;
+					break;
+				}
 				m_cbCityBonuses.push_back(m_cbCityBonuses.front());
 				m_cbCityBonuses.pop_front();
 			}
+			if (bFound)
+			{
+				m_iNumCityBonuses--;
+				m_cbCityBonuses.pop_front();
+			}
+			cbCityBonus.pop_front();
 		}
 	}
 }
+
+//Passive Terraforming
+int CvUnit::getNumTerraformingData() const
+{
+	return m_iNumTerraformingData;
+}
+TerraformingData CvUnit::getTerraformingData(int iI) const
+{
+	int iCount = 0;
+	TerraformingData cbTemp;
+	for (std::list<TerraformingData>::const_iterator iter = m_cbTerraformingData.begin(); iter != m_cbTerraformingData.end(); ++iter)
+	{
+		if (iCount == iI)
+		{
+			cbTemp = *iter;
+		}
+		iCount++;
+	}
+	return cbTemp;
+}
+std::list<TerraformingData> CvUnit::listTerraformingData()
+{
+	return m_cbTerraformingData;
+}
+void CvUnit::changeTerraformingData(bool bApply,TerraformingData cbTerraformingData)
+{
+	int i = 0;
+	while (i < m_iNumTerraformingData)
+	{
+		if (m_cbTerraformingData.front().compare(cbTerraformingData)) {
+			if (bApply) {
+				m_cbTerraformingData.pop_front();
+				m_cbTerraformingData.push_back(cbTerraformingData);
+				return;
+			}
+			else
+			{
+				m_cbTerraformingData.pop_front();
+				m_iNumTerraformingData--;
+				return;
+			}
+		}
+		else {
+			i++;
+			m_cbTerraformingData.push_back(m_cbTerraformingData.front());
+			m_cbTerraformingData.pop_front();
+		}
+	}
+	if (bApply)
+	{
+		m_cbTerraformingData.push_back(cbTerraformingData);
+		m_iNumTerraformingData++;
+	}
+}
+void CvUnit::applyTerraformingData(TerraformingData cbTemp, CvPlot* pPlot)
+{
+	if (cbTemp.fHumidityChange > 0)
+	{
+		if (cbTemp.iHumidityMax != -1 && pPlot->getNaturalHumidity() < cbTemp.iHumidityMax)
+		{
+			pPlot->changeNaturalHumidity(cbTemp.fHumidityChange);
+		}
+	}
+	else {
+		if (cbTemp.iHumidityMin != -1 && pPlot->getNaturalHumidity() > cbTemp.iHumidityMin)
+		{
+			pPlot->changeNaturalHumidity(cbTemp.fHumidityChange);
+		}
+	}
+	if (cbTemp.fTemperatureChange > 0)
+	{
+		if (cbTemp.iTemperatureMax != -1 && pPlot->getNaturalTemperature() < cbTemp.iTemperatureMax)
+		{
+			pPlot->changeNaturalTemperature(cbTemp.fTemperatureChange);
+		}
+	}
+	else {
+		if (cbTemp.iTemperatureMin != -1 && pPlot->getNaturalTemperature() > cbTemp.iTemperatureMin)
+		{
+			pPlot->changeNaturalTemperature(cbTemp.fTemperatureChange);
+		}
+	}
+}
+
 //Aura black_imp 24/09/15
 int CvUnit::getNumAuraBonuses() const
 {
@@ -18296,19 +18593,28 @@ void CvUnit::changeAuraBonuses(bool bApply, std::list<AuraBonuses> cbAuraBonus)
 	}
 	else
 	{
+		// Bugfix: the rotation used to spin forever whenever the requested bonus
+		// was not held by the unit (and dereferenced front() on an empty list).
+		// Rotate at most once around the list, then drop the request either way.
 		while (!cbAuraBonus.empty())
 		{
-			if (m_cbAuraBonuses.front().compare(cbAuraBonus.front()))
+			bool bFound = false;
+			for (size_t i = 0; i < m_cbAuraBonuses.size(); ++i)
 			{
-				m_iNumAuraBonuses--;
-				cbAuraBonus.pop_front();
-				m_cbAuraBonuses.pop_front();
-			}
-			else
-			{
+				if (m_cbAuraBonuses.front().compare(cbAuraBonus.front()))
+				{
+					bFound = true;
+					break;
+				}
 				m_cbAuraBonuses.push_back(m_cbAuraBonuses.front());
 				m_cbAuraBonuses.pop_front();
 			}
+			if (bFound)
+			{
+				m_iNumAuraBonuses--;
+				m_cbAuraBonuses.pop_front();
+			}
+			cbAuraBonus.pop_front();
 		}
 	}
 }
@@ -18323,10 +18629,21 @@ void CvUnit::applyAuraBonus(AuraBonuses cbTemp, CvUnit* pCheckUnit, bool bNewVal
 			if (GC.getPromotionInfo(cbTemp.promotion).getUnitCombat(i))
 			{
 				requireunitcombat = true;
-				if (isUnitCombat((UnitCombatTypes)i))
+				if (pCheckUnit->isUnitCombat((UnitCombatTypes)i))
 				{
+/*************************************************************************************************/
+/**	Aura Promotion Fix						08/28/26									 Fix #374	**/
+/**		A promotion may list many UnitCombats - PROMOTION_DURAL_STUDENT_INSTRUCTOR lists 14 -	**/
+/**		and a unit can match several of them at once through its secondary unit combats.		**/
+/**		Without this return the loop applied the SAME promotion once per matching combat, and	**/
+/**		since setHasPromotion is reference counted (m_paiHasPromotion += iChange) every extra	**/
+/**		application re-added everything the promotion grants, fFreeXPCap included. Apply once.	**/
+/*************************************************************************************************/
 					pCheckUnit->setHasPromotion(cbTemp.promotion, bNewValue, false, false);
 					return;
+/*************************************************************************************************/
+/**	Aura Promotion Fix							END												**/
+/*************************************************************************************************/
 				}
 			}
 		}
@@ -18335,6 +18652,7 @@ void CvUnit::applyAuraBonus(AuraBonuses cbTemp, CvUnit* pCheckUnit, bool bNewVal
 			pCheckUnit->setHasPromotion(cbTemp.promotion, bNewValue, false, false);
 		}
 	}
+	return;
 }
 void CvUnit::applyAuraBonusEffects(bool bActivate, bool bAlterFullMap, bool bCleanUp)
 {
@@ -19591,9 +19909,10 @@ bool CvUnit::isDelayedDeath() const
 }
 
 
-void CvUnit::startDelayedDeath()
+void CvUnit::startDelayedDeath(bool bPostConvert)
 {
 	m_bDeathDelay = true;
+	m_bDeathDelayConvert = bPostConvert;
 }
 
 
@@ -19602,7 +19921,7 @@ bool CvUnit::doDelayedDeath()
 {
 	if (m_bDeathDelay && !isFighting())
 	{
-		kill(false);
+		kill(false,NO_PLAYER,m_bDeathDelayConvert);
 		return true;
 	}
 
@@ -19673,10 +19992,10 @@ void CvUnit::collectBlockadeGold()
 							GET_PLAYER(pCity->getOwnerINLINE()).changeGold(-iGold);
 
 							CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_TRADE_ROUTE_PLUNDERED", getNameKey(), pCity->getNameKey(), iGold);
-							gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BUILD_BANK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE());
+							GC.getGame().addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BUILD_BANK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE());
 
 							szBuffer = gDLL->getText("TXT_KEY_MISC_TRADE_ROUTE_PLUNDER", getNameKey(), pCity->getNameKey(), iGold);
-							gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BUILD_BANK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE());
+							GC.getGame().addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BUILD_BANK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pCity->getX_INLINE(), pCity->getY_INLINE());
 						}
 					}
 				}
@@ -20884,7 +21203,7 @@ bool CvUnit::canAcquirePromotion(PromotionTypes ePromotion,bool bMustMaintainChe
 /*************************************************************************************************/
 	if ((GC.getPromotionInfo(ePromotion).isPrereqInCity() || GC.getPromotionInfo(ePromotion).getNumPrereqBuildingORs() > 0 || GC.getPromotionInfo(ePromotion).getNumPrereqBuildingANDs() > 0))
 	{
-		if (plot() == NULL || !plot()->isCity())
+		if (plot() == NULL || !(plot()->isCity()|| (plot()->getImprovementType()!=NO_IMPROVEMENT && GC.getImprovementInfo((ImprovementTypes)plot()->getImprovementType()).isActsAsCity())))
 		{
 			return false;
 		}
@@ -21076,7 +21395,19 @@ bool CvUnit::canAcquirePromotion(PromotionTypes ePromotion,bool bMustMaintainChe
 				}
 			}
 		}
-
+		else
+		{
+			iNumPrereqs = GC.getPromotionInfo(ePromotion).getNumPrereqBuildingORs();
+			if (iNumPrereqs > 0)
+			{
+				return false;
+			}
+			iNumPrereqs = GC.getPromotionInfo(ePromotion).getNumPrereqBuildingANDs();
+			if (iNumPrereqs > 0)
+			{
+				return false;
+			}
+		}
 		int iNumPrereqs = GC.getPromotionInfo(ePromotion).getNumPrereqUnitTypesOnTile();
 		if (iNumPrereqs > 0)
 		{
@@ -21855,10 +22186,46 @@ int CvUnit::countHasPromotion(PromotionTypes eIndex) const
 void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue)
 {
 /**								----  End Original Code  ----									**/
+/*************************************************************************************************/
+/**	Bugfix: bAutoAcquire recursion						2026-08-30						**/
+/**																								**/
+/**		Restores CvUnit::m_bInSetHasPromotion on every exit path.  setHasPromotion() has ten		**/
+/**		early returns, so a plain assignment at the end of the function would not be enough.		**/
+/*************************************************************************************************/
+namespace
+{
+	class CvSetHasPromotionReentryGuard
+	{
+	public:
+		CvSetHasPromotionReentryGuard(bool& bFlag) : m_bFlag(bFlag), m_bPrevious(bFlag) { m_bFlag = true; }
+		~CvSetHasPromotionReentryGuard() { m_bFlag = m_bPrevious; }
+	private:
+		bool& m_bFlag;
+		bool m_bPrevious;
+		CvSetHasPromotionReentryGuard(const CvSetHasPromotionReentryGuard&);
+		CvSetHasPromotionReentryGuard& operator=(const CvSetHasPromotionReentryGuard&);
+	};
+}
+/*************************************************************************************************/
+/**	Bugfix									END													**/
+/*************************************************************************************************/
 void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bSupressEffects, bool bConvertUnit)
 {
 	CvPromotionInfo &kPromotion = GC.getPromotionInfo(eIndex);
 	bool bChange = false;
+/*************************************************************************************************/
+/**	Bugfix: bAutoAcquire recursion						2026-08-30						**/
+/**																								**/
+/**		This function calls itself, both directly (PromotionOverwrites, PromotionReplacedBy,		**/
+/**		PromotionClass) and indirectly through promote().  The AutoBots block at the end of the	**/
+/**		function must only run once the outermost of those calls has finished, so remember		**/
+/**		whether we are that outermost call.														**/
+/*************************************************************************************************/
+	const bool bOutermostPromotionChange = !m_bInSetHasPromotion;
+	CvSetHasPromotionReentryGuard kReentryGuard(m_bInSetHasPromotion);
+/*************************************************************************************************/
+/**	Bugfix									END													**/
+/*************************************************************************************************/
 /*************************************************************************************************/
 /**	Tweak									END													**/
 /*************************************************************************************************/
@@ -21934,89 +22301,6 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bSupres
 /*************************************************************************************************/
 	}
 //FfH: End Add
-/*************************************************************************************************/
-/**	EquipRedux								05/31/09								Xienwolf	**/
-/**	Prevents the container from gaining stats from the equipment, and cleans them up when empty	**/
-/**		Removes the need to add units for each equipment item introduced into the game			**/
-/*************************************************************************************************/
-	CvString cDefault = CvString::format("").GetCString();
-	if (kPromotion.getReplaceArtType() != cDefault)
-	{
-		if (bNewValue)
-		{
-			setReplaceArtDefineTag(kPromotion.getReplaceArtType());
-		}
-		else
-		{
-			setReplaceArtDefineTag(cDefault);
-		}
-		reloadEntity();
-	}
-	if(kPromotion.getExtraArtType()!=cDefault)
-	{
-		if (bNewValue)
-		{
-			if (getExtraArtDefineTag() == cDefault)
-			{
-				setExtraGroupSize(getExtraGroupSize() + 1);
-				setExtraArtDefineTag(kPromotion.getExtraArtType());
-			}
-			else if (getExtraArtDefineTag2() == cDefault)
-			{
-				setExtraGroupSize(getExtraGroupSize() + 1);
-				setExtraArtDefineTag2(kPromotion.getExtraArtType());
-			}
-			else if (getExtraArtDefineTag3() == cDefault)
-			{
-				setExtraGroupSize(getExtraGroupSize() + 1);
-				setExtraArtDefineTag3(kPromotion.getExtraArtType());
-			}
-			reloadEntity();
-		}
-		else
-		{
-			if (getExtraArtDefineTag() == kPromotion.getExtraArtType())
-			{
-				setExtraGroupSize(getExtraGroupSize() - 1);
-				if (getExtraArtDefineTag3() != cDefault)
-				{
-					setExtraArtDefineTag(getExtraArtDefineTag3());
-					setExtraArtDefineTag3(cDefault);
-				}
-				else if (getExtraArtDefineTag2() != cDefault)
-				{
-					setExtraArtDefineTag(getExtraArtDefineTag2());
-					setExtraArtDefineTag2(cDefault);
-				}
-				else
-				{
-					setExtraArtDefineTag(cDefault);
-				}
-			}
-			else if (getExtraArtDefineTag2() == kPromotion.getExtraArtType())
-
-			{
-				setExtraGroupSize(getExtraGroupSize() - 1);
-				if (getExtraArtDefineTag3() != cDefault)
-				{
-					setExtraArtDefineTag2(getExtraArtDefineTag3());
-					setExtraArtDefineTag3(cDefault);
-				}
-				else
-				{
-					setExtraArtDefineTag2(cDefault);
-				}
-
-			}
-			else if (getExtraArtDefineTag3() == kPromotion.getExtraArtType())
-			{
-				setExtraGroupSize(getExtraGroupSize() - 1);
-				
-				setExtraArtDefineTag2(cDefault);
-			}
-			reloadEntity();
-		}
-	}
 	if (kPromotion.getSpecialCargo() != NO_SPECIALUNIT)
 	{
 		if (bNewValue)
@@ -22090,6 +22374,105 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bSupres
 					return;
 			}
 		}
+
+		// Issue #240: this art handling used to sit above the state-change guard, so a
+		// redundant setHasPromotion(P, true) consumed another art slot, and a PyOnRemove
+		// veto returned after the art had already been mutated. Kept inside the guard and
+		// after the veto so it only runs when the promotion really changes state.
+	/*************************************************************************************************/
+	/**	EquipRedux								05/31/09								Xienwolf	**/
+	/**	Prevents the container from gaining stats from the equipment, and cleans them up when empty	**/
+	/**		Removes the need to add units for each equipment item introduced into the game			**/
+	/*************************************************************************************************/
+		CvString cDefault = CvString::format("").GetCString();
+		if (kPromotion.getReplaceArtType() != cDefault)
+		{
+			if (bNewValue)
+			{
+				setReplaceArtDefineTag(kPromotion.getReplaceArtType());
+			}
+			else
+			{
+				setReplaceArtDefineTag(cDefault);
+			}
+			reloadEntity();
+		}
+		if(kPromotion.getExtraArtType()!=cDefault)
+		{
+			if (bNewValue)
+			{
+				if (getExtraArtDefineTag() == cDefault)
+				{
+					setExtraGroupSize(getExtraGroupSize() + 1);
+					setExtraArtDefineTag(kPromotion.getExtraArtType());
+				}
+				else if (getExtraArtDefineTag2() == cDefault)
+				{
+					setExtraGroupSize(getExtraGroupSize() + 1);
+					setExtraArtDefineTag2(kPromotion.getExtraArtType());
+				}
+				else if (getExtraArtDefineTag3() == cDefault)
+				{
+					setExtraGroupSize(getExtraGroupSize() + 1);
+					setExtraArtDefineTag3(kPromotion.getExtraArtType());
+				}
+				reloadEntity();
+			}
+			else
+			{
+	/*************************************************************************************************/
+	/**	Bugfix (Issue #240)						08/27/26											**/
+	/**		The extra model added by a promotion was never released when the promotion was lost.		**/
+	/**		getExtraArtDefineTag() and getExtraArtType() both return const TCHAR*, so comparing		**/
+	/**		them directly compared ADDRESSES (unit member vs promotion member) and was always		**/
+	/**		false.  Hold the promotion's tag in a CvString so each test is a value comparison.		**/
+	/*************************************************************************************************/
+				CvString cPromoArt = kPromotion.getExtraArtType();
+				if (cPromoArt == getExtraArtDefineTag())
+				{
+					setExtraGroupSize(getExtraGroupSize() - 1);
+					if (getExtraArtDefineTag3() != cDefault)
+					{
+						setExtraArtDefineTag(getExtraArtDefineTag3());
+						setExtraArtDefineTag3(cDefault);
+					}
+					else if (getExtraArtDefineTag2() != cDefault)
+					{
+						setExtraArtDefineTag(getExtraArtDefineTag2());
+						setExtraArtDefineTag2(cDefault);
+					}
+					else
+					{
+						setExtraArtDefineTag(cDefault);
+					}
+				}
+				else if (cPromoArt == getExtraArtDefineTag2())
+
+				{
+					setExtraGroupSize(getExtraGroupSize() - 1);
+					if (getExtraArtDefineTag3() != cDefault)
+					{
+						setExtraArtDefineTag2(getExtraArtDefineTag3());
+						setExtraArtDefineTag3(cDefault);
+					}
+					else
+					{
+						setExtraArtDefineTag2(cDefault);
+					}
+
+				}
+				else if (cPromoArt == getExtraArtDefineTag3())
+				{
+					setExtraGroupSize(getExtraGroupSize() - 1);
+
+					setExtraArtDefineTag3(cDefault);
+				}
+	/*************************************************************************************************/
+	/**	Bugfix									END													**/
+	/*************************************************************************************************/
+				reloadEntity();
+			}
+		}
 /*************************************************************************************************/
 /**	Tweak									END													**/
 /*************************************************************************************************/
@@ -22104,6 +22487,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bSupres
 		iChange = bNewValue ? 1 : -1;
 		m_paiHasPromotion[eIndex] += iChange;
 		bChange = true;
+		m_iPromotionChangeCount++;	// Bugfix: lets the AutoBots settle loop detect a pass that changed nothing
 /*************************************************************************************************/
 /**	Tweak									END													**/
 /*************************************************************************************************/
@@ -22210,7 +22594,27 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bSupres
 		{
 			changeMaxExpReward(kPromotion.getMaxExpReward() * iChange);
 		}
-
+		if (kPromotion.getDeathListTarget() != NO_DEATHLIST && bNewValue )
+		{
+			setDeathListTarget((DeathListTypes)kPromotion.getDeathListTarget());
+		}
+		//Passive Terraforming
+		if (kPromotion.getTerraformingRange() > -1)
+		{
+			TerraformingData cbTemp;
+			cbTemp.bTemp = false;
+			cbTemp.fHumidityChange = kPromotion.getHumidityChange();
+			cbTemp.fTemperatureChange = kPromotion.getTemperatureChange();
+			cbTemp.iDuration = -1;
+			cbTemp.iHumidityMax = kPromotion.getHumidityMax();
+			cbTemp.iHumidityMin = kPromotion.getHumidityMin();
+			cbTemp.iPromotion = eIndex;
+			cbTemp.iSpell = -1;
+			cbTemp.iTemperatureMax = kPromotion.getTemperatureMax();
+			cbTemp.iTemperatureMin = kPromotion.getTemperatureMin();
+			cbTemp.iTerraformingRange = kPromotion.getTerraformingRange();
+			changeTerraformingData(bNewValue, cbTemp);
+		}
 /*************************************************************************************************/
 /**	MobileCage								 6/17/2009								Cyther		**/
 /**	Expanded by Valkrionn					01/28/2010											**/
@@ -22349,7 +22753,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bSupres
 		if (kPromotion.getDamageOnRemove() != 0 && !bNewValue && !bSupressEffects)
 		{
 			changeDamage(kPromotion.getDamageOnRemove(), NO_PLAYER);
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_PROMOTION_REMOVE_DAMAGED", kPromotion.getTextKeyWide(), getNameKey(), kPromotion.getDamageOnRemove()), "AS2D_COLLATERAL", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+			GC.getGame().addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_PROMOTION_REMOVE_DAMAGED", kPromotion.getTextKeyWide(), getNameKey(), kPromotion.getDamageOnRemove()), "AS2D_COLLATERAL", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 		}
 		changeAssetValue(kPromotion.getAssetValue() * iChange);
 
@@ -22373,6 +22777,23 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bSupres
 		}
 		setPromotionDuration(eIndex, (bNewValue ? kPromotion.getDuration() : 0));
 		
+		// Bugfix: keep the unit's CityBonus/AuraBonus lists in step with m_paiHasPromotion
+		// before the PromotionOverwrites/ReplacedBy handling below can recurse into
+		// setHasPromotion(), otherwise a nested call tries to remove bonuses the unit has
+		// not been given yet.
+		applyCityBonusEffects(false, true);
+		if (kPromotion.getNumCityBonuses() > 0)
+		{
+			changeCityBonuses(bNewValue, kPromotion.listCityBonuses());
+		}
+		applyCityBonusEffects(true, true);
+		if (kPromotion.getNumAuraBonuses() > 0)
+		{
+			applyAuraBonusEffects(false, true,false);
+			changeAuraBonuses(bNewValue, kPromotion.listAuraBonuses());
+			applyAuraBonusEffects(true, true,false);
+		}
+
 		if (bNewValue)
 		{
 			for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
@@ -22524,8 +22945,8 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bSupres
 		changeAirCombatLimitBoost(kPromotion.getAirCombatLimitBoost() * iChange);
 		changeExtraDropRange(kPromotion.getExtraDropRange() * iChange);
 		changeSpellExtraRange(kPromotion.getSpellExtraRange() * iChange);
-		changeCombatConversionChance(kPromotion.getCombatConversionChance() * iChange);
-		changeCombatUnitGenerationChance(kPromotion.getCombatUnitGenerationChance() * iChange);
+	//	changeCombatConversionChance(kPromotion.getCombatConversionChance() * iChange);
+	//	changeCombatUnitGenerationChance(kPromotion.getCombatUnitGenerationChance() * iChange);
 		changeSlaveGenerationChance(kPromotion.getSlaveGenerationChance() * iChange);
 		changeGiftableXP(kPromotion.getGiftableXP() * iChange);
 		changeCombatExtraDuration(kPromotion.getCombatExtraDuration() * iChange);
@@ -22563,18 +22984,6 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bSupres
 		changeExtraCulturePerPop(kPromotion.getExtraCulturePerPop() * iChange);
 		changeXPTranserRate(kPromotion.getXPTranserRate() * iChange);
 		changeCastingLimit((kPromotion.getMulticast()) *iChange);
-		applyCityBonusEffects(false, true);
-		if (kPromotion.getNumCityBonuses() > 0)
-		{
-			changeCityBonuses(bNewValue, kPromotion.listCityBonuses());
-		}
-		applyCityBonusEffects(true, true);
-		if (kPromotion.getNumAuraBonuses() > 0)
-		{
-			applyAuraBonusEffects(false, true,false);
-			changeAuraBonuses(bNewValue, kPromotion.listAuraBonuses());
-			applyAuraBonusEffects(true, true,false);
-		}
 		for (int iI = 0; iI < NUM_YIELD_TYPES; iI++)
 		{
 			changeYieldFromWin(iI, (kPromotion.getYieldFromWin(iI) * iChange));
@@ -22810,10 +23219,10 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bSupres
 		//Magic Rework
 		changeExtraMagicalPower(kPromotion.getMagicalPower() * iChange);
 	//	changeExtraDominionCapacity(kPromotion.getDominionCapacity() * iChange);
-	//	for (int i = 0; i < GC.getNumSpellClassInfos(); i++)
-	//	{
-	//		changeSpellClassExtraPower(i, kPromotion.getSpellClassExtraPower(i) * iChange);
-	//	}
+		if (kPromotion.getMinMagicalPower() != 0)
+		{
+			updateMinMagicalPower();
+		}
 
 		if (IsSelected())
 		{
@@ -22915,7 +23324,7 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bSupres
 				{
 					swprintf(szBuffer, gDLL->getText("TXT_KEY_MESSAGE_PROMOTION_DEGRADED", kPromotion.getTextKeyWide(), getNameKey(), GC.getPromotionInfo(kPromotion.getPromotionDegradesTo(iI)).getTextKeyWide()).GetCString());
 				}
-				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, -1, szBuffer, NULL, MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
+				GC.getGame().addMessage(getOwnerINLINE(), false, -1, szBuffer, NULL, MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
 			}
 		}
 	}
@@ -22925,23 +23334,86 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bSupres
 /**																								**/
 /**					Automatically applies a Promotion if Unit meets conditions					**/
 /*************************************************************************************************/
-	if(bChange)
+/*************************************************************************************************/
+/**	Bugfix: bAutoAcquire recursion						2026-08-30						**/
+/**																								**/
+/**		This scan used to run at the end of EVERY setHasPromotion() call, including the nested	**/
+/**		ones this function makes itself to honour PromotionOverwrites, PromotionReplacedBy and	**/
+/**		PromotionClass, and the ones promote() makes below.  That let removal and re-acquisition	**/
+/**		chase each other without bound:															**/
+/**																								**/
+/**		  - the strip test asks canAcquirePromotion(), the re-grant test asks canPromote().  The	**/
+/**			two are not the same predicate, so for some data a promotion is stripped as no		**/
+/**			longer maintainable and then immediately re-granted as auto-acquirable.				**/
+/**		  - PromotionExcludes are applied before the PromotionOverwrites removal, so removing a	**/
+/**			tier lifts the DenyPromotion counts that were the only thing holding the lower tier	**/
+/**			back, and the removal's own scan puts the lower tier straight back on.				**/
+/**																								**/
+/**		Either way the recursion never returns.  It is not a stack overflow -- the depth stays	**/
+/**		around six frames -- so the game does not crash, it stops responding while			 	**/
+/**		changeCityBonuses() keeps appending to the unit's bonus list, and eventually dies of		**/
+/**		allocation failure.  The Grigori PROMOTION_GRIGORI_FORT_COMMANDER_INFLUENCE 1/2/3 chain	**/
+/**		is exactly this shape: all three are bAutoAcquire and bMustMaintain, and each tier		**/
+/**		overwrites and excludes the tiers below it.												**/
+/**																								**/
+/**		Two changes make it terminate:															**/
+/**																								**/
+/**		  1. the scan runs only in the outermost setHasPromotion(), once the cascade has		 	**/
+/**			finished mutating state, instead of once per nested call.							**/
+/**		  2. within one outermost operation a promotion stripped for failing bMustMaintain is	**/
+/**			not a candidate for re-acquisition, which is what breaks the disagreement between	**/
+/**			the two predicates.																	**/
+/**																								**/
+/**		The scan still repeats while a pass actually changed something, so a chain that			**/
+/**		legitimately unlocks a lower-indexed promotion settles in the same operation as before.	**/
+/**		iMaxPasses bounds data that cannot settle at all; reaching it leaves the unit in a valid	**/
+/**		state and logs the unit rather than hanging the turn.									**/
+/*************************************************************************************************/
+	if (bChange && bOutermostPromotionChange)
 	{
-		for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+		const int iMaxPasses = 16;
+		const int iNumPromotions = GC.getNumPromotionInfos();
+		// left empty unless something is actually stripped, which is the rare case
+		std::vector<bool> abStripped;
+		bool bSettled = false;
+
+		for (int iPass = 0; iPass < iMaxPasses && !bSettled; iPass++)
 		{
-			if (isHasPromotion((PromotionTypes)iI) && GC.getPromotionInfo((PromotionTypes)iI).isMustMaintain() && !canAcquirePromotion((PromotionTypes)iI,true) && !m_pUnitInfo->getFreePromotions(iI))
+			const int iChangesBefore = m_iPromotionChangeCount;
+
+			for (int iI = 0; iI < iNumPromotions; iI++)
 			{
-				for(int k=0;k<countHasPromotion((PromotionTypes)iI);++k)
+				if (isHasPromotion((PromotionTypes)iI) && GC.getPromotionInfo((PromotionTypes)iI).isMustMaintain() && !canAcquirePromotion((PromotionTypes)iI,true) && !m_pUnitInfo->getFreePromotions(iI))
 				{
-					setHasPromotion(((PromotionTypes)iI), false);
+					if (abStripped.empty())
+					{
+						abStripped.resize(iNumPromotions, false);
+					}
+					abStripped[iI] = true;
+					for(int k=0;k<countHasPromotion((PromotionTypes)iI);++k)
+					{
+						setHasPromotion(((PromotionTypes)iI), false);
+					}
+				}
+				if (GC.getPromotionInfo((PromotionTypes)iI).isAutoAcquire() && (abStripped.empty() || !abStripped[iI]) && canPromote((PromotionTypes)iI, -1))
+				{
+					promote(((PromotionTypes)iI), -1);
 				}
 			}
-			if (GC.getPromotionInfo((PromotionTypes)iI).isAutoAcquire() && canPromote((PromotionTypes)iI, -1))
-			{
-				promote(((PromotionTypes)iI), -1);
-			}
+
+			bSettled = (m_iPromotionChangeCount == iChangesBefore);
+		}
+
+		if (!bSettled)
+		{
+			char szLog[256];
+			sprintf(szLog, "setHasPromotion: bAutoAcquire scan did not settle for unit id %d (unit type %d) after %d passes; check bAutoAcquire / bMustMaintain / PromotionOverwrites data\n", getID(), (int)getUnitType(), iMaxPasses);
+			gDLL->logMsg("PromotionSettle.log", szLog);
 		}
 	}
+/*************************************************************************************************/
+/**	Bugfix									END													**/
+/*************************************************************************************************/
 /*************************************************************************************************/
 /**	AutoBots									END												**/
 /*************************************************************************************************/
@@ -23142,6 +23614,13 @@ bool CvUnit::canCast(int spell, bool bTestVisible, CvPlot* pTargetPlot)
 			return false;
 		}
 	}
+	for (int i = 0; i < GC.getNumSpellClassInfos(); i++)
+	{
+		if (GC.getSpellInfo(eSpell).getPrereqSpellClassMagicalPower(i) > 0 && GC.getSpellInfo(eSpell).getPrereqSpellClassMagicalPower(i) > getSpellClassMagicalPower(i))
+		{
+			false;
+		}
+	}
 	if (GC.getSpellInfo(eSpell).getCrimePrereq() != 0)
 	{
 		if (!plot()->isCity())
@@ -23319,6 +23798,26 @@ bool CvUnit::canCast(int spell, bool bTestVisible, CvPlot* pTargetPlot)
 	if (GC.getSpellInfo(eSpell).getStateReligionPrereq() != NO_RELIGION)
 	{
 		if (GET_PLAYER(getOwnerINLINE()).getStateReligion() != (ReligionTypes)GC.getSpellInfo(eSpell).getStateReligionPrereq())
+		{
+			return false;
+		}
+	}
+	if (GC.getSpellInfo(eSpell).getPrereqCivic() != NO_CIVIC)
+	{
+		bValid = false;
+		for (int iI = 0; iI < GC.getDefineINT("MAX_CIVIC_OPTIONS"); iI++)
+		{
+			if (GET_PLAYER(getOwnerINLINE()).getCivics((CivicOptionTypes)iI) == GC.getSpellInfo(eSpell).getPrereqCivic())
+			{
+				bValid = true;
+				break;
+			}
+		}
+		if (GET_PLAYER(getOwnerINLINE()).isAnarchy())
+		{
+			bValid = true;
+		}
+		if (!bValid)
 		{
 			return false;
 		}
@@ -23700,6 +24199,11 @@ bool CvUnit::canCast(int spell, bool bTestVisible, CvPlot* pTargetPlot)
 		{
 			iCost += (iCost * GET_PLAYER(getOwnerINLINE()).getUpgradeCostModifier()) / 100;
 		}
+		if (GC.getSpellInfo(eSpell).getAdditionalCostFlag() != NO_FLAG)
+		{	
+			iCost += GC.getSpellInfo(eSpell).getAdditionalCostFlagChange() * GET_PLAYER(getOwner()).getFlagValue(((FlagTypes)GC.getSpellInfo(eSpell).getAdditionalCostFlag()));	
+		}
+
 		if (GET_PLAYER(getOwnerINLINE()).getGold() < iCost)
 		{
 			return false;
@@ -23741,6 +24245,13 @@ bool CvUnit::canCast(int spell, bool bTestVisible, CvPlot* pTargetPlot)
 		//	{
 		//		return false;
 		//	}
+		}
+	}
+	if (GC.getSpellInfo(eSpell).isResurrect())
+	{
+		if (!canCastResurrect(spell, pTargetPlot))
+		{
+			return false;
 		}
 	}
 	if (GC.getSpellInfo(eSpell).getCreateBuildingType() != NO_BUILDING)
@@ -23836,6 +24347,10 @@ bool CvUnit::canCast(int spell, bool bTestVisible, CvPlot* pTargetPlot)
 	{
 		return true;
 	}
+	if (GC.getSpellInfo(eSpell).isResurrect())
+	{
+		return true;
+	}
 	if (GC.getSpellInfo(eSpell).getDamage() != 0)
 	{
 		if (canCastDamage(spell, pTargetPlot))
@@ -23926,30 +24441,46 @@ bool CvUnit::canCast(int spell, bool bTestVisible, CvPlot* pTargetPlot)
 /*************************************************************************************************/
 	return false;
 }
-SpellUpgradeData CvUnit::getSpellData(int spell)
+SpellUpgradeData* CvUnit::getSpellData(int spell)
 {
 	int iMagicalPower = getSpellMagicalPower(spell);
 	int iExtraPower = iMagicalPower - GC.getSpellInfo((SpellTypes)spell).getMagicalPowerPrereq();
-	SpellUpgradeData data;
+	SpellUpgradeData* data=new SpellUpgradeData();
+	data->piSummonPromotionData = new int[GC.getNumPromotionInfos()];
+	for (int i = 0 ; i < GC.getNumPromotionInfos(); i++)
+	{
+		data->piSummonPromotionData[i] = 0;
+	}
 	SpellBonuses bonus;
 	int iNumBonusApplications=0;
 	//Core Spell Data
-	data.iDamage = GC.getSpellInfo((SpellTypes)spell).getDamage();
-	data.iMaxDamage = GC.getSpellInfo((SpellTypes)spell).getDamageLimit();
-	data.iNumTargets = GC.getSpellInfo((SpellTypes)spell).getNumTargets();
-	data.iDuration = GC.getSpellInfo((SpellTypes)spell).getPromotionDuration();
-	data.iImmobileTurns = GC.getSpellInfo((SpellTypes)spell).getImmobileTurns();
-	data.iFortifyTurns = GC.getSpellInfo((SpellTypes)spell).getFortifyTurns();
+	data->iDamage = GC.getSpellInfo((SpellTypes)spell).getDamage();
+	data->iMaxDamage = GC.getSpellInfo((SpellTypes)spell).getDamageLimit();
+	data->iNumTargets = GC.getSpellInfo((SpellTypes)spell).getNumTargets();
+	data->iDuration = GC.getSpellInfo((SpellTypes)spell).getPromotionDuration();
+	data->iImmobileTurns = GC.getSpellInfo((SpellTypes)spell).getImmobileTurns();
+	data->iFortifyTurns = GC.getSpellInfo((SpellTypes)spell).getFortifyTurns();
 	if (GC.getSpellInfo((SpellTypes)spell).getNumAddPromotions() > 0)
 	{
-		data.iPromotionApply = 1;
+		data->iPromotionApply = 1;
 	}
 	else
 	{
-		data.iPromotionApply = 0;
+		data->iPromotionApply = 0;
 
 	}
-	data.bPermanent = false;
+	data->bPermanent = false;
+	data->iSummonDuration = 1;
+	if (GC.getSpellInfo((SpellTypes)spell).getCreateUnitDuration() > 0)
+	{
+		data->iSummonDuration = GC.getSpellInfo((SpellTypes)spell).getCreateUnitDuration();
+	}
+	data->iSummonNumber = GC.getSpellInfo((SpellTypes)spell).getCreateUnitNum();
+	if (GC.getSpellInfo((SpellTypes)spell).getCreateUnitPromotion() != NO_PROMOTION)
+	{
+		data->piSummonPromotionData[GC.getSpellInfo((SpellTypes)spell).getCreateUnitPromotion()] = 1;
+	}
+	data->bSummonPermanent = GC.getSpellInfo((SpellTypes)spell).isPermanentUnitCreate();
 
 	//Applying Spell Bonuses
 	for (int iI = 0; iI < GC.getSpellInfo((SpellTypes)spell).getNumSpellBonuses(); iI++)
@@ -23959,29 +24490,67 @@ SpellUpgradeData CvUnit::getSpellData(int spell)
 		 iNumBonusApplications =std::min( (iExtraPower/(bonus.iPrereqExtraPower)), bonus.iMaxApplications);
 		 if (iNumBonusApplications > 0)
 		 {
-			 data.iDamage += bonus.iExtraDamage * iNumBonusApplications;
-			 data.iMaxDamage += bonus.iExtraMaxDamage * iNumBonusApplications;
-			 data.iNumTargets += bonus.iExtraNumTargets * iNumBonusApplications;
-			 if (bonus.iExtraDuration > 0 && data.iDuration == -1)
+			 data->iDamage += bonus.iExtraDamage * iNumBonusApplications;
+			 data->iMaxDamage += bonus.iExtraMaxDamage * iNumBonusApplications;
+			 data->iNumTargets += bonus.iExtraNumTargets * iNumBonusApplications;
+			 if (bonus.iExtraDuration > 0 && data->iDuration == -1)
 			 {
-				data.iDuration = 0;
+				data->iDuration = 0;
 			 } 
-			 data.iDuration += bonus.iExtraDuration * iNumBonusApplications;
-			 data.iImmobileTurns += bonus.iExtraImmobileTurns * iNumBonusApplications;
-			 data.iFortifyTurns += bonus.iExtraFortifyTurns * iNumBonusApplications;
-			 data.iPromotionApply += bonus.iExtraPromotionApply * iNumBonusApplications;
+			 data->iDuration += bonus.iExtraDuration * iNumBonusApplications;
+			 data->iImmobileTurns += bonus.iExtraImmobileTurns * iNumBonusApplications;
+			 data->iFortifyTurns += bonus.iExtraFortifyTurns * iNumBonusApplications;
+			 data->iPromotionApply += bonus.iExtraPromotionApply * iNumBonusApplications;
 			 if (bonus.bExtraPermanent)
 			 {
-			 	data.bPermanent = true;
+			 	data->bPermanent = true;
 			 }
+			 data->iSummonDuration += bonus.iExtraSummonDuration * iNumBonusApplications;
+			 data->iSummonNumber += bonus.iExtraSummonNumber * iNumBonusApplications;
+			 if (bonus.iExtraSummonPromotion != NO_PROMOTION)
+			 {
+				 data->piSummonPromotionData[bonus.iExtraSummonPromotion] += bonus.iExtraSummonPromotionApply * iNumBonusApplications;
+			 }
+			 if (bonus.bExtraSummonPermanent)
+			 {
+				 data->bSummonPermanent = true;
+			 }
+
 		}
-		if (data.bPermanent)
+		if (data->bPermanent)
 		{
-			data.iDuration = -1;
+			data->iDuration = -1;
+		}
+		if (data->bSummonPermanent)
+		{
+			data->iSummonDuration = -1;
 		}
 	}
 	return data;
 }
+
+
+// getSpellData() returns a heap-allocated SpellUpgradeData plus a promotion-sized array.
+// Callers hold the result in one of these so both are freed on every return path.
+// SpellUpgradeData itself has no destructor because compare() takes it by value.
+struct SpellUpgradeDataGuard
+{
+	explicit SpellUpgradeDataGuard(SpellUpgradeData* pData) : m_pData(pData) {}
+	~SpellUpgradeDataGuard()
+	{
+		if (m_pData != NULL)
+		{
+			SAFE_DELETE_ARRAY(m_pData->piSummonPromotionData);
+			delete m_pData;
+		}
+	}
+
+private:
+	SpellUpgradeDataGuard(const SpellUpgradeDataGuard&);
+	SpellUpgradeDataGuard& operator=(const SpellUpgradeDataGuard&);
+
+	SpellUpgradeData* m_pData;
+};
 int CvUnit::getSpellTargetRange(int spell)
 {
 	int iMagicalPower = getSpellMagicalPower(spell);
@@ -24378,6 +24947,58 @@ int CvUnit::getRemovePromotionSpellDefenderValue(CvUnit* pLoopUnit, CvPlot* pTar
 
 	return iValue;
 }
+bool CvUnit::canCastResurrect(int spell, CvPlot* pTargetPlot) const
+{
+	if (pTargetPlot == NULL)
+	{
+		pTargetPlot = plot();
+	}
+
+	if (pTargetPlot->isVisibleEnemyUnit(getOwnerINLINE())) // keeps invisible units from CtDing summoning on top of enemies
+	{
+		return false;
+	}
+
+	if (GET_PLAYER(getOwner()).getNumDeadUnits() == 0)
+	{
+		return false;
+	}
+	//probably need to add some valid domain checks
+	return true;
+}
+
+bool CvUnit::canResurrect() const
+{
+	if (!isAlive())
+	{
+		return false;
+	}
+	bool temp = false;
+//	if (GC.getUnitInfo((UnitTypes)getUnitType()).isNeverResurrect())
+//		return false;
+	if (getDeathListTarget()!=NO_DEATHLIST)
+		return false;
+//	if (GC.getUnitInfo((UnitTypes)getUnitType()).isMayResurrect())
+//		temp = true;
+	for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+	{
+		if (isHasPromotion((PromotionTypes)iI))
+		{
+			if (GC.getPromotionInfo((PromotionTypes)iI).isNeverResurrect())
+			{
+				return false;
+			}
+			if (GC.getPromotionInfo((PromotionTypes)iI).isMayResurrect())
+			{
+				temp = true;
+			}
+		}
+	}
+	if (temp || isWorldUnitClass((UnitClassTypes)(getUnitClassType())))
+		return true;
+	else
+		return false;
+}
 
 bool CvUnit::canCreateUnit(int spell, CvPlot* pTargetPlot) const
 {
@@ -24461,11 +25082,12 @@ bool CvUnit::canSummonMaster(int spell)
 /*************************************************************************************************/
 bool CvUnit::canAddPromotion(int spell, CvPlot* pTargetPlot)
 {
-	SpellUpgradeData spellData = getSpellData(spell);
+	SpellUpgradeData* spellData = getSpellData(spell);
+	SpellUpgradeDataGuard kSpellDataGuard(spellData);
 	bool bResistable = GC.getSpellInfo((SpellTypes)spell).isResistable();
 	int iRange = GC.getSpellInfo((SpellTypes)spell).getRange();
 	iRange += getSpellExtraRange();
-	int iDuration = spellData.iDuration;
+	int iDuration = spellData->iDuration;
 
 	if (pTargetPlot == NULL)
 	{
@@ -24582,11 +25204,12 @@ bool CvUnit::canAddPromotion(int spell, CvPlot* pTargetPlot)
 }
 bool CvUnit::canCastDamage(int spell, CvPlot* pTargetPlot)
 {
-	SpellUpgradeData spellData = getSpellData(spell);
+	SpellUpgradeData* spellData = getSpellData(spell);
+	SpellUpgradeDataGuard kSpellDataGuard(spellData);
 	bool bResistable = GC.getSpellInfo((SpellTypes)spell).isResistable();
-	int iDmg = spellData.iDamage;
-	int iDmgLimit = spellData.iMaxDamage;
-	int iNumTargets = spellData.iNumTargets;
+	int iDmg = spellData->iDamage;
+	int iDmgLimit = spellData->iMaxDamage;
+	int iNumTargets = spellData->iNumTargets;
 	int iDmgType = GC.getSpellInfo((SpellTypes)spell).getDamageType();
 	int iRange = GC.getSpellInfo((SpellTypes)spell).getRange();
 
@@ -24708,7 +25331,7 @@ bool CvUnit::canCreateFeaturePlot(int spell, CvPlot* pTargetPlot) const
 	{
 		return false;
 	}
-	if (!pTargetPlot->canHaveFeature((FeatureTypes)GC.getSpellInfo((SpellTypes)spell).getCreateFeatureType()))
+	if (!GC.getSpellInfo((SpellTypes)spell).isBypassFeaturePrereq() && !pTargetPlot->canHaveFeature((FeatureTypes)GC.getSpellInfo((SpellTypes)spell).getCreateFeatureType()))
 	{
 		return false;
 	}
@@ -25085,11 +25708,12 @@ bool CvUnit::canRemovePromotion(int spell, CvPlot* pTargetPlot)
 	{
 		pTargetPlot = plot();
 	}
-	SpellUpgradeData spellData = getSpellData(spell);
+	SpellUpgradeData* spellData = getSpellData(spell);
+	SpellUpgradeDataGuard kSpellDataGuard(spellData);
 	bool bResistable = GC.getSpellInfo((SpellTypes)spell).isResistable();
 	int iRange = GC.getSpellInfo((SpellTypes)spell).getRange();
 	iRange += getSpellExtraRange();
-	int iDuration = spellData.iDuration;
+	int iDuration = spellData->iDuration;
 
 	CvSpellInfo& kSpell = GC.getSpellInfo((SpellTypes)spell);
 	for (int promidx = 0; promidx < kSpell.getNumRemovePromotions(); promidx++)
@@ -25281,7 +25905,7 @@ void CvUnit::cast(int spell,CvPlot* pTargetPlot)
 		{
 			if (GET_PLAYER((PlayerTypes)iPlayer).isAlive())
 			{
-				gDLL->getInterfaceIFace()->addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_GLOBAL_SPELL", GC.getSpellInfo((SpellTypes)spell).getDescription()), "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT);
+				GC.getGame().addMessage((PlayerTypes)iPlayer, false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_GLOBAL_SPELL", GC.getSpellInfo((SpellTypes)spell).getDescription()), "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT);
 			}
 		}
 	}
@@ -25316,7 +25940,7 @@ void CvUnit::cast(int spell,CvPlot* pTargetPlot)
 /**						Loss of Casting capabilites briefly after a Miscast						**/
 /*************************************************************************************************/
 /**								---- Start Original Code ----									**
-			gDLL->getInterfaceIFace()->addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_MISCAST"), "AS2D_WONDER_UNIT_BUILD", MESSAGE_TYPE_MAJOR_EVENT, "art/interface/buttons/spells/miscast.dds", (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+			GC.getGame().addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_MISCAST"), "AS2D_WONDER_UNIT_BUILD", MESSAGE_TYPE_MAJOR_EVENT, "art/interface/buttons/spells/miscast.dds", (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 /**								----  End Original Code  ----									**/
 			int iBlock = 0;
 			if (GC.getDefineINT("MISCAST_PROMOTION") != -1)
@@ -25325,7 +25949,7 @@ void CvUnit::cast(int spell,CvPlot* pTargetPlot)
 				iBlock = GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("BASE_MISCAST_DURATION")*GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent()/100, "MiscastDuration");
 				setPromotionDuration((PromotionTypes)GC.getDefineINT("MISCAST_PROMOTION"), 2+iBlock);
 			}
-			gDLL->getInterfaceIFace()->addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_MISCAST", GC.getSpellInfo((SpellTypes)spell).getTextKeyWide(), getNameKey()), "AS2D_WONDER_UNIT_BUILD", MESSAGE_TYPE_MAJOR_EVENT, "art/interface/buttons/spells/miscast.dds", (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+			GC.getGame().addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_MISCAST", GC.getSpellInfo((SpellTypes)spell).getTextKeyWide(), getNameKey()), "AS2D_WONDER_UNIT_BUILD", MESSAGE_TYPE_MAJOR_EVENT, "art/interface/buttons/spells/miscast.dds", (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 			/*************************************************************************************************/
 /**	Fizzle									END													**/
 /*************************************************************************************************/
@@ -25356,7 +25980,6 @@ void CvUnit::cast(int spell,CvPlot* pTargetPlot)
 	}
 	if (GC.getSpellInfo((SpellTypes)spell).getCreateUnitType() != -1)
 	{
-		int iUnitNum = GC.getSpellInfo((SpellTypes)spell).getCreateUnitNum();
 /*************************************************************************************************/
 /**	Xienwolf Tweak							10/07/08											**/
 /**																								**/
@@ -25371,10 +25994,8 @@ void CvUnit::cast(int spell,CvPlot* pTargetPlot)
 /*************************************************************************************************/
 /**	Tweak									END													**/
 /*************************************************************************************************/
-		for (int i=0; i < iUnitNum; ++i)
-		{
+		
 			castCreateUnit(spell,pTargetPlot);
-		}
 	}
 /*************************************************************************************************/
 /**	Xienwolf Tweak							09/27/08											**/
@@ -25406,6 +26027,11 @@ void CvUnit::cast(int spell,CvPlot* pTargetPlot)
 	{
 		castConvertUnit(spell);
 	}
+	if (GC.getSpellInfo((SpellTypes)spell).isResurrect())
+	{
+		castResurrect(spell);
+	}
+
 	if (GC.getSpellInfo((SpellTypes)spell).getCreateBuildingType() != NO_BUILDING)
 	{
 		if (canCreateBuilding(spell,pTargetPlot))
@@ -25452,9 +26078,21 @@ void CvUnit::cast(int spell,CvPlot* pTargetPlot)
 	}
 	if (GC.getSpellInfo((SpellTypes)spell).getCreateFeatureType() != NO_FEATURE)
 	{
-		if (canCreateFeature(spell,pTargetPlot))
+		if (canCreateFeature(spell,pTargetPlot) || GC.getSpellInfo((SpellTypes)spell).isBypassFeaturePrereq())
 		{
-			pTargetPlot->setFeatureType((FeatureTypes)GC.getSpellInfo((SpellTypes)spell).getCreateFeatureType(), -1);
+			int iRange = (GC.getSpellInfo((SpellTypes)spell).getRange());
+			iRange += getSpellExtraRange();
+			for (int i = -iRange; i <= iRange; ++i)
+			{
+				for (int j = -iRange; j <= iRange; ++j)
+				{
+					CvPlot* pLoopPlot = ::plotXY(pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE(), i, j);
+					if (pLoopPlot != NULL)
+					{
+						pLoopPlot->setFeatureType((FeatureTypes)GC.getSpellInfo((SpellTypes)spell).getCreateFeatureType(), -1);
+					}
+				}
+			}
 		}
 	}
 	if (GC.getSpellInfo((SpellTypes)spell).getCreatePlotEffectType() != NO_PLOT_EFFECT)
@@ -25468,7 +26106,10 @@ void CvUnit::cast(int spell,CvPlot* pTargetPlot)
 				for (int j = -iRange; j <= iRange; ++j)
 				{
 					CvPlot* pLoopPlot = ::plotXY(pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE(), i, j);
-					pLoopPlot->setPlotEffectType((PlotEffectTypes)GC.getSpellInfo((SpellTypes)spell).getCreatePlotEffectType());
+					if (pLoopPlot != NULL)
+					{
+						pLoopPlot->setPlotEffectType((PlotEffectTypes)GC.getSpellInfo((SpellTypes)spell).getCreatePlotEffectType());
+					}
 				}
 			}
 		}
@@ -25547,11 +26188,27 @@ void CvUnit::cast(int spell,CvPlot* pTargetPlot)
 		{
 			iCost += (iCost * GET_PLAYER(getOwnerINLINE()).getUpgradeCostModifier()) / 100;
 		}
+		if (GC.getSpellInfo((SpellTypes)spell).getAdditionalCostFlag() != NO_FLAG)
+		{
+			iCost += GC.getSpellInfo((SpellTypes)spell).getAdditionalCostFlagChange() * GET_PLAYER(getOwner()).getFlagValue(((FlagTypes)GC.getSpellInfo((SpellTypes)spell).getAdditionalCostFlag()));
+		}
+
 		GET_PLAYER(getOwnerINLINE()).changeGold(-1 * iCost);
 	}
 	if (GC.getSpellInfo((SpellTypes)spell).getChangePopulation() != 0)
 	{
 		pTargetPlot->getPlotCity()->changePopulation(GC.getSpellInfo((SpellTypes)spell).getChangePopulation());
+	}
+	if (GC.getSpellInfo((SpellTypes)spell).getFlag() != NO_FLAG)
+	{
+		if (GC.getSpellInfo((SpellTypes)spell).isGlobalFlagChange())
+		{
+			GC.getGame().changeGlobalFlagValue((FlagTypes)GC.getSpellInfo((SpellTypes)spell).getFlag(), GC.getSpellInfo((SpellTypes)spell).getFlagChange());
+		}
+		else
+		{
+			GET_PLAYER(getOwner()).changeFlagValue((FlagTypes)GC.getSpellInfo((SpellTypes)spell).getFlag(), GC.getSpellInfo((SpellTypes)spell).getFlagChange());
+		}
 	}
 	if (GC.getSpellInfo((SpellTypes)spell).isDispel())
 	{
@@ -25578,7 +26235,7 @@ void CvUnit::cast(int spell,CvPlot* pTargetPlot)
 		{
 			gDLL->getInterfaceIFace()->playGeneralSound(GC.getSpellInfo((SpellTypes)spell).getSound(), pTargetPlot->getPoint());
 		}
-		gDLL->getInterfaceIFace()->addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GC.getSpellInfo((SpellTypes)spell).getDescription(), "AS2D_WONDER_UNIT_BUILD", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+		GC.getGame().addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GC.getSpellInfo((SpellTypes)spell).getDescription(), "AS2D_WONDER_UNIT_BUILD", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 	}
 	gDLL->getInterfaceIFace()->setDirty(SelectionButtons_DIRTY_BIT, true);
 /*************************************************************************************************/
@@ -25638,12 +26295,13 @@ void CvUnit::castAddPromotion(int spell, CvPlot* pTargetPlot)
 	{
 		pTargetPlot = plot();
 	}
-	SpellUpgradeData spellData = getSpellData(spell);
+	SpellUpgradeData* spellData = getSpellData(spell);
+	SpellUpgradeDataGuard kSpellDataGuard(spellData);
 	bool bResistable = GC.getSpellInfo((SpellTypes)spell).isResistable();
-	int iDuration = spellData.iDuration;
-	int iNumTargets = spellData.iNumTargets;
-	int iExtraApply = spellData.iPromotionApply;
-	bool bPermanent = spellData.bPermanent;
+	int iDuration = spellData->iDuration;
+	int iNumTargets = spellData->iNumTargets;
+	int iExtraApply = spellData->iPromotionApply;
+	bool bPermanent = spellData->bPermanent;
 
 	for (int promidx = 0; promidx < GC.getSpellInfo((SpellTypes)spell).getNumAddPromotions(); promidx++)
 	{
@@ -25670,7 +26328,7 @@ void CvUnit::castAddPromotion(int spell, CvPlot* pTargetPlot)
 				{
 					setPromotionDuration(ePromotion1, iDuration);
 				}
-				if (GC.getPromotionInfo(ePromotion1).getDuration() > 0 && spellData.bPermanent)
+				if (GC.getPromotionInfo(ePromotion1).getDuration() > 0 && spellData->bPermanent)
 				{
 					setPromotionDuration(ePromotion1, -1);
 					setPermanentSpellPromotion(ePromotion1, true);
@@ -25748,7 +26406,7 @@ void CvUnit::castAddPromotion(int spell, CvPlot* pTargetPlot)
 															{
 																pLoopUnit->setPromotionDuration(ePromotion1, iDuration);
 															}
-															if (GC.getPromotionInfo(ePromotion1).getDuration() > 0 && spellData.bPermanent)
+															if (GC.getPromotionInfo(ePromotion1).getDuration() > 0 && spellData->bPermanent)
 															{
 																pLoopUnit->setPromotionDuration(ePromotion1, -1);
 																pLoopUnit->setPermanentSpellPromotion(ePromotion1, true);
@@ -25783,7 +26441,7 @@ void CvUnit::castAddPromotion(int spell, CvPlot* pTargetPlot)
 														{
 															pLoopUnit->setPromotionDuration(ePromotion1, iDuration);
 														}
-														if (GC.getPromotionInfo(ePromotion1).getDuration() > 0 && spellData.bPermanent)
+														if (GC.getPromotionInfo(ePromotion1).getDuration() > 0 && spellData->bPermanent)
 														{
 															pLoopUnit->setPromotionDuration(ePromotion1, -1);
 															pLoopUnit->setPermanentSpellPromotion(ePromotion1, true);
@@ -25890,7 +26548,7 @@ void CvUnit::castAddPromotion(int spell, CvPlot* pTargetPlot)
 													{
 														pBestUnit->setPromotionDuration(ePromotion1, iDuration);
 													}
-													if (GC.getPromotionInfo(ePromotion1).getDuration() > 0 && spellData.bPermanent)
+													if (GC.getPromotionInfo(ePromotion1).getDuration() > 0 && spellData->bPermanent)
 													{
 														pLoopUnit->setPromotionDuration(ePromotion1, -1);
 														pLoopUnit->setPermanentSpellPromotion(ePromotion1, true);
@@ -25920,11 +26578,12 @@ void CvUnit::castDamage(int spell, CvPlot* pTargetPlot)
 	{
 		pTargetPlot = plot();
 	}
-	SpellUpgradeData spellData = getSpellData(spell);
+	SpellUpgradeData* spellData = getSpellData(spell);
+	SpellUpgradeDataGuard kSpellDataGuard(spellData);
 	bool bResistable = GC.getSpellInfo((SpellTypes)spell).isResistable();
-	int iDmg = spellData.iDamage;
-	int iDmgLimit = spellData.iMaxDamage;
-	int iNumTargets = spellData.iNumTargets;
+	int iDmg = spellData->iDamage;
+	int iDmgLimit = spellData->iMaxDamage;
+	int iNumTargets = spellData->iNumTargets;
 	int iDmgType = GC.getSpellInfo((SpellTypes)spell).getDamageType();
 	int iRange = GC.getSpellInfo((SpellTypes)spell).getRange();
 
@@ -25945,6 +26604,11 @@ void CvUnit::castDamage(int spell, CvPlot* pTargetPlot)
 	CvPlot* pLoopPlot;
 	bool* bUnitHit = NULL;
 	bool bValid=true;
+	bool bStartWar = true;
+	if (GET_PLAYER(getOwner()).isBarbarian())
+	{
+		bStartWar = false ;
+	}
 	for (int i = -iRange; i <= iRange; ++i)
 	{
 		for (int j = -iRange; j <= iRange; ++j)
@@ -25981,12 +26645,12 @@ void CvUnit::castDamage(int spell, CvPlot* pTargetPlot)
 									{
 										if (!pLoopUnit->isResisted(this, spell))
 										{
-											pLoopUnit->doDamage((iDmg / 2) + GC.getGameINLINE().getSorenRandNum(iDmg, "doDamage"), iDmgLimit, this, iDmgType, true);
+											pLoopUnit->doDamage((iDmg / 2) + GC.getGameINLINE().getSorenRandNum(iDmg, "doDamage"), iDmgLimit, this, iDmgType, bStartWar);
 										}
 									}
 									else
 									{
-										pLoopUnit->doDamage((iDmg / 2) + GC.getGameINLINE().getSorenRandNum(iDmg, "doDamage"), iDmgLimit, this, iDmgType, true);
+										pLoopUnit->doDamage((iDmg / 2) + GC.getGameINLINE().getSorenRandNum(iDmg, "doDamage"), iDmgLimit, this, iDmgType, bStartWar);
 									}
 								}
 							}
@@ -26051,7 +26715,7 @@ void CvUnit::castDamage(int spell, CvPlot* pTargetPlot)
 							}
 							if (pBestUnit != NULL)
 							{
-								pBestUnit->doDamage(iDmg, iDmgLimit, this, iDmgType, true);
+								pBestUnit->doDamage(iDmg, iDmgLimit, this, iDmgType, bStartWar);
 								bUnitHit[iBestUnitCounter] = true;
 							}
 						}
@@ -26091,7 +26755,7 @@ void CvUnit::castDispel(int spell, CvPlot* pTargetPlot)
 		for (int j = -iRange; j <= iRange; ++j)
 		{
 			pLoopPlot = ::plotXY(pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE(), i, j);
-			if (NULL != pLoopPlot && canCastTargetPlot(spell,false,pTargetPlot))
+			if (NULL != pLoopPlot && canCastTargetPlot(spell,false,pLoopPlot))
 			{
 				if (pLoopPlot->getPlotEffectType()!=NO_PLOT_EFFECT && GC.getPlotEffectInfo((PlotEffectTypes)pLoopPlot->getPlotEffectType()).isDispellable() && (GC.getPlotEffectInfo((PlotEffectTypes)pLoopPlot->getPlotEffectType()).getPrereqDispelPower() == 0 || GC.getPlotEffectInfo((PlotEffectTypes)pLoopPlot->getPlotEffectType()).getPrereqDispelPower() <= getSpellMagicalPower(spell)))
 				{
@@ -26144,11 +26808,12 @@ void CvUnit::castImmobile(int spell, CvPlot* pTargetPlot)
 	{
 		pTargetPlot = plot();
 	}
-	SpellUpgradeData spellData = getSpellData(spell);
+	SpellUpgradeData* spellData = getSpellData(spell);
+	SpellUpgradeDataGuard kSpellDataGuard(spellData);
 	bool bResistable = GC.getSpellInfo((SpellTypes)spell).isResistable();
-	int iNumTargets = spellData.iNumTargets;
-	int iImmobileTurns = spellData.iImmobileTurns;
-	int iFortifyTurns = spellData.iFortifyTurns;
+	int iNumTargets = spellData->iNumTargets;
+	int iImmobileTurns = spellData->iImmobileTurns;
+	int iFortifyTurns = spellData->iFortifyTurns;
 	int iRange = GC.getSpellInfo((SpellTypes)spell).getRange();
 /*************************************************************************************************/
 /**	Spellcasting Range						04/08/08	Written: Grey Fox	Imported: Xienwolf	**/
@@ -26196,8 +26861,8 @@ void CvUnit::castImmobile(int spell, CvPlot* pTargetPlot)
 										/*************************************************************************************************/
 										/**	Tweak									END													**/
 										/*************************************************************************************************/
-										gDLL->getInterfaceIFace()->addMessage((PlayerTypes)pLoopUnit->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_IMMOBILE"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
-										gDLL->getInterfaceIFace()->addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_IMMOBILE"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+										GC.getGame().addMessage((PlayerTypes)pLoopUnit->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_IMMOBILE"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+										GC.getGame().addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_IMMOBILE"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 									}
 								}
 								else
@@ -26212,8 +26877,8 @@ void CvUnit::castImmobile(int spell, CvPlot* pTargetPlot)
 									/*************************************************************************************************/
 									/**	Tweak									END													**/
 									/*************************************************************************************************/
-									gDLL->getInterfaceIFace()->addMessage((PlayerTypes)pLoopUnit->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_IMMOBILE"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
-									gDLL->getInterfaceIFace()->addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_IMMOBILE"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+									GC.getGame().addMessage((PlayerTypes)pLoopUnit->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_IMMOBILE"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+									GC.getGame().addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_IMMOBILE"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 								}
 							}
 						}
@@ -26313,11 +26978,12 @@ void CvUnit::castFortify(int spell, CvPlot* pTargetPlot)
 	{
 		pTargetPlot = plot();
 	}
-	SpellUpgradeData spellData = getSpellData(spell);
+	SpellUpgradeData* spellData = getSpellData(spell);
+	SpellUpgradeDataGuard kSpellDataGuard(spellData);
 	bool bResistable = GC.getSpellInfo((SpellTypes)spell).isResistable();
-	int iNumTargets = spellData.iNumTargets;
-	int iImmobileTurns = spellData.iImmobileTurns;
-	int iFortifyTurns = spellData.iFortifyTurns;
+	int iNumTargets = spellData->iNumTargets;
+	int iImmobileTurns = spellData->iImmobileTurns;
+	int iFortifyTurns = spellData->iFortifyTurns;
 	int iRange = GC.getSpellInfo((SpellTypes)spell).getRange();
 	/*************************************************************************************************/
 	/**	Spellcasting Range						04/08/08	Written: Grey Fox	Imported: Xienwolf	**/
@@ -26365,8 +27031,8 @@ void CvUnit::castFortify(int spell, CvPlot* pTargetPlot)
 										/*************************************************************************************************/
 										/**	Tweak									END													**/
 										/*************************************************************************************************/
-									//	gDLL->getInterfaceIFace()->addMessage((PlayerTypes)pLoopUnit->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_IMMOBILE"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
-									//	gDLL->getInterfaceIFace()->addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_IMMOBILE"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+									//	GC.getGame().addMessage((PlayerTypes)pLoopUnit->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_IMMOBILE"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+									//	GC.getGame().addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_IMMOBILE"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 									}
 								}
 								else
@@ -26381,8 +27047,8 @@ void CvUnit::castFortify(int spell, CvPlot* pTargetPlot)
 									/*************************************************************************************************/
 									/**	Tweak									END													**/
 									/*************************************************************************************************/
-								//	gDLL->getInterfaceIFace()->addMessage((PlayerTypes)pLoopUnit->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_IMMOBILE"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
-								//	gDLL->getInterfaceIFace()->addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_IMMOBILE"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+								//	GC.getGame().addMessage((PlayerTypes)pLoopUnit->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_IMMOBILE"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+								//	GC.getGame().addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_IMMOBILE"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 								}
 							}
 						}
@@ -26521,15 +27187,15 @@ void CvUnit::castPush(int spell)
 											if (!pLoopUnit->isResisted(this, spell))
 											{
 												pLoopUnit->setXY(pPushPlot->getX(),pPushPlot->getY(),false,true,true);
-												gDLL->getInterfaceIFace()->addMessage((PlayerTypes)pLoopUnit->getOwner(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_PUSH"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
-												gDLL->getInterfaceIFace()->addMessage((PlayerTypes)getOwner(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_PUSH"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+												GC.getGame().addMessage((PlayerTypes)pLoopUnit->getOwner(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_PUSH"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+												GC.getGame().addMessage((PlayerTypes)getOwner(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_PUSH"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 											}
 										}
 										else
 										{
 											pLoopUnit->setXY(pPushPlot->getX(),pPushPlot->getY(),false,true,true);
-											gDLL->getInterfaceIFace()->addMessage((PlayerTypes)pLoopUnit->getOwner(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_PUSH"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
-											gDLL->getInterfaceIFace()->addMessage((PlayerTypes)getOwner(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_PUSH"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+											GC.getGame().addMessage((PlayerTypes)pLoopUnit->getOwner(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_PUSH"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+											GC.getGame().addMessage((PlayerTypes)getOwner(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_PUSH"), "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MAJOR_EVENT, GC.getSpellInfo((SpellTypes)spell).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 										}
 									}
 								}
@@ -26548,10 +27214,11 @@ void CvUnit::castRemovePromotion(int spell, CvPlot* pTargetPlot)
 	{
 		pTargetPlot = plot();
 	}
-	SpellUpgradeData spellData = getSpellData(spell);
+	SpellUpgradeData* spellData = getSpellData(spell);
+	SpellUpgradeDataGuard kSpellDataGuard(spellData);
 	bool bResistable = GC.getSpellInfo((SpellTypes)spell).isResistable();
-	int iDuration = spellData.iDuration;
-	int iNumTargets = spellData.iNumTargets;
+	int iDuration = spellData->iDuration;
+	int iNumTargets = spellData->iNumTargets;
 
 	CvSpellInfo& kSpell = GC.getSpellInfo((SpellTypes)spell);
 	for (int promidx = 0; promidx < kSpell.getNumRemovePromotions(); promidx++)
@@ -26729,8 +27396,45 @@ void CvUnit::castConvertUnit(int spell)
 	pUnit->changeImmobileTimer(1);
 }
 
+void CvUnit::castResurrect(int spell, CvPlot* pTargetPlot)
+{
+	if (pTargetPlot == NULL)
+	{
+		pTargetPlot = plot();
+	}
+	int iLoop=0;
+	
+	DeadUnitData* data = GET_PLAYER(getOwner()).firstDeadUnit(&iLoop);
+	CvUnit* pUnit = GET_PLAYER(getOwnerINLINE()).initUnit((UnitTypes)data->iUnitType,getX_INLINE(), getY_INLINE(), AI_getUnitAIType());
+	pUnit->setLevel(data->iLevel);
+	pUnit->setExperience(data->iExperience);
+	for (int i = 0; i < GC.getNumPromotionInfos(); i++)
+	{
+		if (data->piPromotions[i] > 0)
+		{
+			for (int j = 0; j < data->piPromotions[i]; j++)
+			{
+				if (!GC.getPromotionInfo((PromotionTypes)i).isEquipment())
+				{
+					pUnit->setHasPromotion((PromotionTypes)i, true);
+				}
+			}
+		}
+	}
+	GET_PLAYER(getOwner()).deleteDeadUnit(data->iID);
+
+}
 void CvUnit::castCreateUnit(int spell, CvPlot* pTargetPlot)
 {
+	if (pTargetPlot == NULL)
+	{
+		pTargetPlot = plot();
+	}
+	SpellUpgradeData* spellData = getSpellData(spell);
+	SpellUpgradeDataGuard kSpellDataGuard(spellData);
+	int iNumUnit = spellData->iSummonNumber;
+	int iDuration = spellData->iSummonDuration;
+	bool bPermanent = spellData->bSummonPermanent;
 	int iI;
 	CvUnit* pUnit;
 	int iRange = GC.getSpellInfo((SpellTypes)spell).getRange();
@@ -26751,123 +27455,131 @@ void CvUnit::castCreateUnit(int spell, CvPlot* pTargetPlot)
 	{
 		for (int j = -iRange; j <= iRange; ++j)
 		{
-			pLoopPlot = ::plotXY(pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE(), i, j);
-			if (NULL != pLoopPlot && canCastTargetPlot(spell, false, pLoopPlot) && canCreateUnit(spell,pLoopPlot))
+			for (int k = 0; k < iNumUnit; k++)
 			{
-				pUnit = GET_PLAYER(getOwnerINLINE()).initUnit((UnitTypes)GC.getSpellInfo((SpellTypes)spell).getCreateUnitType(), pLoopPlot->getX(), pLoopPlot->getY(), UNITAI_ATTACK);
-				pUnit->setSummoner(getID());
-				/*************************************************************************************************/
-				/**	Whiplash								07/23/08								Xienwolf	**/
-				/**						Prevents Unit Upkeep costs from Summons									**/
-				/**			Tracks Unit's Summoned by Caster and Caster who Summoned Conjured Units				**/
-				/*************************************************************************************************/
-				pUnit->changeFreeUnit(1);
-				pUnit->changeNoSupply(1);
-				pUnit->setMasterUnit(getIDInfo());
-				pUnit->setLeashUnit(getIDInfo());
+				pLoopPlot = ::plotXY(pTargetPlot->getX_INLINE(), pTargetPlot->getY_INLINE(), i, j);
+				if (NULL != pLoopPlot && canCastTargetPlot(spell, false, pLoopPlot) && canCreateUnit(spell, pLoopPlot))
+				{
+					pUnit = GET_PLAYER(getOwnerINLINE()).initUnit((UnitTypes)GC.getSpellInfo((SpellTypes)spell).getCreateUnitType(), pLoopPlot->getX(), pLoopPlot->getY(), UNITAI_ATTACK);
+					pUnit->setSummoner(getID());
+					/*************************************************************************************************/
+					/**	Whiplash								07/23/08								Xienwolf	**/
+					/**						Prevents Unit Upkeep costs from Summons									**/
+					/**			Tracks Unit's Summoned by Caster and Caster who Summoned Conjured Units				**/
+					/*************************************************************************************************/
+					pUnit->changeFreeUnit(1);
+					pUnit->changeNoSupply(1);
+					pUnit->setMasterUnit(getIDInfo());
+					pUnit->setLeashUnit(getIDInfo());
 
-				addSlaveUnit(pUnit->getID());
-				/*************************************************************************************************/
-				/**	Whiplash								END													**/
-				/*************************************************************************************************/
-				if (GC.getSpellInfo((SpellTypes)spell).isPermanentUnitCreate())
-				{
-					pUnit->changeImmobileTimer(2);
-				}
-				else
-				{
-					pUnit->changeDuration(2);
-					if (pUnit->getSpecialUnitType() != GC.getDefineINT("SPECIALUNIT_SPELL"))
+					addSlaveUnit(pUnit->getID());
+					/*************************************************************************************************/
+					/**	Whiplash								END													**/
+					/*************************************************************************************************/
+					if (bPermanent)
 					{
-						pUnit->changeDuration(GET_PLAYER(getOwnerINLINE()).getSummonDuration());
+						pUnit->changeImmobileTimer(2);
 					}
-					/*************************************************************************************************/
-					/**	Xienwolf Tweak							06/18/09											**/
-					/**																								**/
-					/**						This is already handled by setFreeUnit(1) above							**/
-					/*************************************************************************************************/
-					/**								---- Start Original Code ----									**
-							if (plot()->getTeam() != getTeam())
-							{
-								GET_PLAYER(getOwnerINLINE()).changeNumOutsideUnits(-1);
-							}
-					/**								----  End Original Code  ----									**/
-					/*************************************************************************************************/
-					/**	Tweak									END													**/
-					/*************************************************************************************************/
-				}
-				for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
-				{
-					if (isHasPromotion((PromotionTypes)iI))
+					else
 					{
-						if (GC.getSpellInfo((SpellTypes)spell).isCopyCastersPromotions())
+						pUnit->changeDuration(iDuration+1);
+						if (pUnit->getSpecialUnitType() != GC.getDefineINT("SPECIALUNIT_SPELL"))
 						{
-							if (!GC.getPromotionInfo((PromotionTypes)iI).isEquipment() && !GC.getPromotionInfo((PromotionTypes)iI).isRace() && !GC.getPromotionInfo((PromotionTypes)iI).isEffectProm() && iI != GC.getDefineINT("GREAT_COMMANDER_PROMOTION") && !GC.getPromotionInfo((PromotionTypes)iI).isGraphicalAddOnPromotion())
+							pUnit->changeDuration(GET_PLAYER(getOwnerINLINE()).getSummonDuration());
+						}
+						/*************************************************************************************************/
+						/**	Xienwolf Tweak							06/18/09											**/
+						/**																								**/
+						/**						This is already handled by setFreeUnit(1) above							**/
+						/*************************************************************************************************/
+						/**								---- Start Original Code ----									**
+								if (plot()->getTeam() != getTeam())
+								{
+									GET_PLAYER(getOwnerINLINE()).changeNumOutsideUnits(-1);
+								}
+						/**								----  End Original Code  ----									**/
+						/*************************************************************************************************/
+						/**	Tweak									END													**/
+						/*************************************************************************************************/
+					}
+					for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+					{
+						if (isHasPromotion((PromotionTypes)iI))
+						{
+							if (GC.getSpellInfo((SpellTypes)spell).isCopyCastersPromotions())
+							{
+								if (!GC.getPromotionInfo((PromotionTypes)iI).isEquipment() && !GC.getPromotionInfo((PromotionTypes)iI).isRace() && !GC.getPromotionInfo((PromotionTypes)iI).isCompanion() && !GC.getPromotionInfo((PromotionTypes)iI).isEffectProm() && iI != GC.getDefineINT("GREAT_COMMANDER_PROMOTION") && !GC.getPromotionInfo((PromotionTypes)iI).isGraphicalAddOnPromotion())
+								{
+									pUnit->setHasPromotion((PromotionTypes)iI, true);
+								}
+							}
+							else
+							{
+								if (GC.getPromotionInfo((PromotionTypes)iI).getPromotionSummonPerk() != NO_PROMOTION)
+								{
+									/*************************************************************************************************/
+									/**	Xienwolf Tweak							10/01/08											**/
+									/**																								**/
+									/**						Prevents Duration Enhancements on Fireballs								**/
+									/*************************************************************************************************/
+									CvPromotionInfo& kPerkInfo = GC.getPromotionInfo((PromotionTypes)GC.getPromotionInfo((PromotionTypes)iI).getPromotionSummonPerk());
+									bool bDurationAlter = (kPerkInfo.getDurationAlter() > 0 || kPerkInfo.getDurationPerTurn() > 0 || kPerkInfo.getChangeDuration() > 0);
+									// Permanent summons have a duration of 0, so extending it would turn them into temporary units
+									bool bMakesTemporary = (bPermanent && kPerkInfo.getChangeDuration() > 0);
+									if (!bMakesTemporary && (pUnit->getSpecialUnitType() != GC.getDefineINT("SPECIALUNIT_SPELL") || !bDurationAlter))
+									{
+										/*************************************************************************************************/
+										/**	1.4										03/28/11								Valkrionn	**/
+										/**																								**/
+										/**									New tags required for 1.4									**/
+										/*************************************************************************************************/
+										if (GC.getPromotionInfo((PromotionTypes)GC.getPromotionInfo((PromotionTypes)iI).getPromotionSummonPerk()).isStackEffect())
+										{
+											int iApplications = pUnit->countHasPromotion((PromotionTypes)iI);
+											iApplications = std::min(iApplications, GC.getPromotionInfo((PromotionTypes)GC.getPromotionInfo((PromotionTypes)iI).getPromotionSummonPerk()).getMaxApplications());
+											for (int iJ = 0; iJ < iApplications; iJ++)
+											{
+												pUnit->setHasPromotion((PromotionTypes)GC.getPromotionInfo((PromotionTypes)iI).getPromotionSummonPerk(), true);
+											}
+										}
+										else
+										{
+											pUnit->setHasPromotion((PromotionTypes)GC.getPromotionInfo((PromotionTypes)iI).getPromotionSummonPerk(), true);
+										}
+										/*************************************************************************************************/
+										/**												END												**/
+										/*************************************************************************************************/
+									}
+									/*************************************************************************************************/
+									/**	Tweak									END													**/
+									/*************************************************************************************************/
+								}
+							}
+						}
+						if (spellData->piSummonPromotionData[iI]>0)
+						{ 
+							for (int l=0; l < spellData->piSummonPromotionData[iI]; l++)
 							{
 								pUnit->setHasPromotion((PromotionTypes)iI, true);
 							}
 						}
-						else
-						{
-							if (GC.getPromotionInfo((PromotionTypes)iI).getPromotionSummonPerk() != NO_PROMOTION)
-							{
-								/*************************************************************************************************/
-								/**	Xienwolf Tweak							10/01/08											**/
-								/**																								**/
-								/**						Prevents Duration Enhancements on Fireballs								**/
-								/*************************************************************************************************/
-								CvPromotionInfo& kPerkInfo = GC.getPromotionInfo((PromotionTypes)GC.getPromotionInfo((PromotionTypes)iI).getPromotionSummonPerk());
-								bool bDurationAlter = (kPerkInfo.getDurationAlter() > 0 || kPerkInfo.getDurationPerTurn() > 0 || kPerkInfo.getChangeDuration() > 0);
-								if (pUnit->getSpecialUnitType() != GC.getDefineINT("SPECIALUNIT_SPELL") || !bDurationAlter)
-								{
-									/*************************************************************************************************/
-									/**	1.4										03/28/11								Valkrionn	**/
-									/**																								**/
-									/**									New tags required for 1.4									**/
-									/*************************************************************************************************/
-									if (GC.getPromotionInfo((PromotionTypes)GC.getPromotionInfo((PromotionTypes)iI).getPromotionSummonPerk()).isStackEffect())
-									{
-										int iApplications = pUnit->countHasPromotion((PromotionTypes)iI);
-										iApplications = std::min(iApplications, GC.getPromotionInfo((PromotionTypes)GC.getPromotionInfo((PromotionTypes)iI).getPromotionSummonPerk()).getMaxApplications());
-										for (int iJ = 0; iJ < iApplications; iJ++)
-										{
-											pUnit->setHasPromotion((PromotionTypes)GC.getPromotionInfo((PromotionTypes)iI).getPromotionSummonPerk(), true);
-										}
-									}
-									else
-									{
-										pUnit->setHasPromotion((PromotionTypes)GC.getPromotionInfo((PromotionTypes)iI).getPromotionSummonPerk(), true);
-									}
-									/*************************************************************************************************/
-									/**												END												**/
-									/*************************************************************************************************/
-								}
-								/*************************************************************************************************/
-								/**	Tweak									END													**/
-								/*************************************************************************************************/
-							}
-						}
 					}
-				}
-				if (GC.getSpellInfo((SpellTypes)spell).getCreateUnitPromotion() != NO_PROMOTION)
-				{
-					pUnit->setHasPromotion((PromotionTypes)GC.getSpellInfo((SpellTypes)spell).getCreateUnitPromotion(), true);
-				}
-				pUnit->doTurn();
-				/*************************************************************************************************/
-				/**	Tweak									09/06/10									Snarko	**/
-				/**																								**/
-				/**					No need to try to move the unit if it can't (skeletons etc)					**/
-				/*************************************************************************************************/
-				/**			---- Start Original Code ----						**
-					if (!isHuman())
-				/**			----  End Original Code  ----						**/
-				if (!isHuman() && pUnit->canMove())
+					pUnit->doTurn();
 					/*************************************************************************************************/
-					/**	Tweak									END													**/
+					/**	Tweak									09/06/10									Snarko	**/
+					/**																								**/
+					/**					No need to try to move the unit if it can't (skeletons etc)					**/
 					/*************************************************************************************************/
-				{
-					pUnit->AI_update();
+					/**			---- Start Original Code ----						**
+						if (!isHuman())
+					/**			----  End Original Code  ----						**/
+					if (!isHuman() && pUnit->canMove())
+						/*************************************************************************************************/
+						/**	Tweak									END													**/
+						/*************************************************************************************************/
+					{
+						pUnit->AI_update();
+					}
 				}
 			}
 		}
@@ -27916,6 +28628,16 @@ void CvUnit::setRace(int iNewValue)
 	}
 	m_iRace = iNewValue;
 }
+int CvUnit::getOriginalCiv() const
+{
+	return m_iOriginalCiv;
+}
+
+void CvUnit::setOriginalCiv(int iNewValue)
+{
+
+	m_iOriginalCiv = iNewValue;
+}
 int CvUnit::getGraphicalAddOnPromotion() const
 {
 	return m_iGraphicalAddOnPromotion;
@@ -27934,6 +28656,10 @@ int CvUnit::getReligion() const
 void CvUnit::setReligion(int iReligion)
 {
 	m_iReligion = iReligion;
+	if (GC.getReligionInfo((ReligionTypes)iReligion).getDeathList() != NO_DEATHLIST)
+	{
+		setDeathListTarget((DeathListTypes)GC.getReligionInfo((ReligionTypes)iReligion).getDeathList());
+	}
 }
 
 int CvUnit::getResist() const
@@ -28079,8 +28805,8 @@ bool CvUnit::isResisted(CvUnit* pCaster, int iSpell) const
 {
 	if (GC.getGameINLINE().getSorenRandNum(100, "is Resisted") <= getResistChance(pCaster, iSpell))
 	{
-		gDLL->getInterfaceIFace()->addMessage(getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_RESISTED"), "", MESSAGE_TYPE_MAJOR_EVENT, "art/interface/buttons/promotions/magicresistance.dds", (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
-		gDLL->getInterfaceIFace()->addMessage(pCaster->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_RESISTED"), "", MESSAGE_TYPE_MAJOR_EVENT, "art/interface/buttons/promotions/magicresistance.dds", (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+		GC.getGame().addMessage(getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_RESISTED"), "", MESSAGE_TYPE_MAJOR_EVENT, "art/interface/buttons/promotions/magicresistance.dds", (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+		GC.getGame().addMessage(pCaster->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_RESISTED"), "", MESSAGE_TYPE_MAJOR_EVENT, "art/interface/buttons/promotions/magicresistance.dds", (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 		gDLL->getInterfaceIFace()->playGeneralSound("AS3D_RESIST", plot()->getPoint());
 		return true;
 	}
@@ -28091,8 +28817,8 @@ bool CvUnit::isResisted(CvCity* pCaster, int iSpell) const
 {
 	if (GC.getGameINLINE().getSorenRandNum(100, "is Resisted") <= getResistChance(pCaster, iSpell))
 	{
-		gDLL->getInterfaceIFace()->addMessage(getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_RESISTED"), "", MESSAGE_TYPE_MAJOR_EVENT, "art/interface/buttons/promotions/magicresistance.dds", (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
-		gDLL->getInterfaceIFace()->addMessage(pCaster->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_RESISTED"), "", MESSAGE_TYPE_MAJOR_EVENT, "art/interface/buttons/promotions/magicresistance.dds", (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+		GC.getGame().addMessage(getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_RESISTED"), "", MESSAGE_TYPE_MAJOR_EVENT, "art/interface/buttons/promotions/magicresistance.dds", (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+		GC.getGame().addMessage(pCaster->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_SPELL_RESISTED"), "", MESSAGE_TYPE_MAJOR_EVENT, "art/interface/buttons/promotions/magicresistance.dds", (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 		gDLL->getInterfaceIFace()->playGeneralSound("AS3D_RESIST", plot()->getPoint());
 		return true;
 	}
@@ -28540,7 +29266,7 @@ void CvUnit::doDamage(int iDmg, int iDmgLimit, CvUnit* pAttacker, int iDmgType, 
 	else
 		szMessage = gDLL->getText("TXT_KEY_MESSAGE_DAMAGED_BY", m_pUnitInfo->getDescription(), iDmg/GC.getDefineINT("HIT_POINT_FACTOR"), GC.getDamageTypeInfo((DamageTypes)iDmgType).getDescription());
 
-	gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)getOwner()), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szMessage, "", MESSAGE_TYPE_MINOR_EVENT,
+	GC.getGame().addMessage(((PlayerTypes)getOwner()), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szMessage, "", MESSAGE_TYPE_MINOR_EVENT,
 		GC.getDamageTypeInfo((DamageTypes)iDmgType).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 
 	if (pAttacker != NULL)
@@ -28548,7 +29274,7 @@ void CvUnit::doDamage(int iDmg, int iDmgLimit, CvUnit* pAttacker, int iDmgType, 
 		// Only report successful damage to attacker if they can see the unit
 		if (plot()->isVisible(pAttacker->getTeam(), false) && !isInvisible(pAttacker->getTeam(), false, false))
 		{
-			gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)pAttacker->getOwner()), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szMessage, "", MESSAGE_TYPE_MINOR_EVENT,
+			GC.getGame().addMessage(((PlayerTypes)pAttacker->getOwner()), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szMessage, "", MESSAGE_TYPE_MINOR_EVENT,
 				GC.getDamageTypeInfo((DamageTypes)iDmgType).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 		}
 
@@ -28608,7 +29334,7 @@ void CvUnit::doDamageCity(int iDmg, int iDmgLimit, CvCity* pAttacker, int iDmgTy
 	else
 		szMessage = gDLL->getText("TXT_KEY_MESSAGE_DAMAGED_BY", m_pUnitInfo->getDescription(), iDmg/GC.getDefineINT("HIT_POINT_FACTOR"), GC.getDamageTypeInfo((DamageTypes)iDmgType).getDescription());
 
-	gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)getOwner()), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szMessage, "", MESSAGE_TYPE_MINOR_EVENT,
+	GC.getGame().addMessage(((PlayerTypes)getOwner()), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szMessage, "", MESSAGE_TYPE_MINOR_EVENT,
 		GC.getDamageTypeInfo((DamageTypes)iDmgType).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 
 	if (pAttacker != NULL)
@@ -28616,7 +29342,7 @@ void CvUnit::doDamageCity(int iDmg, int iDmgLimit, CvCity* pAttacker, int iDmgTy
 		// Only report successful damage to attacker if they can see the unit
 		if (plot()->isVisible(pAttacker->getTeam(), false) && !isInvisible(pAttacker->getTeam(), false, false))
 		{
-			gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)pAttacker->getOwner()), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szMessage, "", MESSAGE_TYPE_MINOR_EVENT,
+			GC.getGame().addMessage(((PlayerTypes)pAttacker->getOwner()), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szMessage, "", MESSAGE_TYPE_MINOR_EVENT,
 				GC.getDamageTypeInfo((DamageTypes)iDmgType).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 		}
 
@@ -28681,9 +29407,9 @@ void CvUnit::doDefensiveStrike(CvUnit* pAttacker)
 		{
 			pAttacker->changeDamage(iDmg, pBestUnit->getOwner());
 			CvWString szMessage = gDLL->getText("TXT_KEY_MESSAGE_DEFENSIVE_STRIKE_BY", GC.getUnitInfo((UnitTypes)pAttacker->getUnitType()).getDescription(), iDmg, GC.getUnitInfo((UnitTypes)pBestUnit->getUnitType()).getDescription());
-			gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)pAttacker->getOwner()), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szMessage, "", MESSAGE_TYPE_MAJOR_EVENT, GC.getUnitInfo((UnitTypes)pBestUnit->getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pAttacker->getX(), pAttacker->getY(), true, true);
+			GC.getGame().addMessage(((PlayerTypes)pAttacker->getOwner()), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szMessage, "", MESSAGE_TYPE_MAJOR_EVENT, GC.getUnitInfo((UnitTypes)pBestUnit->getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pAttacker->getX(), pAttacker->getY(), true, true);
 			szMessage = gDLL->getText("TXT_KEY_MESSAGE_DEFENSIVE_STRIKE", GC.getUnitInfo((UnitTypes)pBestUnit->getUnitType()).getDescription(), GC.getUnitInfo((UnitTypes)pAttacker->getUnitType()).getDescription(), iDmg);
-			gDLL->getInterfaceIFace()->addMessage(((PlayerTypes)pBestUnit->getOwner()), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szMessage, "", MESSAGE_TYPE_MAJOR_EVENT, GC.getUnitInfo((UnitTypes)pBestUnit->getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pAttacker->getX(), pAttacker->getY(), true, true);
+			GC.getGame().addMessage(((PlayerTypes)pBestUnit->getOwner()), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szMessage, "", MESSAGE_TYPE_MAJOR_EVENT, GC.getUnitInfo((UnitTypes)pBestUnit->getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pAttacker->getX(), pAttacker->getY(), true, true);
 			pBestUnit->changeExperience(1, 100, true, false, false);
 		}
 	}
@@ -28835,14 +29561,19 @@ void CvUnit::combatWon(CvUnit* pLoser, bool bAttacking)
 									if (pLoopUnit->canAcquirePromotion(ePromotion))
 									{
 										pLoopUnit->setHasPromotion(ePromotion, true);
-										gDLL->getInterfaceIFace()->addMessage((PlayerTypes)pLoopUnit->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GC.getPromotionInfo(ePromotion).getDescription(), "", MESSAGE_TYPE_INFO, GC.getPromotionInfo(ePromotion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
-										gDLL->getInterfaceIFace()->addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GC.getPromotionInfo(ePromotion).getDescription(), "", MESSAGE_TYPE_INFO, GC.getPromotionInfo(ePromotion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+										GC.getGame().addMessage((PlayerTypes)pLoopUnit->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GC.getPromotionInfo(ePromotion).getDescription(), "", MESSAGE_TYPE_INFO, GC.getPromotionInfo(ePromotion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+										GC.getGame().addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GC.getPromotionInfo(ePromotion).getDescription(), "", MESSAGE_TYPE_INFO, GC.getPromotionInfo(ePromotion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 									}
 								}
 							}
 						}
 					}
 				}
+			}
+
+			if (GC.getPromotionInfo((PromotionTypes)iI).getDeathListCombat() != NO_DEATHLIST)
+			{
+				pLoser->setDeathListTarget((DeathListTypes)GC.getPromotionInfo((PromotionTypes)iI).getDeathListCombat());
 			}
 		/*************************************************************************************************/
 /**	PyPromote								04/08/08	Written: Grey Fox	Imported: Xienwolf	**/
@@ -28882,13 +29613,17 @@ void CvUnit::combatWon(CvUnit* pLoser, bool bAttacking)
 								if (canAcquirePromotion(ePromotion))
 								{
 									setHasPromotion(ePromotion, true);
-									gDLL->getInterfaceIFace()->addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GC.getPromotionInfo(ePromotion).getDescription(), "", MESSAGE_TYPE_INFO, GC.getPromotionInfo(ePromotion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
-									gDLL->getInterfaceIFace()->addMessage((PlayerTypes)pLoser->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GC.getPromotionInfo(ePromotion).getDescription(), "", MESSAGE_TYPE_INFO, GC.getPromotionInfo(ePromotion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+									GC.getGame().addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GC.getPromotionInfo(ePromotion).getDescription(), "", MESSAGE_TYPE_INFO, GC.getPromotionInfo(ePromotion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+									GC.getGame().addMessage((PlayerTypes)pLoser->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GC.getPromotionInfo(ePromotion).getDescription(), "", MESSAGE_TYPE_INFO, GC.getPromotionInfo(ePromotion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 								}
 							}
 						}
 					}
 				}
+			}
+			if (GC.getPromotionInfo((PromotionTypes)iI).getDeathListCombat() != NO_DEATHLIST)
+			{
+				setDeathListTarget((DeathListTypes)GC.getPromotionInfo((PromotionTypes)iI).getDeathListCombat());
 			}
 /*************************************************************************************************/
 /**	PyPromote								04/08/08	Written: Grey Fox	Imported: Xienwolf	**/
@@ -29008,7 +29743,7 @@ void CvUnit::combatWon(CvUnit* pLoser, bool bAttacking)
 	{
 		GET_PLAYER(getOwnerINLINE()).changeGold(m_pUnitInfo->getGoldFromCombat());
 		CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_GOLD_FROM_UNIT", m_pUnitInfo->getGoldFromCombat(), GC.getCommerceInfo(COMMERCE_GOLD).getChar(), GET_PLAYER(pLoser->getVisualOwner()).getCivilizationAdjectiveKey(), pLoser->getNameKey());
-		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE());
+		GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE());
 	}
 /*************************************************************************************************/
 /**	Tweak									END													**/
@@ -29105,7 +29840,7 @@ void CvUnit::setWeapons()
 				  m_pUnitInfo->getWeaponTier() >= 3)
 				{
 					setHasPromotion(ePromT3, true);
-					gDLL->getInterfaceIFace()->addMessage(getOwner(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), gDLL->getText("TXT_KEY_MESSAGE_WEAPONS_MITHRIL"), "AS2D_REPAIR", MESSAGE_TYPE_MAJOR_EVENT, GC.getPromotionInfo(ePromT3).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX(), getY(), true, true);
+					GC.getGame().addMessage(getOwner(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), gDLL->getText("TXT_KEY_MESSAGE_WEAPONS_MITHRIL"), "AS2D_REPAIR", MESSAGE_TYPE_MAJOR_EVENT, GC.getPromotionInfo(ePromT3).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX(), getY(), true, true);
 					setHasPromotion(ePromT2, false);
 					setHasPromotion(ePromT1, false);
 				}
@@ -29117,7 +29852,7 @@ void CvUnit::setWeapons()
 						  m_pUnitInfo->getWeaponTier() >= 2)
 						{
 							setHasPromotion(ePromT2, true);
-							gDLL->getInterfaceIFace()->addMessage(getOwner(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), gDLL->getText("TXT_KEY_MESSAGE_WEAPONS_IRON"), "AS2D_REPAIR", MESSAGE_TYPE_MAJOR_EVENT, GC.getPromotionInfo(ePromT2).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX(), getY(), true, true);
+							GC.getGame().addMessage(getOwner(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), gDLL->getText("TXT_KEY_MESSAGE_WEAPONS_IRON"), "AS2D_REPAIR", MESSAGE_TYPE_MAJOR_EVENT, GC.getPromotionInfo(ePromT2).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX(), getY(), true, true);
 							setHasPromotion(ePromT1, false);
 						}
 						else
@@ -29127,7 +29862,7 @@ void CvUnit::setWeapons()
 								if (pCity->hasBonus((BonusTypes)GC.getDefineINT("WEAPON_REQ_BONUS_TIER1")) &&
 								  m_pUnitInfo->getWeaponTier() >= 1)
 								{
-									gDLL->getInterfaceIFace()->addMessage(getOwner(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), gDLL->getText("TXT_KEY_MESSAGE_WEAPONS_BRONZE"), "AS2D_REPAIR", MESSAGE_TYPE_MAJOR_EVENT, GC.getPromotionInfo(ePromT1).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX(), getY(), true, true);
+									GC.getGame().addMessage(getOwner(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), gDLL->getText("TXT_KEY_MESSAGE_WEAPONS_BRONZE"), "AS2D_REPAIR", MESSAGE_TYPE_MAJOR_EVENT, GC.getPromotionInfo(ePromT1).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX(), getY(), true, true);
 									setHasPromotion(ePromT1, true);
 								}
 							}
@@ -29671,6 +30406,57 @@ void CvUnit::betray(PlayerTypes ePlayer)
 		pUnit->setDuration(0);
 }
 
+// Tag numbers for this class's tagged record. APPEND ONLY: renumbering an existing
+// tag makes every save written before the change decode that field as something
+// else, silently. A retired field leaves its number unused rather than handing it on.
+namespace
+{
+	enum UnitTag
+	{
+		TAG_ID = 1,
+		TAG_GROUP_ID,
+		TAG_HOT_KEY_NUMBER,
+		TAG_X,
+		TAG_Y,
+		TAG_LAST_MOVE_TURN,
+		TAG_RECON_X,
+		TAG_RECON_Y,
+		TAG_GAME_TURN_CREATED,
+		TAG_DAMAGE,
+		TAG_MOVES,
+		TAG_EXPERIENCE,
+		TAG_LEVEL,
+		TAG_CARGO,
+		TAG_SPECIAL_CARGO,
+		TAG_DOMAIN_CARGO,
+		TAG_CARGO_CAPACITY,
+		TAG_MAX_EXP_REWARD,
+		TAG_ATTACK_PLOT_X,
+		TAG_ATTACK_PLOT_Y,
+		TAG_COMBAT_TIMER,
+		TAG_COMBAT_FIRST_STRIKES,
+		TAG_FORTIFY_TURNS,
+		TAG_BLITZ_COUNT,
+		TAG_TRADE_DEFENDER_COUNT,
+		TAG_AMPHIB_COUNT,
+		TAG_RIVER_COUNT,
+		TAG_ENEMY_ROUTE_COUNT,
+		TAG_ALWAYS_HEAL_COUNT,
+		TAG_HILLS_DOUBLE_MOVE_COUNT,
+		TAG_IMMUNE_TO_FIRST_STRIKES_COUNT,
+		TAG_EXTRA_VISIBILITY_RANGE,
+		TAG_EXTRA_MOVES,
+		TAG_EXTRA_MOVE_DISCOUNT,
+		TAG_EXTRA_AIR_RANGE,
+		TAG_EXTRA_INTERCEPT,
+		TAG_EXTRA_EVASION,
+		TAG_EXTRA_FIRST_STRIKES,
+		TAG_EXTRA_CHANCE_FIRST_STRIKES,
+		TAG_EXTRA_WITHDRAWAL,
+		TAG_EXTRA_ENEMY_WITHDRAWAL,
+		TAG_EXTRA_COLLATERAL_DAMAGE,
+	};
+}
 void CvUnit::read(FDataStreamBase* pStream)
 {
 	// Init data before load
@@ -29678,49 +30464,109 @@ void CvUnit::read(FDataStreamBase* pStream)
 
 	uint uiFlag=0;
 	pStream->Read(&uiFlag);	// flags for expansion
+	if (uiFlag >= 3)
+	{
+		// Tagged. Order does not matter, an unknown tag is stepped over, and a field
+		// the writer omitted keeps what reset() gave it.
+		CvTagReader kReader(pStream);
+		while (kReader.next())
+		{
+			switch (kReader.tag())
+			{
+			case TAG_ID: m_iID = kReader.asInt(); break;
+			case TAG_GROUP_ID: m_iGroupID = kReader.asInt(); break;
+			case TAG_HOT_KEY_NUMBER: m_iHotKeyNumber = kReader.asInt(); break;
+			case TAG_X: m_iX = kReader.asInt(); break;
+			case TAG_Y: m_iY = kReader.asInt(); break;
+			case TAG_LAST_MOVE_TURN: m_iLastMoveTurn = kReader.asInt(); break;
+			case TAG_RECON_X: m_iReconX = kReader.asInt(); break;
+			case TAG_RECON_Y: m_iReconY = kReader.asInt(); break;
+			case TAG_GAME_TURN_CREATED: m_iGameTurnCreated = kReader.asInt(); break;
+			case TAG_DAMAGE: m_iDamage = kReader.asInt(); break;
+			case TAG_MOVES: m_iMoves = kReader.asInt(); break;
+			case TAG_EXPERIENCE: m_iExperience = kReader.asInt(); break;
+			case TAG_LEVEL: m_iLevel = kReader.asInt(); break;
+			case TAG_CARGO: m_iCargo = kReader.asInt(); break;
+			case TAG_SPECIAL_CARGO: m_iSpecialCargo = CvSaveManifest::remapId(CvSaveManifest::CONTENT_SPECIAL_UNIT, kReader.asInt()); break;
+			case TAG_DOMAIN_CARGO: m_iDomainCargo = kReader.asInt(); break;
+			case TAG_CARGO_CAPACITY: m_iCargoCapacity = kReader.asInt(); break;
+			case TAG_MAX_EXP_REWARD: m_iMaxExpReward = kReader.asInt(); break;
+			case TAG_ATTACK_PLOT_X: m_iAttackPlotX = kReader.asInt(); break;
+			case TAG_ATTACK_PLOT_Y: m_iAttackPlotY = kReader.asInt(); break;
+			case TAG_COMBAT_TIMER: m_iCombatTimer = kReader.asInt(); break;
+			case TAG_COMBAT_FIRST_STRIKES: m_iCombatFirstStrikes = kReader.asInt(); break;
+			case TAG_FORTIFY_TURNS: m_iFortifyTurns = kReader.asInt(); break;
+			case TAG_BLITZ_COUNT: m_iBlitzCount = kReader.asInt(); break;
+			case TAG_TRADE_DEFENDER_COUNT: m_iTradeDefenderCount = kReader.asInt(); break;
+			case TAG_AMPHIB_COUNT: m_iAmphibCount = kReader.asInt(); break;
+			case TAG_RIVER_COUNT: m_iRiverCount = kReader.asInt(); break;
+			case TAG_ENEMY_ROUTE_COUNT: m_iEnemyRouteCount = kReader.asInt(); break;
+			case TAG_ALWAYS_HEAL_COUNT: m_iAlwaysHealCount = kReader.asInt(); break;
+			case TAG_HILLS_DOUBLE_MOVE_COUNT: m_iHillsDoubleMoveCount = kReader.asInt(); break;
+			case TAG_IMMUNE_TO_FIRST_STRIKES_COUNT: m_iImmuneToFirstStrikesCount = kReader.asInt(); break;
+			case TAG_EXTRA_VISIBILITY_RANGE: m_iExtraVisibilityRange = kReader.asInt(); break;
+			case TAG_EXTRA_MOVES: m_iExtraMoves = kReader.asInt(); break;
+			case TAG_EXTRA_MOVE_DISCOUNT: m_iExtraMoveDiscount = kReader.asInt(); break;
+			case TAG_EXTRA_AIR_RANGE: m_iExtraAirRange = kReader.asInt(); break;
+			case TAG_EXTRA_INTERCEPT: m_iExtraIntercept = kReader.asInt(); break;
+			case TAG_EXTRA_EVASION: m_iExtraEvasion = kReader.asInt(); break;
+			case TAG_EXTRA_FIRST_STRIKES: m_iExtraFirstStrikes = kReader.asInt(); break;
+			case TAG_EXTRA_CHANCE_FIRST_STRIKES: m_iExtraChanceFirstStrikes = kReader.asInt(); break;
+			case TAG_EXTRA_WITHDRAWAL: m_iExtraWithdrawal = kReader.asInt(); break;
+			case TAG_EXTRA_ENEMY_WITHDRAWAL: m_iExtraEnemyWithdrawal = kReader.asInt(); break;
+			case TAG_EXTRA_COLLATERAL_DAMAGE: m_iExtraCollateralDamage = kReader.asInt(); break;
+			default: kReader.skip(); break;
+			}
+		}
+	}
+	else
+	{
+		// Positional, exactly as it always was. This branch is the compatibility
+		// shim; it is not new code and must not be edited.
+		pStream->Read(&m_iID);
+		pStream->Read(&m_iGroupID);
+		pStream->Read(&m_iHotKeyNumber);
+		pStream->Read(&m_iX);
+		pStream->Read(&m_iY);
+		pStream->Read(&m_iLastMoveTurn);
+		pStream->Read(&m_iReconX);
+		pStream->Read(&m_iReconY);
+		pStream->Read(&m_iGameTurnCreated);
+		pStream->Read(&m_iDamage);
+		pStream->Read(&m_iMoves);
+		pStream->Read(&m_iExperience);
+		pStream->Read(&m_iLevel);
+		pStream->Read(&m_iCargo);
+		CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_SPECIAL_UNIT, &m_iSpecialCargo);
+		pStream->Read(&m_iDomainCargo);
+		pStream->Read(&m_iCargoCapacity);
+		pStream->Read(&m_iMaxExpReward);
+		pStream->Read(&m_iAttackPlotX);
+		pStream->Read(&m_iAttackPlotY);
+		pStream->Read(&m_iCombatTimer);
+		pStream->Read(&m_iCombatFirstStrikes);
+		pStream->Read(&m_iFortifyTurns);
+		pStream->Read(&m_iBlitzCount);
+		pStream->Read(&m_iTradeDefenderCount);
+		pStream->Read(&m_iAmphibCount);
+		pStream->Read(&m_iRiverCount);
+		pStream->Read(&m_iEnemyRouteCount);
+		pStream->Read(&m_iAlwaysHealCount);
+		pStream->Read(&m_iHillsDoubleMoveCount);
+		pStream->Read(&m_iImmuneToFirstStrikesCount);
+		pStream->Read(&m_iExtraVisibilityRange);
+		pStream->Read(&m_iExtraMoves);
+		pStream->Read(&m_iExtraMoveDiscount);
+		pStream->Read(&m_iExtraAirRange);
+		pStream->Read(&m_iExtraIntercept);
+		pStream->Read(&m_iExtraEvasion);
+		pStream->Read(&m_iExtraFirstStrikes);
+		pStream->Read(&m_iExtraChanceFirstStrikes);
+		pStream->Read(&m_iExtraWithdrawal);
+		pStream->Read(&m_iExtraEnemyWithdrawal);
+		pStream->Read(&m_iExtraCollateralDamage);
+	}
 
-	pStream->Read(&m_iID);
-	pStream->Read(&m_iGroupID);
-	pStream->Read(&m_iHotKeyNumber);
-	pStream->Read(&m_iX);
-	pStream->Read(&m_iY);
-	pStream->Read(&m_iLastMoveTurn);
-	pStream->Read(&m_iReconX);
-	pStream->Read(&m_iReconY);
-	pStream->Read(&m_iGameTurnCreated);
-	pStream->Read(&m_iDamage);
-	pStream->Read(&m_iMoves);
-	pStream->Read(&m_iExperience);
-	pStream->Read(&m_iLevel);
-	pStream->Read(&m_iCargo);
-	pStream->Read(&m_iSpecialCargo);
-	pStream->Read(&m_iDomainCargo);
-	pStream->Read(&m_iCargoCapacity);
-	pStream->Read(&m_iMaxExpReward);
-	pStream->Read(&m_iAttackPlotX);
-	pStream->Read(&m_iAttackPlotY);
-	pStream->Read(&m_iCombatTimer);
-	pStream->Read(&m_iCombatFirstStrikes);
-	pStream->Read(&m_iFortifyTurns);
-	pStream->Read(&m_iBlitzCount);
-	pStream->Read(&m_iTradeDefenderCount);
-	pStream->Read(&m_iAmphibCount);
-	pStream->Read(&m_iRiverCount);
-	pStream->Read(&m_iEnemyRouteCount);
-	pStream->Read(&m_iAlwaysHealCount);
-	pStream->Read(&m_iHillsDoubleMoveCount);
-	pStream->Read(&m_iImmuneToFirstStrikesCount);
-	pStream->Read(&m_iExtraVisibilityRange);
-	pStream->Read(&m_iExtraMoves);
-	pStream->Read(&m_iExtraMoveDiscount);
-	pStream->Read(&m_iExtraAirRange);
-	pStream->Read(&m_iExtraIntercept);
-	pStream->Read(&m_iExtraEvasion);
-	pStream->Read(&m_iExtraFirstStrikes);
-	pStream->Read(&m_iExtraChanceFirstStrikes);
-	pStream->Read(&m_iExtraWithdrawal);
-	pStream->Read(&m_iExtraEnemyWithdrawal);
-	pStream->Read(&m_iExtraCollateralDamage);
 /*************************************************************************************************/
 /**	Updated Flanking						2011-10-30									Jheral	**/
 /**																								**/
@@ -29789,6 +30635,7 @@ void CvUnit::read(FDataStreamBase* pStream)
 	pStream->Read(&m_bMadeInterception);
 	pStream->Read(&m_bPromotionReady);
 	pStream->Read(&m_bDeathDelay);
+	pStream->Read(&m_bDeathDelayConvert);
 	pStream->Read(&m_bCombatFocus);
 	// m_bInfoBarDirty not saved...
 	pStream->Read(&m_bBlockading);
@@ -29802,9 +30649,9 @@ void CvUnit::read(FDataStreamBase* pStream)
 /**	New Tag Defs	(UnitInfos)				05/15/08											**/
 /**										Read Data from Save File								**/
 /*************************************************************************************************/
-	pStream->Read(GC.getNumPromotionInfos(), m_pabRealPromotion);
-	pStream->Read(GC.getNumPromotionInfos(), m_pabPermanentSpellPromotion);
-	pStream->Read(GC.getNumPromotionInfos(), m_aiSupplementalPromotions);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_PROMOTION, m_pabRealPromotion);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_PROMOTION, m_pabPermanentSpellPromotion);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_PROMOTION, m_aiSupplementalPromotions);
 /************************************************************************************************/
 /* Influence Driven War                   06/08/10                                 Valkrionn    */
 /*                                                                                              */
@@ -29976,6 +30823,20 @@ void CvUnit::read(FDataStreamBase* pStream)
 			m_cbCityBonuses.push_back(cbTemp);
 		}
 	}
+	m_cbTerraformingData.clear();
+	if (CvSaveManifest::saveVersion() >= SAVE_FORMAT_VERSION_NEW_TAGS)
+	{
+		pStream->Read(&m_iNumTerraformingData);
+	}
+	if (m_iNumTerraformingData != 0)
+	{
+		TerraformingData cbTemp;
+		for (int iI = 0; iI < m_iNumTerraformingData; iI++)
+		{
+			cbTemp.read(pStream);
+			m_cbTerraformingData.push_back(cbTemp);
+		}
+	}
 	pStream->Read(&m_iNumAuraBonuses);
 	m_cbAuraBonuses.clear();
 	if (m_iNumAuraBonuses != 0)
@@ -29991,7 +30852,7 @@ void CvUnit::read(FDataStreamBase* pStream)
 	pStream->Read(NUM_YIELD_TYPES, m_piYieldForLoss);
 	pStream->Read(NUM_COMMERCE_TYPES, m_piCommerceFromWin);
 	pStream->Read(NUM_COMMERCE_TYPES, m_piCommerceForLoss);
-	pStream->Read(GC.getNumPromotionInfos(), m_piPromotionDuration);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_PROMOTION, m_piPromotionDuration);
 	int iNumInvisTypes;
 	pStream->Read(&iNumInvisTypes);
 	for(int i=0;i<iNumInvisTypes;i++)
@@ -30008,12 +30869,12 @@ void CvUnit::read(FDataStreamBase* pStream)
 		pStream->Read(&iSeeInvisibleType);
 		m_aiSeeInvisibleTypes.push_back(iSeeInvisibleType);
 	}
-	pStream->Read(GC.getNumPromotionInfos(), m_piAllowPromotion);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_PROMOTION, m_piAllowPromotion);
 /*************************************************************************************************/
 /**	Second Job							08/28/10									Valkrionn	**/
 /**				Allows units to qualify for the promotions of other UnitCombats					**/
 /*************************************************************************************************/
-	pStream->Read(GC.getNumUnitCombatInfos(), m_piSecondaryUnitCombat);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_UNIT_COMBAT, m_piSecondaryUnitCombat);
 /*************************************************************************************************/
 /**	TempCombat									END												**/
 /*************************************************************************************************/
@@ -30022,15 +30883,15 @@ void CvUnit::read(FDataStreamBase* pStream)
 /**																								**/
 /**					Vastly improved Affinity system, open to many tags							**/
 /*************************************************************************************************/
-	pStream->Read(GC.getNumAffinityInfos(), m_piAffinities);
-	pStream->Read(GC.getNumAffinityInfos(), m_piAffinityApplications);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_AFFINITY, m_piAffinities);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_AFFINITY, m_piAffinityApplications);
 /*************************************************************************************************/
 /**	Better Affinity							END													**/
 /*************************************************************************************************/
-	pStream->Read(GC.getNumPromotionInfos(), m_piDenyPromotion);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_PROMOTION, m_piDenyPromotion);
 	pStream->Read(&m_iSpawnPlotX);
 	pStream->Read(&m_iSpawnPlotY);
-	pStream->Read(&m_eSpawnImprovementType);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_IMPROVEMENT, &m_eSpawnImprovementType);
 	pStream->Read(&m_iNoBadExplore);
 	pStream->ReadString(m_szQuote);
 	pStream->ReadString(m_szImage);
@@ -30115,14 +30976,15 @@ void CvUnit::read(FDataStreamBase* pStream)
 /**							Allows Multiple Invisible types on a Unit							**/
 /*************************************************************************************************/
 /**								---- Start Original Code ----									**
-	pStream->Read(&m_iInvisibleType);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_INVISIBLE, &m_iInvisibleType);
 /**								----  End Original Code  ----									**/
 /*************************************************************************************************/
 /**	CandyMan								END													**/
 /*************************************************************************************************/
-	pStream->Read(&m_iRace);
-	pStream->Read(&m_iGraphicalAddOnPromotion);
-	pStream->Read(&m_iReligion);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_PROMOTION, &m_iRace);
+	pStream->Read(&m_iOriginalCiv);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_PROMOTION, &m_iGraphicalAddOnPromotion);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_RELIGION, &m_iReligion);
 	pStream->Read(&m_iResist);
 	pStream->Read(&m_iResistModify);
 	pStream->Read(&m_iScenarioCounter);
@@ -30130,21 +30992,21 @@ void CvUnit::read(FDataStreamBase* pStream)
 	pStream->Read(&m_iSpellDamageModify);
 	pStream->Read(&m_iSummoner);
 	pStream->Read(&m_iTotalDamageTypeCombat);
-	pStream->Read(&m_iUnitArtStyleType);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_UNIT_ART_STYLE_TYPE, &m_iUnitArtStyleType);
 	pStream->Read(&m_iWorkRateModify);
 	pStream->Read(&m_iWorkRateModifier);
-	pStream->Read(GC.getNumBonusInfos(), m_paiBonusAffinity);
-	pStream->Read(GC.getNumBonusInfos(), m_paiBonusAffinityAmount);
-	pStream->Read(GC.getNumDamageTypeInfos(), m_paiDamageTypeCombat);
-	pStream->Read(GC.getNumDamageTypeInfos(), m_paiDamageTypeResist);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BONUS, m_paiBonusAffinity);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_BONUS, m_paiBonusAffinityAmount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_DAMAGE_TYPE, m_paiDamageTypeCombat);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_DAMAGE_TYPE, m_paiDamageTypeResist);
 //FfH: End Add
 
 	pStream->Read((int*)&m_eOwner);
 	pStream->Read((int*)&m_eCapturingPlayer);
-	pStream->Read((int*)&m_eUnitType);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_UNIT, &m_eUnitType);
 	FAssert(NO_UNIT != m_eUnitType);
 	m_pUnitInfo = (NO_UNIT != m_eUnitType) ? &GC.getUnitInfo(m_eUnitType) : NULL;
-	pStream->Read((int*)&m_eLeaderUnitType);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_UNIT, &m_eLeaderUnitType);
 
 	pStream->Read((int*)&m_combatUnit.eOwner);
 	pStream->Read(&m_combatUnit.iID);
@@ -30166,23 +31028,23 @@ void CvUnit::read(FDataStreamBase* pStream)
 /**				Integer Tracking of Promotions for Containers and Stack Effects					**/
 /*************************************************************************************************/
 /**								---- Start Original Code ----									**
-	pStream->Read(GC.getNumPromotionInfos(), m_pabHasPromotion);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_PROMOTION, m_pabHasPromotion);
 /**								----  End Original Code  ----									**/
-	pStream->Read(GC.getNumPromotionInfos(), m_paiHasPromotion);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_PROMOTION, m_paiHasPromotion);
 /*************************************************************************************************/
 /**	Tweak									END													**/
 /*************************************************************************************************/
-	pStream->Read(GC.getNumImprovementInfos(), m_paiNoBadExploreImprovement);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_IMPROVEMENT, m_paiNoBadExploreImprovement);
 
-	pStream->Read(GC.getNumTerrainInfos(), m_paiTerrainDoubleMoveCount);
-	pStream->Read(GC.getNumFeatureInfos(), m_paiFeatureDoubleMoveCount);
-	pStream->Read(GC.getNumTerrainInfos(), m_paiExtraTerrainAttackPercent);
-	pStream->Read(GC.getNumTerrainInfos(), m_paiExtraTerrainDefensePercent);
-	pStream->Read(GC.getNumFeatureInfos(), m_paiExtraFeatureAttackPercent);
-	pStream->Read(GC.getNumFeatureInfos(), m_paiExtraFeatureDefensePercent);
-	pStream->Read(GC.getNumPlotEffectInfos(), m_paiPlotEffectDoubleMoveCount);
-	pStream->Read(GC.getNumPlotEffectInfos(), m_paiExtraPlotEffectAttackPercent);
-	pStream->Read(GC.getNumPlotEffectInfos(), m_paiExtraPlotEffectDefensePercent);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_TERRAIN, m_paiTerrainDoubleMoveCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_FEATURE, m_paiFeatureDoubleMoveCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_TERRAIN, m_paiExtraTerrainAttackPercent);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_TERRAIN, m_paiExtraTerrainDefensePercent);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_FEATURE, m_paiExtraFeatureAttackPercent);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_FEATURE, m_paiExtraFeatureDefensePercent);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_PLOT_EFFECT, m_paiPlotEffectDoubleMoveCount);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_PLOT_EFFECT, m_paiExtraPlotEffectAttackPercent);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_PLOT_EFFECT, m_paiExtraPlotEffectDefensePercent);
 /*************************************************************************************************/
 /**	GWS										2010-08-23									Milaga	**/
 /**																								**/
@@ -30190,19 +31052,20 @@ void CvUnit::read(FDataStreamBase* pStream)
 /*************************************************************************************************/
 	pStream->Read(&m_iPeakCost);
 	pStream->Read(&m_iHillCost);
-	pStream->Read(GC.getNumTerrainInfos(), m_paiTerrainCost);
-	pStream->Read(GC.getNumFeatureInfos(), m_paiFeatureCost);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_TERRAIN, m_paiTerrainCost);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_FEATURE, m_paiFeatureCost);
 /*************************************************************************************************/
 /**	GWS										END													**/
 /*************************************************************************************************/
-	pStream->Read(GC.getNumUnitCombatInfos(), m_paiExtraUnitCombatModifier);
-	pStream->Read(GC.getNumSpellClassInfos(), m_paiExtraSpellClassPower);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_UNIT_COMBAT, m_paiExtraUnitCombatModifier);
+	CvSaveManifest::readArray(pStream, CvSaveManifest::CONTENT_SPELL_CLASS, m_paiExtraSpellClassPower);
 /*************************************************************************************************/
 /**	AutoCast								02/09/10									Snarko	**/
 /**																								**/
 /**						Making the human able to set units to autocast spells					**/
 /*************************************************************************************************/
-	pStream->Read((int*)&m_eAutoCast);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_DEATH_LIST, &m_eDeathListTarget);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_SPELL, &m_eAutoCast);
 	pStream->Read(&m_bAutoCastPre);
 /*************************************************************************************************/
 /**	Autocast								END													**/
@@ -30219,57 +31082,63 @@ void CvUnit::read(FDataStreamBase* pStream)
 //Magic rework
 	pStream->Read(&m_iMissionSpell);
 	pStream->Read(&m_iExtraMagicalPower);
+	pStream->Read(&m_iMinMagicalPower);
 //	pStream->Read(&m_iExtraDominionCapacity);
 }
 
 
 void CvUnit::write(FDataStreamBase* pStream)
 {
-	uint uiFlag=2;
+	CvSaveSizeProbe::countObject("CvUnit");
+	uint uiFlag=3;	// 3: tagged fields (CvTaggedStream)
 	pStream->Write(uiFlag);		// flag for expansion
+	{
+		CvTagWriter kWriter(pStream, "CvUnit");
+		kWriter.write(TAG_ID, m_iID);
+		kWriter.write(TAG_GROUP_ID, m_iGroupID);
+		kWriter.write(TAG_HOT_KEY_NUMBER, m_iHotKeyNumber);
+		kWriter.write(TAG_X, m_iX);
+		kWriter.write(TAG_Y, m_iY);
+		kWriter.writeIfNonZero(TAG_LAST_MOVE_TURN, m_iLastMoveTurn);
+		kWriter.write(TAG_RECON_X, m_iReconX);
+		kWriter.write(TAG_RECON_Y, m_iReconY);
+		kWriter.writeIfNonZero(TAG_GAME_TURN_CREATED, m_iGameTurnCreated);
+		kWriter.writeIfNonZero(TAG_DAMAGE, m_iDamage);
+		kWriter.writeIfNonZero(TAG_MOVES, m_iMoves);
+		kWriter.writeIfNonZero(TAG_EXPERIENCE, m_iExperience);
+		kWriter.write(TAG_LEVEL, m_iLevel);
+		kWriter.writeIfNonZero(TAG_CARGO, m_iCargo);
+		kWriter.write(TAG_SPECIAL_CARGO, m_iSpecialCargo);
+		kWriter.write(TAG_DOMAIN_CARGO, m_iDomainCargo);
+		kWriter.write(TAG_CARGO_CAPACITY, m_iCargoCapacity);
+		kWriter.write(TAG_MAX_EXP_REWARD, m_iMaxExpReward);
+		kWriter.write(TAG_ATTACK_PLOT_X, m_iAttackPlotX);
+		kWriter.write(TAG_ATTACK_PLOT_Y, m_iAttackPlotY);
+		kWriter.writeIfNonZero(TAG_COMBAT_TIMER, m_iCombatTimer);
+		kWriter.writeIfNonZero(TAG_COMBAT_FIRST_STRIKES, m_iCombatFirstStrikes);
+		kWriter.writeIfNonZero(TAG_FORTIFY_TURNS, m_iFortifyTurns);
+		kWriter.writeIfNonZero(TAG_BLITZ_COUNT, m_iBlitzCount);
+		kWriter.writeIfNonZero(TAG_TRADE_DEFENDER_COUNT, m_iTradeDefenderCount);
+		kWriter.writeIfNonZero(TAG_AMPHIB_COUNT, m_iAmphibCount);
+		kWriter.writeIfNonZero(TAG_RIVER_COUNT, m_iRiverCount);
+		kWriter.writeIfNonZero(TAG_ENEMY_ROUTE_COUNT, m_iEnemyRouteCount);
+		kWriter.writeIfNonZero(TAG_ALWAYS_HEAL_COUNT, m_iAlwaysHealCount);
+		kWriter.writeIfNonZero(TAG_HILLS_DOUBLE_MOVE_COUNT, m_iHillsDoubleMoveCount);
+		kWriter.writeIfNonZero(TAG_IMMUNE_TO_FIRST_STRIKES_COUNT, m_iImmuneToFirstStrikesCount);
+		kWriter.writeIfNonZero(TAG_EXTRA_VISIBILITY_RANGE, m_iExtraVisibilityRange);
+		kWriter.writeIfNonZero(TAG_EXTRA_MOVES, m_iExtraMoves);
+		kWriter.writeIfNonZero(TAG_EXTRA_MOVE_DISCOUNT, m_iExtraMoveDiscount);
+		kWriter.writeIfNonZero(TAG_EXTRA_AIR_RANGE, m_iExtraAirRange);
+		kWriter.writeIfNonZero(TAG_EXTRA_INTERCEPT, m_iExtraIntercept);
+		kWriter.writeIfNonZero(TAG_EXTRA_EVASION, m_iExtraEvasion);
+		kWriter.writeIfNonZero(TAG_EXTRA_FIRST_STRIKES, m_iExtraFirstStrikes);
+		kWriter.writeIfNonZero(TAG_EXTRA_CHANCE_FIRST_STRIKES, m_iExtraChanceFirstStrikes);
+		kWriter.writeIfNonZero(TAG_EXTRA_WITHDRAWAL, m_iExtraWithdrawal);
+		kWriter.writeIfNonZero(TAG_EXTRA_ENEMY_WITHDRAWAL, m_iExtraEnemyWithdrawal);
+		kWriter.writeIfNonZero(TAG_EXTRA_COLLATERAL_DAMAGE, m_iExtraCollateralDamage);
+		kWriter.end();
+	}
 
-	pStream->Write(m_iID);
-	pStream->Write(m_iGroupID);
-	pStream->Write(m_iHotKeyNumber);
-	pStream->Write(m_iX);
-	pStream->Write(m_iY);
-	pStream->Write(m_iLastMoveTurn);
-	pStream->Write(m_iReconX);
-	pStream->Write(m_iReconY);
-	pStream->Write(m_iGameTurnCreated);
-	pStream->Write(m_iDamage);
-	pStream->Write(m_iMoves);
-	pStream->Write(m_iExperience);
-	pStream->Write(m_iLevel);
-	pStream->Write(m_iCargo);
-	pStream->Write(m_iSpecialCargo);
-	pStream->Write(m_iDomainCargo);
-	pStream->Write(m_iCargoCapacity);
-	pStream->Write(m_iMaxExpReward);
-	pStream->Write(m_iAttackPlotX);
-	pStream->Write(m_iAttackPlotY);
-	pStream->Write(m_iCombatTimer);
-	pStream->Write(m_iCombatFirstStrikes);
-	pStream->Write(m_iFortifyTurns);
-	pStream->Write(m_iBlitzCount);
-	pStream->Write(m_iTradeDefenderCount);
-	pStream->Write(m_iAmphibCount);
-	pStream->Write(m_iRiverCount);
-	pStream->Write(m_iEnemyRouteCount);
-	pStream->Write(m_iAlwaysHealCount);
-	pStream->Write(m_iHillsDoubleMoveCount);
-	pStream->Write(m_iImmuneToFirstStrikesCount);
-	pStream->Write(m_iExtraVisibilityRange);
-	pStream->Write(m_iExtraMoves);
-	pStream->Write(m_iExtraMoveDiscount);
-	pStream->Write(m_iExtraAirRange);
-	pStream->Write(m_iExtraIntercept);
-	pStream->Write(m_iExtraEvasion);
-	pStream->Write(m_iExtraFirstStrikes);
-	pStream->Write(m_iExtraChanceFirstStrikes);
-	pStream->Write(m_iExtraWithdrawal);
-	pStream->Write(m_iExtraEnemyWithdrawal);
-	pStream->Write(m_iExtraCollateralDamage);
 /*************************************************************************************************/
 /**	Updated Flanking						2011-10-30									Jheral	**/
 /**																								**/
@@ -30338,6 +31207,7 @@ void CvUnit::write(FDataStreamBase* pStream)
 	pStream->Write(m_bMadeInterception);
 	pStream->Write(m_bPromotionReady);
 	pStream->Write(m_bDeathDelay);
+	pStream->Write(m_bDeathDelayConvert);
 	pStream->Write(m_bCombatFocus);
 	// m_bInfoBarDirty not saved...
 	pStream->Write(m_bBlockading);
@@ -30508,6 +31378,17 @@ void CvUnit::write(FDataStreamBase* pStream)
 			cbTemp.write(pStream);
 		}
 	}
+	pStream->Write(m_iNumTerraformingData);
+	if (m_iNumTerraformingData != 0)
+	{
+		std::list<TerraformingData> cbDupe = m_cbTerraformingData;
+		while (!cbDupe.empty())
+		{
+			TerraformingData cbTemp = cbDupe.front();
+			cbDupe.pop_front();
+			cbTemp.write(pStream);
+		}
+	}
 	pStream->Write(m_iNumAuraBonuses);
 	if (m_iNumAuraBonuses != 0)
 	{
@@ -30644,6 +31525,7 @@ void CvUnit::write(FDataStreamBase* pStream)
 /**	CandyMan								END													**/
 /*************************************************************************************************/
 	pStream->Write(m_iRace);
+	pStream->Write(m_iOriginalCiv);
 	pStream->Write(m_iGraphicalAddOnPromotion);
 	pStream->Write(m_iReligion);
 	pStream->Write(m_iResist);
@@ -30723,6 +31605,7 @@ void CvUnit::write(FDataStreamBase* pStream)
 /**																								**/
 /**						Making the human able to set units to autocast spells					**/
 /*************************************************************************************************/
+	pStream->Write(m_eDeathListTarget);
 	pStream->Write(m_eAutoCast);
 	pStream->Write(m_bAutoCastPre);
 /*************************************************************************************************/
@@ -30741,7 +31624,8 @@ void CvUnit::write(FDataStreamBase* pStream)
 
 	//Magic Rework
 	pStream->Write(m_iExtraMagicalPower);
-//	pStream->Write(m_iExtraDominionCapacity); 
+	pStream->Write(m_iMinMagicalPower);
+	//	pStream->Write(m_iExtraDominionCapacity); 
 }
 
 // Protected Functions...
@@ -30936,7 +31820,8 @@ void CvUnit::collateralCombat(const CvPlot* pPlot, CvUnit* pSkipUnit)
 /** Unofficial Patch  END															**/
 /*************************************************************************************************/
 
-				iStrengthFactor = ((iCollateralStrength + iTheirStrength + 1) / 2);
+				// Bugfix: floored, as with the other copies of this calculation.
+				iStrengthFactor = std::max(1, ((iCollateralStrength + iTheirStrength + 1) / 2));
 
 				iCollateralDamage = (GC.getDefineINT("COLLATERAL_COMBAT_DAMAGE") * (iCollateralStrength + iStrengthFactor)) / (iTheirStrength + iStrengthFactor);
 
@@ -30988,10 +31873,10 @@ void CvUnit::collateralCombat(const CvPlot* pPlot, CvUnit* pSkipUnit)
 	if (iDamageCount > 0)
 	{
 		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_SUFFER_COL_DMG", iDamageCount);
-		gDLL->getInterfaceIFace()->addMessage(pSkipUnit->getOwnerINLINE(), (pSkipUnit->getDomainType() != DOMAIN_AIR), GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COLLATERAL", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pSkipUnit->getX_INLINE(), pSkipUnit->getY_INLINE(), true, true);
+		GC.getGame().addMessage(pSkipUnit->getOwnerINLINE(), (pSkipUnit->getDomainType() != DOMAIN_AIR), GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COLLATERAL", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pSkipUnit->getX_INLINE(), pSkipUnit->getY_INLINE(), true, true);
 
 		szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_INFLICT_COL_DMG", getNameKey(), iDamageCount);
-		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COLLATERAL", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pSkipUnit->getX_INLINE(), pSkipUnit->getY_INLINE());
+		GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COLLATERAL", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pSkipUnit->getX_INLINE(), pSkipUnit->getY_INLINE());
 	}
 }
 
@@ -31108,9 +31993,9 @@ void CvUnit::flankingStrikeCombat(const CvPlot* pPlot, int iAttackerStrength, in
 		if (pUnit->isDead())
 		{
 			CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_KILLED_UNIT_BY_FLANKING", getNameKey(), pUnit->getNameKey(), pUnit->getVisualCivAdjective(getTeam()));
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			GC.getGame().addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_UNIT_DIED_BY_FLANKING", pUnit->getNameKey(), getNameKey(), getVisualCivAdjective(pUnit->getTeam()));
-			gDLL->getInterfaceIFace()->addMessage(pUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			GC.getGame().addMessage(pUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 			pUnit->kill(false);
 		}
@@ -31121,12 +32006,12 @@ void CvUnit::flankingStrikeCombat(const CvPlot* pPlot, int iAttackerStrength, in
 	if (iNumUnitsHit > 0)
 	{
 		CvWString szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_DAMAGED_UNITS_BY_FLANKING", getNameKey(), iNumUnitsHit);
-		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+		GC.getGame().addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitVictoryScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 		if (NULL != pSkipUnit)
 		{
 			szBuffer = gDLL->getText("TXT_KEY_MISC_YOUR_UNITS_DAMAGED_BY_FLANKING", getNameKey(), iNumUnitsHit);
-			gDLL->getInterfaceIFace()->addMessage(pSkipUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			GC.getGame().addMessage(pSkipUnit->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, GC.getEraInfo(GC.getGameINLINE().getCurrentEra()).getAudioUnitDefeatScript(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 		}
 	}
 }
@@ -31255,14 +32140,14 @@ bool CvUnit::airStrike(CvPlot* pPlot)
 		getNameKey(),
 		-(((iUnitDamage - pDefender->getDamage()) * 100 * GC.getDefineINT("HIT_POINT_FACTOR") ) / pDefender->maxHitPoints()),
 		GET_PLAYER(getVisualOwner(pDefender->getTeam())).getCivilizationAdjectiveKey());
-	gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+	GC.getGame().addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACK", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
 
 	szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_BY_AIR",
 		getNameKey(),
 		pDefender->getNameKey(),
 		-(((iUnitDamage - pDefender->getDamage()) * 100 * GC.getDefineINT("HIT_POINT_FACTOR")) / pDefender->maxHitPoints()),
 		GET_PLAYER(pDefender->getVisualOwner(getTeam())).getCivilizationAdjectiveKey());
-	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACKED", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+	GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_AIR_ATTACKED", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 	collateralCombat(pPlot, pDefender);
 
@@ -31436,9 +32321,9 @@ bool CvUnit::rangeStrike(int iX, int iY)
 		-(((iUnitDamage - pDefender->getDamage()) * 100 * GC.getDefineINT("HIT_POINT_FACTOR") ) / pDefender->maxHitPoints()),
 		GET_PLAYER(getVisualOwner(pDefender->getTeam())).getCivilizationAdjectiveKey());
 	//red icon over attacking unit
-	gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COMBAT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), this->getX_INLINE(), this->getY_INLINE(), true, true);
+	GC.getGame().addMessage(pDefender->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COMBAT", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), this->getX_INLINE(), this->getY_INLINE(), true, true);
 	//white icon over defending unit
-	gDLL->getInterfaceIFace()->addMessage(pDefender->getOwnerINLINE(), false, 0, L"", "AS2D_COMBAT", MESSAGE_TYPE_DISPLAY_ONLY, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pDefender->getX_INLINE(), pDefender->getY_INLINE(), true, true);
+	GC.getGame().addMessage(pDefender->getOwnerINLINE(), false, 0, L"", "AS2D_COMBAT", MESSAGE_TYPE_DISPLAY_ONLY, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pDefender->getX_INLINE(), pDefender->getY_INLINE(), true, true);
 
 	// Display affiliation of target (because why not) : Blazenclaw
 	szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_ATTACK_BY_AIR",
@@ -31447,7 +32332,7 @@ bool CvUnit::rangeStrike(int iX, int iY)
 		-(((iUnitDamage - pDefender->getDamage()) * 100 * GC.getDefineINT("HIT_POINT_FACTOR")) / pDefender->maxHitPoints()),
 		GET_PLAYER(pDefender->getVisualOwner(getTeam())).getCivilizationAdjectiveKey());
 	//green icon over attacking unit
-	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COMBAT", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
+	GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_COMBAT", MESSAGE_TYPE_INFO, pDefender->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot->getX_INLINE(), pPlot->getY_INLINE());
 
 	collateralCombat(pPlot, pDefender);
 
@@ -31478,8 +32363,8 @@ bool CvUnit::rangeStrike(int iX, int iY)
 								if (pLoopUnit->canAcquirePromotion(ePromotion))
 								{
 									pLoopUnit->setHasPromotion(ePromotion, true);
-									gDLL->getInterfaceIFace()->addMessage((PlayerTypes)pLoopUnit->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GC.getPromotionInfo(ePromotion).getDescription(), "", MESSAGE_TYPE_INFO, GC.getPromotionInfo(ePromotion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
-									gDLL->getInterfaceIFace()->addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GC.getPromotionInfo(ePromotion).getDescription(), "", MESSAGE_TYPE_INFO, GC.getPromotionInfo(ePromotion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+									GC.getGame().addMessage((PlayerTypes)pLoopUnit->getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GC.getPromotionInfo(ePromotion).getDescription(), "", MESSAGE_TYPE_INFO, GC.getPromotionInfo(ePromotion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+									GC.getGame().addMessage((PlayerTypes)getOwner(), true, GC.getEVENT_MESSAGE_TIME(), GC.getPromotionInfo(ePromotion).getDescription(), "", MESSAGE_TYPE_INFO, GC.getPromotionInfo(ePromotion).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 								}
 							}
 						}
@@ -31888,7 +32773,11 @@ void CvUnit::getDefenderCombatValues(CvUnit& kDefender, const CvPlot* pPlot, int
 	// original
 	//iTheirOdds = ((GC.getDefineINT("COMBAT_DIE_SIDES") * iTheirStrength) / (iOurStrength + iTheirStrength));
 	// modified
-	iTheirOdds = ((GC.getCOMBAT_DIE_SIDES() * iTheirStrength) / (iOurStrength + iTheirStrength));
+	// Bugfix: floored denominator. Two units that each compute zero strength divide by
+	// zero here. Flooring rather than returning early because this is mid-calculation:
+	// with both strengths at zero the numerator is zero too, so the odds come out zero,
+	// which the code below already handles.
+	iTheirOdds = ((GC.getCOMBAT_DIE_SIDES() * iTheirStrength) / std::max(1, (iOurStrength + iTheirStrength)));
 
 /*************************************************************************************************/
 /**	MultiBarb							12/23/08									Xienwolf	**/
@@ -32111,7 +33000,7 @@ void CvUnit::applyEvent(EventTypes eEvent)
 /**	Tweak									END													**/
 /*************************************************************************************************/
 		CvWString szText = gDLL->getText("TXT_KEY_EVENT_UNIT_IMMOBILE", getNameKey(), kEvent.getUnitImmobileTurns());
-		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szText, "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+		GC.getGame().addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szText, "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 	}
 
 	CvWString szNameKey(kEvent.getUnitNameKey());
@@ -32459,7 +33348,7 @@ void CvUnit::salvage(CvUnit* pDeadUnit)
 					break;
 				}
 					szBuffer = gDLL->getText("TXT_KEY_MISC_YIELD_FROM_UNIT", getNameKey(), iYield, GC.getYieldInfo((YieldTypes)iI).getChar(), pNearestCity->getNameKey());
-					gDLL->getInterfaceIFace()->addMessage(pNearestCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer,  ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pDeadUnit->getX_INLINE(), pDeadUnit->getY_INLINE(), true, true);
+					GC.getGame().addMessage(pNearestCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer,  ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), MESSAGE_TYPE_INFO, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), pDeadUnit->getX_INLINE(), pDeadUnit->getY_INLINE(), true, true);
 			}
 		}
 	}
@@ -32566,15 +33455,15 @@ void CvUnit::salvage(CvUnit* pDeadUnit)
 			case COMMERCE_GOLD:
 				GET_PLAYER(getOwnerINLINE()).changeGold(iTotalCommerce);
 				szBuffer = gDLL->getText("TXT_KEY_MISC_GOLD_FROM_UNIT", iTotalCommerce, GC.getCommerceInfo(eCommerce).getChar(), GET_PLAYER(pDeadUnit->getVisualOwner()).getCivilizationAdjectiveKey(), pDeadUnit->getNameKey());
-				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, m_pUnitInfo->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE());
-//                gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, m_pUnitInfo->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE());
+				GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, m_pUnitInfo->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE());
+//                GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, m_pUnitInfo->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE());
 				break;
 			case COMMERCE_CULTURE:
 				if (pNearestCity != NULL)
 				{
 					pNearestCity->changeCulture(getOwnerINLINE(), iTotalCommerce, true, true);
 					szBuffer = gDLL->getText("TXT_KEY_MISC_CULTURE_FROM_UNIT", iTotalCommerce, GC.getCommerceInfo(eCommerce).getChar(), GET_PLAYER(pDeadUnit->getVisualOwner()).getCivilizationAdjectiveKey(), pDeadUnit->getNameKey(), pNearestCity->getNameKey());
-					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, m_pUnitInfo->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE());
+					GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, m_pUnitInfo->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE());
 				}
 				break;
 			case COMMERCE_RESEARCH:
@@ -32591,7 +33480,7 @@ void CvUnit::salvage(CvUnit* pDeadUnit)
 
 					GET_TEAM(getTeam()).changeResearchProgress(eRewardTech, iTotalCommerce, getOwnerINLINE());
 					szBuffer = gDLL->getText("TXT_KEY_MISC_ACQUIRE_RESEARCH_FROM_UNIT", iTotalCommerce, GC.getCommerceInfo(eCommerce).getChar(), GET_PLAYER(pDeadUnit->getVisualOwner()).getCivilizationAdjectiveKey(), pDeadUnit->getNameKey(), GC.getTechInfo(eRewardTech).getTextKeyWide());
-					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, m_pUnitInfo->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE());
+					GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, m_pUnitInfo->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE());
 				}
 				break;
 			case COMMERCE_ESPIONAGE:
@@ -32599,7 +33488,7 @@ void CvUnit::salvage(CvUnit* pDeadUnit)
 				{
 					GET_TEAM(getTeam()).changeEspionagePointsAgainstTeam(GET_PLAYER(pDeadUnit->getOwnerINLINE()).getTeam(), iTotalCommerce);
 					szBuffer = gDLL->getText("TXT_KEY_MISC_GATHERED_INTELLIGENCE_FROM_UNIT", iTotalCommerce, GC.getCommerceInfo(eCommerce).getChar(), GET_PLAYER(pDeadUnit->getVisualOwner()).getCivilizationAdjectiveKey(), pDeadUnit->getNameKey(), GET_PLAYER(pDeadUnit->getOwnerINLINE()).getNameKey());
-					gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, m_pUnitInfo->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE());
+					GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, m_pUnitInfo->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE());
 				}
 				break;
 			}
@@ -32639,6 +33528,7 @@ void CvUnit::applyCityBonus(CityBonuses cbTemp, CvCity* pCheckCity, int iChange,
 	if (cbTemp.fFood != 0) pCheckCity->changeProximityFood(iChange * (cbTemp.fFood + iDistance*cbTemp.fDecayRate));
 	if (cbTemp.fFreeXP != 0) pCheckCity->changeProximityFreeXP(iChange * (cbTemp.fFreeXP + iDistance*cbTemp.fDecayRate));
 	if (cbTemp.fGold != 0) pCheckCity->changeProximityGold(iChange * (cbTemp.fGold + iDistance*cbTemp.fDecayRate));
+	if (cbTemp.fScience != 0) pCheckCity->changeProximityScience(iChange * (cbTemp.fScience + iDistance * cbTemp.fDecayRate));
 	if (cbTemp.fGPP != 0) pCheckCity->changeProximityGPP(iChange * (cbTemp.fGPP + iDistance*cbTemp.fDecayRate));
 	if (cbTemp.fHappy != 0) pCheckCity->changeProximityHappy(iChange * (cbTemp.fHappy + iDistance*cbTemp.fDecayRate));
 	if (cbTemp.fHealth != 0) pCheckCity->changeProximityHealth(iChange * (cbTemp.fHealth + iDistance*cbTemp.fDecayRate));
@@ -32651,7 +33541,7 @@ void CvUnit::applyCityBonus(CityBonuses cbTemp, CvCity* pCheckCity, int iChange,
 	if (cbTemp.fTrainXPCap != 0) pCheckCity->changeProximityTrainXPCap(iChange * 100 * (cbTemp.fTrainXPCap + iDistance*cbTemp.fDecayRate), m_pUnitInfo->getUnitCombatType());
 	if (cbTemp.fTrainXPRate != 0) pCheckCity->changeProximityTrainXPRate(iChange * (cbTemp.fTrainXPRate + iDistance*cbTemp.fDecayRate), m_pUnitInfo->getUnitCombatType());
 }
-void CvUnit::applyCityBonusEffects(bool bActivate, bool bAlterFullMap)
+void CvUnit::applyCityBonusEffects(bool bActivate, bool bAlterFullMap, bool bFullMapOnly)
 {
 	PROFILE("CvUnit::applyCityBonusEffects");
 
@@ -32700,7 +33590,7 @@ void CvUnit::applyCityBonusEffects(bool bActivate, bool bAlterFullMap)
 				}
 			}
 		}
-		else
+		else if (!bFullMapOnly)
 		{
 			for (int jX = -cbTemp.iBonusRange; jX < cbTemp.iBonusRange+1; jX++)
 			{
@@ -33119,7 +34009,7 @@ float CvUnit::doPillageInfluence()
 
 //	CvWString szBuffer;
 //	szBuffer.Format(L"Factors: %.1f, %.1f, %d, Result: %.3f, ", fGameSpeedMultiplier, fBasePillageInfluence, iTargetCulture, fInfluenceRatio);
-//	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_UNIT_BUILD_UNIT", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), plot()->getX_INLINE(), plot()->getY_INLINE());
+//	GC.getGame().addMessage(getOwnerINLINE(), true, GC.getDefineINT("EVENT_MESSAGE_TIME"), szBuffer, "AS2D_UNIT_BUILD_UNIT", MESSAGE_TYPE_INFO, GC.getUnitInfo(getUnitType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), plot()->getX_INLINE(), plot()->getY_INLINE());
 
 	return fInfluenceRatio;
 }
@@ -33167,6 +34057,45 @@ bool CvUnit::isAutoCast(bool bPreTurn) const
 /**	Autocast								END													**/
 /*************************************************************************************************/
 
+void CvUnit::setDeathListTarget(DeathListTypes eDeathList)
+{
+	if (getDeathListTarget() != eDeathList)
+	{
+		if (getDeathListTarget() == NO_DEATHLIST || (eDeathList != NO_DEATHLIST && GC.getDeathListInfo(getDeathListTarget()).getPriority() < GC.getDeathListInfo(eDeathList).getPriority()))
+		{
+			if (!CvString(GC.getDeathListInfo(eDeathList).getPythonPrereq()).empty())
+			{
+				CyUnit* pyUnit = new CyUnit(this);
+				CyPlot* pyPlot = new CyPlot(plot());
+				CyArgsList argsList;
+				argsList.add(gDLL->getPythonIFace()->makePythonObject(pyUnit));
+				argsList.add(gDLL->getPythonIFace()->makePythonObject(pyPlot));
+				long lResult = 0;
+				gDLL->getPythonIFace()->callFunction(PYSpellModule, GC.getDeathListInfo(eDeathList).getPythonPrereq(), argsList.makeFunctionArgs(), &lResult);
+				delete pyUnit;
+				delete pyPlot;
+				if (!(lResult == 0))
+				{
+					m_eDeathListTarget = eDeathList;
+				}
+			}
+			else
+			{
+				m_eDeathListTarget = eDeathList;
+
+			}
+		}
+		else if (eDeathList == NO_DEATHLIST)
+		{
+			m_eDeathListTarget = eDeathList;
+		}
+	}
+}
+
+DeathListTypes CvUnit::getDeathListTarget() const
+{
+	return m_eDeathListTarget;
+}
 /*************************************************************************************************/
 /**	MISSION_CLAIM_FORT/MISSION_EXPLORE_LAIR	19/06/10									Snarko	**/
 /**																								**/
@@ -33287,7 +34216,7 @@ bool CvUnit::claimFort(bool bBuilt)
 		}
 	}
 
-	plot()->clearCultureControl(plot()->getOwner(), plot()->getImprovementType(), true);
+	plot()->clearCultureControl(plot()->getImprovementOwner(), plot()->getImprovementType(), true);
 	plot()->setImprovementOwner(getOwnerINLINE());
 	plot()->addCultureControl(getOwnerINLINE(), plot()->getImprovementType(), true);
 	// Need a distinct call to update culture; above ones won't update if the improvement doesn't have culture control
@@ -33373,7 +34302,7 @@ bool CvUnit::exploreLair(CvPlot* pPlot)
 	{
 		if ((ImprovementTypes)GC.getImprovementInfo(pPlot->getImprovementType()).getImprovementClassPillage() != NO_IMPROVEMENTCLASS)
 		{
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(),true,GC.getEVENT_MESSAGE_TIME(),gDLL->getText("TXT_KEY_MESSAGE_LAIR_DESTROYED").GetCString(),"AS2D_POSITIVE_DINK",MESSAGE_TYPE_DISPLAY_ONLY,"Art/Interface/Buttons/Spells/Rob Grave.dds",(ColorTypes)8,pPlot->getX(),pPlot->getY(),true,true);
+			GC.getGame().addMessage(getOwnerINLINE(),true,GC.getEVENT_MESSAGE_TIME(),gDLL->getText("TXT_KEY_MESSAGE_LAIR_DESTROYED").GetCString(),"AS2D_POSITIVE_DINK",MESSAGE_TYPE_DISPLAY_ONLY,"Art/Interface/Buttons/Spells/Rob Grave.dds",(ColorTypes)8,pPlot->getX(),pPlot->getY(),true,true);
 			pPlot->clearCultureControl(pPlot->getImprovementOwner(), pPlot->getImprovementType(), true);
 			plot()->setImprovementOwner(NO_PLAYER);
 			if (pPlot->getOwner() != NO_PLAYER)
@@ -33389,7 +34318,7 @@ bool CvUnit::exploreLair(CvPlot* pPlot)
 		{
 			if ((ImprovementTypes)GC.getImprovementInfo(pPlot->getImprovementType()).isUnique())
 			{
-				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_LAIR_DESTROYED").GetCString(),
+				GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_LAIR_DESTROYED").GetCString(),
 					"AS2D_POSITIVE_DINK", MESSAGE_TYPE_DISPLAY_ONLY, "Art/Interface/Buttons/Spells/Rob Grave.dds", (ColorTypes)8, pPlot->getX(), pPlot->getY(), true, true);
 				// +-10% on cycle length
 				int iExploreDelay = GC.getImprovementInfo(pPlot->getImprovementType()).getExploreDelay();
@@ -33398,7 +34327,7 @@ bool CvUnit::exploreLair(CvPlot* pPlot)
 			}
 			else
 			{
-				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_LAIR_DESTROYED").GetCString(),
+				GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_MESSAGE_LAIR_DESTROYED").GetCString(),
 					"AS2D_POSITIVE_DINK", MESSAGE_TYPE_DISPLAY_ONLY, "Art/Interface/Buttons/Spells/Rob Grave.dds", (ColorTypes)8, pPlot->getX(), pPlot->getY(), true, true);
 				pPlot->clearCultureControl(pPlot->getImprovementOwner(), pPlot->getImprovementType(), true);
 				plot()->setImprovementOwner(NO_PLAYER);
@@ -33655,8 +34584,20 @@ int CvUnit::LFBgetDefenderCombatOdds(const CvUnit* pAttacker) const
 	FAssert((iAttackerStrength + iDefenderStrength) > 0);
 	FAssert((iAttackerFirepower + iDefenderFirepower) > 0);
 
+	// Bugfix: the two FAssert lines above state these invariants and do nothing in a
+	// release build, and both divisions below are unguarded. Two units that each compute
+	// zero strength divide by zero and kill the process; zero firepower on both sides
+	// makes iStrengthFactor zero, which leaves the damage divisions dividing by zero as
+	// well. Same defect as getCombatOdds in CvGameCoreUtils.cpp. Even odds is the
+	// honest answer when neither side has any strength, and flooring iStrengthFactor
+	// changes nothing whenever there is any firepower at all.
+	if ((iAttackerStrength + iDefenderStrength) <= 0)
+	{
+		return 500;
+	}
+
 	iDefenderOdds = ((GC.getCOMBAT_DIE_SIDES() * iDefenderStrength) / (iAttackerStrength + iDefenderStrength));
-	iStrengthFactor = ((iAttackerFirepower + iDefenderFirepower + 1) / 2);
+	iStrengthFactor = std::max(1, ((iAttackerFirepower + iDefenderFirepower + 1) / 2));
 
 	// calculate damage done in one round
 	//////
@@ -34121,7 +35062,7 @@ void CvUnit::doCombatCapture(CvUnit* pLoser)
 		{
 			szBuffer = gDLL->getText("TXT_KEY_SLAVE_CAPTURED", GC.getUnitInfo(eNewUnit).getTextKeyWide(), GET_PLAYER(pLoser->getVisualOwner()).getCivilizationAdjectiveKey(), pLoser->getNameKey(), GET_PLAYER(pLoser->getOwnerINLINE()).getNameKey());
 		}
-		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, m_pUnitInfo->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"), getX_INLINE(), getY_INLINE());
+		GC.getGame().addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, m_pUnitInfo->getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"), getX_INLINE(), getY_INLINE());
 	}
 	/*************************************************************************************************/
 	/**	Tweak			  						END													**/
@@ -34215,7 +35156,7 @@ int CvUnit::getMagicalPower() const
 //	{
 //		res = res + GC.getMAGICAL_POWER_PER_DOMINION() * getDominionCapacity();
 //	}
-	return res;
+	return std::max(res,getMinMagicalPower());
 }
 
 int CvUnit::getSpellMagicalPower(int spell) const
@@ -34229,6 +35170,12 @@ int CvUnit::getSpellMagicalPower(int spell) const
 			res += getExtraSpellClassPower((SpellClassTypes)i);
 		}
 	}
+	return res;
+}
+int CvUnit::getSpellClassMagicalPower(int spellclass) const
+{
+	int res= getMagicalPower();
+	res += getExtraSpellClassPower((SpellClassTypes)spellclass);
 	return res;
 }
 
@@ -34251,6 +35198,37 @@ void CvUnit::setExtraMagicalPower(int iNewValue)
 {
 	m_iExtraMagicalPower = iNewValue;
 }
+int CvUnit::getMinMagicalPower() const
+{
+	return m_iMinMagicalPower;
+}
+
+void CvUnit::changeMinMagicalPower(int iNewValue)
+{
+	m_iMinMagicalPower += iNewValue;
+}
+
+void CvUnit::setMinMagicalPower(int iNewValue)
+{
+	m_iMinMagicalPower = iNewValue;
+}
+
+void CvUnit::updateMinMagicalPower()
+{
+	int min = 0;
+	for (int i = 0; i < GC.getNumPromotionInfos(); i++)
+	{
+		if (isHasPromotion((PromotionTypes)i) && GC.getPromotionInfo((PromotionTypes)i).getMinMagicalPower() != 0)
+		{
+			if (min < GC.getPromotionInfo((PromotionTypes)i).getMinMagicalPower())
+			{
+				min = GC.getPromotionInfo((PromotionTypes)i).getMinMagicalPower();
+			}
+		}
+	}
+	setMinMagicalPower(min);
+
+}
 //int CvUnit::getExtraDominionCapacity() const
 //{
 //	return m_iExtraDominionCapacity;
@@ -34266,18 +35244,6 @@ void CvUnit::setExtraMagicalPower(int iNewValue)
 //	m_iExtraDominionCapacity = iNewValue;
 //}
 //
-//int CvUnit::getSpellClassExtraPower(int i) const
-//{
-//	FAssertMsg(i < GC.getNumSpellClassInfos(), "Index out of bounds");
-//	FAssertMsg(i > -1, "Index out of bounds");
-//	return m_piSpellClassExtraPower ? m_piSpellClassExtraPower[i] : 0;
-//}
-//void CvUnit::changeSpellClassExtraPower(int i, int iChange)
-//{
-//	FAssertMsg(i < GC.getNumSpellClassInfos(), "Index out of bounds");
-//	FAssertMsg(i > -1, "Index out of bounds");
-//	m_piSpellClassExtraPower[i] += iChange;
-//}
 
 
 int CvUnit::getRealFreeXPRate() const

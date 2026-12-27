@@ -33,6 +33,8 @@
 /* General AI                                                                                   */
 /************************************************************************************************/
 #include "FAStarNode.h"
+#include "CvSaveManifest.h"
+#include "CvSaveSizeProbe.h"
 /************************************************************************************************/
 /* BETTER_BTS_AI_MOD                       END                                                  */
 /************************************************************************************************/
@@ -583,53 +585,53 @@ void CvPlot::doTurn()
 	doPlotEffect();
 	doCulture();
 
-	if (getImprovementType() != NO_IMPROVEMENT)
+	if (getImprovementType() != NO_IMPROVEMENT && getImprovementOwner() != NO_PLAYER)
 	{
-		if (GC.getImprovementInfo(getImprovementType()).getCultureControlStrength() > 0)
+		if (!GET_PLAYER((PlayerTypes)getImprovementOwner()).isAlive())
 		{
-			if (getImprovementOwner() != NO_PLAYER)
+			// Release the tile when its improvement owner is dead. This test used to
+			// sit underneath the getCultureControlStrength() > 0 check, so forts and
+			// unique features that project no culture control kept a dead civ as their
+			// improvement owner for ever - and CvPlot::updateCulture hands plot
+			// ownership straight to getImprovementOwner() for any fort.
+			if (GC.getImprovementInfo(getImprovementType()).getCultureControlStrength() > 0
+			 && !GC.getImprovementInfo(getImprovementType()).isUnique())
 			{
-				if (GET_PLAYER((PlayerTypes)getImprovementOwner()).isAlive())
-				{
-					PlayerTypes ePlayer = getImprovementOwner();
-					CvPlot* pLoopPlot;
-					int iPlotDistance;
-					int iRange = GC.getImprovementInfo(getImprovementType()).getCultureRange();
-					int iStrength = GC.getImprovementInfo(getImprovementType()).getCultureControlStrength();
-					int iCenterTileBonus = GC.getImprovementInfo(getImprovementType()).getCultureCenterBonus();
-					int iDX, iDY;
-					int iRate = GC.getDefineINT("CULTURAL_CONTROL_CONVERSION_FACTOR");
+				setImprovementType(NO_IMPROVEMENT);
+			}
+			else
+			{
+				setImprovementOwner(NO_PLAYER);
+			}
+		}
+		else if (GC.getImprovementInfo(getImprovementType()).getCultureControlStrength() > 0)
+		{
+			PlayerTypes ePlayer = getImprovementOwner();
+			CvPlot* pLoopPlot;
+			int iPlotDistance;
+			int iRange = GC.getImprovementInfo(getImprovementType()).getCultureRange();
+			int iStrength = GC.getImprovementInfo(getImprovementType()).getCultureControlStrength();
+			int iCenterTileBonus = GC.getImprovementInfo(getImprovementType()).getCultureCenterBonus();
+			int iDX, iDY;
+			int iRate = GC.getDefineINT("CULTURAL_CONTROL_CONVERSION_FACTOR");
 
-					for (iDX = -iRange; iDX <= iRange; iDX++)
-					{
-						for (iDY = -iRange; iDY <= iRange; iDY++)
-						{
-							// This will make it skip the 4 corner Plots
-							if ((iRange > 1) && (iDX == iRange || iDX == -iRange) && (iDY == iRange || iDY == -iRange))
-							{
-								continue;
-							}
-							pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
-							if (pLoopPlot != NULL)
-							{
-								iPlotDistance = (plotDistance(getX(), getY(), pLoopPlot->getX(), pLoopPlot->getY()));
-								if (iStrength > 0)
-								{
-									pLoopPlot->changeCulture(ePlayer, (((iStrength + iCenterTileBonus) - iPlotDistance) * iRate), true);
-								}
-							}
-						}
-					}
-				}
-				else 
+			for (iDX = -iRange; iDX <= iRange; iDX++)
+			{
+				for (iDY = -iRange; iDY <= iRange; iDY++)
 				{
-					if (GC.getImprovementInfo(getImprovementType()).isUnique())
+					// This will make it skip the 4 corner Plots
+					if ((iRange > 1) && (iDX == iRange || iDX == -iRange) && (iDY == iRange || iDY == -iRange))
 					{
-						setImprovementOwner(NO_PLAYER);
+						continue;
 					}
-					else
+					pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+					if (pLoopPlot != NULL)
 					{
-						setImprovementType(NO_IMPROVEMENT);
+						iPlotDistance = (plotDistance(getX(), getY(), pLoopPlot->getX(), pLoopPlot->getY()));
+						if (iStrength > 0)
+						{
+							pLoopPlot->changeCulture(ePlayer, (((iStrength + iCenterTileBonus) - iPlotDistance) * iRate), true);
+						}
 					}
 				}
 			}
@@ -720,7 +722,7 @@ void CvPlot::doTurn()
 							if (GET_TEAM(pCity->getTeam()).isHasTech((TechTypes)(GC.getBonusInfo(getBonusType()).getTechReveal())))
 							{
 								szBuffer = gDLL->getText("TXT_KEY_MISC_LOST_WINTER_RESOURCE", GC.getBonusInfo(getBonusType()).getTextKeyWide(), pCity->getNameKey());
-								gDLL->getInterfaceIFace()->addMessage(pCity->getOwner(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MINOR_EVENT, GC.getBonusInfo(getBonusType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
+								GC.getGame().addMessage(pCity->getOwner(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MINOR_EVENT, GC.getBonusInfo(getBonusType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
 							}
 						}
 
@@ -729,7 +731,7 @@ void CvPlot::doTurn()
 							if (GET_TEAM(pCity->getTeam()).isHasTech((TechTypes)(GC.getBonusInfo(getRealBonusType()).getTechReveal())))
 							{
 								szBuffer = gDLL->getText("TXT_KEY_MISC_DISCOVERED_SUMMER_RESOURCE", GC.getBonusInfo(getRealBonusType()).getTextKeyWide(), pCity->getNameKey());
-								gDLL->getInterfaceIFace()->addMessage(pCity->getOwner(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MINOR_EVENT, GC.getBonusInfo(getRealBonusType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
+								GC.getGame().addMessage(pCity->getOwner(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MINOR_EVENT, GC.getBonusInfo(getRealBonusType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
 							}
 						}
 					}
@@ -806,21 +808,21 @@ void CvPlot::doUniqueLairTimecheck()
 	if (iTurnsLeftUnexplored == 0 || getOwnershipDuration() == 1)
 	{
 		szBuffer = gDLL->getText("TXT_KEY_UF_NOTIFY_EXPLORE", GC.getImprovementInfo(getImprovementType()).getTextKeyWide());
-		gDLL->getInterfaceIFace()->addMessage(getOwner(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,  "AS2D_ENEMY_TROOPS", MESSAGE_TYPE_MINOR_EVENT, GC.getImprovementInfo(getImprovementType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"), getX_INLINE(), getY_INLINE(), true, true);
+		GC.getGame().addMessage(getOwner(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,  "AS2D_ENEMY_TROOPS", MESSAGE_TYPE_MINOR_EVENT, GC.getImprovementInfo(getImprovementType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"), getX_INLINE(), getY_INLINE(), true, true);
 	}
 	// Evil plots to summon beasties can't progress if the thing is outside owned territory... I guess? For balance. Otherwise it can trigger if the tile is acquired after being unowned for a long time
 	else if ((iTurnsLeftUnexplored == iCycleLength * 2 && getOwnershipDuration() >= iCycleLength * 2)
 		  || (iTurnsLeftUnexplored >= iCycleLength * 2 && getOwnershipDuration() == iCycleLength * 2))
 	{
 		szBuffer = gDLL->getText("TXT_KEY_UF_NOTIFY_EXPLORE_BUILDUP", GC.getImprovementInfo(getImprovementType()).getTextKeyWide());
-		gDLL->getInterfaceIFace()->addMessage(getOwner(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,  "AS2D_ENEMY_TROOPS", MESSAGE_TYPE_MINOR_EVENT,
+		GC.getGame().addMessage(getOwner(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,  "AS2D_ENEMY_TROOPS", MESSAGE_TYPE_MINOR_EVENT,
 			GC.getImprovementInfo(getImprovementType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
 	}
 	// You done fucked up now son! If xml enabled.
 	else if (GC.getDefineINT("LAIR_AUTO_EXPLORE") > 0 && iTurnsLeftUnexplored >= 4 * iCycleLength && getOwnershipDuration() >= 4 * iCycleLength)
 	{
 		szBuffer = gDLL->getText("TXT_KEY_UF_NOTIFY_BUILDUP_COMPLETE", GC.getImprovementInfo(getImprovementType()).getTextKeyWide());
-		gDLL->getInterfaceIFace()->addMessage(getOwner(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,  "AS2D_PILLAGED", MESSAGE_TYPE_MAJOR_EVENT,
+		GC.getGame().addMessage(getOwner(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer,  "AS2D_PILLAGED", MESSAGE_TYPE_MAJOR_EVENT,
 			GC.getImprovementInfo(getImprovementType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_RED"), getX_INLINE(), getY_INLINE(), true, true);
 
 		CyUnit* pyCaster;
@@ -831,7 +833,7 @@ void CvPlot::doUniqueLairTimecheck()
 		CyArgsList argsList;
 		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyCaster));
 		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyPlot));
-		gDLL->getPythonIFace()->callFunction(PYSpellModule, "exploreLairBigBad", argsList.makeFunctionArgs());
+		gDLL->getPythonIFace()->callFunction(PYSpellModule, "exploreLairBigBad2", argsList.makeFunctionArgs());
 		delete pyPlot; // python fxn must not hold on to this pointer (?)
 		delete pyCaster;
 
@@ -978,7 +980,7 @@ void CvPlot::doLairSpawn()
 		if (eSpawnPlayer != DEMON_PLAYER && eSpawnPlayer != ANIMAL_PLAYER && eSpawnPlayer != ORC_PLAYER)
 		{
 			szBuffer = gDLL->getText("TXT_KEY_IMPROVEMENT_SPAWN_UNIT", GC.getImprovementInfo(getImprovementType()).getTextKeyWide(), pUnit->getName().GetCString());
-			gDLL->getInterfaceIFace()->addMessage(eSpawnPlayer, false, GC.getEVENT_MESSAGE_TIME(), szBuffer,  "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO,
+			GC.getGame().addMessage(eSpawnPlayer, false, GC.getEVENT_MESSAGE_TIME(), szBuffer,  "AS2D_UNITGIFTED", MESSAGE_TYPE_INFO,
 				GC.getUnitInfo((UnitTypes)iUnit).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW"), getX_INLINE(), getY_INLINE(), true, true);
 		}
 
@@ -1035,7 +1037,11 @@ void CvPlot::doImprovementCityWorking()
 	int iSpeedMod = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getImprovementPercent();
 	int iDiscoverMod = std::max(-99, GET_PLAYER(getOwnerINLINE()).getDiscoverRandModifier());
 	int iSpreadMod = std::max(-99, GET_PLAYER(getOwnerINLINE()).getSpreadRandModifier());
-	int iOffset = GC.getGameINLINE().getMapRandNum(GC.getNumBonusInfos(), "Don't wanna weigh first bonuses differently");
+	/** Bonus discovery is gameplay, not map generation, so it must roll on the synced
+		Soren RNG. The map RNG is seeded once from the map seed and is deliberately never
+		reseeded on load, which made every discovery a fixed function of the map seed and
+		made "New Random Seed on Reload" a no-op for it. **/
+	int iOffset = GC.getGameINLINE().getSorenRandNum(GC.getNumBonusInfos(), "Don't wanna weigh first bonuses differently");
 
 	for (int iI = iOffset; iI < GC.getNumBonusInfos() + iOffset; ++iI)
 	{
@@ -1052,7 +1058,7 @@ void CvPlot::doImprovementCityWorking()
 		if (iChance > 0 && canHaveBonus((BonusTypes)iBonus))
 		{
 			iChance = iChance * iSpeedMod / (100 + iDiscoverMod);
-			if (GC.getGameINLINE().getMapRandNum(std::max(0, iChance), "Bonus Discovery") == 0)
+			if (GC.getGameINLINE().getSorenRandNum(std::max(0, iChance), "Bonus Discovery") == 0)
 			{
 				setBonusType((BonusTypes)iBonus);
 				bFound = true;
@@ -1067,7 +1073,7 @@ void CvPlot::doImprovementCityWorking()
 			continue;
 		}
 		iChance = iChance * iSpeedMod / (100 + iSpreadMod);
-		if (GC.getGameINLINE().getMapRandNum(std::max(0, iChance), "Bonus Spread") == 0)
+		if (GC.getGameINLINE().getSorenRandNum(std::max(0, iChance), "Bonus Spread") == 0)
 		{
 			setBonusType((BonusTypes)iBonus);
 			bFound = true;
@@ -1082,7 +1088,7 @@ void CvPlot::doImprovementCityWorking()
 		if (pCity != NULL)
 		{
 			szBuffer = gDLL->getText("TXT_KEY_MISC_DISCOVERED_NEW_RESOURCE", GC.getBonusInfo((BonusTypes)iBonus).getTextKeyWide(), pCity->getNameKey());
-			gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MINOR_EVENT,
+			GC.getGame().addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DISCOVERBONUS", MESSAGE_TYPE_MINOR_EVENT,
 				GC.getBonusInfo((BonusTypes)iBonus).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
 		}
 	}
@@ -1206,8 +1212,12 @@ void CvPlot::updateCulture(bool bBumpUnits, bool bUpdatePlotGroups)
 
 	// Improvements will sometimes overwrite cultural border : Improvements Mods expanded by Ahwaric	21.09.09
 	// Original: setOwner(calculateCulturalOwner(), bBumpUnits, bUpdatePlotGroups);
+	// A dead improvement owner must not keep hold of the plot - fall through to the
+	// normal cultural computation rather than handing the tile to a civ that no
+	// longer exists.
 	if (getImprovementType() != NO_IMPROVEMENT
 	 && getImprovementOwner() != NO_PLAYER
+	 && GET_PLAYER((PlayerTypes)getImprovementOwner()).isAlive()
 	 && (GC.getImprovementInfo(getImprovementType()).isOutsideBorders() || (GC.getImprovementInfo(getImprovementType()).isFort())))
 	{
 		setOwner(getImprovementOwner(), bBumpUnits, bUpdatePlotGroups);
@@ -1595,7 +1605,11 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit)
 /**								---- Start Original Code ----									**
 								pLoopPlot->setImprovementType(NO_IMPROVEMENT);
 /**								----  End Original Code  ----									**/
-								if (!GC.getImprovementInfo(getImprovementType()).isPermanent())
+								// Check the fallout plot's own improvement. This used to read the
+								// centre plot's, which is NO_IMPROVEMENT for a city (meltdowns), so
+								// getImprovementInfo(-1) read out of bounds and the result could differ
+								// between machines (OOS).
+								if (pLoopPlot->getImprovementType() == NO_IMPROVEMENT || !GC.getImprovementInfo(pLoopPlot->getImprovementType()).isPermanent())
 								{
 									pLoopPlot->setImprovementType(NO_IMPROVEMENT);
 								}
@@ -4386,6 +4400,19 @@ PlayerTypes CvPlot::calculateCulturalOwner() const
 
 					if (pLoopCity != NULL)
 					{
+/*************************************************************************************************/
+/**	Teammate tile assignment fix														  START	**/
+/**	The scan above walks a fixed CITY_PLOTS_RADIUS (3) fat cross, but a city's own working	**/
+/**	radius is 1, 2 or 3 (Settlements, normal cities, Sprawling/iPlotRadius buildings).		**/
+/**	Only a city that can actually work this plot may claim it from the culture winner.		**/
+/*************************************************************************************************/
+						if (pLoopCity->getCityPlotIndex(this) == -1)
+						{
+							continue;
+						}
+/*************************************************************************************************/
+/**	Teammate tile assignment fix														    END	**/
+/*************************************************************************************************/
 						if (pLoopCity->getTeam() == GET_PLAYER(eBestPlayer).getTeam() || GET_TEAM(GET_PLAYER(eBestPlayer).getTeam()).isVassal(pLoopCity->getTeam()))
 						{
 							if (getCulture(pLoopCity->getOwnerINLINE()) > 0)
@@ -4396,7 +4423,16 @@ PlayerTypes CvPlot::calculateCulturalOwner() const
 
 									if (pLoopCity->getTeam() == GET_PLAYER(eBestPlayer).getTeam())
 									{
-										iPriority += 5; // priority ranges from 0 to 4 -> give priority to Masters of a Vassal
+/*************************************************************************************************/
+/**	Teammate tile assignment fix														  START	**/
+/**	aiCityPlotPriority was extended to 37 entries (ring 3 = 5/6/7), so the old +5 offset		**/
+/**	no longer kept every Master ahead of every same-team city.								**/
+/*************************************************************************************************/
+//										iPriority += 5; // priority ranges from 0 to 4 -> give priority to Masters of a Vassal
+										iPriority += 8; // priority ranges from 0 to 7 with CITY_PLOTS_RADIUS 3 -> give priority to Masters of a Vassal
+/*************************************************************************************************/
+/**	Teammate tile assignment fix														    END	**/
+/*************************************************************************************************/
 									}
 
 									if ((iPriority < iBestPriority) || ((iPriority == iBestPriority) && (pLoopCity->getOwnerINLINE() == eBestPlayer)))
@@ -5149,6 +5185,23 @@ bool CvPlot::canHavePlotEffect(PlotEffectTypes ePlotEffect) const
 	{
 		return false;
 	}
+
+/*************************************************************************************************/
+/**	Plot Effects on Peaks					08/28/26											**/
+/**		Peaks are a PLOT TYPE, not a terrain: isPeak() tests getPlotType() == PLOT_PEAK, and		**/
+/**		nothing assigns TERRAIN_PEAK to a mountain - the DLL never derives terrain from plot		**/
+/**		type, and no shipped map script sets it. A peak therefore keeps the grass/plains/taiga	**/
+/**		terrain the generator gave it, all of which several plot effects permit, so effects		**/
+/**		could spawn and spread onto mountains. CvPlot::canHaveFeature already refuses peaks		**/
+/**		the same way; this brings plot effects into line with it.								**/
+/*************************************************************************************************/
+	if (isPeak())
+	{
+		return false;
+	}
+/*************************************************************************************************/
+/**	Plot Effects on Peaks						END												**/
+/*************************************************************************************************/
 
 	if (!GC.getPlotEffectInfo(ePlotEffect).isTerrain((TerrainTypes)getTerrainType()))
 	{
@@ -6315,8 +6368,8 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 	if (pOldCity != NULL)
 	{
 		szBuffer = gDLL->getText("TXT_KEY_MISC_CITY_REVOLTED_JOINED", pOldCity->getNameKey(), GET_PLAYER(eNewValue).getCivilizationDescriptionKey());
-		gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CULTUREFLIP", MESSAGE_TYPE_MAJOR_EVENT,  ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
-		gDLL->getInterfaceIFace()->addMessage(eNewValue, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CULTUREFLIP", MESSAGE_TYPE_MAJOR_EVENT,  ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+		GC.getGame().addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CULTUREFLIP", MESSAGE_TYPE_MAJOR_EVENT,  ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+		GC.getGame().addMessage(eNewValue, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CULTUREFLIP", MESSAGE_TYPE_MAJOR_EVENT,  ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 
 		szBuffer = gDLL->getText("TXT_KEY_MISC_CITY_REVOLTS_JOINS", pOldCity->getNameKey(), GET_PLAYER(eNewValue).getCivilizationDescriptionKey());
 		GC.getGameINLINE().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, getOwnerINLINE(), szBuffer, getX_INLINE(), getY_INLINE(), (ColorTypes)GC.getInfoTypeForString("COLOR_ALT_HIGHLIGHT_TEXT"));
@@ -6498,6 +6551,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 		{
 			updatePlotGroup();
 		}
+	
 
 		if (bCheckUnits)
 		{
@@ -6890,7 +6944,27 @@ void CvPlot::setTerrainType(TerrainTypes eNewValue, bool bRecalculate, bool bReb
 		bUpdateSight = true;
 		updateSeeFromSight(false, true);
 	}
+	if (isOwned())
+	{
+		TraitTriggeredData kTrigger;
+		kTrigger.m_iImprovement = getImprovementType();
+		kTrigger.m_iTerrain = getTerrainType();
+		kTrigger.m_iFeature = getFeatureType();
+		kTrigger.m_bHill = isHills();
+		kTrigger.m_bPeak = isPeak();
+		GET_PLAYER(getOwnerINLINE()).doTraitTriggers(TRAITHOOK_LOSE_PLOT_OWNERSHIP, &kTrigger);
+	}
 	m_eTerrainType = eNewValue;
+	if (isOwned())
+	{
+		TraitTriggeredData kTrigger;
+		kTrigger.m_iImprovement = getImprovementType();
+		kTrigger.m_iTerrain = getTerrainType();
+		kTrigger.m_iFeature = getFeatureType();
+		kTrigger.m_bHill = isHills();
+		kTrigger.m_bPeak = isPeak();
+		GET_PLAYER(getOwnerINLINE()).doTraitTriggers(TRAITHOOK_GAIN_PLOT_OWNERSHIP, &kTrigger);
+	}
 	if (bUpdateSight)
 	{
 		updateSeeFromSight(true, true);
@@ -7372,7 +7446,7 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 		if (isOwned())
 		{
 			TraitTriggeredData kData;
-			kData.m_iImprovement = eOldImprovement;
+			kData.m_iImprovement = eNewValue;
 			GET_PLAYER(getOwner()).doTraitTriggers(TRAITHOOK_GAIN_IMPROVEMENT, &kData);
 		}
 		// Erase link to potential old lair spawns. Upgraded lairs thus may have more guards, if weaker
@@ -7743,10 +7817,10 @@ void CvPlot::setPlotCity(CvCity* pNewValue)
 			if (pPlotGroup != NULL)
 			{
 				FAssertMsg((0 < GC.getNumBonusInfos()), "GC.getNumBonusInfos() is not greater than zero but an array is being allocated in CvPlot::setPlotCity");
-			//	for (int iI = 0; iI < GC.getNumBonusInfos(); ++iI)
-			//	{
-			//		getPlotCity()->changeNumBonuses(((BonusTypes)iI), pPlotGroup->getNumBonuses((BonusTypes)iI));
-			//	}
+				for (iI = 0; iI < GC.getNumBonusInfos(); ++iI)
+				{
+					getPlotCity()->changeNumBonuses(((BonusTypes)iI), pPlotGroup->getNumBonuses((BonusTypes)iI));
+				}
 			}
 		}
 		updatePlotGroupBonus(true);
@@ -7958,7 +8032,7 @@ int CvPlot::getYield(YieldTypes eIndex) const
 }
 
 
-int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnoreFeature) const
+int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnoreFeature, bool bClampToZero) const
 {
 	BonusTypes eBonus;
 	int iYield;
@@ -8051,6 +8125,14 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 /**	CivPlotMods								END													**/
 /*************************************************************************************************/
 
+	// The player overload adds civ/trait terrain and feature yields on top of this value, so it
+	// asks for the raw sum and clamps once at the end; clamping here first would let those bonuses
+	// cancel out penalties (hills/jungle -1 food) that had already pushed the sum below zero.
+	if (!bClampToZero)
+	{
+		return iYield;
+	}
+
 	return std::max(0, iYield);
 }
 
@@ -8075,7 +8157,8 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, PlayerTypes ePlayer, bool bI
 {
 	int iYield;
 
-	iYield = calculateNatureYield(eYield, ((ePlayer != NO_PLAYER) ? GET_PLAYER(ePlayer).getTeam() : NO_TEAM), bIgnoreFeature);
+	// Unclamped: the civ/trait yields below must be summed with hills/feature penalties before the zero floor.
+	iYield = calculateNatureYield(eYield, ((ePlayer != NO_PLAYER) ? GET_PLAYER(ePlayer).getTeam() : NO_TEAM), bIgnoreFeature, false);
 
 	if (ePlayer != NO_PLAYER)
 	{
@@ -8101,7 +8184,7 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, PlayerTypes ePlayer, bool bI
 	   		}
 	}
 
-	return iYield;
+	return std::max(0, iYield);
 }
 
 int CvPlot::calculateBestNatureYield(YieldTypes eIndex, PlayerTypes ePlayer) const
@@ -8343,7 +8426,18 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay) const
 				bCity = true;
 			}
 		}
+		if (getImprovementType() != NO_IMPROVEMENT)
+		{
+			pWorkingCity = getWorkingCity();
 
+			if (pWorkingCity != NULL)
+			{
+				if (!bDisplay || pWorkingCity->isRevealed(GC.getGameINLINE().getActiveTeam(), false))
+				{
+					iYield += pWorkingCity->getLocalImprovementClassYield((ImprovementClassTypes)GC.getImprovementInfo((ImprovementTypes)getImprovementType()).getImprovementClass(),eYield);
+				}
+			}
+		}
 		if (isWater())
 		{
 			if (!isImpassable())
@@ -8695,7 +8789,12 @@ int CvPlot::countTotalCultureControl() const
 }
 PlayerTypes CvPlot::findHighestCultureControlPlayer() const
 {
-	if (getImprovementOwner() != NO_PLAYER && getImprovementType() != NO_IMPROVEMENT)
+	// The culture-control loops below only consider living players; this
+	// short-circuit must do the same, or a dead improvement owner is returned
+	// as the cultural owner of the plot.
+	if (getImprovementOwner() != NO_PLAYER
+	 && GET_PLAYER((PlayerTypes)getImprovementOwner()).isAlive()
+	 && getImprovementType() != NO_IMPROVEMENT)
 	{
 		if (GC.getImprovementInfo(getImprovementType()).isOutsideBorders())
 		{
@@ -8879,9 +8978,10 @@ void CvPlot::clearCultureControl(PlayerTypes ePlayer, ImprovementTypes eImprovem
 		return;
 	}
 
+	changeCultureControl(ePlayer, -GC.getImprovementInfo(eImprovement).getCultureCenterBonus(), bUpdateInterface);
+
 	int iRange = GC.getImprovementInfo(eImprovement).getCultureRange();
 	int iStrength = GC.getImprovementInfo(eImprovement).getCultureControlStrength();
-	int iCenterTileBonus = GC.getImprovementInfo(eImprovement).getCultureCenterBonus();
 	int iDX, iDY;
 	CvPlot* pLoopPlot;
 	for (iDX = -iRange; iDX <= iRange; iDX++)
@@ -8902,7 +9002,7 @@ void CvPlot::clearCultureControl(PlayerTypes ePlayer, ImprovementTypes eImprovem
 
 			if (iStrength > 0)
 			{
-				pLoopPlot->changeCultureControl(ePlayer, -pLoopPlot->getCultureControl(ePlayer), bUpdateInterface);
+				pLoopPlot->changeCultureControl(ePlayer, -iStrength, bUpdateInterface);
 			}
 		}
 	}
@@ -9098,11 +9198,10 @@ void CvPlot::setPlotGroup(PlayerTypes ePlayer, CvPlotGroup* pNewValue)
 				if (pCity->getOwnerINLINE() == ePlayer)
 				{
 					FAssertMsg((0 < GC.getNumBonusInfos()), "GC.getNumBonusInfos() is not greater than zero but an array is being allocated in CvPlot::setPlotGroup");
-				//	for (int iI = 0; iI < GC.getNumBonusInfos(); ++iI)
-				//	{
-				//		pCity->changeNumBonuses(((BonusTypes)iI), -(pOldPlotGroup->getNumBonuses((BonusTypes)iI)));
-				//		pCity->setBonusPlotGroupUpdated((BonusTypes)iI, true);
-				//	}
+					for (iI = 0; iI < GC.getNumBonusInfos(); ++iI)
+					{
+						pCity->changeNumBonuses(((BonusTypes)iI), -(pOldPlotGroup->getNumBonuses((BonusTypes)iI)));
+					}
 				}
 			}
 		}
@@ -9115,17 +9214,25 @@ void CvPlot::setPlotGroup(PlayerTypes ePlayer, CvPlotGroup* pNewValue)
 		{
 			m_aiPlotGroup[ePlayer] = pNewValue->getID();
 		}
-		//pOldPlotGroup->removePlot(this);
+
+		if (getPlotGroup(ePlayer) != NULL)
+		{
+			if (pCity != NULL)
+			{
+				if (pCity->getOwnerINLINE() == ePlayer)
+				{
+					FAssertMsg((0 < GC.getNumBonusInfos()), "GC.getNumBonusInfos() is not greater than zero but an array is being allocated in CvPlot::setPlotGroup");
+					for (iI = 0; iI < GC.getNumBonusInfos(); ++iI)
+					{
+						pCity->changeNumBonuses(((BonusTypes)iI), getPlotGroup(ePlayer)->getNumBonuses((BonusTypes)iI));
+					}
+				}
+			}
+		}
 		if (ePlayer == getOwnerINLINE())
 		{
 			updatePlotGroupBonus(true);
-			if (pNewValue != NULL)
-			{
-				pNewValue->updatePlotGroupBonusCities();
-			}
 		}
-		
-
 	}
 }
 
@@ -9139,7 +9246,7 @@ void CvPlot::updatePlotGroup()
 	{
 		if (GET_PLAYER((PlayerTypes)iI).isAlive())
 		{
-			updatePlotGroup((PlayerTypes)iI,true);
+			updatePlotGroup((PlayerTypes)iI);
 		}
 	}
 }
@@ -9244,62 +9351,61 @@ void CvPlot::updatePlotGroup(PlayerTypes ePlayer, bool bRecalculate)
 		{
 			GET_PLAYER(ePlayer).initPlotGroup(this);
 		}
+		mergeCityPlotGroup(ePlayer);
 	}
-	if (getMaxOutgoingAirlift()>0|| (isCity() && getPlotCity()->getMaxAirlift()>0))
+}
+
+void CvPlot::mergeCityPlotGroup(PlayerTypes ePlayer)
+{
+	CvPlotGroup* pPlotGroup = getPlotGroup(ePlayer);
+
+	if (pPlotGroup == NULL)
 	{
-		TeamTypes team = GET_PLAYER(ePlayer).getTeam();
-		CvCity* pLoopCity;
-		int iI;
-		int iLoop;
-		for (int iI = 0; iI < MAX_PLAYERS; iI++)
+		return;
+	}
+	CvCity* pCity = NULL;
+	CLLNode<XYCoords>* pPlotNode;
+	CvPlot* pLoopPlot;
+	pPlotNode = pPlotGroup->headPlotsNode();
+
+	while (pPlotNode != NULL)
+	{
+		pLoopPlot = GC.getMapINLINE().plotSorenINLINE(pPlotNode->m_data.iX, pPlotNode->m_data.iY);
+		if (pLoopPlot->isCity() && pLoopPlot->getPlotCity()->getOwner() == ePlayer && pLoopPlot->getPlotCity()->getMaxAirlift() > 0)
 		{
-			if (GET_PLAYER((PlayerTypes)iI).isAlive())
+			pCity = pLoopPlot->getPlotCity();
+			break;
+		}
+		pPlotNode = pPlotGroup->nextPlotsNode(pPlotNode);
+	}
+	if (pCity == NULL)
+	{
+		return;
+	}
+	int iLoop;
+	CvCity* pLoopCity;
+	for (int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (GET_PLAYER((PlayerTypes)iI).isAlive() && (iI == ePlayer || GET_PLAYER((PlayerTypes)iI).getTeam() == GET_PLAYER((PlayerTypes)ePlayer).getTeam()))
+		{
+			for (pLoopCity = GET_PLAYER((PlayerTypes)iI).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iI).nextCity(&iLoop))
 			{
-				for (pLoopCity = GET_PLAYER((PlayerTypes)iI).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iI).nextCity(&iLoop))
+				if (pLoopCity->getMaxAirlift() > 0 && pLoopCity->plot()->getPlotGroup(ePlayer) != pPlotGroup)
 				{
-					pAdjacentPlotGroup = pLoopCity->plot()->getPlotGroup(ePlayer);
-					if ((pAdjacentPlotGroup != NULL) && (pAdjacentPlotGroup != pPlotGroup))
+					if (pLoopCity->plot()->getPlotGroup(ePlayer) != NULL)
 					{
-						if ((pLoopCity->getMaxAirlift()) && (pLoopCity->isVisible(team, false)))
-						{
-							if (pPlotGroup == NULL)
-							{
-								pAdjacentPlotGroup->addPlot(this);
-								pPlotGroup = pAdjacentPlotGroup;
-								FAssertMsg(getPlotGroup(ePlayer) == pPlotGroup, "ePlayer's plot group is expected to equal pPlotGroup");
-							}
-							else
-							{
-								FAssertMsg(getPlotGroup(ePlayer) == pPlotGroup, "ePlayer's plot group is expected to equal pPlotGroup");
-								GC.getMapINLINE().combinePlotGroups(ePlayer, pPlotGroup, pAdjacentPlotGroup);
-								pPlotGroup = getPlotGroup(ePlayer);
-								FAssertMsg(pPlotGroup != NULL, "PlotGroup is not assigned a valid value");
-							}
-						}
+						GC.getMapINLINE().combinePlotGroups(ePlayer, pPlotGroup, pLoopCity->plot()->getPlotGroup(ePlayer));
+						pPlotGroup = getPlotGroup(ePlayer);
+					}
+					else
+					{
+						pPlotGroup->addPlot(pLoopCity->plot());
 					}
 				}
 			}
 		}
-		if (pPlotGroup == NULL)
-		{
-			CvPlotGroup* pSecondPlotGroup = GET_PLAYER(ePlayer).findPlotGroup(this);
-			if (pSecondPlotGroup == NULL)
-			{
-				if (!GET_PLAYER(ePlayer).findEmptyPlotGroup(this))
-				{
-					pPlotGroup = GET_PLAYER(ePlayer).initPlotGroup(this);
-					pPlotGroup->addPlot(this);
-				}
-			}
-			else
-			{
-				setPlotGroup(ePlayer, pSecondPlotGroup);
-			}
-		}
 	}
-
 }
-
 
 int CvPlot::getVisibilityCount(TeamTypes eTeam) const
 {
@@ -10162,7 +10268,7 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, TeamTypes eTeam
 						pCity->changeFeatureProduction(iProduction);
 
 						szBuffer = gDLL->getText("TXT_KEY_MISC_CLEARING_FEATURE_BONUS", GC.getFeatureInfo(getFeatureType()).getTextKeyWide(), iProduction, pCity->getNameKey());
-						gDLL->getInterfaceIFace()->addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer,  ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), MESSAGE_TYPE_INFO, GC.getFeatureInfo(getFeatureType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
+						GC.getGame().addMessage(pCity->getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer,  ARTFILEMGR.getInterfaceArtInfo("WORLDBUILDER_CITY_EDIT")->getPath(), MESSAGE_TYPE_INFO, GC.getFeatureInfo(getFeatureType()).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
 					}
 
 					// Python Event
@@ -10260,14 +10366,27 @@ void CvPlot::updateFeatureSymbol(bool bForce)
 /*************************************************************************************************/
 	if (getPlotEffectType() != NO_PLOT_EFFECT)
 	{
-		eFeature = (FeatureTypes)GC.getPlotEffectInfo(getPlotEffectType()).getDefaultFeatureGraphics();
-	//	if (eFeature != NO_FEATURE)
-	//	{
-	//		eFeature = (FeatureTypes)GC.getPlotEffectInfo(getPlotEffectType()).getFeatureGraphics(eFeature);
-		CvString szError;
-		szError.Format("changing feature");
-		gDLL->logMsg("featuregraphics.log", szError);
-	//	}
+		// A plot effect draws its own feature art in place of whatever the plot has.
+		// Only when it actually specifies some: overwriting eFeature with NO_FEATURE
+		// reaches the test below and destroys the plot's feature symbol, so an effect
+		// with no art of its own would blank the forest or jungle underneath it rather
+		// than leaving it alone. Every plot effect currently ships DefaultFeatureGraphics,
+		// so this guard is for the next one that does not.
+		const FeatureTypes eEffectFeature =
+			(FeatureTypes)GC.getPlotEffectInfo(getPlotEffectType()).getDefaultFeatureGraphics();
+
+		if (eEffectFeature != NO_FEATURE)
+		{
+			eFeature = eEffectFeature;
+		}
+
+		// Note: CvPlotEffectInfo also carries a per-feature FeatureGraphics table, meant
+		// to let an effect vary its art with the feature underneath. The only reference
+		// to getFeatureGraphics() in the DLL was commented out here alongside a
+		// debugging logMsg, which was left live and wrote a constant "changing feature"
+		// line to featuregraphics.log for every affected plot on every tile art rebuild.
+		// The log call is gone. Re-enabling the per-feature lookup is a rendering change
+		// rather than a fix, so it stays disabled and recorded here instead of guessed at.
 	}
 
 
@@ -11028,7 +11147,7 @@ void CvPlot::doPlotEffect()
 				{
 					// Tell the owner of this city.
 					szBuffer = gDLL->getText("TXT_KEY_MISC_PLOT_EFFECT_APPEAR_NEAR_CITY", GC.getPlotEffectInfo((PlotEffectTypes)iI).getTextKeyWide(), pCity->getNameKey());
-				//	gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_FEATUREGROWTH", MESSAGE_TYPE_INFO,
+				//	GC.getGame().addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_FEATUREGROWTH", MESSAGE_TYPE_INFO,
 				//		GC.getPlotEffectInfo((PlotEffectTypes)iI).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
 				}
 			}
@@ -11194,7 +11313,7 @@ void CvPlot::doFeature()
 								{
 									// Tell the owner of this city.
 									szBuffer = gDLL->getText("TXT_KEY_MISC_FEATURE_GROWN_NEAR_CITY", GC.getFeatureInfo((FeatureTypes) iI).getTextKeyWide(), pCity->getNameKey());
-									gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_FEATUREGROWTH", MESSAGE_TYPE_INFO, GC.getFeatureInfo((FeatureTypes) iI).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
+									GC.getGame().addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_FEATUREGROWTH", MESSAGE_TYPE_INFO, GC.getFeatureInfo((FeatureTypes) iI).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WHITE"), getX_INLINE(), getY_INLINE(), true, true);
 								}
 
 								break;
@@ -11310,8 +11429,8 @@ void CvPlot::doCulture()
 
 								// XXX announce for all seen cities?
 								szBuffer = gDLL->getText("TXT_KEY_MISC_REVOLT_IN_CITY", GET_PLAYER(eCulturalOwner).getCivilizationAdjective(), pCity->getNameKey());
-								gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITY_REVOLT", MESSAGE_TYPE_MINOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("INTERFACE_RESISTANCE")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
-								gDLL->getInterfaceIFace()->addMessage(eCulturalOwner, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITY_REVOLT", MESSAGE_TYPE_MINOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("INTERFACE_RESISTANCE")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+								GC.getGame().addMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITY_REVOLT", MESSAGE_TYPE_MINOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("INTERFACE_RESISTANCE")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_NEGATIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
+								GC.getGame().addMessage(eCulturalOwner, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_CITY_REVOLT", MESSAGE_TYPE_MINOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("INTERFACE_RESISTANCE")->getPath(), (ColorTypes)GC.getInfoTypeForString("COLOR_POSITIVE_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 							}
 						}
 					}
@@ -11567,7 +11686,7 @@ void CvPlot::read(FDataStreamBase* pStream)
 	pStream->Read(&m_ePlotEffectType);
 	pStream->Read(&m_eBonusType);
 	pStream->Read(&m_eImprovementType);
-	pStream->Read(&m_eRouteType);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_ROUTE, &m_eRouteType);
 	pStream->Read(&m_eRiverNSDirection);
 	pStream->Read(&m_eRiverWEDirection);
 
@@ -11599,15 +11718,15 @@ void CvPlot::read(FDataStreamBase* pStream)
 /**	New Tag Defs	(PlotInfos)				12/31/08								Xienwolf	**/
 /**									Read Data from Save Files									**/
 /*************************************************************************************************/
-	pStream->Read(&m_eRealFeatureType);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_FEATURE, &m_eRealFeatureType);
 	pStream->Read(&m_iRealFeatureVariety);
 	pStream->Read(&m_iTempFeatureTimer);
-	pStream->Read(&m_eRealBonusType);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_BONUS, &m_eRealBonusType);
 	pStream->Read(&m_iTempBonusTimer);
 	pStream->Read(&m_iNumLairSpawnsAlive);
 	pStream->Read(&m_bNeedsRebuilding);
 	//ClimateSystem:
-	pStream->Read(&m_eClimate);
+	CvSaveManifest::readId(pStream, CvSaveManifest::CONTENT_CLIMATE, &m_eClimate);
 	pStream->Read(&m_eNaturalClimate);
 	pStream->Read(&m_iTemperature);
 	pStream->Read(&m_iHumidity);
@@ -11823,6 +11942,7 @@ void CvPlot::read(FDataStreamBase* pStream)
 //
 void CvPlot::write(FDataStreamBase* pStream)
 {
+	CvSaveSizeProbe::countObject("CvPlot");
 	uint iI;
 
 	uint uiFlag=0;
@@ -12956,6 +13076,18 @@ bool CvPlot::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible) const
 					return false;
 				}
 			}
+			if (GC.getUnitInfo(eUnit).getPrereqPopulation() != 0)
+			{
+				if (NULL == pCity)
+				{
+					return false;
+				}
+				if (pCity->getPopulation() < GC.getUnitInfo(eUnit).getPrereqPopulation())
+				{
+					return false;
+				}
+
+			}
 		}
 //FfH: End Modify
 
@@ -14010,9 +14142,21 @@ void CvPlot::setClimate(ClimateZoneTypes eClimate)
 
 		if (GC.IsGraphicsInitialized())
 		{
+			// Capture the feature BEFORE the terrain is switched. setTerrainClassType
+			// -> setTerrainType strips any feature that is not valid on the new
+			// terrain (a Forest cannot stand on Desert), so by the time the callback
+			// runs the plot has already lost it. onClimateChange has to know which
+			// feature the plot HAD in order to convert it - without this every
+			// tree-conversion branch in the hook silently tests NO_FEATURE and does
+			// nothing, and the feature is simply destroyed instead of transformed.
+			FeatureTypes eOldFeature = getFeatureType();
+			int iOldFeatureVariety = getFeatureVariety();
+
 			setTerrainClassType((TerrainClassTypes)GC.getClimateZoneInfo(getClimate()).getTerrainClass(), false, false);
 
 			argsList.add(getClimate());
+			argsList.add(eOldFeature);
+			argsList.add(iOldFeatureVariety);
 			gDLL->getPythonIFace()->callFunction(PYFlavourModule, "onClimateChange", argsList.makeFunctionArgs());
 		}
 	}
@@ -14120,12 +14264,12 @@ void CvPlot::setHumidity(int iHumidity)
 	}
 }
 
-int CvPlot::getNaturalTemperature() const
+float CvPlot::getNaturalTemperature() const
 {
 	return m_iNaturalTemperature;
 }
 
-void CvPlot::changeNaturalTemperature(int iChange)
+void CvPlot::changeNaturalTemperature(float iChange)
 {
 	if (iChange != 0)
 	{
@@ -14133,7 +14277,7 @@ void CvPlot::changeNaturalTemperature(int iChange)
 	}
 }
 
-void CvPlot::setNaturalTemperature(int iNewValue)
+void CvPlot::setNaturalTemperature(float iNewValue)
 {
 	if (iNewValue != getNaturalTemperature())
 	{
@@ -14142,12 +14286,12 @@ void CvPlot::setNaturalTemperature(int iNewValue)
 	}
 }
 
-int CvPlot::getNaturalHumidity() const
+float CvPlot::getNaturalHumidity() const
 {
 	return m_iNaturalHumidity;
 }
 
-void CvPlot::changeNaturalHumidity(int iChange)
+void CvPlot::changeNaturalHumidity(float iChange)
 {
 	if (iChange != 0)
 	{
@@ -14155,7 +14299,7 @@ void CvPlot::changeNaturalHumidity(int iChange)
 	}
 }
 
-void CvPlot::setNaturalHumidity(int iNewValue)
+void CvPlot::setNaturalHumidity(float iNewValue)
 {
 	if (iNewValue != getNaturalHumidity())
 	{

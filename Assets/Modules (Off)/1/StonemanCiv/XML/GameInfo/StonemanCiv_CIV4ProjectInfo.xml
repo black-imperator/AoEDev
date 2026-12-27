@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Soren Johnson (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Project -->
+<Civ4ProjectInfo xmlns="x-schema:StonemanCiv_CIV4GameInfoSchema.xml">
+	<ProjectInfos>
+		<ProjectInfo>
+			<!-- Stoneman Stone Dance -->
+			<Type>PROJECT_STONEMAN_SETTLER</Type>
+			<Description>TXT_KEY_PROJECT_STONEMAN_SETTLER</Description>
+			<Civilopedia>TXT_KEY_PROJECT_STONEMAN_SETTLER_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_PROJECT_STONEMAN_SETTLER_STRATEGY</Strategy>
+			<Help>TXT_KEY_PROJECT_STONEMAN_SETTLER_HELP</Help>
+			<iCost>200</iCost>
+			<Button>Art/Interface/Buttons/Projects/PrepareExpedition.dds</Button>
+			<PrereqCivilizations>
+				<PrereqCivilization>CIVILIZATION_STONEMEN</PrereqCivilization>
+			</PrereqCivilizations>
+			<iAIWeight>1000</iAIWeight>
+			<TechPrereq>TECH_MYSTICISM</TechPrereq>
+			<!--<iMaxTeamInstances>2</iMaxTeamInstances>
+			<iCooldown>30</iCooldown>-->
+		</ProjectInfo>
+	</ProjectInfos>
+</Civ4ProjectInfo>

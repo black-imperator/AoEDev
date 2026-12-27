@@ -230,6 +230,14 @@
 						<iYield>1</iYield>
 					</ImprovementYields>
 				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_FISHING_BOATS_GRIGORI</ImprovementType>
+					<ImprovementYields>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
 			</ImprovementYieldChanges>
 		</TraitInfo>
 		<TraitInfo>		<!-- Hunter -->
@@ -267,6 +275,14 @@
 			<ImprovementYieldChanges>
 				<ImprovementYieldChange>
 					<ImprovementType>IMPROVEMENT_CAMP</ImprovementType>
+					<ImprovementYields>
+						<iYield>1</iYield>
+						<iYield>0</iYield>
+						<iYield>1</iYield>
+					</ImprovementYields>
+				</ImprovementYieldChange>
+				<ImprovementYieldChange>
+					<ImprovementType>IMPROVEMENT_CAMP_GRIGORI</ImprovementType>
 					<ImprovementYields>
 						<iYield>1</iYield>
 						<iYield>0</iYield>
@@ -629,6 +645,7 @@
 			<Civilopedia>TXT_KEY_TRAIT_AGNOSTIC_PEDIA</Civilopedia>
 			<ShortDescription>TXT_KEY_TRAIT_AGNOSTIC_SHORT</ShortDescription>
 			<bAgnostic>1</bAgnostic>
+			<iGreatPeopleRateModifier>-50</iGreatPeopleRateModifier>
 		</TraitInfo>
 		<TraitInfo>		<!-- Cold Blooded - Cualli -->
 			<Type>TRAIT_COLD_BLOODED</Type>
@@ -1316,6 +1333,351 @@
 
 		</TraitInfo>
 		<!-- Emergent traits -->
+		<TraitInfo>		<!-- BlankBanner -->
+			<Type>TRAIT_BLANK_BANNER</Type>
+			<NextTrait>TRAIT_BLANK_BANNER2</NextTrait>
+			<iLevel>1</iLevel>
+			<TraitClass>TRAITCLASS_EMERGENT</TraitClass>
+			<Description>TXT_KEY_TRAIT_BLANK_BANNER</Description>
+			<Civilopedia>TXT_KEY_TRAIT_BLANK_BANNER_PEDIA</Civilopedia>
+			<ShortDescription>TXT_KEY_TRAIT_BLANK_BANNER_SHORT</ShortDescription>
+			<TradeYieldModifiers>
+				<iYield>0</iYield>
+				<iYield>0</iYield>
+				<iYield>-50</iYield>
+			</TradeYieldModifiers>
+			<FreePromotions>
+				<FreePromotion>
+					<PromotionType>PROMOTION_BLANK_BANNER</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+			</FreePromotions>
+			<FreePromotionUnitCombats>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ANIMAL</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_BEAST</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_WORKER</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+			</FreePromotionUnitCombats>
+			<ExtraUnitClasses>
+				<ExtraUnitClass>
+					<UnitClassType>UNITCLASS_CHAMPION</UnitClassType>
+					<UnitType>UNIT_VAMPIRE</UnitType>
+				</ExtraUnitClass>
+				<ExtraUnitClass>
+					<UnitClassType>UNITCLASS_ASSASSIN</UnitClassType>
+					<UnitType>UNIT_GHOST</UnitType>
+				</ExtraUnitClass>
+				<ExtraUnitClass>
+					<UnitClassType>UNITCLASS_RANGER</UnitClassType>
+					<UnitType>UNIT_CHISLEV_RANGER</UnitType>
+				</ExtraUnitClass>
+				<ExtraUnitClass>
+					<UnitClassType>UNITCLASS_MAGE</UnitClassType>
+					<UnitType>UNIT_NECROMANCER</UnitType>
+				</ExtraUnitClass>
+				<ExtraUnitClass>
+					<UnitClassType>UNITCLASS_DRUID</UnitClassType>
+					<UnitType>UNIT_HARUSPEX</UnitType>
+				</ExtraUnitClass>
+			</ExtraUnitClasses>
+		</TraitInfo>
+		<TraitInfo>		<!-- _BLANK_BANNER 2 -->
+			<Type>TRAIT_BLANK_BANNER2</Type>
+			<ParentTrait>TRAIT_BLANK_BANNER</ParentTrait>
+			<NextTrait>TRAIT_BLANK_BANNER3</NextTrait>
+			<iLevel>2</iLevel>
+			<iMinRequiredPoints>300</iMinRequiredPoints>
+			<TraitClass>TRAITCLASS_EMERGENT</TraitClass>
+			<Description>TXT_KEY_TRAIT_BLANK_BANNER</Description>
+			<Civilopedia>TXT_KEY_TRAIT_BLANK_BANNER_PEDIA</Civilopedia>
+			<ShortDescription>TXT_KEY_TRAIT_BLANK_BANNER_SHORT</ShortDescription>
+			<FreePromotions>
+				<FreePromotion>
+					<PromotionType>PROMOTION_RESOLUTE</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+			</FreePromotions>
+			<FreePromotionUnitCombats>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+			</FreePromotionUnitCombats>
+		</TraitInfo>
+		<TraitInfo>		<!-- _BLANK_BANNER 3 -->
+			<Type>TRAIT_BLANK_BANNER3</Type>
+			<ParentTrait>TRAIT_BLANK_BANNER</ParentTrait>
+			<iLevel>3</iLevel>
+			<iHappiness>3</iHappiness>
+			<iMinRequiredPoints>1500</iMinRequiredPoints>
+			<TraitClass>TRAITCLASS_EMERGENT</TraitClass>
+			<Description>TXT_KEY_TRAIT_BLANK_BANNER</Description>
+			<Civilopedia>TXT_KEY_TRAIT_BLANK_BANNER_PEDIA</Civilopedia>
+			<ShortDescription>TXT_KEY_TRAIT_BLANK_BANNER_SHORT</ShortDescription>
+			<FreePromotions>
+				<FreePromotion>
+					<PromotionType>PROMOTION_RESOLUTE2</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+			</FreePromotions>
+			<FreePromotionUnitCombats>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+			</FreePromotionUnitCombats>
+		</TraitInfo>
+		<TraitInfo>		<!-- Shining -->
+			<Type>TRAIT_SHINING</Type>
+			<NextTrait>TRAIT_SHINING2</NextTrait>
+			<iLevel>1</iLevel>
+			<TraitClass>TRAITCLASS_EMERGENT</TraitClass>
+			<Description>TXT_KEY_TRAIT_SHINING</Description>
+			<Civilopedia>TXT_KEY_TRAIT_SHINING_PEDIA</Civilopedia>
+			<ShortDescription>TXT_KEY_TRAIT_SHINING_SHORT</ShortDescription>
+					<FreePromotions>
+				<FreePromotion>
+					<PromotionType>PROMOTION_HOLY_DEFENDER</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+			</FreePromotions>
+			<FreePromotionUnitCombats>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+			</FreePromotionUnitCombats>
+	
+		</TraitInfo>
+		<TraitInfo>		<!-- _SHINING 2 -->
+			<Type>TRAIT_SHINING2</Type>
+			<ParentTrait>TRAIT_SHINING</ParentTrait>
+			<NextTrait>TRAIT_SHINING</NextTrait>
+			<iLevel>2</iLevel>
+			<iMinRequiredPoints>300</iMinRequiredPoints>
+			<TraitClass>TRAITCLASS_EMERGENT</TraitClass>
+			<Description>TXT_KEY_TRAIT_SHINING</Description>
+			<Civilopedia>TXT_KEY_TRAIT_SHINING_PEDIA</Civilopedia>
+			<ShortDescription>TXT_KEY_TRAIT_SHINING_SHORT</ShortDescription>
+			<FreePromotions>
+				<FreePromotion>
+					<PromotionType>PROMOTION_BRIGIT_AFFINITY</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+			</FreePromotions>
+			<FreePromotionUnitCombats>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ROGUE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+			</FreePromotionUnitCombats>
+		</TraitInfo>
+		<TraitInfo>		<!-- shining 3 -->
+			<Type>TRAIT_SHINING3</Type>
+			<ParentTrait>TRAIT_SHINING</ParentTrait>
+			<iLevel>3</iLevel>
+			<iMinRequiredPoints>1500</iMinRequiredPoints>
+			<TraitClass>TRAITCLASS_EMERGENT</TraitClass>
+			<Description>TXT_KEY_TRAIT_SHINING</Description>
+			<Civilopedia>TXT_KEY_TRAIT_SHINING_PEDIA</Civilopedia>
+			<ShortDescription>TXT_KEY_TRAIT_SHINING_SHORT</ShortDescription>
+		</TraitInfo>
 		<TraitInfo>		<!-- Craftmaster -->
 			<Type>TRAIT_CRAFTMASTER</Type>
 			<NextTrait>TRAIT_CRAFTMASTER2</NextTrait>
@@ -1581,7 +1943,12 @@
 					<bFreePromotion>1</bFreePromotion>
 				</FreePromotion>
 			</FreePromotions>
-			<TraitClass>TRAITCLASS_EMERGENT</TraitClass>
+			<FreePromotionUnitCombats>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+			</FreePromotionUnitCombats><TraitClass>TRAITCLASS_EMERGENT</TraitClass>
 			<Description>TXT_KEY_TRAIT_HEMAPYROSYNCRETISTIC</Description>
 			<Civilopedia>TXT_KEY_TRAIT_HEMAPYROSYNCRETISTIC_PEDIA</Civilopedia>
 			<ShortDescription>TXT_KEY_TRAIT_HEMAPYROSYNCRETISTIC_SHORT</ShortDescription>
@@ -1815,7 +2182,6 @@
 			<ShortDescription>TXT_KEY_TRAIT_LYCANTHROPIC_SHORT</ShortDescription>
 			<Help>TXT_KEY_TRAIT_LYCANTHROPIC_HELP</Help>
 			<bInfluenceAllowed>1</bInfluenceAllowed>
-			<bAgnostic>1</bAgnostic>
 			<FreePromotions>
 				<FreePromotion>
 					<PromotionType>PROMOTION_LYCANTHROPIC</PromotionType>
@@ -2515,11 +2881,10 @@
 		</TraitInfo>
 		<TraitInfo>		<!-- Treacherous -->
 			<Type>TRAIT_TREACHEROUS</Type>
-			<NextTrait>TRAIT_TREACHEROUS2</NextTrait>
-			<iLevel>1</iLevel>
-			<TraitClass>TRAITCLASS_EMERGENT</TraitClass>
+			<TraitClass>TRAITCLASS_PERSONALITY</TraitClass>
 			<Description>TXT_KEY_TRAIT_TREACHEROUS</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TREACHEROUS_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_TREACHEROUS_HELP</Help>
 			<FreePromotions>
 				<FreePromotion>
 					<PromotionType>PROMOTION_TREACHEROUS</PromotionType>
@@ -2533,7 +2898,7 @@
 				</FreePromotionUnitCombat>
 			</FreePromotionUnitCombats>
 		</TraitInfo>
-		<TraitInfo>		<!-- Treacherous 2-->
+		<!--<TraitInfo>		<!{1}** Treacherous 2**{1}>
 			<Type>TRAIT_TREACHEROUS2</Type>
 			<ParentTrait>TRAIT_TREACHEROUS</ParentTrait>
 			<NextTrait>TRAIT_TREACHEROUS3</NextTrait>
@@ -2543,7 +2908,7 @@
 			<Description>TXT_KEY_TRAIT_TREACHEROUS</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TREACHEROUS_SHORT</ShortDescription>
 		</TraitInfo>
-		<TraitInfo>		<!-- Treacherous 3-->
+		<TraitInfo>		<!{1}** Treacherous 3**{1}>
 			<Type>TRAIT_TREACHEROUS3</Type>
 			<ParentTrait>TRAIT_TREACHEROUS</ParentTrait>
 			<iLevel>3</iLevel>
@@ -2551,7 +2916,7 @@
 			<TraitClass>TRAITCLASS_EMERGENT</TraitClass>
 			<Description>TXT_KEY_TRAIT_TREACHEROUS</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TREACHEROUS_SHORT</ShortDescription>
-		</TraitInfo>
+		</TraitInfo>-->
 		<TraitInfo>		<!-- Veinhunter -->
 			<Type>TRAIT_VEINHUNTER</Type>
 			<NextTrait>TRAIT_VEINHUNTER2</NextTrait>
@@ -2966,7 +3331,7 @@
 			<ShortDescription>TXT_KEY_TRAIT_PERSONALITY_CULT_SHORT</ShortDescription>
 			<bAgnostic>1</bAgnostic>
 			<iModReligionSpreadChance>-50</iModReligionSpreadChance>
-			<bUniqueCult>1</bUniqueCult>
+			<UniqueCult>CULT_RISEN_EMPEROR</UniqueCult>
 		</TraitInfo>
 		<TraitInfo>     <!-- Ice Touched -->
 			<Type>TRAIT_ICE_TOUCHED</Type>
@@ -2983,6 +3348,14 @@
 			<Civilopedia>TXT_KEY_TRAIT_INSANE_PEDIA</Civilopedia>
 			<ShortDescription>TXT_KEY_TRAIT_INSANE_SHORT</ShortDescription>
 			<bInsane>1</bInsane>
+		</TraitInfo>
+		<TraitInfo>		<!-- Possessed -->
+			<Type>TRAIT_POSSESSED</Type>
+			<TraitClass>TRAITCLASS_PERSONALITY</TraitClass>
+			<Description>TXT_KEY_TRAIT_POSSESSED</Description>
+			<Civilopedia>TXT_KEY_TRAIT_POSSESSED_PEDIA</Civilopedia>
+			<ShortDescription>TXT_KEY_TRAIT_POSSESSED_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_POSSESSED_HELP</Help>
 		</TraitInfo>
 		<TraitInfo>		<!-- Magic Resistant -->
 			<Type>TRAIT_MAGIC_RESISTANT</Type>
@@ -3041,6 +3414,86 @@
 			<Description>TXT_KEY_TRAIT_TOLERANT</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TOLERANT_SHORT</ShortDescription>
 			<bAssimilation>1</bAssimilation>
+		</TraitInfo>
+		<TraitInfo>		<!-- Wellspring of Undeath -->
+			<Type>TRAIT_WELLSPRING_OF_UNDEATH</Type>
+			<TraitClass>TRAITCLASS_PERSONALITY</TraitClass>
+			<Description>TXT_KEY_TRAIT_WELLSPRING_OF_UNDEATH</Description>
+			<Civilopedia>TXT_KEY_TRAIT_WELLSPRING_OF_UNDEATH_PEDIA</Civilopedia>
+			<ShortDescription>TXT_KEY_TRAIT_WELLSPRING_OF_UNDEATH_SHORT</ShortDescription>
+			<Help>TXT_KEY_TRAIT_WELLSPRING_OF_UNDEATH_HELP</Help>
+			<ExtraUnitClasses>
+				<ExtraUnitClass>
+					<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
+					<UnitType>UNIT_WATCHER</UnitType>
+				</ExtraUnitClass>
+				<ExtraUnitClass>
+					<UnitClassType>UNITCLASS_AXEMAN</UnitClassType>
+					<UnitType>UNIT_SENTINEL</UnitType>
+				</ExtraUnitClass>
+				<ExtraUnitClass>
+					<UnitClassType>UNITCLASS_SPEARMAN</UnitClassType>
+					<UnitType>UNIT_SENTINEL</UnitType>
+				</ExtraUnitClass>
+				<ExtraUnitClass>
+					<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType>
+					<UnitType>UNIT_DEATHS_HEAD</UnitType>
+				</ExtraUnitClass>
+				<ExtraUnitClass>
+					<UnitClassType>UNITCLASS_PIKEMAN</UnitClassType>
+					<UnitType>UNIT_DEATHS_HEAD</UnitType>
+				</ExtraUnitClass>
+				<ExtraUnitClass>
+					<UnitClassType>UNITCLASS_HORSEMAN</UnitClassType>
+					<UnitType>UNIT_HORSEMAN_WELLSPRING</UnitType>
+				</ExtraUnitClass>
+				<ExtraUnitClass>
+					<UnitClassType>UNITCLASS_HORSE_ARCHER</UnitClassType>
+					<UnitType>UNIT_HORSE_ARCHER_WELLSPRING</UnitType>
+				</ExtraUnitClass>
+				<ExtraUnitClass>
+					<UnitClassType>UNITCLASS_KNIGHT</UnitClassType>
+					<UnitType>UNIT_KNIGHT_WELLSPRING</UnitType>
+				</ExtraUnitClass>
+				<ExtraUnitClass>
+					<UnitClassType>UNITCLASS_CHARIOT</UnitClassType>
+					<UnitType>UNIT_UNDEAD_DRAKE_RIDERS</UnitType>
+				</ExtraUnitClass>
+				<ExtraUnitClass>
+					<UnitClassType>UNITCLASS_WAR_CHARIOT</UnitClassType>
+					<UnitType>UNIT_UNDEAD_DRAKE_LORD</UnitType>
+				</ExtraUnitClass>
+			</ExtraUnitClasses>
+			<FreePromotions>
+				<FreePromotion>
+					<PromotionType>PROMOTION_DEATH1</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_UNDEAD_HONOUR_GUARD</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+			</FreePromotions>
+			<FreeBonuses>
+				<FreeBonus>
+					<BonusType>BONUS_MANA_DEATH</BonusType>
+					<bFreeBonus>1</bFreeBonus>
+				</FreeBonus>
+			</FreeBonuses>
+			<FreePromotionUnitCombats>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_COMMANDER</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+			</FreePromotionUnitCombats>
 		</TraitInfo>
 		<TraitInfo>		<!-- Ruthless -->
 			<Type>TRAIT_RUTHLESS</Type>
@@ -3131,6 +3584,65 @@
 				</FreePromotionUnitCombat>
 				<FreePromotionUnitCombat>
 					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+			</FreePromotionUnitCombats>
+		</TraitInfo><TraitInfo>		<!-- Nightmarish -->
+			<Type>TRAIT_NIGHTMARISH</Type>
+			<Description>TXT_KEY_TRAIT_NIGHTMARISH</Description>
+			<Civilopedia>TXT_KEY_TRAIT_NIGHTMARISH_PEDIA</Civilopedia>
+			<ShortDescription>TXT_KEY_TRAIT_NIGHTMARISH_SHORT</ShortDescription>
+			<TraitClass>TRAITCLASS_PERSONALITY</TraitClass>
+			<iHealth>0</iHealth>
+			<iHappiness>-1</iHappiness>
+			<iMaxAnarchy>-1</iMaxAnarchy>
+			<iUpkeepModifier>0</iUpkeepModifier>
+			<iLevelExperienceModifier>0</iLevelExperienceModifier>
+			<iGreatPeopleRateModifier>0</iGreatPeopleRateModifier>
+			<iGreatGeneralRateModifier>0</iGreatGeneralRateModifier>
+			<iDomesticGreatGeneralRateModifier>0</iDomesticGreatGeneralRateModifier>
+			<iMaxGlobalBuildingProductionModifier>0</iMaxGlobalBuildingProductionModifier>
+			<iMaxTeamBuildingProductionModifier>0</iMaxTeamBuildingProductionModifier>
+			<iMaxPlayerBuildingProductionModifier>0</iMaxPlayerBuildingProductionModifier>
+			<bAdaptive>0</bAdaptive>
+			<bAgnostic>0</bAgnostic>
+			<bAssimilation>0</bAssimilation>
+			<bBarbarianAlly>0</bBarbarianAlly>
+			<bIgnoreFood>0</bIgnoreFood>
+			<bInsane>0</bInsane>
+			<bSelectable>0</bSelectable>
+			<bSprawling>0</bSprawling>
+			<iFreeXPFromCombat>0</iFreeXPFromCombat>
+			<iMaxCities>-1</iMaxCities>
+			<iPillagingGold>0</iPillagingGold>
+			<iStartingGold>0</iStartingGold>
+			<iSummonDuration>0</iSummonDuration>
+			<iUpgradeCostModifier>0</iUpgradeCostModifier>
+			<ExtraYieldThresholds/>
+			<TradeYieldModifiers/>
+			<CommerceChanges>
+				<iCommerce>0</iCommerce>
+				<iCommerce>1</iCommerce>
+				<iCommerce>0</iCommerce>
+			</CommerceChanges>
+			<CommerceModifiers/>
+			<FreePromotions>
+				<FreePromotion>
+					<PromotionType>PROMOTION_FEAR</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_VILE_TOUCH</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+			</FreePromotions>
+			<FreePromotionUnitCombats>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_ADEPT</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
 					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
 				</FreePromotionUnitCombat>
 			</FreePromotionUnitCombats>
@@ -4705,6 +5217,10 @@
 					<UnitCombatType>UNITCOMBAT_DEFENSIVE_MELEE</UnitCombatType>
 					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
 				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_NAVAL</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
 			</FreePromotionUnitCombats>
 		</TraitInfo>
 		<TraitInfo>		<!-- Defender -->
@@ -4924,6 +5440,39 @@
 					<BuildingType>BUILDING_TEMPLE_UNRAVELING</BuildingType>
 				</ExtraBuildingClass>
 			</ExtraBuildingClasses>
+		</TraitInfo>
+		<TraitInfo>		<!-- Blessing of Brigit -->
+			<Type>TRAIT_BLESSING_BRIGIT</Type>
+			<Description>TXT_KEY_TRAIT_BLESSING_BRIGIT</Description>
+			<Civilopedia>TXT_KEY_TRAIT_BLESSING_BRIGIT_PEDIA</Civilopedia>
+			<ShortDescription>TXT_KEY_TRAIT_BLESSING_BRIGIT_SHORT</ShortDescription>
+			<TraitClass>TRAITCLASS_BLESSING_ANGEL</TraitClass>
+			<PlotEffectSpawnChances>
+				<PlotEffectSpawnChance>
+					<PlotEffectType>PLOT_EFFECT_BLESSED_LANDS</PlotEffectType>
+					<iSpawnChance>1000</iSpawnChance>
+				</PlotEffectSpawnChance>
+			</PlotEffectSpawnChances>
+			<FreePromotions>
+				<FreePromotion>
+					<PromotionType>PROMOTION_COURAGE</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+				<FreePromotion>
+					<PromotionType>PROMOTION_IMMUNE_FIRE</PromotionType>
+					<bFreePromotion>1</bFreePromotion>
+				</FreePromotion>
+			</FreePromotions>
+			<FreePromotionUnitCombats>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+				<FreePromotionUnitCombat>
+					<UnitCombatType>UNITCOMBAT_DISCIPLE</UnitCombatType>
+					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
+				</FreePromotionUnitCombat>
+			</FreePromotionUnitCombats>
 		</TraitInfo>
 		<TraitInfo>		<!-- Agares demons are bloodcrazed lunatics -->
 			<Type>TRAIT_BERSERK_AGARES</Type>

@@ -564,6 +564,7 @@ public:
 /**								Defines Function for Use in .cpp								**/
 /*************************************************************************************************/
 	bool isIgnoreFood() const;
+	bool isIgnoreGold() const;
 	bool isIgnoreHealth() const;
 	int getModReligionSpreadChance();
 	void changeModReligionSpreadChance(int iChange);
@@ -722,7 +723,7 @@ public:
 /** bUniqueCult         Opera for Orbis/LE             08/07/09                                 **/
 /*************************************************************************************************/
 	bool isAgnostic() const;
-	bool isUniqueCult() const;
+	int getUniqueCult() const;
 	bool isIntolerant() const;
 /*************************************************************************************************/
 /** End                                                                                         **/
@@ -744,6 +745,7 @@ public:
 	void setNumMaxTraitPerClass(int /*TraitClassTypes*/iIndex,int iNewValue);
 	void initValidTraitTriggers();
 	void setGainingTrait(bool val);
+	void addToResurrectList(int iUnitType, int iExp);
 
 	int getPlayerUnit(int iClass);
 	int getPlayerImprovement(int iClass);

@@ -507,6 +507,7 @@ struct CityBonuses
 	bool bApplySelf;
 	bool bApplyTeam;
 	float fCulture;
+	float fScience;
 	float fCrime;
 	float fDefense;
 	float fDiplo;
@@ -616,7 +617,7 @@ struct TraitTriggeredData
 
 struct SpellBonuses
 {
-	SpellBonuses() :iPrereqExtraPower(0), iMaxApplications(0), iExtraDamage(0), iExtraMaxDamage(0), iExtraNumTargets(0), iExtraTargetRange(0), iExtraDuration(0), iExtraImmobileTurns(0), iExtraFortifyTurns(0), iExtraPromotionApply(0), bExtraPermanent(false), bExtraImmuneTeam(false), bExtraImmuneNeutral(false), bExtraImmuneEnemy(false)
+	SpellBonuses() :iPrereqExtraPower(0), iMaxApplications(0), iExtraDamage(0), iExtraMaxDamage(0), iExtraNumTargets(0), iExtraTargetRange(0), iExtraDuration(0), iExtraImmobileTurns(0), iExtraFortifyTurns(0), iExtraPromotionApply(0), iExtraSummonPromotion(NO_PROMOTION), iExtraSummonPromotionApply(0), iExtraSummonDuration(0), iExtraSummonNumber(0), bExtraPermanent(false), bExtraImmuneTeam(false), bExtraImmuneNeutral(false), bExtraImmuneEnemy(false), bExtraSummonPermanent(false)
 	{
 	}
 	int iPrereqExtraPower;
@@ -629,10 +630,15 @@ struct SpellBonuses
 	int iExtraImmobileTurns;
 	int iExtraFortifyTurns;
 	int iExtraPromotionApply;
+	int iExtraSummonPromotion;
+	int iExtraSummonPromotionApply;
+	int iExtraSummonDuration;
+	int iExtraSummonNumber;
 	bool bExtraPermanent;
 	bool bExtraImmuneTeam;
 	bool bExtraImmuneNeutral;
 	bool bExtraImmuneEnemy;
+	bool bExtraSummonPermanent;
 
 
 	void read(FDataStreamBase* pStream);
@@ -641,7 +647,7 @@ struct SpellBonuses
 };
 struct SpellUpgradeData
 {
-	SpellUpgradeData() :iDamage(0),iMaxDamage(0),iNumTargets(0), iDuration(0), iImmobileTurns(0), iFortifyTurns(0), iPromotionApply(0),bPermanent(false)
+	SpellUpgradeData() :iDamage(0),iMaxDamage(0),iNumTargets(0), iDuration(0), iImmobileTurns(0), iFortifyTurns(0), iPromotionApply(0), iSummonDuration(0), iSummonNumber(0), piSummonPromotionData(NULL), bPermanent(false),bSummonPermanent(false)
 	{
 	}
 	int iDamage;
@@ -651,10 +657,56 @@ struct SpellUpgradeData
 	int iFortifyTurns;
 	int iPromotionApply;
 	int iDuration;
+	int iSummonDuration;
+	int iSummonNumber;
+	int* piSummonPromotionData;
 	bool bPermanent;
+	bool bSummonPermanent;
 
 	void read(FDataStreamBase* pStream);
 	void write(FDataStreamBase* pStream);
 	bool compare(SpellUpgradeData cbTemp);
+};
+
+struct DeadUnitData
+{
+	DeadUnitData() :iOriginalOwner(-1), iID(-1), iUnitType(-1),  iExperience(0), iLevel(0), iDeathTurn(-1), iDeathList(-1), piPromotions(NULL)
+	{}
+	int iOriginalOwner;
+	int iID;
+	int iUnitType;
+	int iExperience;
+	int iLevel;
+	int iDeathTurn;
+	int iDeathList;
+	int* piPromotions;
+	void read(FDataStreamBase* pStream);
+	void write(FDataStreamBase* pStream);
+	int getID();
+	void setID(int inewid);
+	bool compare(DeadUnitData cbTemp);
+
+};
+//Passive Terraforming
+struct TerraformingData
+{
+	TerraformingData() : iPromotion(0), iSpell(0), iDuration(0), bTemp(false), iTerraformingRange(0), fHumidityChange(0), fTemperatureChange(0),
+		iHumidityMax(0), iHumidityMin(0), iTemperatureMax(0), iTemperatureMin(0) {}
+
+	int iPromotion;
+	int iSpell;
+	int iDuration;
+	bool bTemp;
+	int iTerraformingRange;
+	float fHumidityChange;
+	float fTemperatureChange;
+	int iHumidityMin;
+	int iHumidityMax;
+	int iTemperatureMin;
+	int iTemperatureMax;
+
+	void read(FDataStreamBase* pStream);
+	void write(FDataStreamBase* pStream);
+	bool compare(TerraformingData cbTemp);
 };
 #endif	// CVSTRUCTS_H

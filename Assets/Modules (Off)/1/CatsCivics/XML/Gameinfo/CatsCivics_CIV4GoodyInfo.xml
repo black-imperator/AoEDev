@@ -1,0 +1,195 @@
+<?xml version="1.0"?>
+<Civ4GoodyInfo xmlns="x-schema:CatsCivics_CIV4GameInfoSchema.xml">
+	<GoodyInfos>
+	
+		<!-- All the Generic Goody Classes, Tribal Huts are not in this XML
+		
+		GOODYCLASS_GENERIC_MINOR			||	These are for Everyone
+		GOODYCLASS_GENERIC_MODERATE			||
+		GOODYCLASS_GENERIC_MAJOR			||
+		
+		GOODYCLASS_DEMONIC_MINOR			||	These are thematic categories, multiple other goodyclasses are grouped into meta classes
+		GOODYCLASS_DEMONIC_MODERATE			||
+		GOODYCLASS_DEMONIC_MAJOR			||	Anything undead and demonic
+											||
+		GOODYCLASS_LIVING_MINOR				||
+		GOODYCLASS_LIVING_MODERATE			||	Anything occupied by livning fleshy beings
+		GOODYCLASS_LIVING_MAJOR				||
+											||
+		GOODYCLASS_ORC_MINOR				||
+		GOODYCLASS_ORC_MODERATE				||	Greenskins, Bandits and Goblins
+		GOODYCLASS_ORC_MAJOR				||
+											||
+		GOODYCLASS_SPIRIT_MINOR				||
+		GOODYCLASS_SPIRIT_MODERATE			||
+		GOODYCLASS_SPIRIT_MAJOR				||
+											||
+		GOODYCLASS_SUBTERRAN_MINOR			||
+		GOODYCLASS_SUBTERRAN_MODERATE		||
+		GOODYCLASS_SUBTERRAN_MAJOR			||
+		
+		GOODYCLASS_BANDIT_MINOR				||	These are Lair specific, each one of the classes represents a specific improvement
+		GOODYCLASS_BANDIT_MODERATE			||
+		GOODYCLASS_BANDIT_MAJOR				||	Badit Hideouts
+											||
+		GOODYCLASS_CENTAUR_MINOR			||
+		GOODYCLASS_CENTAUR_MODERATE			||	Centaur Steadings
+		GOODYCLASS_CENTAUR_MAJOR			||
+											||
+		GOODYCLASS_FROSTLING_MINOR			||
+		GOODYCLASS_FROSTLING_MODERATE		||	Frostling IDK
+		GOODYCLASS_FROSTLING_MAJOR			||
+											||
+		GOODYCLASS_GIANT_MINOR				||
+		GOODYCLASS_GIANT_MODERATE			||	The Giant Camps
+		GOODYCLASS_GIANT_MAJOR				||
+											||
+		GOODYCLASS_GOBLIN_MINOR				||
+		GOODYCLASS_GOBLIN_MODERATE			||	Goblin Forts
+		GOODYCLASS_GOBLIN_MAJOR				||
+											||
+		GOODYCLASS_LIZARD_MINOR				||
+		GOODYCLASS_LIZARD_MODERATE			||	Lizard Ruins
+		GOODYCLASS_LIZARD_MAJOR				||
+											||
+		GOODYCLASS_MAGIC_MINOR				||
+		GOODYCLASS_MAGIC_MODERATE			||	Magic Towers
+		GOODYCLASS_MAGIC_MAJOR				||
+											||
+		GOODYCLASS_NATURE_MINOR				||
+		GOODYCLASS_NATURE_MODERATE			||	Werewolf Dens and more
+		GOODYCLASS_NATURE_MAJOR				||
+											||
+		GOODYCLASS_UNDEAD_MINOR				||
+		GOODYCLASS_UNDEAD_MODERATE			||	Undead Burrows
+		GOODYCLASS_UNDEAD_MAJOR				||
+											||
+		GOODYCLASS_WATER_MINOR				||
+		GOODYCLASS_WATER_MODERATE			||	Shipwrecks and idk?
+		GOODYCLASS_WATER_MAJOR				||
+											||
+		GOODYCLASS_SHIMMERING				||	The Portals at sea
+		
+		-->
+		
+		<GoodyInfo>																<!--Description in comments-->
+			<Type>GOODY_TEST_TEST</Type>										<!--Name-->
+			<bForceOverwrite>0</bForceOverwrite>								<!--Used in modules, if 1 - it will completely ignore the previous entry with that name-->
+			<Description>TXT_KEY_TEST_TEST</Description>						<!--A reference to an entry in CIV4GameText, text displayed on screen-->
+			<Sound>AS2D_GOODY_GOLD</Sound>										<!--A reference to an entry in Audio2DScripts-->
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_GENERIC_MINOR</GoodyClassType>	<!--Lairs with that Goody Class can trigger that result, if none it's a Goody Hut result-->
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<iWeight>0</iWeight>												<!--Weight against all other valid results when lair is explored, don't go over 2^16 total sum-->
+			<iDestroyLairChance>0</iDestroyLairChance>							<!--[0;100] Chance for lair to be destoyed after exploration, UFs are immune-->
+			<iGold>0</iGold>													<!--Gold you get-->
+			<iGoldRand1>0</iGoldRand1>											<!--Additional Gold you get between 0 and iGoldRand1-->
+			<iGoldRand2>0</iGoldRand2>											<!--Additional Gold you get between 0 and iGoldRand2-->
+			<iScience>0</iScience>												<!--[0;100] Gives % of Tech towards current research, modified by Game Speed-->
+			<iScienceRand1>0</iScienceRand1>									<!--[0;100] Additional % of Tech towards current research between 0 and iScienceRand1, modified by Game Speed-->
+			<iScienceRand2>0</iScienceRand2>									<!--[0;100] Additional % of Tech towards current research between 0 and iScienceRand2, modified by Game Speed-->
+			<iMapOffset>0</iMapOffset>											<!--Presumably Tiles from pPlot-->
+			<iMapRange>0</iMapRange>											<!--In what range tiles are revealed-->
+			<iMapProb>0</iMapProb>												<!--[0;100] With what chance per tile-->
+			<iExperience>0</iExperience>										<!--Extra XP that unit gets from result-->
+			<iHealing>0</iHealing>												<!--[-100;100] % of HP unit will heal (if positive) or get damaged (if negative), if unit gets damaged to 0 it dies-->
+			<DamageType>DAMAGE_POISON</DamageType>								<!--If IHealing is negative could be used to state damage type, if not stated damage is pure-->
+			<iDamageLimit>0</iDamageLimit>										<!--[0;100] If IHealing is negative unit can't get below that % HP-->
+			<iDamagePrereq>0</iDamagePrereq>									<!--[0;100] % of HP Unit should be below to trigger, 0 = ignored-->
+			<bTech>0</bTech>													<!--if 1 get free tech-->
+			<bBad>0</bBad>														<!--0 - good result, 1 - bad result-->
+			<BonusType>BONUS_MANA_NATURE</BonusType>							<!--Get that bonus on a tile, if tile has bonus already result can't be triggered-->
+			<!--Gives promotion to the unit, if unit has promotion already result can't be triggered (don't quote me on that one, T_W)-->
+			<PromotionAdds>
+				<Promotion>PROMOTION_NATURE1</Promotion>						
+			</PromotionAdds>
+			<!--Removes promotion from the unit-->
+			<PromotionRemoves>						
+				<Promotion>PROMOTION_RUSTED</Promotion>	
+			</PromotionRemoves>
+			<UnitClass>UNITCLASS_SETTLER</UnitClass>							<!--Spawns UnitClass, if BarbarianCivilization is not stated - unit spawned for player, please use PythonCallback for unit spawn!-->
+			<BarbarianCivilization>CIVILIZATION_ORC</BarbarianCivilization>		<!--Used to state Civ of created via XML unit, please use PythonCallback for unit spawn!-->
+			<bAnyPromotion>0</bAnyPromotion>									<!--If 0 promotion above can only be applied to unit with valid UnitCombat, if 1 to any unit-->
+			<PythonCallback>ExploreGearStash</PythonCallback>					<!--Function called after lair is triggered, Args (pUnit, pPlot)-->
+			<PythonPrereq>ReqGearStash</PythonPrereq>							<!--Function called before lair is added to valid ones, if True is returned function passed prereq, if False - result is not valid, Args (pUnit, pPlot)-->
+			<PrereqEra>ERA_CLASSICAL</PrereqEra>								<!--Era prereq, mostly redundant, there are better ways to do it with GoodyClass and PythonPrereq-->
+			<PrereqAlignment>ALIGNMENT_EVIL</PrereqAlignment>					<!--Alignment prereq-->
+		</GoodyInfo>
+		
+		<!-- Spawning Wandering Tribes -->
+		<GoodyInfo>
+			<Type>GOODY_ENSLAVED_TRIBE</Type>
+			<Description>TXT_KEY_CC_GOODY_ENSLAVED_TRIBE</Description>
+			<Sound>AS2D_GOODY_SCOUT</Sound>
+			<bBad>0</bBad>
+			<UnitClass>UNITCLASS_MIGRATORY_TRIBE</UnitClass>
+			<GoodyClasses>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_DEMONIC_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_DEMONIC_MODERATE</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_DEMONIC_MAJOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_LIVING_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_LIVING_MODERATE</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_LIVING_MAJOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_ORC_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_ORC_MODERATE</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_ORC_MAJOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_SPIRIT_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_SPIRIT_MODERATE</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_SPIRIT_MAJOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_SUBTERRAN_MINOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_SUBTERRAN_MODERATE</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+				<GoodyClass>
+					<GoodyClassType>GOODYCLASS_SUBTERRAN_MAJOR</GoodyClassType>
+					<bGoodyClass>1</bGoodyClass>
+				</GoodyClass>
+			</GoodyClasses>
+			<PrereqEra>ERA_ANCIENT</PrereqEra>
+		</GoodyInfo>
+		
+	</GoodyInfos>
+</Civ4GoodyInfo>

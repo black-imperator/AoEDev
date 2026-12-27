@@ -98,6 +98,7 @@ void CyPlayerPythonInterface2(python::class_<CyPlayer>& x)
 		.def("getGlobalCounterContrib", &CyPlayer::getGlobalCounterContrib, "int ()")
 		.def("changeGlobalCounterContrib", &CyPlayer::changeGlobalCounterContrib, "void (int iChange)")
 		.def("isIgnoreFood", &CyPlayer::isIgnoreFood, "bool ()")
+		.def("isIgnoreGold", &CyPlayer::isIgnoreGold, "bool ()")
 		.def("isIgnoreHealth", &CyPlayer::isIgnoreHealth, "bool ()")
 		.def("getModReligionSpreadChance", &CyPlayer::getModReligionSpreadChance, "int ()")
 		.def("changeModReligionSpreadChance", &CyPlayer::changeModReligionSpreadChance, "void (int iChange)")
@@ -227,7 +228,7 @@ void CyPlayerPythonInterface2(python::class_<CyPlayer>& x)
 /*************************************************************************************************/
 /** bUniqueCult         Opera for Orbis/LE          08/07/09                                    **/
 /*************************************************************************************************/
-		.def("isUniqueCult", &CyPlayer::isUniqueCult, "bool ()")
+		.def("getUniqueCult", &CyPlayer::getUniqueCult, "int ()")
 		.def("isIntolerant", &CyPlayer::isIntolerant, "bool ()")
 		.def("isAgnostic", &CyPlayer::isAgnostic, "bool ()")
 		.def("getTraitPoints",&CyPlayer::getTraitPoints,"int (int i)")
@@ -239,7 +240,8 @@ void CyPlayerPythonInterface2(python::class_<CyPlayer>& x)
 			.def("setNumMaxTraitPerClass", &CyPlayer::setNumMaxTraitPerClass, "void (int i)")
 			.def("initValidTraitTriggers", &CyPlayer::initValidTraitTriggers, "void ()")
 			.def("setGainingTrait", &CyPlayer::setGainingTrait, "void (bool b)")
-/*************************************************************************************************/
+			.def("addToResurrectList", &CyPlayer::addToResurrectList, "void (int iUnitType,int iExp)")
+			/*************************************************************************************************/
 /** End                                                                                         **/
 /*************************************************************************************************/
 		;

@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+
+<Civ4ImprovementClassInfos xmlns="x-schema:CLAI_CIV4TerrainSchema.xml">
+	<ImprovementClassInfos>
+		<ImprovementClassInfo><!-- Bandit Cleared-->
+			<Type>IMPROVEMENTCLASS_BANDIT_ENCAMPMENT_CLEARED</Type>
+			<Description></Description>
+			<bUnique>0</bUnique>
+			<DefaultImprovement>IMPROVEMENT_BANDIT_ENCAMPMENT_CLEARED</DefaultImprovement>
+		</ImprovementClassInfo>
+		<ImprovementClassInfo><!-- Werewolfs Cleared-->
+			<Type>IMPROVEMENTCLASS_WEREWOLF_DEN_CLEARED</Type>
+			<Description></Description>
+			<bUnique>0</bUnique>
+			<DefaultImprovement>IMPROVEMENT_WEREWOLF_DEN_CLEARED</DefaultImprovement>
+		</ImprovementClassInfo>
+		<ImprovementClassInfo><!-- Burrow Cleared-->
+			<Type>IMPROVEMENTCLASS_BARROW_CLEARED</Type>
+			<Description></Description>
+			<bUnique>0</bUnique>
+			<DefaultImprovement>IMPROVEMENT_BARROW_CLEARED</DefaultImprovement>
+		</ImprovementClassInfo>
+		<ImprovementClassInfo><!-- Centaur Cleared-->
+			<Type>IMPROVEMENTCLASS_CENTAUR_CAMP_CLEARED</Type>
+			<Description></Description>
+			<bUnique>0</bUnique>
+			<DefaultImprovement>IMPROVEMENT_CENTAUR_CAMP_CLEARED</DefaultImprovement>
+		</ImprovementClassInfo>
+		<ImprovementClassInfo><!-- Dungeons Cleared-->
+			<Type>IMPROVEMENTCLASS_DUNGEON_CLEARED</Type>
+			<Description></Description>
+			<bUnique>0</bUnique>
+			<DefaultImprovement>IMPROVEMENT_DUNGEON_CLEARED</DefaultImprovement>
+		</ImprovementClassInfo>
+		<ImprovementClassInfo><!-- Mage Tower Cleared-->
+			<Type>IMPROVEMENTCLASS_MAGE_TOWER_CLEARED</Type>
+			<Description></Description>
+			<bUnique>0</bUnique>
+			<DefaultImprovement>IMPROVEMENT_MAGE_TOWER_CLEARED</DefaultImprovement>
+		</ImprovementClassInfo>
+		<ImprovementClassInfo><!-- Graveyard Cleared-->
+			<Type>IMPROVEMENTCLASS_GRAVEYARD_CLEARED</Type>
+			<Description></Description>
+			<bUnique>0</bUnique>
+			<DefaultImprovement>IMPROVEMENT_GRAVEYARD_CLEARED</DefaultImprovement>
+		</ImprovementClassInfo>
+		<ImprovementClassInfo><!-- Giants Cleared-->
+			<Type>IMPROVEMENTCLASS_MARNOK_HILLGIANT_STEADING_CLEARED</Type>
+			<Description></Description>
+			<bUnique>0</bUnique>
+			<DefaultImprovement>IMPROVEMENT_MARNOK_HILLGIANT_STEADING_CLEARED</DefaultImprovement>
+		</ImprovementClassInfo>
+		<ImprovementClassInfo><!-- Lzards Cleared-->
+			<Type>IMPROVEMENTCLASS_RUINS_CLEARED</Type>
+			<Description></Description>
+			<bUnique>0</bUnique>
+			<DefaultImprovement>IMPROVEMENT_RUINS_CLEARED</DefaultImprovement>
+		</ImprovementClassInfo>
+		<ImprovementClassInfo><!-- Frostlings CLeared-->
+			<Type>IMPROVEMENTCLASS_FROSTLING_ENCAMPMENT_CLEARED</Type>
+			<Description></Description>
+			<bUnique>0</bUnique>
+			<DefaultImprovement>IMPROVEMENT_FROSTLING_ENCAMPMENT_CLEARED</DefaultImprovement>
+		</ImprovementClassInfo>
+	</ImprovementClassInfos>
+</Civ4ImprovementClassInfos>

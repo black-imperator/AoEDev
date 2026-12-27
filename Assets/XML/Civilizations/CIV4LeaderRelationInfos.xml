@@ -129,6 +129,7 @@
 		<LeaderRelationInfo>
 			<Type>LEADERRELATION_FAERYL</Type>
 			<Leader>LEADER_FAERYL</Leader>
+			<DiploLine>TXT_KEY_ATTITUDE_LEADER_RELATION_FAERYL_ARENDEL_BAD</DiploLine>
 			<LeaderAttitudeChanges>
 				<LeaderAttitudeChange>
 					<TargetLeaderType>LEADER_ARENDEL</TargetLeaderType>
@@ -453,10 +454,27 @@
 		<LeaderRelationInfo>	<!-- Alexis -->
 			<Type>LEADERRELATION_ALEXIS</Type>
 			<Leader>LEADER_ALEXIS</Leader>
+			<DiploLine>TXT_KEY_ATTITUDE_LEADER_RELATION_ALEXIS_BAD</DiploLine>
 			<LeaderAttitudeChanges>
 				<LeaderAttitudeChange>
 					<TargetLeaderType>LEADER_ZARIA</TargetLeaderType>
 					<iAttitudeChange>-1</iAttitudeChange>
+				</LeaderAttitudeChange>
+			</LeaderAttitudeChanges>
+			<LeaderAttitudeChanges>
+				<LeaderAttitudeChange>
+					<TargetLeaderType>LEADER_TRISTESSA</TargetLeaderType>
+					<iAttitudeChange>-8</iAttitudeChange>
+				</LeaderAttitudeChange>
+			</LeaderAttitudeChanges>
+		</LeaderRelationInfo>
+		<LeaderRelationInfo>	<!-- Tristessa -->
+			<Type>LEADERRELATION_TRISTESSA</Type>
+			<Leader>LEADER_TRISTESSA</Leader>
+			<LeaderAttitudeChanges>
+				<LeaderAttitudeChange>
+					<TargetLeaderType>LEADER_ALEXIS</TargetLeaderType>
+					<iAttitudeChange>-8</iAttitudeChange>
 				</LeaderAttitudeChange>
 			</LeaderAttitudeChanges>
 		</LeaderRelationInfo>

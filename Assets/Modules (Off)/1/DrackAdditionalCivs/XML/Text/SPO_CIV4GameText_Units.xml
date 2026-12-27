@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text - Risna -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+    <TEXT>
+        <Tag>TXT_KEY_SPELL_SPO_EAT_MANA</Tag>
+        <English>Consume Mana</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_SPELL_SPO_EAT_MANA_HELP</Tag>
+        <English>[ICON_BULLET] Consumes the Mana Ressource to gain Mana Infused Mycelium</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_SPELL_DROP_MANA_CORE</Tag>
+        <English>Drop Mana Core</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_SPELL_DROP_MANA_CORE_HELP</Tag>
+        <English>[ICON_BULLET] Drop Mana Core to recreate a Mana Ressource</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_UNIT_SPO_CARRIER</Tag>
+        <English>Spo Carrier</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_UNIT_SPO_CARRIER_PEDIA</Tag>
+        <English>TODO</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_UNIT_SPO_CARRIER_STRATEGY</Tag>
+        <English>TODO</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_UNIT_SPO_CARRIER_HELP</Tag>
+        <English>[ICON_BULLET] Death in Combat let Mushrooms grow</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_UNIT_SPO_SIARO</Tag>
+        <English>Siaro</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_UNIT_SPO_SIARO_PEDIA</Tag>
+        <English>TODO</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_UNIT_SPO_SIARO_STRATEGY</Tag>
+        <English>TODO</English>
+    </TEXT>
+    <TEXT>
+        <Tag>TXT_KEY_UNIT_SPO_WARRIOR</Tag>
+        <English>Spo Defender</English>
+    </TEXT>
+</Civ4GameText>

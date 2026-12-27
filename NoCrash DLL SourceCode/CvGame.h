@@ -445,7 +445,15 @@ public:
 	// iteration
 	DllExport CvDeal* firstDeal(int *pIterIdx, bool bRev=false);													// Exposed to Python
 	DllExport CvDeal* nextDeal(int *pIterIdx, bool bRev=false);														// Exposed to Python
-
+	
+	DllExport DeadUnitData* firstDeadUnit(int* pIterIdx, bool bRev = false) const;																// Exposed to Python
+	DllExport DeadUnitData* nextDeadUnit(int* pIterIdx, bool bRev = false) const;																	// Exposed to Python
+	DllExport int getNumDeadUnits() const;																																// Exposed to Python
+	DllExport DeadUnitData* getDeadUnit(int iID) const;																													// Exposed to Python
+	DllExport DeadUnitData* nextDeathListUnit(int iDeathlist, bool bypassreturndelay=false) const;																													// Exposed to Python
+	DeadUnitData* addDeadUnit();
+	void deleteDeadUnit(int iID);
+	bool releaseNextDeathListUnit(int iDeathList, bool bReturnOriginalOwner, int inewOwner, bool bBypassDelay);
 	VoteSelectionData* getVoteSelection(int iID) const;
 	VoteSelectionData* addVoteSelection(VoteSourceTypes eVoteSource);
 	void deleteVoteSelection(int iID);
@@ -617,8 +625,18 @@ public:
 	void setEventTriggered(EventTriggerTypes eTrigger, bool bNewValue);
 	bool isGamblingRing(VoteSourceTypes eIndex) const;
 	void setGamblingRing(VoteSourceTypes eIndex, bool bNewValue);
-	bool isNoBonus(BonusTypes eIndex) const;
-	void setNoBonus(BonusTypes eIndex, bool bNewValue);
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					08/24/26									 Fix #420	**/
+/**		Council bonus bans are stored per vote source, like the other council decrees,			**/
+/**		so that they lapse for a player who leaves the council.									**/
+/*************************************************************************************************/
+	bool isNoBonus(VoteSourceTypes eVoteSource, BonusTypes eIndex) const;
+	void setNoBonus(VoteSourceTypes eVoteSource, BonusTypes eIndex, bool bNewValue);
+	bool isAnyNoBonus() const;
+	void updateAnyNoBonus();
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					END													**/
+/*************************************************************************************************/
 	bool isNoOutsideTechTrades(VoteSourceTypes eIndex) const;
 	void setNoOutsideTechTrades(VoteSourceTypes eIndex, bool bNewValue);
 	bool isSlaveTrade(VoteSourceTypes eIndex) const;
@@ -680,7 +698,9 @@ public:
 
 	bool isUniDay(); // Exposed to Python
 	bool isTikuCurse();
-
+	void addMessage(PlayerTypes ePlayer, bool bForce, int iLength, CvWString szString, LPCTSTR pszSound = NULL,
+		InterfaceMessageTypes eType = MESSAGE_TYPE_INFO, LPCSTR pszIcon = NULL, ColorTypes eFlashColor = NO_COLOR,
+		int iFlashX = -1, int iFlashY = -1, bool bShowOffScreenArrows = false, bool bShowOnScreenArrows = false);
 protected:
 
 	int m_iEndTurnMessagesSent;
@@ -753,7 +773,16 @@ protected:
 	int m_iScenarioCounter;
 	bool* m_pabEventTriggered;
 	bool* m_pabGamblingRing;
-	bool* m_pabNoBonus;
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					08/24/26									 Fix #420	**/
+/**		Was bool* m_pabNoBonus, indexed by bonus only. Now [vote source][bonus], with a			**/
+/**		cached "is anything banned at all" flag to keep CvPlayer::isNoBonus cheap.				**/
+/*************************************************************************************************/
+	bool** m_ppabNoBonus;
+	bool m_bAnyNoBonus;
+/*************************************************************************************************/
+/**	Overcouncil Bonus Ban					END													**/
+/*************************************************************************************************/
 	bool* m_pabNoOutsideTechTrades;
 	bool* m_pabSlaveTrade;
 	bool* m_pabSmugglingRing;
@@ -801,6 +830,7 @@ protected:
 	std::vector<CvWString> m_aszGreatPeopleBorn;
 
 	FFreeListTrashArray<CvDeal> m_deals;
+	FFreeListTrashArray<DeadUnitData> m_deadunits;
 	FFreeListTrashArray<VoteSelectionData> m_voteSelections;
 	FFreeListTrashArray<VoteTriggeredData> m_votesTriggered;
 

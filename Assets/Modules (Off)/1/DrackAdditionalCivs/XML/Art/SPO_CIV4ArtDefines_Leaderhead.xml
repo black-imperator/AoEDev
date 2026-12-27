@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Bart Muzzin (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Leaderhead art path information -->
+<Civ4ArtDefines xmlns="x-schema:DRACKA_CIV4ArtDefinesSchema.xml">
+	<LeaderheadArtInfos>
+        <LeaderheadArtInfo>		<!-- Sylva -->
+			<Type>ART_DEF_LEADER_SPO_SYLVA</Type>
+			<Button>Modules\1\DrackAdditionalCivs\Art\Leader\SylvaButton.dds</Button> 
+			<NIF>Modules\1\DrackAdditionalCivs\Art\Leader\Sylva.dds</NIF>
+			<KFM/>
+			<NoShaderNIF/>
+			<BackgroundKFM/>
+		</LeaderheadArtInfo>
+        <LeaderheadArtInfo>		<!-- Arilla -->
+			<Type>ART_DEF_LEADER_SPO_ARILLA</Type>
+			<Button>Modules\1\DrackAdditionalCivs\Art\Leader\ArillaButton.dds</Button> 
+			<NIF>Modules\1\DrackAdditionalCivs\Art\Leader\Arilla.dds</NIF>
+			<KFM/>
+			<NoShaderNIF/>
+			<BackgroundKFM/>
+		</LeaderheadArtInfo>
+        <LeaderheadArtInfo>		<!-- Marpa -->
+			<Type>ART_DEF_LEADER_SPO_MARPA</Type>
+			<Button>Modules\1\DrackAdditionalCivs\Art\Leader\MarpaButton.dds</Button> 
+			<NIF>Modules\1\DrackAdditionalCivs\Art\Leader\Marpa.dds</NIF>
+			<KFM/>
+			<NoShaderNIF/>
+			<BackgroundKFM/>
+		</LeaderheadArtInfo>
+    </LeaderheadArtInfos>
+</Civ4ArtDefines>

@@ -264,6 +264,7 @@ class FoxTools:
 		Option["Cut Losers"]            = isOption(GameOptionTypes.GAMEOPTION_CHALLENGE_CUT_LOSERS)
 		Option["High to Low"]           = isOption(GameOptionTypes.GAMEOPTION_CHALLENGE_HIGH_TO_LOW)
 		Option["Increasing Difficulty"] = isOption(GameOptionTypes.GAMEOPTION_CHALLENGE_INCREASING_DIFFICULTY)
+		Option["No Freed Civilizations"] = isOption(GameOptionTypes.GAMEOPTION_LAIR_CIVILIZATIONS)
 		self.GameOptions                = Option
 
 	def getGameSpeedDict(self):	return self.GameSpeeds
@@ -615,6 +616,7 @@ class FoxTools:
 		Bonus["Gems"] 		= git('BONUS_GEMS')
 		Bonus["Gulagarm"]	= git('BONUS_GULAGARM')
 		Bonus["Horse"]		= git('BONUS_HORSE')
+		Bonus["Hyapon"]		= git('BONUS_HYAPON')
 		Bonus["Iron"] 		= git('BONUS_IRON')
 		Bonus["Ivory"] 		= git('BONUS_IVORY')
 		Bonus["Incense"] 	= git('BONUS_INCENSE')
@@ -2782,4 +2784,4 @@ class FoxTools:
 	def getDistance(self, pPlot, pTarget): # Ronkhar : this function is never used in RifE or AoE as of 2014_10
 		return plotDistance(pTarget.getX(), pTarget.getY(), pPlot.getX(), pPlot.getY())
 
-	def getMovesLeft(self, pUnit): return (pUnit.movesLeft() / gc.getMOVE_DENOMINATOR())
+	def getMovesLeft(self, pUnit): return (pUnit.movesLeft() / CyGlobalContext().getMOVE_DENOMINATOR())

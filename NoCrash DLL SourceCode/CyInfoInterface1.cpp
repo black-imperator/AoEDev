@@ -47,6 +47,10 @@ void CyInfoPythonInterface1()
 		;
 
 	python::class_<CvSpecialistClassInfo, python::bases<CvInfoBase> >("CvSpecialistClassInfo")
+		.def("getDefaultSpecialistIndex", &CvSpecialistClassInfo::getDefaultSpecialistIndex, "int ()")
+		.def("isUnique", &CvSpecialistClassInfo::isUnique, "bool ()")
+		;
+	python::class_<CvSpecialistArtstyleInfo, python::bases<CvInfoBase> >("CvSpecialistArtstyleInfo")
 		;
 
 	python::class_<CvTechInfo, python::bases<CvInfoBase> >("CvTechInfo")
@@ -340,8 +344,8 @@ void CyInfoPythonInterface1()
 		.def("getAirCombat", &CvPromotionInfo::getAirCombat, "int ()")
 		.def("getAirCombatLimitBoost", &CvPromotionInfo::getAirCombatLimitBoost, "int ()")
 		.def("getExtraDropRange", &CvPromotionInfo::getExtraDropRange, "int ()")
-		.def("getCombatConversionChance", &CvPromotionInfo::getCombatConversionChance, "int ()")
-		.def("getCombatUnitGenerationChance", &CvPromotionInfo::getCombatUnitGenerationChance, "int ()")
+		/*.def("getCombatConversionChance", &CvPromotionInfo::getCombatConversionChance, "int ()")
+		.def("getCombatUnitGenerationChance", &CvPromotionInfo::getCombatUnitGenerationChance, "int ()")*/
 		.def("getSlaveGenerationChance", &CvPromotionInfo::getSlaveGenerationChance, "int ()")
 		.def("getGiftableXP", &CvPromotionInfo::getGiftableXP, "int ()")
 		.def("getCombatExtraDuration", &CvPromotionInfo::getCombatExtraDuration, "int ()")
@@ -1305,7 +1309,8 @@ void CyInfoPythonInterface1()
 		// Crime
 			.def("getPrereqPopulation", &CvBuildingInfo::getPrereqPopulation, "int ()")
 			.def("getPrereqCrime", &CvBuildingInfo::getPrereqCrime, "int ()")
-		.def("getMinCrime", &CvBuildingInfo::getMinCrime, "int ()")
+			.def("getPrereqMaxCrime", &CvBuildingInfo::getPrereqMaxCrime, "int ()")
+			.def("getMinCrime", &CvBuildingInfo::getMinCrime, "int ()")
 		.def("isAutoBuild", &CvBuildingInfo::isAutoBuild, "bool ()")
 		.def("isMustMaintain", &CvBuildingInfo::isMustMaintain, "bool ()")
 		.def("isCrimeEffect", &CvBuildingInfo::isCrimeEffect, "bool ()")

@@ -330,6 +330,16 @@ CvCityClassInfo* CyGlobalContext::getCityClassInfo(int i) const
 	return (i >= 0 && i < GC.getNumCityClassInfos()) ? &GC.getCityClassInfo((CityClassTypes)i) : NULL;
 }
 
+CvDeathListInfo* CyGlobalContext::getDeathListInfo(int i) const
+{
+	return (i >= 0 && i < GC.getNumDeathListInfos()) ? &GC.getDeathListInfo((DeathListTypes)i) : NULL;
+}
+
+CvCultInfo* CyGlobalContext::getCultInfo(int i) const
+{
+	return (i >= 0 && i < GC.getNumCultInfos()) ? &GC.getCultInfo((CultTypes)i) : NULL;
+}
+
 CvTraitClassInfo* CyGlobalContext::getTraitClassInfo(int i) const
 {
 	return (i >= 0 && i < GC.getNumTraitClassInfos()) ? &GC.getTraitClassInfo((TraitClassTypes)i) : NULL;
@@ -344,6 +354,11 @@ CvCorporationInfo* CyGlobalContext::getCorporationInfo(int i) const
 CvSpecialistClassInfo* CyGlobalContext::getSpecialistClassInfo(int i) const
 {
 	return (i >= 0 && i < GC.getNumSpecialistClassInfos()) ? &GC.getSpecialistClassInfo((SpecialistClassTypes)i) : NULL;
+}
+
+CvSpecialistArtstyleInfo* CyGlobalContext::getSpecialistArtstyleInfo(int i) const
+{
+	return (i >= 0 && i < GC.getNumSpecialistArtstyleInfos()) ? &GC.getSpecialistArtstyleInfo((SpecialistArtstyleTypes)i) : NULL;
 }
 
 CvSpecialistInfo* CyGlobalContext::getSpecialistInfo(int i) const

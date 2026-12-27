@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Soren Johnson (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Building Class Infos -->
+<Civ4BuildingInfos xmlns="x-schema:XMAS2026_CIV4BuildingsSchema.xml">
+	<BuildingInfos>
+		<BuildingInfo>  	<!-- Santa Palace -->
+            <BuildingClass>BUILDINGCLASS_PALACE</BuildingClass>
+            <Type>BUILDING_PALACE_SANTA_ELVES</Type>
+            <SpecialBuildingType>NONE</SpecialBuildingType>
+            <Description>TXT_KEY_BUILDING_PALACE_SANTA_ELVES</Description>
+            <Civilopedia>TXT_KEY_BUILDING_PALACE_SANTA_ELVES_PEDIA</Civilopedia>
+            <Help>TXT_KEY_BUILDING_PALACE_HELP</Help>
+            <Strategy>TXT_KEY_BUILDING_PALACE_SANTA_ELVES_STRATEGY</Strategy>
+            <bCapital>1</bCapital>
+			<iHealth>2</iHealth>
+			<bGovernmentCenter>1</bGovernmentCenter>
+            <Advisor>ADVISOR_ECONOMY</Advisor>
+            <ArtDefineTag>ART_DEF_BUILDING_PALACE_SANTA_ELVES</ArtDefineTag>
+            <MovieDefineTag>NONE</MovieDefineTag>
+            <Help></Help>
+            <bCenterInCity>0</bCenterInCity>
+            <iAIWeight>0</iAIWeight>
+            <iCost>160</iCost>
+            <iAdvancedStartCost>140</iAdvancedStartCost>
+            <iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
+            <iMinAreaSize>-1</iMinAreaSize>
+            <iConquestProb>25</iConquestProb>
+            <iCitiesPrereq>4</iCitiesPrereq>
+            <iTeamsPrereq>0</iTeamsPrereq>
+            <iLevelPrereq>0</iLevelPrereq>
+            <iMinLatitude>0</iMinLatitude>
+            <iMaxLatitude>90</iMaxLatitude>
+            <iDefense>0</iDefense>
+            <iCrime>-10</iCrime>
+            <iBombardDefense>0</iBombardDefense>
+            <iEspionageDefense>0</iEspionageDefense>
+            <iHappiness>1</iHappiness>
+            <iAsset>1</iAsset>
+            <iPower>2</iPower>
+            <fVisibilityPriority>10000</fVisibilityPriority>
+            <YieldChanges>
+				<iYield>0</iYield>
+				<iYield>1</iYield>
+				<iYield>12</iYield>
+			</YieldChanges>
+			<YieldModifiers>
+			</YieldModifiers>
+			<PowerYieldModifiers>
+			</PowerYieldModifiers>
+			<CommerceChanges>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+			</CommerceChanges>
+			<ObsoleteSafeCommerceChanges>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>2</iCommerce>
+			</ObsoleteSafeCommerceChanges>
+            <iNumFreeBonuses>1</iNumFreeBonuses>
+            <FreeBonus>BONUS_MANA_ICE</FreeBonus>
+            <FreeBonus2>BONUS_MANA_NATURE</FreeBonus2>
+            <FreeBonus3>BONUS_MANA_ENCHANTMENT</FreeBonus3>
+        </BuildingInfo>
+    <BuildingInfo>  <!--  Forge UB  -->
+<BuildingClass>BUILDINGCLASS_FORGE</BuildingClass>
+<Type>BUILDING_SANTA_ELVES_FORGE</Type>
+<Description>TXT_KEY_BUILDING_SANTA_ELVES_FORGE</Description>
+            <Civilopedia>TXT_KEY_BUILDING_SANTA_ELVES_FORGE_PEDIA</Civilopedia>
+<Strategy>TXT_KEY_BUILDING_SANTA_ELVES_FORGE_STRATEGY</Strategy>
+<Advisor>ADVISOR_ECONOMY</Advisor>
+<ArtDefineTag>ART_DEF_BUILDING_SANTA_ELVES_FORGE</ArtDefineTag>
+<PrereqTech>TECH_CRAFTING</PrereqTech>
+<ProductionTraits>
+<ProductionTrait>
+<ProductionTraitType>TRAIT_INDUSTRIOUS</ProductionTraitType>
+<iProductionTrait>100</iProductionTrait>
+</ProductionTrait>
+</ProductionTraits>
+<iAIWeight>10</iAIWeight>
+<iCost>200</iCost>
+<iAdvancedStartCost>100</iAdvancedStartCost>
+<iConquestProb>25</iConquestProb>
+<iHappiness>1</iHappiness>
+<iAsset>4</iAsset>
+<iPower>2</iPower>
+<fVisibilityPriority>10</fVisibilityPriority>
+<YieldModifiers>
+<iYield>0</iYield>
+<iYield>30</iYield>
+<iYield>0</iYield>
+</YieldModifiers>
+<SpecialistClassCounts>
+<SpecialistClassCount>
+<SpecialistClass>SPECIALISTCLASS_ENGINEER</SpecialistClass>
+<iSpecialistClassCount>1</iSpecialistClassCount>
+</SpecialistClassCount>
+</SpecialistClassCounts>
+<ConstructSound>AS2D_BUILD_FORGE</ConstructSound>
+<Flavors>
+<Flavor>
+<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+<iFlavor>10</iFlavor>
+</Flavor>
+</Flavors>
+<RemovePromotion>PROMOTION_RUSTED</RemovePromotion>
+</BuildingInfo>
+    </BuildingInfos>
+</Civ4BuildingInfos>

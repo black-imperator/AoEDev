@@ -1,0 +1,420 @@
+<?xml version="1.0"?>
+<!-- Created with the FfH editor by Kael -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Tech Infos -->
+<Civ4TechInfos xmlns="x-schema:WT_CIV4TechnologiesSchema.xml">
+	<TechInfos>
+		<!-- Tier0s (free starting techs) -->
+		<!-- Tier 1s (125 -> 100) -->
+		<TechInfo>		<!-- Agriculture -->
+			<Type>TECH_AGRICULTURE</Type>
+			<iCost>100</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Crafting -->
+			<Type>TECH_CRAFTING</Type>
+			<iCost>100</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Ancient Chants -->
+			<Type>TECH_ANCIENT_CHANTS</Type>
+			<iCost>100</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Exploration -->
+			<Type>TECH_EXPLORATION</Type>
+			<iCost>100</iCost>
+		</TechInfo>
+		<!-- Tier 2s (200 -> 200) -->
+		<TechInfo>		<!-- Masonry -->
+			<Type>TECH_MASONRY</Type>
+			<iCost>200</iCost> <!-- Was 175, but walls ARE important, so deserves high cost? -->
+		</TechInfo>
+		<TechInfo>		<!-- Mysticism -->
+			<Type>TECH_MYSTICISM</Type>
+			<iGridY>25</iGridY> <!-- Can be bumped because religious ones are -->
+		</TechInfo>
+		<!-- Tier 2.5s (200-400 => 200-400) -->
+		<TechInfo>		<!-- Archery -->
+			<Type>TECH_ARCHERY</Type>
+			<iCost>350</iCost> <!-- Was 360 -->
+		</TechInfo>
+		<TechInfo>		<!-- Horseback Riding -->
+			<Type>TECH_HORSEBACK_RIDING</Type>
+			<iCost>350</iCost> <!-- Was 360 -->
+		</TechInfo>
+		<TechInfo>		<!-- Hunting -->
+			<Type>TECH_HUNTING</Type>
+			<iCost>350</iCost> <!-- Was 360 -->
+		</TechInfo>
+		<!-- Tier 3s (400 -> 400) -->
+		<!-- Tier 3.5s (400-800 => 400-1000) -->
+		<TechInfo> <!-- Rel: Octopus Overlords -->
+			<Type>TECH_MESSAGE_FROM_THE_DEEP</Type>
+			<iCost>550</iCost>
+			<iGridY>29</iGridY> <!-- Bumping down -->
+		</TechInfo>
+		<TechInfo>		<!-- Military Strategy -->
+			<Type>TECH_MILITARY_STRATEGY</Type>
+			<iCost>750</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Wood Working -->
+			<Type>TECH_WOOD_WORKING</Type>
+			<iCost>750</iCost>
+		</TechInfo>
+		<TechInfo> <!-- Rel: Earthmother -->
+			<Type>TECH_WAY_OF_THE_EARTHMOTHER</Type>
+			<iCost>550</iCost>
+			<iGridY>33</iGridY> <!-- Bumping down -->
+		</TechInfo>
+		<TechInfo> <!-- Rel: Forests-->
+			<Type>TECH_WAY_OF_THE_FORESTS</Type>
+			<iCost>550</iCost>
+			<iGridY>31</iGridY> <!-- Bumping down -->
+		</TechInfo>
+		<TechInfo>
+			<Type>TECH_STEAM_POWER</Type>
+			<iCost>750</iCost>
+		</TechInfo>
+		<!-- Tier 4s (800 -> 1000) -->
+		<TechInfo>		<!-- Alteration -->
+			<Type>TECH_ALTERATION</Type>
+			<iCost>1000</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Arete -->
+			<Type>TECH_ARETE</Type>
+			<iCost>1000</iCost>
+			<iGridY>33</iGridY> <!-- Bumping down -->
+		</TechInfo>
+		<TechInfo>		<!-- Currency -->
+			<Type>TECH_CURRENCY</Type>
+			<iCost>1000</iCost> <!-- Was tier 4.5 (900) -->
+		</TechInfo>
+		<TechInfo>		<!-- Deception -->
+			<Type>TECH_DECEPTION</Type>
+			<iCost>1000</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Divination -->
+			<Type>TECH_DIVINATION</Type>
+			<iCost>1000</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Drama -->
+			<Type>TECH_DRAMA</Type>
+			<iCost>1000</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Elementalism -->
+			<Type>TECH_ELEMENTALISM</Type>
+			<iCost>1000</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Hidden Paths -->
+			<Type>TECH_HIDDEN_PATHS</Type>
+			<iCost>1000</iCost>
+			<iGridY>31</iGridY> <!-- Bumping down -->
+		</TechInfo>
+		<TechInfo>		<!-- Rel: Empyrian -->
+			<Type>TECH_HONOR</Type>
+			<iCost>1000</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Mathematics -->
+			<Type>TECH_MATHEMATICS</Type>
+			<iCost>1000</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Mind Stapling -->
+			<Type>TECH_MIND_STAPLING</Type>
+			<iCost>1000</iCost>
+			<iGridY>29</iGridY> <!-- Bumping down -->
+		</TechInfo>
+		<TechInfo>		<!-- Necromancy -->
+			<Type>TECH_NECROMANCY</Type>
+			<iCost>1000</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Optics -->
+			<Type>TECH_OPTICS</Type>
+			<iCost>1000</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Poisons -->
+			<Type>TECH_POISONS</Type>
+			<iCost>1600</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Priesthood -->
+			<Type>TECH_PRIESTHOOD</Type>
+			<iCost>1000</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Sanitation -->
+			<Type>TECH_SANITATION</Type>
+			<iCost>1000</iCost>
+		</TechInfo>
+		<TechInfo> <!-- Rel: White Hand -->
+			<Type>TECH_WHITE_HAND</Type>
+			<iCost>1000</iCost>
+		</TechInfo>
+		<!-- Tier 4.5 (800-1600 => 1000-2500) -->
+		<TechInfo>		<!-- Animal Handling -->
+			<Type>TECH_ANIMAL_HANDLING</Type>
+			<iCost>1600</iCost>
+		</TechInfo>
+		<TechInfo>     <!-- Rel: Ashen Veil -->
+			<Type>TECH_CORRUPTION_OF_SPIRIT</Type>
+			<iCost>1600</iCost>
+			<iGridX>3</iGridX> <!-- Bumping right -->
+		</TechInfo>
+		<TechInfo>		<!-- Feudalism -->
+			<Type>TECH_FEUDALISM</Type>
+			<iCost>2300</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Infernal pact -->
+			<Type>TECH_INFERNAL_PACT</Type>
+			<iCost>2300</iCost>
+			<iGridX>4</iGridX> <!-- Bumping right -->
+		</TechInfo>
+		<TechInfo> <!-- Rel: Order -->
+			<Type>TECH_ORDERS_FROM_HEAVEN</Type>
+			<iCost>1600</iCost>
+			<iGridX>3</iGridX> <!-- Bumping right -->
+		</TechInfo>
+		<TechInfo>		<!-- Smelting -->
+			<Type>TECH_SMELTING</Type>
+			<iCost>2000</iCost>
+		</TechInfo>
+		<!-- Tier 5s (1600 -> 2500) -->
+		<TechInfo>		<!-- Animal Mastery -->
+			<Type>TECH_ANIMAL_MASTERY</Type>
+			<iCost>6000</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Astronomy -->
+			<Type>TECH_ASTRONOMY</Type>
+			<iCost>2500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Engineering -->
+			<Type>TECH_ENGINEERING</Type>
+			<iCost>2500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Fanaticism -->
+			<Type>TECH_FANATICISM</Type>
+			<iCost>2500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Feral Bond -->
+			<Type>TECH_FERAL_BOND</Type>
+			<iCost>2500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Iron Working -->
+			<Type>TECH_IRON_WORKING</Type>
+			<iCost>2500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Medicine -->
+			<Type>TECH_MEDICINE</Type>
+			<iCost>2500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Religious Law -->
+			<Type>TECH_RELIGIOUS_LAW</Type>
+			<iCost>2500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Sorcery -->
+			<Type>TECH_SORCERY</Type>
+			<iCost>2500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Stirrups -->
+			<Type>TECH_STIRRUPS</Type>
+			<iCost>2500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Taxation -->
+			<Type>TECH_TAXATION</Type>
+			<iCost>2500</iCost>
+		</TechInfo>
+		<!-- Tier 5.5s (1600-3200 => 2500-7500) -->
+		<TechInfo>		<!-- Arcane Lore -->
+			<Type>TECH_ARCANE_LORE</Type>
+			<iCost>5000</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Bowyers -->
+			<Type>TECH_BOWYERS</Type>
+			<iCost>3000</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Alchemy -->
+			<Type>TECH_ALCHEMY</Type>
+			<iCost>4000</iCost>
+		</TechInfo>
+		<!-- Tier 6s (3200 -> 7500) -->
+		<TechInfo>		<!-- Blasting Powder -->
+			<Type>TECH_BLASTING_POWDER</Type>
+			<iCost>7500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Commune with Nature -->
+			<Type>TECH_COMMUNE_WITH_NATURE</Type>
+			<iCost>7500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Guilds -->
+			<Type>TECH_GUILDS</Type>
+			<iCost>7500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Machinery -->
+			<Type>TECH_MACHINERY</Type>
+			<iCost>7500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Malevolent Designs -->
+			<Type>TECH_MALEVOLENT_DESIGNS</Type>
+			<iCost>7500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Mercantilism -->
+			<Type>TECH_MERCANTILISM</Type>
+			<iCost>7500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Rage -->
+			<Type>TECH_RAGE</Type>
+			<iCost>7500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Righteousness -->
+			<Type>TECH_RIGHTEOUSNESS</Type>
+			<iCost>7500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Theology -->
+			<Type>TECH_THEOLOGY</Type>
+			<iCost>7500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Warhorses -->
+			<Type>TECH_WARHORSES</Type>
+			<iCost>7500</iCost>
+		</TechInfo>
+		<!-- Tier 7s (6400 -> 15625) -->
+		<TechInfo>		<!-- Armored Cavalry -->
+			<Type>TECH_ARMORED_CAVALRY</Type>
+			<iCost>10000</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Precision -->
+			<Type>TECH_PRECISION</Type>
+			<iCost>7500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Strength of Will -->
+			<Type>TECH_STRENGTH_OF_WILL</Type>
+			<iCost>22500</iCost>
+		</TechInfo>
+		<!-- Tier 7.5s (6400-12800 => 22500-90000) -->
+		<TechInfo>		<!-- Divine Essence -->
+			<Type>TECH_DIVINE_ESSENCE</Type>
+			<iCost>30000</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Mithril Working -->
+			<Type>TECH_MITHRIL_WORKING</Type>
+			<iCost>20000</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Omniscience -->
+			<Type>TECH_OMNISCIENCE</Type>
+			<iCost>35000</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Pass Through the Ether -->
+			<Type>TECH_PASS_THROUGH_THE_ETHER</Type>
+			<iCost>30000</iCost>
+		</TechInfo>
+		<!-- Tier 8s (12800 -> 90000) -->
+		<TechInfo>		<!-- Future Tech -->
+			<Type>TECH_FUTURE_TECH</Type>
+			<iCost>90000</iCost> <!-- Increased tier to 8 -->
+		</TechInfo>
+		<!-- Patching other modules: -->
+		<!-- Vcivics -->
+		<TechInfo>		<!-- Engineering -->
+			<Type>TECH_ENGINEERING</Type>
+			<bTypeDependency>1</bTypeDependency>
+			<AndDependencyTypes>
+				<DependencyType>MODULE_VCIVICS</DependencyType>
+			</AndDependencyTypes>
+			<iCost>4500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Industry -->
+			<Type>TECH_INDUSTRY</Type>
+			<bTypeDependency>1</bTypeDependency>
+			<AndDependencyTypes>
+				<DependencyType>MODULE_VCIVICS</DependencyType>
+			</AndDependencyTypes>
+			<iCost>20000</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Machinery -->
+			<Type>TECH_MACHINERY</Type>
+			<bTypeDependency>1</bTypeDependency>
+			<AndDependencyTypes>
+				<DependencyType>MODULE_VCIVICS</DependencyType>
+			</AndDependencyTypes>
+			<iCost>7500</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Mathematics -->
+			<Type>TECH_MATHEMATICS</Type>
+			<bTypeDependency>1</bTypeDependency>
+			<AndDependencyTypes>
+				<DependencyType>MODULE_VCIVICS</DependencyType>
+			</AndDependencyTypes>
+			<iCost>2500</iCost>
+		</TechInfo>
+		<TechInfo>
+			<Type>TECH_STEAM_POWER</Type>
+			<bTypeDependency>1</bTypeDependency>
+			<AndDependencyTypes>
+				<DependencyType>MODULE_VCIVICS</DependencyType>
+			</AndDependencyTypes>
+			<iCost>700</iCost>
+		</TechInfo>
+		<!-- DynRel religious techs -->
+		<TechInfo>		<!-- Corruption of Spirit -->
+			<Type>TECH_CORRUPTION_OF_SPIRIT</Type>
+			<bTypeDependency>1</bTypeDependency>
+			<AndDependencyTypes>
+				<DependencyType>MODULE_DYNAMIC_RELIGION</DependencyType>
+			</AndDependencyTypes>
+			<iCost>-1</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Deception -->
+			<Type>TECH_DECEPTION</Type>
+			<bTypeDependency>1</bTypeDependency>
+			<AndDependencyTypes>
+				<DependencyType>MODULE_DYNAMIC_RELIGION</DependencyType>
+			</AndDependencyTypes>
+			<iCost>-1</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Honor -->
+			<Type>TECH_HONOR</Type>
+			<bTypeDependency>1</bTypeDependency>
+			<AndDependencyTypes>
+				<DependencyType>MODULE_DYNAMIC_RELIGION</DependencyType>
+			</AndDependencyTypes>
+			<iCost>-1</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Message from the Deep -->
+			<Type>TECH_MESSAGE_FROM_THE_DEEP</Type>
+			<bTypeDependency>1</bTypeDependency>
+			<AndDependencyTypes>
+				<DependencyType>MODULE_DYNAMIC_RELIGION</DependencyType>
+			</AndDependencyTypes>
+			<iCost>-1</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Orders from Heaven -->
+			<Type>TECH_ORDERS_FROM_HEAVEN</Type>
+			<bTypeDependency>1</bTypeDependency>
+			<AndDependencyTypes>
+				<DependencyType>MODULE_DYNAMIC_RELIGION</DependencyType>
+			</AndDependencyTypes>
+			<iCost>-1</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Way of the EarthMother -->
+			<Type>TECH_WAY_OF_THE_EARTHMOTHER</Type>
+			<bTypeDependency>1</bTypeDependency>
+			<AndDependencyTypes>
+				<DependencyType>MODULE_DYNAMIC_RELIGION</DependencyType>
+			</AndDependencyTypes>
+			<iCost>-1</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- Way of the Forests -->
+			<Type>TECH_WAY_OF_THE_FORESTS</Type>
+			<bTypeDependency>1</bTypeDependency>
+			<AndDependencyTypes>
+				<DependencyType>MODULE_DYNAMIC_RELIGION</DependencyType>
+			</AndDependencyTypes>
+			<iCost>-1</iCost>
+		</TechInfo>
+		<TechInfo>		<!-- White Hand -->
+			<Type>TECH_WHITE_HAND</Type>
+			<bTypeDependency>1</bTypeDependency>
+			<AndDependencyTypes>
+				<DependencyType>MODULE_DYNAMIC_RELIGION</DependencyType>
+			</AndDependencyTypes>
+			<iCost>-1</iCost>
+		</TechInfo>
+	</TechInfos>
+</Civ4TechInfos>

@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Jason Winokur (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Improvement art path information -->
+<Civ4ArtDefines xmlns="x-schema:Anscarca_CIV4ArtDefinesSchema.xml">
+	<ImprovementArtInfos>
+		<ImprovementArtInfo>
+			<Type>ART_DEF_IMPROVEMENT_FLESH1</Type>
+			<bExtraAnimations>0</bExtraAnimations>
+			<fScale>10.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Modules/1/Anscarca/Art/Structures/Improvements/FleshSpires/FleshSpire1.nif</NIF>
+			<KFM/>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Improvements/FleshSpire.dds</Button>
+		</ImprovementArtInfo>
+		<ImprovementArtInfo>
+			<Type>ART_DEF_IMPROVEMENT_FLESH2</Type>
+			<bExtraAnimations>0</bExtraAnimations>
+			<fScale>10.5</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Modules/1/Anscarca/Art/Structures/Improvements/FleshSpires/FleshSpire2.nif</NIF>
+			<KFM/>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Improvements/FleshSpire.dds</Button>
+		</ImprovementArtInfo>
+		<ImprovementArtInfo>
+			<Type>ART_DEF_IMPROVEMENT_FLESH3</Type>
+			<bExtraAnimations>0</bExtraAnimations>
+			<fScale>11.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Modules/1/Anscarca/Art/Structures/Improvements/FleshSpires/FleshSpire3.nif</NIF>
+			<KFM/>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Improvements/FleshSpire.dds</Button>
+		</ImprovementArtInfo>
+		<ImprovementArtInfo>
+			<Type>ART_DEF_IMPROVEMENT_FLESH4</Type>
+			<bExtraAnimations>0</bExtraAnimations>
+			<fScale>12.0</fScale>
+			<fInterfaceScale>1.0</fInterfaceScale>
+			<NIF>Modules/1/Anscarca/Art/Structures/Improvements/FleshSpires/FleshSpire4.nif</NIF>
+			<KFM/>
+			<Button>Modules/1/Anscarca/Art/Interface/Buttons/Improvements/FleshSpire.dds</Button>
+		</ImprovementArtInfo>
+		<ImprovementArtInfo>
+			<Type>ART_DEF_IMPROVEMENT_FLESHTENDRIL</Type>
+			<bExtraAnimations>0</bExtraAnimations>
+			<fScale>13.0</fScale>
+			<fInterfaceScale>0.5</fInterfaceScale>
+			<NIF>Modules/1/Anscarca/Art/Structures/Improvements/FleshTendril/FleshTendril.nif</NIF>
+			<KFM/>
+			<Button>Art/Civs/Dtesh/Pyre/Pyre.dds</Button>
+		</ImprovementArtInfo>
+	</ImprovementArtInfos>
+</Civ4ArtDefines>

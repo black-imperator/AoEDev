@@ -159,6 +159,8 @@ public:
 	void setChoosingFreeTech(bool bValue);
 	bool isUpdatePlotGroups() const;
 	void setUpdatePlotGroups(bool bValue);
+	bool isRunningCityUpdate() const;
+	void setRunningCityUpdate(bool bValue);
 	/************************************************************************************************/
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
@@ -221,7 +223,7 @@ public:
 	void doGoody(CvPlot* pPlot, CvUnit* pUnit);																											// Exposed to Python
 
 	DllExport bool canFound(int iX, int iY, bool bTestVisible = false) const;															// Exposed to Python
-	void found(int iX, int iY);																																			// Exposed to Python
+	void found(int iX, int iY,CvUnit* pFoundingUnit=NULL);																																			// Exposed to Python
 
 	DllExport bool canTrain(UnitTypes eUnit, bool bContinue = false, bool bTestVisible = false, bool bIgnoreCost = false) const;										// Exposed to Python
 /*************************************************************************************************/
@@ -967,6 +969,15 @@ public:
 	CvCity* addCity();
 	void deleteCity(int iID);
 
+	// deadunit iteration
+	DllExport DeadUnitData* firstDeadUnit(int* pIterIdx, bool bRev = false) const;																// Exposed to Python
+	DllExport DeadUnitData* nextDeadUnit(int* pIterIdx, bool bRev = false) const;																	// Exposed to Python
+	DllExport int getNumDeadUnits() const;																																// Exposed to Python
+	DllExport DeadUnitData* getDeadUnit(int iID) const;																													// Exposed to Python
+	DeadUnitData* addDeadUnit();
+	void addToResurrectList(int iUnitType, int iExp);
+	void deleteDeadUnit(int iID);
+
 	// unit iteration
 	DllExport CvUnit* firstUnit(int *pIterIdx, bool bRev=false) const;																// Exposed to Python
 	DllExport CvUnit* nextUnit(int *pIterIdx, bool bRev=false) const;																	// Exposed to Python
@@ -1327,6 +1338,8 @@ public:
 	bool getDisableHuman() const;
 	bool isIgnoreFood() const;
 	void setIgnoreFood(bool bNewValue);
+	bool isIgnoreGold() const;
+	void setIgnoreGold(bool bNewValue);
 	bool isIgnoreProduction() const;
 	void setIgnoreProduction(bool bNewValue);
 	bool isIgnoreHealth() const;
@@ -1407,6 +1420,8 @@ public:
 	void  changeFoodUnitProduction(int iNewValue);
 	bool isFoodBuildingProduction() const;
 	void  changeFoodBuildingProduction(int iNewValue);
+	bool isFoodProjectProduction() const;
+	void  changeFoodProjectProduction(int iNewValue);
 
 /*************************************************************************************************/
 /**	Multiple Production							END												**/
@@ -1520,8 +1535,8 @@ public:
 /*************************************************************************************************/
 /** bUniqueCult             Opera for LE/Orbis  06/07/09        imported by Valkrionn	09.26.09**/
 /*************************************************************************************************/
-	bool isUniqueCult() const; // Exposed to python
-	void setUniqueCult(bool bNewValue);
+	int getUniqueCult() const; // Exposed to python
+	void setUniqueCult(int bNewValue);
 	bool isIntolerant() const; // Exposed to python
 	void setIntolerant(bool bNewValue);
 /*************************************************************************************************/
@@ -1789,6 +1804,7 @@ protected:
 	// Free Tech Popup Fix
 	bool m_bChoosingFreeTech;
 	bool m_bUpdatePlotGroups;
+	bool m_bRunningCityUpdate;
 /************************************************************************************************/
 /* UNOFFICIAL_PATCH                        END                                                  */
 /************************************************************************************************/
@@ -1912,6 +1928,7 @@ protected:
 /**	Tweak									END													**/
 /*************************************************************************************************/
 	bool m_bIgnoreFood;
+	bool m_bIgnoreGold;
 	bool m_bIgnoreProduction;
 	bool m_bIgnoreHealth;
 	bool m_bIgnoreHappy;
@@ -1938,6 +1955,7 @@ protected:
 	int m_iOverflowProduction;
 	int m_iFoodUnitProduction;
 	int m_iFoodBuildingProduction;
+	int m_iFoodProjectProduction;
 	/*************************************************************************************************/
 /**	Multiple Production							END												**/
 /*************************************************************************************************/
@@ -2013,7 +2031,7 @@ protected:
 /*************************************************************************************************/
 /** bUniqueCult         Opera for LE/Orbis  06/07/09        imported by Valkrionn	09.26.09    **/
 /*************************************************************************************************/
-	bool m_bUniqueCult;
+	int m_iUniqueCult;
 	bool m_bIntolerant;
 /*************************************************************************************************/
 /** End                                                                                         **/
@@ -2145,6 +2163,7 @@ protected:
 
 	FFreeListTrashArray<CvCityAI> m_cities;
 
+	FFreeListTrashArray<DeadUnitData> m_deadunits;
 	FFreeListTrashArray<CvUnitAI> m_units;
 
 	FFreeListTrashArray<CvSelectionGroupAI> m_selectionGroups;

@@ -565,7 +565,7 @@
 			<Advisor>ADVISOR_GROWTH</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_AQUEDUCT</ArtDefineTag>
 			<PrereqTech>TECH_CONSTRUCTION</PrereqTech>
-			<iAIWeight>12</iAIWeight>
+			<iAIWeight>30</iAIWeight>
 			<bCenterInCity>1</bCenterInCity>
 			<iCost>120</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -990,7 +990,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_BREWERY</ArtDefineTag>
 			<PrereqTech>TECH_CRAFTING</PrereqTech>
 			<FreeBonus>BONUS_ALE</FreeBonus>
-			<iAIWeight>30</iAIWeight>
+			<iAIWeight>5</iAIWeight>
 			<iNumFreeBonuses>2</iNumFreeBonuses>
 			<bRiver>1</bRiver>
 			<iCost>240</iCost>
@@ -1407,7 +1407,7 @@
 					<iProductionTrait>100</iProductionTrait>
 				</ProductionTrait>
 			</ProductionTraits>
-			<iAIWeight>30</iAIWeight>
+			<iAIWeight>5</iAIWeight>
 			<iCost>120</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
@@ -1448,7 +1448,7 @@
 					<iProductionTrait>100</iProductionTrait>
 				</ProductionTrait>
 			</ProductionTraits>
-			<iAIWeight>30</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>150</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
@@ -1637,7 +1637,7 @@
 			<iCost>120</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>0</iConquestProb>
-			<iGreatPeopleRateModifier>25</iGreatPeopleRateModifier>
+			<!--<iGreatPeopleRateModifier>25</iGreatPeopleRateModifier>-->
 			<iAsset>2</iAsset>
 			<iPower>1</iPower>
 			<fVisibilityPriority>1</fVisibilityPriority>
@@ -1746,7 +1746,7 @@
 			<Advisor>ADVISOR_GROWTH</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_BREEDING_PIT</ArtDefineTag>
 			<bNeverCapture>1</bNeverCapture>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>5</iAIWeight>
 			<iCost>120</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>0</iConquestProb>
@@ -2097,7 +2097,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_HALL_OF_MIRRORS</ArtDefineTag>
 			<PrereqTech>TECH_ALTERATION</PrereqTech>
 			<bNeverCapture>1</bNeverCapture>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>30</iAIWeight>
 			<iCost>180</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>0</iConquestProb>
@@ -2260,8 +2260,10 @@
 			<ArtDefineTag>ART_DEF_BUILDING_CODE_OF_JUNIL</ArtDefineTag>
 			<HolyCity>RELIGION_THE_ORDER</HolyCity>
 			<ReligionType>RELIGION_THE_ORDER</ReligionType>
+			<PrereqReligion>RELIGION_THE_ORDER</PrereqReligion>
 			<GlobalReligionCommerce>RELIGION_THE_ORDER</GlobalReligionCommerce>
 			<FreeBonus>BONUS_MANA_LAW</FreeBonus>
+			<FreeBonus2>BONUS_CARCEREM</FreeBonus2>
 			<iNumFreeBonuses>1</iNumFreeBonuses>
 			<GreatPeopleUnitClass>UNITCLASS_ENGINEER</GreatPeopleUnitClass>
 			<iGreatPeopleRateChange>2</iGreatPeopleRateChange>
@@ -2692,6 +2694,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_DIES_DIEI</ArtDefineTag>
 			<HolyCity>RELIGION_THE_EMPYREAN</HolyCity>
 			<ReligionType>RELIGION_THE_EMPYREAN</ReligionType>
+			<PrereqReligion>RELIGION_THE_EMPYREAN</PrereqReligion>
 			<GlobalReligionCommerce>RELIGION_THE_EMPYREAN</GlobalReligionCommerce>
 			<FreeBonus>BONUS_MANA_SUN</FreeBonus>
 			<iNumFreeBonuses>1</iNumFreeBonuses>
@@ -3056,7 +3059,7 @@
 				</ProductionTrait>
 			</ProductionTraits>
 			<bCenterInCity>1</bCenterInCity>
-			<iAIWeight>45</iAIWeight>
+			<iAIWeight>30</iAIWeight>
 			<iCost>60</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
@@ -3615,7 +3618,7 @@
 			<iGreatPeopleRateChange>2</iGreatPeopleRateChange>
 			<bTeamShare>1</bTeamShare>
 			<bNukeImmune>1</bNukeImmune>
-			<iAIWeight>65</iAIWeight>
+			<iAIWeight>100</iAIWeight>
 			<iCost>350</iCost>
 			<iHurryCostModifier>100</iHurryCostModifier>
 			<iAsset>10</iAsset>
@@ -3989,7 +3992,7 @@
 				</ProductionTrait>
 			</ProductionTraits>
 			<bWater>1</bWater>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>5</iAIWeight>
 			<iCost>120</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iMinAreaSize>10</iMinAreaSize>
@@ -4045,7 +4048,7 @@
 				</ProductionTrait>
 			</ProductionTraits>
 			<bWater>1</bWater>
-			<iAIWeight>35</iAIWeight>
+			<iAIWeight>5</iAIWeight>
 			<iCost>90</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iMinAreaSize>10</iMinAreaSize>
@@ -4111,7 +4114,7 @@
 			<Advisor>ADVISOR_GROWTH</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_HERBALIST</ArtDefineTag>
 			<PrereqTech>TECH_AGRICULTURE</PrereqTech>
-			<iAIWeight>15</iAIWeight>
+			<iAIWeight>5</iAIWeight>
 			<iCost>90</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
@@ -4208,12 +4211,12 @@
 					<iProductonModifier>100</iProductonModifier>
 				</BonusProductionModifier>
 			</BonusProductionModifiers>
-			<BuildingClassNeededs>
+			<!--<BuildingClassNeededs>
 				<BuildingClassNeeded>
 					<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
 				</BuildingClassNeeded>
-			</BuildingClassNeededs>
+			</BuildingClassNeededs>-->
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_MILITARY</FlavorType>
@@ -4380,6 +4383,10 @@
 			<BonusHappinessChanges>
 				<BonusHappinessChange>
 					<BonusType>BONUS_FUR</BonusType>
+					<iHappinessChange>1</iHappinessChange>
+				</BonusHappinessChange>
+				<BonusHappinessChange>
+					<BonusType>BONUS_PENGUINS</BonusType>
 					<iHappinessChange>1</iHappinessChange>
 				</BonusHappinessChange>
 			</BonusHappinessChanges>
@@ -4573,7 +4580,7 @@
 					<iProductionTrait>100</iProductionTrait>
 				</ProductionTrait>
 			</ProductionTraits>
-			<iAIWeight>30</iAIWeight>
+			<iAIWeight>40</iAIWeight>
 			<iCost>120</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
@@ -4779,7 +4786,7 @@
 				</ProductionTrait>
 			</ProductionTraits>
 			<bCenterInCity>1</bCenterInCity>
-			<iAIWeight>30</iAIWeight>
+			<iAIWeight>15</iAIWeight>
 			<iCost>60</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
@@ -5012,12 +5019,12 @@
 					<iProductonModifier>100</iProductonModifier>
 				</BonusProductionModifier>
 			</BonusProductionModifiers>
-			<BuildingClassNeededs>
+			<!--<BuildingClassNeededs>
 				<BuildingClassNeeded>
 					<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
 				</BuildingClassNeeded>
-			</BuildingClassNeededs>
+			</BuildingClassNeededs>-->
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_CULTURE</FlavorType>
@@ -5035,6 +5042,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_NOX_NOCTIS</ArtDefineTag>
 			<HolyCity>RELIGION_COUNCIL_OF_ESUS</HolyCity>
 			<ReligionType>RELIGION_COUNCIL_OF_ESUS</ReligionType>
+			<PrereqReligion>RELIGION_COUNCIL_OF_ESUS</PrereqReligion>
 			<GlobalReligionCommerce>RELIGION_COUNCIL_OF_ESUS</GlobalReligionCommerce>
 			<FreeBonus>BONUS_MANA_SHADOW</FreeBonus>
 			<iNumFreeBonuses>1</iNumFreeBonuses>
@@ -5201,7 +5209,7 @@
 				</ProductionTrait>
 			</ProductionTraits>
 			<bNeverCapture>1</bNeverCapture>
-			<iAIWeight>10</iAIWeight>
+			<iAIWeight>5</iAIWeight>
 			<iCost>100</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>0</iConquestProb>
@@ -5260,7 +5268,7 @@
 				</ProductionTrait>
 			</ProductionTraits>
 			<bNeverCapture>1</bNeverCapture>
-			<iAIWeight>10</iAIWeight>
+			<iAIWeight>5</iAIWeight>
 			<iCost>100</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>0</iConquestProb>
@@ -5670,7 +5678,7 @@
 			<iHurryCostModifier>50</iHurryCostModifier>
 			<iConquestProb>0</iConquestProb>
 			<iCitiesPrereq>4</iCitiesPrereq>
-			<iGreatPeopleRateModifier>15</iGreatPeopleRateModifier>
+			<!--<iGreatPeopleRateModifier>15</iGreatPeopleRateModifier>-->
 			<iHappiness>1</iHappiness>
 			<fVisibilityPriority>10000</fVisibilityPriority>
 			<YieldChanges>
@@ -5836,7 +5844,7 @@
 				<iCommerce>2</iCommerce>
 			</ObsoleteSafeCommerceChanges>
 			<iCrime>-10</iCrime>
-			<FreeBonus2>BONUS_GOLD</FreeBonus2>
+			<FreeBonus2>BONUS_DAGIAN_BRONZE</FreeBonus2>
 			<FreeBonus3>BONUS_MANA_LAW</FreeBonus3>
 		</BuildingInfo>
 		<BuildingInfo>		<!-- Palace Kuriotates -->
@@ -6279,6 +6287,7 @@
 			</ProductionTraits>
 			<bCenterInCity>1</bCenterInCity>
 			<iCost>40</iCost>
+			<iAIWeight>1</iAIWeight>
 			<iAdvancedStartCost>30</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
 			<iDefense>10</iDefense>
@@ -6487,6 +6496,192 @@
 				</Flavor>
 			</Flavors>
 			<bApplyFreePromotionOnMove>1</bApplyFreePromotionOnMove>
+		</BuildingInfo>
+		<BuildingInfo>		<!-- Sawmill -->
+			<BuildingClass>BUILDINGCLASS_SAWMILL</BuildingClass>
+			<Type>BUILDING_SAWMILL</Type>
+			<Description>TXT_KEY_BUILDING_SAWMILL</Description>
+			<Civilopedia>TXT_KEY_BUILDING_SAWMILL_PEDIA</Civilopedia>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_SAWMILL</ArtDefineTag>
+			<PrereqTech>TECH_WOOD_WORKING</PrereqTech>
+			<ProductionTraits>
+				<ProductionTrait>
+					<ProductionTraitType>TRAIT_INDUSTRIOUS</ProductionTraitType>
+					<iProductionTrait>100</iProductionTrait>
+				</ProductionTrait>
+			</ProductionTraits>
+			<iAIWeight>15</iAIWeight>
+			<iCost>160</iCost>
+			<iAdvancedStartCost>100</iAdvancedStartCost>
+			<iConquestProb>25</iConquestProb>
+			<iAsset>1</iAsset>
+			<iPower>1</iPower>
+			<fVisibilityPriority>10</fVisibilityPriority>
+			<DomainProductionModifiers>
+				<DomainProductionModifier>
+					<DomainType>DOMAIN_SEA</DomainType>
+					<iProductionModifier>10</iProductionModifier>
+				</DomainProductionModifier>
+			</DomainProductionModifiers>
+			<iMilitaryProductionModifier>-10</iMilitaryProductionModifier>
+			<YieldModifiers>
+				<iYield>0</iYield>
+				<iYield>10</iYield>
+				<iYield>0</iYield>
+			</YieldModifiers>
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+		</BuildingInfo>
+		<BuildingInfo>		<!-- Foreman's Office -->
+			<BuildingClass>BUILDINGCLASS_FOREMANS_OFFICE</BuildingClass>
+			<Type>BUILDING_FOREMANS_OFFICE</Type>
+			<Description>TXT_KEY_BUILDING_FOREMANS_OFFICE</Description>
+			<Civilopedia>TXT_KEY_BUILDING_FOREMANS_OFFICE_PEDIA</Civilopedia>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_FOREMANS_OFFICE</ArtDefineTag>
+			<PrereqTech>TECH_BOWYERS</PrereqTech>
+			<ProductionTraits>
+				<ProductionTrait>
+					<ProductionTraitType>TRAIT_INDUSTRIOUS</ProductionTraitType>
+					<iProductionTrait>100</iProductionTrait>
+				</ProductionTrait>
+			</ProductionTraits>
+			<iAIWeight>15</iAIWeight>
+			<iCost>220</iCost>
+			<iAdvancedStartCost>100</iAdvancedStartCost>
+			<iConquestProb>25</iConquestProb>
+			<iAsset>1</iAsset>
+			<iPower>1</iPower>
+			<fVisibilityPriority>10</fVisibilityPriority>
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+			<LocalImprovementClassYieldChanges>
+				<LocalImprovementClassYieldChange>
+					<ImprovementClass>IMPROVEMENTCLASS_LUMBERMILL</ImprovementClass>
+					<YieldChanges>
+					<iYield>0</iYield>
+					<iYield>1</iYield>
+					<iYield>0</iYield>
+					</YieldChanges>
+				</LocalImprovementClassYieldChange>
+			</LocalImprovementClassYieldChanges>
+		</BuildingInfo>
+		<BuildingInfo>		<!-- Growth Cultivators -->
+			<BuildingClass>BUILDINGCLASS_SAWMILL</BuildingClass>
+			<Type>BUILDING_GROWTH_CULTIVATORS</Type>
+			<Description>TXT_KEY_BUILDING_GROWTH_CULTIVATORS</Description>
+			<Civilopedia>TXT_KEY_BUILDING_GROWTH_CULTIVATORS_PEDIA</Civilopedia>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_GROWTH_CULTIVATORS</ArtDefineTag>
+			<PrereqTech>TECH_WOOD_WORKING</PrereqTech>
+			<ProductionTraits>
+				<ProductionTrait>
+					<ProductionTraitType>TRAIT_INDUSTRIOUS</ProductionTraitType>
+					<iProductionTrait>100</iProductionTrait>
+				</ProductionTrait>
+			</ProductionTraits>
+			<iAIWeight>15</iAIWeight>
+			<iCost>160</iCost>
+			<iAdvancedStartCost>100</iAdvancedStartCost>
+			<iConquestProb>25</iConquestProb>
+			<iAsset>1</iAsset>
+			<iPower>1</iPower>
+			<fVisibilityPriority>10</fVisibilityPriority>
+			<DomainFreeExperiences>
+				<DomainFreeExperience>
+					<DomainType>DOMAIN_SEA</DomainType>
+					<iExperience>2</iExperience>
+				</DomainFreeExperience>
+			</DomainFreeExperiences>
+			<YieldModifiers>
+				<iYield>0</iYield>
+				<iYield>10</iYield>
+				<iYield>0</iYield>
+			</YieldModifiers>
+			<iMilitaryProductionModifier>-10</iMilitaryProductionModifier>
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+		</BuildingInfo>
+		<BuildingInfo>		<!-- Wood Weavers -->
+			<BuildingClass>BUILDINGCLASS_FOREMANS_OFFICE</BuildingClass>
+			<Type>BUILDING_WOOD_WEAVERS</Type>
+			<Description>TXT_KEY_BUILDING_WOOD_WEAVERS</Description>
+			<Civilopedia>TXT_KEY_BUILDING_WOOD_WEAVERS_PEDIA</Civilopedia>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_WOOD_WEAVERS</ArtDefineTag>
+			<PrereqTech>TECH_BOWYERS</PrereqTech>
+			<ProductionTraits>
+				<ProductionTrait>
+					<ProductionTraitType>TRAIT_INDUSTRIOUS</ProductionTraitType>
+					<iProductionTrait>100</iProductionTrait>
+				</ProductionTrait>
+			</ProductionTraits>
+			<iAIWeight>15</iAIWeight>
+			<iCost>220</iCost>
+			<iAdvancedStartCost>100</iAdvancedStartCost>
+			<iConquestProb>25</iConquestProb>
+			<iAsset>1</iAsset>
+			<iPower>1</iPower>
+			<fVisibilityPriority>10</fVisibilityPriority>
+			<BonusHappinessChanges>
+				<BonusHappinessChange>
+					<BonusType>BONUS_OAK</BonusType>
+					<iHappinessChange>1</iHappinessChange>
+				</BonusHappinessChange>
+				<BonusHappinessChange>
+					<BonusType>BONUS_YEW</BonusType>
+					<iHappinessChange>1</iHappinessChange>
+				</BonusHappinessChange>
+				<BonusHappinessChange>
+					<BonusType>BONUS_DUSKWOOD</BonusType>
+					<iHappinessChange>1</iHappinessChange>
+				</BonusHappinessChange>
+			</BonusHappinessChanges>
+			<BonusCommerceModifiers>
+				<BonusCommerceModifier>
+					<BonusType>BONUS_OAK</BonusType>
+					<CommerceModifiers>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>5</iCommerce>
+					</CommerceModifiers>
+				</BonusCommerceModifier>
+				<BonusCommerceModifier>
+					<BonusType>BONUS_YEW</BonusType>
+					<CommerceModifiers>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>5</iCommerce>
+					</CommerceModifiers>
+				</BonusCommerceModifier>
+				<BonusCommerceModifier>
+					<BonusType>BONUS_DUSKWOOD</BonusType>
+					<CommerceModifiers>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>10</iCommerce>
+					</CommerceModifiers>
+				</BonusCommerceModifier>
+			</BonusCommerceModifiers>
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
 		</BuildingInfo>
 		<BuildingInfo>		<!-- Shipyard -->
 			<BuildingClass>BUILDINGCLASS_SHIPYARD</BuildingClass>
@@ -6745,6 +6940,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_SONG_OF_AUTUMN</ArtDefineTag>
 			<HolyCity>RELIGION_FELLOWSHIP_OF_LEAVES</HolyCity>
 			<ReligionType>RELIGION_FELLOWSHIP_OF_LEAVES</ReligionType>
+			<PrereqReligion>RELIGION_FELLOWSHIP_OF_LEAVES</PrereqReligion>
 			<GlobalReligionCommerce>RELIGION_FELLOWSHIP_OF_LEAVES</GlobalReligionCommerce>
 			<FreeBonus>BONUS_MANA_NATURE</FreeBonus>
 			<iNumFreeBonuses>1</iNumFreeBonuses>
@@ -6890,6 +7086,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_STIGMATA_ON_THE_UNBORN</ArtDefineTag>
 			<HolyCity>RELIGION_THE_ASHEN_VEIL</HolyCity>
 			<ReligionType>RELIGION_THE_ASHEN_VEIL</ReligionType>
+			<PrereqReligion>RELIGION_THE_ASHEN_VEIL</PrereqReligion>
 			<GlobalReligionCommerce>RELIGION_THE_ASHEN_VEIL</GlobalReligionCommerce>
 			<FreeBonus>BONUS_MANA_ENTROPY</FreeBonus>
 			<iNumFreeBonuses>1</iNumFreeBonuses>
@@ -7033,6 +7230,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_TABLETS_OF_BAMBUR</ArtDefineTag>
 			<HolyCity>RELIGION_RUNES_OF_KILMORPH</HolyCity>
 			<ReligionType>RELIGION_RUNES_OF_KILMORPH</ReligionType>
+			<PrereqReligion>RELIGION_RUNES_OF_KILMORPH</PrereqReligion>
 			<GlobalReligionCommerce>RELIGION_RUNES_OF_KILMORPH</GlobalReligionCommerce>
 			<FreeBonus>BONUS_MANA_EARTH</FreeBonus>
 			<iNumFreeBonuses>1</iNumFreeBonuses>
@@ -7326,6 +7524,8 @@
 					<iProductionTrait>100</iProductionTrait>
 				</ProductionTrait>
 			</ProductionTraits>
+			<GreatPeopleUnitClass>UNITCLASS_ADVENTURER</GreatPeopleUnitClass>
+			<iGreatPeopleRateChange>2</iGreatPeopleRateChange>
 			<bCenterInCity>1</bCenterInCity>
 			<iAIWeight>20</iAIWeight>
 			<iCost>60</iCost>
@@ -7483,12 +7683,12 @@
 				</BuildingExclude>
 			</BuildingExcludes>
 			<CommerceChanges>
-				<iCommerce>2</iCommerce>
+				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 			</CommerceChanges>
 			<CommerceModifiers>
-				<iCommerce>0</iCommerce>
+				<iCommerce>10</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>20</iCommerce>
 			</CommerceModifiers>
@@ -7570,6 +7770,20 @@
 					<iHappinessChange>1</iHappinessChange>
 				</BonusHappinessChange>
 			</BonusHappinessChanges>
+			<BonusProductionModifiers>
+				<BonusProductionModifier>
+					<BonusType>BONUS_OAK</BonusType>
+					<iProductonModifier>20</iProductonModifier>
+				</BonusProductionModifier>
+				<BonusProductionModifier>
+					<BonusType>BONUS_YEW</BonusType>
+					<iProductonModifier>20</iProductonModifier>
+				</BonusProductionModifier>
+				<BonusProductionModifier>
+					<BonusType>BONUS_DUSKWOOD</BonusType>
+					<iProductonModifier>20</iProductonModifier>
+				</BonusProductionModifier>
+			</BonusProductionModifiers>
 			<Flavors>
 				<Flavor>
 					<FlavorType>FLAVOR_GROWTH</FlavorType>
@@ -7988,6 +8202,210 @@
 			<FreeBonus2>BONUS_GOLD</FreeBonus2>
 			<EquipmentPromotion>PROMOTION_DRAGONS_HOARD</EquipmentPromotion>
 		</BuildingInfo>
+		<BuildingInfo>		<!-- The  Dragon Tear Fountain                                        World Wonder -->
+			<BuildingClass>BUILDINGCLASS_THE_DRAGON_TEAR_FOUNTAIN</BuildingClass>
+			<Type>BUILDING_THE_DRAGON_TEAR_FOUNTAIN</Type>
+			<Description>TXT_KEY_BUILDING_DRAGON_TEARS</Description>
+			<Civilopedia>TXT_KEY_EQUIPMENT_DRAGON_TEARS_PEDIA</Civilopedia>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_DRAGON_TEARS</ArtDefineTag>
+			<RemovePromotion>PROMOTION_CRAZED</RemovePromotion>
+			<iAreaHealth>2</iAreaHealth>
+			<iAsset>8</iAsset>
+			<iPower>8</iPower>
+			<fVisibilityPriority>100</fVisibilityPriority>
+			<CommerceChanges>
+				<iCommerce>4</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+			</CommerceChanges>
+			<ObsoleteSafeCommerceChanges>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>8</iCommerce>
+			</ObsoleteSafeCommerceChanges>
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_HEALTH</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+			<bEquipment>1</bEquipment>
+			<EquipmentPromotion>PROMOTION_DRAGONS_TEARS</EquipmentPromotion>
+		</BuildingInfo>
+		<BuildingInfo>		<!-- The Trove of Shells                                          World Wonder -->
+			<BuildingClass>BUILDINGCLASS_THE_TROVE_OF_SHELLS</BuildingClass>
+			<Type>BUILDING_THE_TROVE_OF_SHELLS</Type>
+			<Description>TXT_KEY_BUILDING_TROVE_OF_SHELLS</Description>
+			<Civilopedia>TXT_KEY_EQUIPMENT_TROVE_OF_SHELLS_PEDIA</Civilopedia>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_TROVE_OF_SHELLS</ArtDefineTag>
+			<iNumFreeBonuses>1</iNumFreeBonuses>
+			<iAreaHappiness>2</iAreaHappiness>
+			<FreePromotion>PROMOTION_WATER_WALKING</FreePromotion>
+			<iAsset>8</iAsset>
+			<iPower>8</iPower>
+			<fVisibilityPriority>100</fVisibilityPriority>
+			<CommerceChanges>
+				<iCommerce>4</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+			</CommerceChanges>
+			<ObsoleteSafeCommerceChanges>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>8</iCommerce>
+			</ObsoleteSafeCommerceChanges>
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_GOLD</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+			<bApplyFreePromotionOnMove>1</bApplyFreePromotionOnMove>
+			<bEquipment>1</bEquipment>
+			<EquipmentPromotion>PROMOTION_TROVE_OF_SHELLS</EquipmentPromotion>
+		</BuildingInfo>
+		<BuildingInfo>		<!-- The Chalice of Sacrifice                                        World Wonder -->
+			<BuildingClass>BUILDINGCLASS_THE_CHALICE_OF_SACRIFICE</BuildingClass>
+			<Type>BUILDING_THE_CHALICE_OF_SACRIFICE</Type>
+			<Description>TXT_KEY_BUILDING_CHALICE_OF_SACRIFICE</Description>
+			<Civilopedia>TXT_KEY_EQUIPMENT_CHALICE_OF_SACRIFICE_PEDIA</Civilopedia>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_CHALICE_OF_SACRIFICE</ArtDefineTag>
+			<iGreatGeneralRateModifier>20</iGreatGeneralRateModifier>
+			<iAsset>8</iAsset>
+			<iPower>8</iPower>
+			<fVisibilityPriority>100</fVisibilityPriority>
+			<CommerceChanges>
+				<iCommerce>0</iCommerce>
+				<iCommerce>4</iCommerce>
+				<iCommerce>8</iCommerce>
+			</CommerceChanges>
+			<ObsoleteSafeCommerceChanges>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+			</ObsoleteSafeCommerceChanges>
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_MILITARY</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+			<bApplyFreePromotionOnMove>1</bApplyFreePromotionOnMove>
+			<bEquipment>1</bEquipment>
+			<EquipmentPromotion>PROMOTION_CHALICE_OF_SACRIFICE</EquipmentPromotion>
+		</BuildingInfo>
+		<BuildingInfo>		<!-- The Misery Stone                                         World Wonder -->
+			<BuildingClass>BUILDINGCLASS_THE_MISERY_STONE</BuildingClass>
+			<Type>BUILDING_THE_MISERY_STONE</Type>
+			<Description>TXT_KEY_BUILDING_MISERY_STONE</Description>
+			<Civilopedia>TXT_KEY_EQUIPMENT_MISERY_STONE_PEDIA</Civilopedia>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_MISERY_STONE</ArtDefineTag>
+			<bUnhappyProduction>1</bUnhappyProduction>
+			<iNumFreeBonuses>1</iNumFreeBonuses>
+			<FreePromotion>PROMOTION_SHEUT_STONE_GREATER</FreePromotion>
+			<CommerceChanges>
+				<iCommerce>0</iCommerce>
+				<iCommerce>4</iCommerce>
+				<iCommerce>8</iCommerce>
+			</CommerceChanges>
+			<ObsoleteSafeCommerceChanges>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+			</ObsoleteSafeCommerceChanges>
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_GOLD</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+			<bApplyFreePromotionOnMove>1</bApplyFreePromotionOnMove>
+			<bEquipment>1</bEquipment>
+			<FreeBonus2>BONUS_MANA_ENTROPY</FreeBonus2>
+			<EquipmentPromotion>PROMOTION_MISERY_STONE</EquipmentPromotion>
+		</BuildingInfo>
+		<BuildingInfo>		<!-- The Heart of Sucellus                                         World Wonder -->
+			<BuildingClass>BUILDINGCLASS_THE_BLOOMSEED</BuildingClass>
+			<Type>BUILDING_THE_BLOOMSEED</Type>
+			<Description>TXT_KEY_BUILDING_BLOOMSEED</Description>
+			<Civilopedia>TXT_KEY_EQUIPMENT_BLOOMSEED_PEDIA</Civilopedia>
+			<Advisor>ADVISOR_MILITARY</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_BLOOMSEED</ArtDefineTag>
+			<CommerceChanges>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>8</iCommerce>
+			</CommerceChanges>
+			<ObsoleteSafeCommerceChanges>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+				<iCommerce>0</iCommerce>
+			</ObsoleteSafeCommerceChanges>
+			<FeatureYieldChanges>
+				<FeatureYieldChange>
+				<FeatureType>FEATURE_FOREST</FeatureType>
+				<FeatureYields>
+					<iYield>1</iYield>
+					<iYield>1</iYield>
+					<iYield>0</iYield>
+				</FeatureYields>
+				</FeatureYieldChange>
+				<FeatureYieldChange>
+				<FeatureType>FEATURE_FOREST_NEW</FeatureType>
+				<FeatureYields>
+					<iYield>1</iYield>
+					<iYield>1</iYield>
+					<iYield>0</iYield>
+				</FeatureYields>
+				</FeatureYieldChange>
+				<FeatureYieldChange>
+				<FeatureType>FEATURE_FOREST_ANCIENT</FeatureType>
+				<FeatureYields>
+					<iYield>1</iYield>
+					<iYield>1</iYield>
+					<iYield>0</iYield>
+				</FeatureYields>
+				</FeatureYieldChange>
+				<FeatureYieldChange>
+				<FeatureType>FEATURE_JUNGLE</FeatureType>
+				<FeatureYields>
+					<iYield>1</iYield>
+					<iYield>1</iYield>
+					<iYield>0</iYield>
+				</FeatureYields>
+				</FeatureYieldChange>
+				<FeatureYieldChange>
+				<FeatureType>FEATURE_KELP</FeatureType>
+				<FeatureYields>
+					<iYield>1</iYield>
+					<iYield>1</iYield>
+					<iYield>0</iYield>
+				</FeatureYields>
+				</FeatureYieldChange>
+				<FeatureYieldChange>
+				<FeatureType>FEATURE_KELP_FOREST</FeatureType>
+				<FeatureYields>
+					<iYield>1</iYield>
+					<iYield>1</iYield>
+					<iYield>0</iYield>
+				</FeatureYields>
+				</FeatureYieldChange>
+			</FeatureYieldChanges>
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_GROWTH</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+			<bEquipment>1</bEquipment>
+			<FreeBonus2>BONUS_MANA_LIFE</FreeBonus2>
+			<iNumFreeBonuses>1</iNumFreeBonuses>
+			<EquipmentPromotion>PROMOTION_BLOOMSEED</EquipmentPromotion>
+		</BuildingInfo>
 		<BuildingInfo>		<!-- The Necronomicon                                           Holy City World Wonder -->
 			<BuildingClass>BUILDINGCLASS_THE_NECRONOMICON</BuildingClass>
 			<Type>BUILDING_THE_NECRONOMICON</Type>
@@ -7997,6 +8415,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_THE_NECRONOMICON</ArtDefineTag>
 			<HolyCity>RELIGION_OCTOPUS_OVERLORDS</HolyCity>
 			<ReligionType>RELIGION_OCTOPUS_OVERLORDS</ReligionType>
+			<PrereqReligion>RELIGION_OCTOPUS_OVERLORDS</PrereqReligion>
 			<GlobalReligionCommerce>RELIGION_OCTOPUS_OVERLORDS</GlobalReligionCommerce>
 			<FreeBonus>BONUS_MANA_WATER</FreeBonus>
 			<iNumFreeBonuses>1</iNumFreeBonuses>
@@ -8720,7 +9139,7 @@
 				</ProductionTrait>
 			</ProductionTraits>
 			<bCenterInCity>1</bCenterInCity>
-			<iAIWeight>30</iAIWeight>
+			<iAIWeight>5</iAIWeight>
 			<iCost>120</iCost>
 			<iCrime>-2</iCrime>
 			<iAdvancedStartCost>60</iAdvancedStartCost>
@@ -9392,7 +9811,7 @@
 			<Advisor>ADVISOR_SCIENCE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_ELDER_COUNCIL</ArtDefineTag>
 			<PrereqTech>TECH_SORCERY</PrereqTech>
-			<iAIWeight>40</iAIWeight>
+			<iAIWeight>30</iAIWeight>
 			<iCost>175</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
@@ -9434,7 +9853,7 @@
 			<Type>BUILDING_TOTEM_OF_OLD_ENEMY</Type>
 			<Description>TXT_KEY_BUILDING_TOTEM_OF_OLD_ENEMY</Description>
 			<Civilopedia></Civilopedia>
-			<Strategy>TXT_KEY_BUILDING_TOTEM_OF_OLD_ENEMY_STRATEGY</Strategy>
+			<Strategy></Strategy>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_BEAR_TOTEM</ArtDefineTag>
 			<PrereqTech>TECH_MILITARY_STRATEGY</PrereqTech>
@@ -10510,6 +10929,10 @@
 				<BuildingClassType>BUILDINGCLASS_TOTEM_OF_THE_SKY</BuildingClassType>
 				<bExclude>1</bExclude>
 			</BuildingExclude>
+			<BuildingExclude>
+				<BuildingClassType>BUILDINGCLASS_TOTEM_OF_THE_THREE_SISTERS</BuildingClassType>
+				<bExclude>1</bExclude>
+			</BuildingExclude>
 			</BuildingExcludes>
 		<PrereqBuildingAtRanges>
 				<PrereqBuildingAtRange>
@@ -10534,7 +10957,7 @@
 				</ProductionTrait>
 			</ProductionTraits>
 			<bWater>1</bWater>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>5</iAIWeight>
 			<iCost>80</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iMinAreaSize>10</iMinAreaSize>
@@ -10650,7 +11073,8 @@
 					<iFlavor>10</iFlavor>
 				</Flavor>
 			</Flavors>
-		</BuildingInfo><BuildingInfo>		<!-- Temple to Agruonn											Cualli UB -->
+		</BuildingInfo>
+		<BuildingInfo>		<!-- Temple to Agruonn											Cualli UB -->
 			<BuildingClass>BUILDINGCLASS_PAGAN_TEMPLE</BuildingClass>
 			<Type>BUILDING_TEMPLE_OF_AGRUONN</Type>
 			<SpecialBuildingType>SPECIALBUILDING_TEMPLE</SpecialBuildingType>
@@ -10661,6 +11085,7 @@
 			<Advisor>ADVISOR_CULTURE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_DEMONS_ALTAR</ArtDefineTag>
 			<PrereqTech>TECH_PHILOSOPHY</PrereqTech>
+			<iAIWeight>5</iAIWeight>
 			<iCost>100</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
@@ -10716,6 +11141,7 @@
 			<Advisor>ADVISOR_CULTURE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_DEMONS_ALTAR</ArtDefineTag>
 			<PrereqTech>TECH_PHILOSOPHY</PrereqTech>
+			<iAIWeight>10</iAIWeight>
 			<iCost>100</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
@@ -10870,13 +11296,13 @@
 			<BuildingClass>BUILDINGCLASS_PAGAN_TEMPLE</BuildingClass>
 			<Type>BUILDING_PANTHEON</Type>
 			<SpecialBuildingType>SPECIALBUILDING_TEMPLE</SpecialBuildingType>
-			<Description>TXT_KEY_BUILDING_PANTHEON</Description>
+			<Description>TXT_KEY_BUILDING_PANTHEON_MAZATL</Description>
 			<Civilopedia>TXT_KEY_BUILDING_PANTHEON_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_PANTHEON_STRATEGY</Strategy>
 			<Advisor>ADVISOR_CULTURE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_PAGAN_TEMPLE</ArtDefineTag>
 			<PrereqTech>TECH_MYSTICISM</PrereqTech>
-			<iAIWeight>10</iAIWeight>
+			<iAIWeight>5</iAIWeight>
 			<iCost>100</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>0</iConquestProb>
@@ -10924,6 +11350,7 @@
 			<Advisor>ADVISOR_CULTURE</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_TRIBAL_SHRINE</ArtDefineTag>
 			<PrereqTech>TECH_MYSTICISM</PrereqTech>
+			<iAIWeight>5</iAIWeight>
 			<iCost>100</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
@@ -11283,12 +11710,12 @@
 				</BuildingExclude>
 			</BuildingExcludes>
 			<CommerceChanges>
-				<iCommerce>2</iCommerce>
+				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
 			</CommerceChanges>
 			<CommerceModifiers>
-				<iCommerce>0</iCommerce>
+				<iCommerce>10</iCommerce>
 				<iCommerce>0</iCommerce>
 				<iCommerce>10</iCommerce>
 			</CommerceModifiers>
@@ -11502,6 +11929,10 @@
 					<BonusType>BONUS_FUR</BonusType>
 					<iHappinessChange>1</iHappinessChange>
 				</BonusHappinessChange>
+				<BonusHappinessChange>
+					<BonusType>BONUS_PENGUINS</BonusType>
+					<iHappinessChange>1</iHappinessChange>
+				</BonusHappinessChange>
 			</BonusHappinessChanges>
 			<Flavors>
 				<Flavor>
@@ -11534,7 +11965,7 @@
 					<iProductionTrait>100</iProductionTrait>
 				</ProductionTrait>
 			</ProductionTraits>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>40</iAIWeight>
 			<iCost>120</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>0</iConquestProb>
@@ -11585,6 +12016,7 @@
 				</ProductionTrait>
 			</ProductionTraits>
 			<iCost>100</iCost>
+			<iAIWeight>10</iAIWeight>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>0</iConquestProb>
 			<iGreatPeopleRateModifier>10</iGreatPeopleRateModifier>
@@ -12751,6 +13183,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_KYLORIN_CULT</ArtDefineTag>
 			<PrereqTech>TECH_MYSTICISM</PrereqTech>
 			<bNeverCapture>1</bNeverCapture>
+			<iAIWeight>5</iAIWeight>
 			<iCost>100</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
@@ -13687,6 +14120,8 @@
 			<PrereqTech>TECH_CRAFTING</PrereqTech>
 			<bCenterInCity>1</bCenterInCity>
 			<iCost>60</iCost>
+			<iAIWeight>-10</iAIWeight>
+			<iAIWeight>1</iAIWeight>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
 			<iHealth>1</iHealth>
@@ -13711,6 +14146,7 @@
 			<bRiver>1</bRiver>
 			<bBuildingOnlyHealthy>1</bBuildingOnlyHealthy>
 			<bCenterInCity>1</bCenterInCity>
+			<iAIWeight>-10</iAIWeight>
 			<iCost>180</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
@@ -14832,7 +15268,6 @@
 			<iFreePromotionPick>0</iFreePromotionPick>
 			<iGlobalResistEnemyModify>0</iGlobalResistEnemyModify>
 			<iGlobalResistModify>0</iGlobalResistModify>
-			<iPlotRadius>2</iPlotRadius>
 			<FreeBonus2>BONUS_MANA_SHADOW</FreeBonus2>
 			<FreeBonus3>BONUS_MANA_FIRE</FreeBonus3>
 		</BuildingInfo>
@@ -14856,7 +15291,7 @@
 					<BonusType>BONUS_ASH</BonusType>
 					<YieldModifiers>
 						<iYield>0</iYield>
-						<iYield>25</iYield>
+						<iYield>1</iYield>
 						<iYield>0</iYield>
 					</YieldModifiers>
 				</BonusYieldModifier>
@@ -14903,7 +15338,6 @@
 					<iFlavor>25</iFlavor>
 				</Flavor>
 			</Flavors>
-			<iPlotRadius>2</iPlotRadius>
 		</BuildingInfo>
 		<BuildingInfo>		<!-- Dtesh Dungeon -->
 			<BuildingClass>BUILDINGCLASS_DUNGEON</BuildingClass>
@@ -14933,7 +15367,7 @@
 					<YieldChanges>
 						<iYield>0</iYield>
 						<iYield>1</iYield>
-						<iYield>1</iYield>
+						<iYield>0</iYield>
 					</YieldChanges>
 				</LocalSpecialistClassYieldChange>
 			</LocalSpecialistClassYieldChanges>
@@ -14964,6 +15398,7 @@
 					<iProductionTrait>100</iProductionTrait>
 				</ProductionTrait>
 			</ProductionTraits>
+			<iAIWeight>30</iAIWeight>
 			<iCityCapModifier>1</iCityCapModifier>
 			<bNeverCapture>0</bNeverCapture>
 			<bNukeImmune>0</bNukeImmune>
@@ -15023,6 +15458,7 @@
 			<bNeverCapture>1</bNeverCapture>
 			<bNukeImmune>0</bNukeImmune>
 			<iCost>100</iCost>
+			<iAIWeight>5</iAIWeight>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>0</iConquestProb>
@@ -15097,6 +15533,16 @@
 					<iFlavor>20</iFlavor>
 				</Flavor>
 			</Flavors>
+			<LocalSpecialistClassCommerceChanges>
+				<LocalSpecialistClassCommerceChange>
+					<SpecialistClass>SPECIALISTCLASS_CITIZEN</SpecialistClass>
+					<CommerceChanges>
+						<iCommerce>0</iCommerce>
+						<iCommerce>1</iCommerce>
+						<iCommerce>0</iCommerce>
+					</CommerceChanges>
+				</LocalSpecialistClassCommerceChange>
+			</LocalSpecialistClassCommerceChanges>
 			<iFreePromotionPick>0</iFreePromotionPick>
 			<iGlobalResistEnemyModify>0</iGlobalResistEnemyModify>
 			<iGlobalResistModify>0</iGlobalResistModify>
@@ -15119,16 +15565,17 @@
 			<iCityCapModifier>3</iCityCapModifier>
 			<bNeverCapture>0</bNeverCapture>
 			<bNukeImmune>0</bNukeImmune>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>50</iAIWeight>
 			<iCost>120</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
 			<iAsset>4</iAsset>
 			<fVisibilityPriority>10</fVisibilityPriority>
+			<iCrime>-20</iCrime>
 			<CommerceModifiers>
 				<iCommerce>0</iCommerce>
-				<iCommerce>40</iCommerce>
+				<iCommerce>30</iCommerce>
 				<iCommerce>0</iCommerce>
 			</CommerceModifiers>
 			<SpecialistClassCounts>
@@ -15152,6 +15599,16 @@
 					<iFlavor>15</iFlavor>
 				</Flavor>
 			</Flavors>
+			<LocalSpecialistClassCommerceChanges>
+				<LocalSpecialistClassCommerceChange>
+					<SpecialistClass>SPECIALISTCLASS_CITIZEN</SpecialistClass>
+					<CommerceChanges>
+						<iCommerce>0</iCommerce>
+						<iCommerce>1</iCommerce>
+						<iCommerce>0</iCommerce>
+					</CommerceChanges>
+				</LocalSpecialistClassCommerceChange>
+			</LocalSpecialistClassCommerceChanges>
 			<iFreePromotionPick>0</iFreePromotionPick>
 			<iGlobalResistEnemyModify>0</iGlobalResistEnemyModify>
 			<iGlobalResistModify>0</iGlobalResistModify>
@@ -15208,6 +15665,14 @@
 						<iYield>0</iYield>
 					</YieldModifiers>
 				</BonusYieldModifier>
+				<BonusYieldModifier>
+					<BonusType>BONUS_EFFLUVIUM</BonusType>
+					<YieldModifiers>
+						<iYield>0</iYield>
+						<iYield>5</iYield>
+						<iYield>0</iYield>
+					</YieldModifiers>
+				</BonusYieldModifier>
 			</BonusYieldModifiers>
 			<Flavors>
 				<Flavor>
@@ -15238,7 +15703,7 @@
 			<FreePromotion>PROMOTION_MAGIC_RESISTANCE</FreePromotion>
 			<bNeverCapture>1</bNeverCapture>
 			<bNukeImmune>0</bNukeImmune>
-			<iAIWeight>20</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>100</iCost>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
@@ -15585,10 +16050,20 @@
 					<YieldChanges>
 						<iYield>0</iYield>
 						<iYield>0</iYield>
-						<iYield>2</iYield>
+						<iYield>0</iYield>
 					</YieldChanges>
 				</LocalSpecialistClassYieldChange>
 			</LocalSpecialistClassYieldChanges>
+			<LocalSpecialistClassCommerceChanges>
+				<LocalSpecialistClassCommerceChange>
+					<SpecialistClass>SPECIALISTCLASS_SLAVE</SpecialistClass>
+					<CommerceChanges>
+						<iCommerce>2</iCommerce>
+						<iCommerce>0</iCommerce>
+						<iCommerce>0</iCommerce>
+					</CommerceChanges>
+				</LocalSpecialistClassCommerceChange>
+			</LocalSpecialistClassCommerceChanges>
 			<SpecialistClassCounts>
 				<SpecialistClassCount>
 					<SpecialistClass>SPECIALISTCLASS_MERCHANT</SpecialistClass>
@@ -15994,7 +16469,7 @@
 					<iProductionTrait>100</iProductionTrait>
 				</ProductionTrait>
 			</ProductionTraits>
-			<iAIWeight>35</iAIWeight>
+			<iAIWeight>10</iAIWeight>
 			<iCost>150</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>25</iConquestProb>
@@ -16086,6 +16561,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_TEMPLE_OF_THE_HAND</ArtDefineTag>
 			<HolyCity>RELIGION_WHITE_HAND</HolyCity>
 			<ReligionType>RELIGION_WHITE_HAND</ReligionType>
+			<PrereqReligion>RELIGION_WHITE_HAND</PrereqReligion>
 			<FreeBonus>BONUS_MANA_ICE</FreeBonus>
 			<iNumFreeBonuses>1</iNumFreeBonuses>
 			<GreatPeopleUnitClass>UNITCLASS_PROPHET</GreatPeopleUnitClass>
@@ -16185,11 +16661,11 @@
 			<bNeverCapture>1</bNeverCapture>
 			<iCost>100</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
-			<iGreatPeopleRateModifier>10</iGreatPeopleRateModifier>
+			<!--<iGreatPeopleRateModifier>10</iGreatPeopleRateModifier>-->
 			<iMaintenanceModifier>-5</iMaintenanceModifier>
 			<iAsset>3</iAsset>
 			<fVisibilityPriority>1</fVisibilityPriority>
-			<iAIWeight>40</iAIWeight>
+			<iAIWeight>5</iAIWeight>
 			<CommerceModifiers>
 				<iCommerce>0</iCommerce>
 				<iCommerce>0</iCommerce>
@@ -16255,7 +16731,7 @@
 			<Help>TXT_KEY_BUILDING_MEMORIAL_REFUGEE_HELP</Help>
 			<Advisor>ADVISOR_MILITARY</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_MEMORIAL_REFUGEE</ArtDefineTag>
-			<PrereqTech>TECH_CODE_OF_LAWS</PrereqTech>
+			<PrereqTech>TECH_PRIESTHOOD</PrereqTech>
 			<bNeverCapture>1</bNeverCapture>
 			<iHurryCostModifier>50</iHurryCostModifier>
 			<iConquestProb>0</iConquestProb>
@@ -16263,6 +16739,7 @@
 			<iDefense>10</iDefense>
 			<iAsset>8</iAsset>
 			<iCost>350</iCost>
+			<iAIWeight>50</iAIWeight>
 			<fVisibilityPriority>100</fVisibilityPriority>
 			<ObsoleteSafeCommerceChanges>
 				<iCommerce>0</iCommerce>
@@ -16293,6 +16770,7 @@
 					<iFlavor>5</iFlavor>
 				</Flavor>
 			</Flavors>
+			<iPlotRadius>2</iPlotRadius>
 		</BuildingInfo>
 		<BuildingInfo>		<!-- Dwelling of Refuge                                         Grigori UB -->
 			<BuildingClass>BUILDINGCLASS_DWELLING_OF_REFUGE</BuildingClass>
@@ -16404,6 +16882,51 @@
 				</SpecialistClassYieldChange>
 			</SpecialistClassYieldChanges>
 		</BuildingInfo>
+		
+		<BuildingInfo>		<!-- Infirmary -->
+			<BuildingClass>BUILDINGCLASS_INFIRMARY</BuildingClass>
+			<Type>BUILDING_HEALING_CHURCH</Type>
+			<Description>TXT_KEY_BUILDING_HEALING_CHURCH</Description>
+			<Civilopedia>TXT_KEY_BUILDING_HEALING_CHURCH_PEDIA</Civilopedia>
+			<Advisor>ADVISOR_GROWTH</Advisor>
+			<ArtDefineTag>ART_DEF_BUILDING_INFIRMARY</ArtDefineTag>
+			<PrereqTech>TECH_MEDICINE</PrereqTech>
+			<iAIWeight>30</iAIWeight>
+			<iCost>350</iCost>
+			<iAdvancedStartCost>100</iAdvancedStartCost>
+			<iConquestProb>25</iConquestProb>
+			<iHealRateChange>15</iHealRateChange>
+			<iHealth>4</iHealth>
+			<iAsset>5</iAsset>
+			<fVisibilityPriority>1</fVisibilityPriority>
+			<SpecialistClassCounts>
+				<SpecialistClassCount>
+					<SpecialistClass>SPECIALISTCLASS_HEALER</SpecialistClass>
+					<iSpecialistClassCount>2</iSpecialistClassCount>
+				</SpecialistClassCount>
+			</SpecialistClassCounts>
+			<LocalSpecialistClassHealthChanges>
+				<LocalSpecialistClassHealthChange>
+					<SpecialistClass>SPECIALISTCLASS_SLAVE</SpecialistClass>
+					<iHealth>1</iHealth>
+				</LocalSpecialistClassHealthChange>
+			</LocalSpecialistClassHealthChanges>
+			<ConstructSound>AS2D_BUILD_UNIVERSITY</ConstructSound>
+			<Flavors>
+				<Flavor>
+					<FlavorType>FLAVOR_GROWTH</FlavorType>
+					<iFlavor>10</iFlavor>
+				</Flavor>
+			</Flavors>
+			<ProductionTraits>
+				<ProductionTrait>
+					<ProductionTraitType>TRAIT_ZARIA_INFO</ProductionTraitType>
+					<iProductionTrait>100</iProductionTrait>
+				</ProductionTrait>
+			</ProductionTraits>
+			<RemovePromotion>PROMOTION_DISEASED</RemovePromotion>
+			<iAlignmentModifier>-5</iAlignmentModifier>
+		</BuildingInfo>
 		<BuildingInfo>		<!-- Colosseum                                                  Mekara UB -->
 			<BuildingClass>BUILDINGCLASS_THEATRE</BuildingClass>
 			<Type>BUILDING_COLOSSEUM</Type>
@@ -16512,15 +17035,6 @@
 			</Flavors>
 			<iCrime>-10</iCrime>
 		</BuildingInfo>
-		<BuildingInfo>		<!-- Infirmary -->
-			<Type>BUILDING_INFIRMARY</Type>
-			<ProductionTraits>
-				<ProductionTrait>
-					<ProductionTraitType>TRAIT_ZARIA_INFO</ProductionTraitType>
-					<iProductionTrait>100</iProductionTrait>
-				</ProductionTrait>
-			</ProductionTraits>
-		</BuildingInfo>
 		<!-- <BuildingInfo>	-->	<!-- Slave Pens												Mekara UB -->
 		<!--	<BuildingClass>BUILDINGCLASS_PAGAN_TEMPLE</BuildingClass>
 			<Type>BUILDING_PAGAN_TEMPLE_MEKARA</Type>
@@ -16588,6 +17102,7 @@
 			<ProductionTraits />
 			<bNeverCapture>1</bNeverCapture>
 			<iCost>60</iCost>
+			<iAIWeight>10</iAIWeight>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>0</iConquestProb>
 			<iAsset>3</iAsset>
@@ -16724,12 +17239,6 @@
 					<fTrainXPRate>0.25</fTrainXPRate>
 				</TrainXPRate>
 			</TrainXPRates>
-			<LocalSpecialistClassHealthChanges>
-				<LocalSpecialistClassHealthChange>
-					<SpecialistClass>SPECIALISTCLASS_SLAVE</SpecialistClass>
-					<iHealth>1</iHealth>
-				</LocalSpecialistClassHealthChange>
-			</LocalSpecialistClassHealthChanges>
 			<LocalSpecialistClassCommerceChanges>
 				<LocalSpecialistClassCommerceChange>
 					<SpecialistClass>SPECIALISTCLASS_SLAVE</SpecialistClass>
@@ -16782,7 +17291,7 @@
 				</BuildingClassNeeded>
 			</BuildingClassNeededs>
 			<PrereqTrait>TRAIT_SCORCHED_EARTH2</PrereqTrait>
-			<iAIWeight>35</iAIWeight>
+			<iAIWeight>5</iAIWeight>
 			<iCost>300</iCost>
 			<Flavors>
 				<Flavor>
@@ -16814,7 +17323,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_GOVERNORS_MANOR</ArtDefineTag>
 			<PrereqTrait>TRAIT_DOMINANT2</PrereqTrait>
 			<bNeverCapture>1</bNeverCapture>
-			<iAIWeight>80</iAIWeight>
+			<iAIWeight>30</iAIWeight>
 			<iCost>250</iCost>
 			<Flavors>
 				<Flavor>
@@ -19053,7 +19562,7 @@
 			<ArtDefineTag>ART_DEF_BUILDING_BREEDING_PIT</ArtDefineTag>
 			<PrereqTech>TECH_CODE_OF_LAWS</PrereqTech>
 			<bNeverCapture>1</bNeverCapture>
-			<iAIWeight>40</iAIWeight>
+			<iAIWeight>15</iAIWeight>
 			<iCost>150</iCost>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iConquestProb>0</iConquestProb>
@@ -19097,7 +19606,11 @@
 			<Civilopedia>TXT_KEY_BUILDING_TYRANT_PEDIA</Civilopedia>
 			<Advisor>ADVISOR_GROWTH</Advisor>
 			<ArtDefineTag>ART_DEF_BUILDING_MONUMENT</ArtDefineTag>
-			<bNoUnhappiness>1</bNoUnhappiness>
+			<PerPopBonuses>
+				<PerPopBonus>
+					<fHappy>-0.5</fHappy>
+				</PerPopBonus>
+			</PerPopBonuses>
 			<bNeverCapture>1</bNeverCapture>
 			<bNukeImmune>0</bNukeImmune>
 			<iCost>-1</iCost>

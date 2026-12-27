@@ -1234,6 +1234,31 @@ void CvSpecialistClassInfo::copyNonDefaults(CvSpecialistClassInfo* pClassInfo, C
 /**	TrueModular								END													**/
 /*************************************************************************************************/
 
+
+
+CvSpecialistArtstyleInfo::CvSpecialistArtstyleInfo()
+{
+}
+
+//------------------------------------------------------------------------------------------------------
+//
+//  FUNCTION:   ~CvSpecialistArtstyleInfo()
+//
+//  PURPOSE :   Default destructor
+//
+//------------------------------------------------------------------------------------------------------
+CvSpecialistArtstyleInfo::~CvSpecialistArtstyleInfo()
+{
+}
+bool CvSpecialistArtstyleInfo::read(CvXMLLoadUtility* pXML)
+{
+	if (!CvHotkeyInfo::read(pXML))
+	{
+		return false;
+	}
+	return true;
+}
+
 //======================================================================================================
 //					CvSpecialistInfo
 //======================================================================================================
@@ -3648,6 +3673,10 @@ m_bImmuneToFirstStrikes(false),
 m_bDurationDecreaseSpellpower(false),
 
 m_bTradeDefender(false),
+m_bNeverResurrect(false),
+m_bMayResurrect(false),
+m_iDeathListTarget(-1),
+m_iDeathListCombat(-1),
 
 m_piNoBadExploreImprovement(NULL),
 m_piTerrainAttackPercent(NULL),
@@ -4056,6 +4085,8 @@ m_bPrereqAlive(false),
 m_bPrereqRevealed(false),
 m_bPrereqHidden(false),
 m_bRace(false),
+m_bMentalEffect(false),
+m_bCompanion(false),
 m_bGraphicalAddOnPromotion(false),
 m_bRemovedByCasting(false),
 m_bRemovedByCombat(false),
@@ -4185,9 +4216,18 @@ m_iDomainCargo(NO_DOMAIN),
 m_iPromotionClassOverwrite(NO_PROMOTIONCLASS),
 
 //Magic Rework
-m_iMagicalPower(0)
+m_iMagicalPower(0),
+m_iMinMagicalPower(0),
 //m_iDominionCapacity(0),
 //m_piSpellClassExtraPower(NULL)
+/**Passive Terraforming**/
+m_iTerraformingRange(-1),
+m_fHumidityChange(0.0f),
+m_fTemperatureChange(0.0f),
+m_iHumidityMin(-1),
+m_iHumidityMax(-1),
+m_iTemperatureMin(-1),
+m_iTemperatureMax(-1)
 
 
 {
@@ -4619,6 +4659,26 @@ bool CvPromotionInfo::isDurationDecreaseSpellpower() const
 bool CvPromotionInfo::isTradeDefender() const
 {
 	return m_bTradeDefender;
+}
+
+bool CvPromotionInfo::isNeverResurrect() const
+{
+	return m_bNeverResurrect;
+}
+
+bool CvPromotionInfo::isMayResurrect() const
+{
+	return m_bMayResurrect;
+}
+
+int CvPromotionInfo::getDeathListTarget() const
+{
+	return m_iDeathListTarget;
+}
+
+int CvPromotionInfo::getDeathListCombat() const
+{
+	return m_iDeathListCombat;
 }
 
 
@@ -5299,6 +5359,14 @@ bool CvPromotionInfo::isRace() const
 {
 	return m_bRace;
 }
+bool CvPromotionInfo::isMentalEffect() const
+{
+	return m_bMentalEffect;
+}
+bool CvPromotionInfo::isCompanion() const
+{
+	return m_bCompanion;
+}
 bool CvPromotionInfo::isGraphicalAddOnPromotion() const
 {
 	return m_bGraphicalAddOnPromotion;
@@ -5876,6 +5944,40 @@ int CvPromotionInfo::getMagicalPower() const
 {
 	return m_iMagicalPower;
 }
+int CvPromotionInfo::getMinMagicalPower() const
+{
+	return m_iMinMagicalPower;
+}
+/** Passive Terraforming **/
+int CvPromotionInfo::getTerraformingRange() const
+{
+	return m_iTerraformingRange;
+}
+float CvPromotionInfo::getHumidityChange() const
+{
+	return m_fHumidityChange;
+}
+float CvPromotionInfo::getTemperatureChange() const
+{
+	return m_fTemperatureChange;
+}
+int CvPromotionInfo::getHumidityMin() const
+{
+	return m_iHumidityMin;
+}
+int CvPromotionInfo::getTemperatureMin() const
+{
+	return m_iTemperatureMin;
+}
+int CvPromotionInfo::getHumidityMax() const
+{
+	return m_iHumidityMax;
+}
+int CvPromotionInfo::getTemperatureMax() const
+{
+	return m_iTemperatureMax;
+}
+
 //int CvPromotionInfo::getDominionCapacity() const
 //{
 //	return m_iDominionCapacity;
@@ -5948,7 +6050,19 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bDurationDecreaseSpellpower);
 
 	stream->Read(&m_bTradeDefender);
+	stream->Read(&m_bNeverResurrect);
+	stream->Read(&m_bMayResurrect);
+	stream->Read(&m_iDeathListTarget);
+	stream->Read(&m_iDeathListCombat);
 
+	// Passive Terraforming
+	stream->Read(&m_iTerraformingRange);
+	stream->Read(&m_fHumidityChange);
+	stream->Read(&m_fTemperatureChange);
+	stream->Read(&m_iHumidityMin);
+	stream->Read(&m_iHumidityMax);
+	stream->Read(&m_iTemperatureMin);
+	stream->Read(&m_iTemperatureMax);
 	stream->ReadString(m_szSound);
 /*************************************************************************************************/
 /**	Promotion PyHelp		 				07/09/10								Valkrionn	**/
@@ -6640,6 +6754,8 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bPrereqRevealed);
 	stream->Read(&m_bPrereqHidden);
 	stream->Read(&m_bRace);
+	stream->Read(&m_bMentalEffect);
+	stream->Read(&m_bCompanion);
 	stream->Read(&m_bGraphicalAddOnPromotion);
 	stream->Read(&m_bRemovedByCasting);
 	stream->Read(&m_bRemovedByCombat);
@@ -6833,11 +6949,9 @@ void CvPromotionInfo::read(FDataStreamBase* stream)
 	//Magic Rework
 
 	stream->Read(&m_iMagicalPower);
+	stream->Read(&m_iMinMagicalPower);
 	//stream->Read(&m_iDominionCapacity);
-	//SAFE_DELETE_ARRAY(m_piSpellClassExtraPower);
-	//m_piSpellClassExtraPower = new int[GC.getNumSpellClassInfos()];
-	//stream->Read(GC.getNumSpellClassInfos(), m_piSpellClassExtraPower);
-
+	
 }
 
 void CvPromotionInfo::write(FDataStreamBase* stream)
@@ -6898,7 +7012,20 @@ void CvPromotionInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bDurationDecreaseSpellpower);
 
 	stream->Write(m_bTradeDefender);
-	
+	stream->Write(m_bNeverResurrect);
+	stream->Write(m_bMayResurrect);
+	stream->Write(m_iDeathListTarget);
+	stream->Write(m_iDeathListCombat);
+
+	//Passive Terraforming
+	stream->Write(m_iTerraformingRange);
+	stream->Write(m_fHumidityChange);
+	stream->Write(m_fTemperatureChange);
+	stream->Write(m_iHumidityMin);
+	stream->Write(m_iHumidityMax);
+	stream->Write(m_iTemperatureMin);
+	stream->Write(m_iTemperatureMax);
+
 	stream->WriteString(m_szSound);
 /*************************************************************************************************/
 /**	Promotion PyHelp		 				07/09/10								Valkrionn	**/
@@ -7369,6 +7496,8 @@ void CvPromotionInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bPrereqRevealed);
 	stream->Write(m_bPrereqHidden);
 	stream->Write(m_bRace);
+	stream->Write(m_bMentalEffect);
+	stream->Write(m_bCompanion);
 	stream->Write(m_bGraphicalAddOnPromotion);
 	stream->Write(m_bRemovedByCasting);
 	stream->Write(m_bRemovedByCombat);
@@ -7505,9 +7634,9 @@ void CvPromotionInfo::write(FDataStreamBase* stream)
 	stream->Write(GC.getNumPlotEffectInfos(), m_pbPlotEffectDoubleMove);
 	//Magic Rework
 	stream->Write(m_iMagicalPower);
+	stream->Write(m_iMinMagicalPower);
 	//stream->Write(m_iDominionCapacity);
-	//stream->Write(GC.getNumSpellClassInfos(), m_piSpellClassExtraPower);
-
+	
 }
 
 bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
@@ -7548,7 +7677,11 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bImmuneToFirstStrikes, "bImmuneToFirstStrikes");
 	
 	pXML->GetChildXmlValByName(&m_bTradeDefender, "bTradeDefender");
-	
+	pXML->GetChildXmlValByName(&m_bNeverResurrect, "bNeverResurrect");
+	pXML->GetChildXmlValByName(&m_bMayResurrect, "bMayResurrect");
+	pXML->GetChildXmlValByName(m_szDeathListTargetforPass3, "DeathList");
+	pXML->GetChildXmlValByName(m_szDeathListCombatApplicationforPass3, "DeathListCombat");
+	pXML->GetChildXmlValByName(&m_bTradeDefender, "bTradeDefender");
 	pXML->GetChildXmlValByName(&m_iVisibilityChange, "iVisibilityChange");
 	pXML->GetChildXmlValByName(&m_iMovesChange, "iMovesChange");
 	pXML->GetChildXmlValByName(&m_iMoveDiscountChange, "iMoveDiscountChange");
@@ -7580,10 +7713,9 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iKamikazePercent, "iKamikazePercent");
 	//Magic Rework
 	pXML->GetChildXmlValByName(&m_iMagicalPower, "iMagicalPower", 0);
+	pXML->GetChildXmlValByName(&m_iMinMagicalPower, "iMinMagicalPower", 0);
 	//pXML->GetChildXmlValByName(&m_iDominionCapacity, "iDominionCapacity", 0);
-	//pXML->SetVariableListTagPair(&m_piSpellClassExtraPower, "SpellClassExtraPowers", sizeof(GC.getSpellClassInfo((SpellClassTypes)0)), GC.getNumSpellClassInfos());
-
-	//pXML->SetVariableListTagPair(&m_piNoBadExploreImprovement, "NoBadExploreImprovements", sizeof(GC.getImprovementInfo((ImprovementTypes)0)), GC.getNumImprovementInfos());
+	
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "NoBadExploreImprovements"))
 	{
 		if (pXML->SkipToNextVal())
@@ -7945,6 +8077,7 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 					pXML->GetChildXmlValByName(&(cbTemp.bApplySelf), "bApplySelf", false);
 					pXML->GetChildXmlValByName(&(cbTemp.bApplyTeam), "bApplyTeam", false);
 					pXML->GetChildXmlValByName(&(cbTemp.fCulture), "fCulture", 0.0f);
+					pXML->GetChildXmlValByName(&(cbTemp.fScience), "fScience", 0.0f);
 					pXML->GetChildXmlValByName(&(cbTemp.fCrime), "fCrime", 0.0f);
 					pXML->GetChildXmlValByName(&(cbTemp.fDefense), "fDefense", 0.0f);
 					pXML->GetChildXmlValByName(&(cbTemp.fDiplo), "fDiplo", 0.0f);
@@ -8055,6 +8188,8 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bPrereqRevealed, "bPrereqRevealed");
 	pXML->GetChildXmlValByName(&m_bPrereqHidden, "bPrereqHidden");
 	pXML->GetChildXmlValByName(&m_bRace, "bRace");
+	pXML->GetChildXmlValByName(&m_bMentalEffect, "bMentalEffect");
+	pXML->GetChildXmlValByName(&m_bCompanion, "bCompanion");
 	pXML->GetChildXmlValByName(&m_bGraphicalAddOnPromotion, "bGraphicalSwap");
 	pXML->GetChildXmlValByName(&m_bRemovedByCasting, "bRemovedByCasting");
 	pXML->GetChildXmlValByName(&m_bRemovedByCombat, "bRemovedByCombat");
@@ -8156,6 +8291,15 @@ bool CvPromotionInfo::read(CvXMLLoadUtility* pXML)
 	m_iSpecialCargo = (SpecialUnitTypes)GC.getInfoTypeForString(szTextVal);
 	pXML->GetChildXmlValByName(szTextVal, "DomainCargo");
 	m_iDomainCargo = (DomainTypes)GC.getInfoTypeForString(szTextVal);
+
+	//Passive Terraforming
+	pXML->GetChildXmlValByName(&m_iTerraformingRange, "iTerraformingRange");
+	pXML->GetChildXmlValByName(&m_fHumidityChange, "fHumidityChange");
+	pXML->GetChildXmlValByName(&m_fTemperatureChange, "fTemperatureChange");
+	pXML->GetChildXmlValByName(&m_iHumidityMin, "iHumidityMin");
+	pXML->GetChildXmlValByName(&m_iHumidityMax, "iHumidityMax");
+	pXML->GetChildXmlValByName(&m_iTemperatureMin, "iTemperatureMin");
+	pXML->GetChildXmlValByName(&m_iTemperatureMax, "iTemperatureMax");
 
 	return true;
 }
@@ -8560,10 +8704,19 @@ bool CvPromotionInfo::readPass3()
 			break;
 		}
 	}
-/*************************************************************************************************/
+	
+	if (GC.getInfoTypeForString(m_szDeathListTargetforPass3, true) != -1)
+	{
+		m_iDeathListTarget = GC.getInfoTypeForString(m_szDeathListTargetforPass3);
+	}
+	if (GC.getInfoTypeForString(m_szDeathListCombatApplicationforPass3, true) != -1)
+	{
+		m_iDeathListCombat = GC.getInfoTypeForString(m_szDeathListCombatApplicationforPass3);
+	}
+	/*************************************************************************************************/
 /**	TrueModular								END													**/
 /*************************************************************************************************/
-	m_aszExtraXMLforPass3.clear();
+	
 	m_piNoBadExploreImprovement = new int[GC.getNumImprovementInfos()];
 	for (int iI = 0; iI < GC.getNumImprovementInfos(); iI++)
 	{
@@ -8598,11 +8751,8 @@ void CvPromotionInfo::copyNonDefaults(CvPromotionInfo* pClassInfo, CvXMLLoadUtil
 	if (isEffectProm()							== false)				m_bEffectProm						= pClassInfo->isEffectProm();
 	//Magic Rework
 	if (getMagicalPower() == 0)				m_iMagicalPower = pClassInfo->getMagicalPower();
+	if (getMinMagicalPower() == 0)				m_iMinMagicalPower = pClassInfo->getMinMagicalPower();
 	//if (getDominionCapacity() == 0)				m_iDominionCapacity = pClassInfo->getDominionCapacity();
-	//for (int i = 0; i < GC.getNumSpellClassInfos(); ++i)
-	//{
-	//	if (getSpellClassExtraPower(i) == 0)				m_piSpellClassExtraPower[i] = pClassInfo->getSpellClassExtraPower(i);
-	//}
 	if (m_bLeader || m_bEffectProm)		m_bGraphicalOnly = true;
 	if (isBlitz()								== false)				m_bBlitz							= pClassInfo->isBlitz();
 	if (isAmphib()								== false)				m_bAmphib							= pClassInfo->isAmphib();
@@ -8613,6 +8763,10 @@ void CvPromotionInfo::copyNonDefaults(CvPromotionInfo* pClassInfo, CvXMLLoadUtil
 	if (isImmuneToFirstStrikes()				== false)				m_bImmuneToFirstStrikes				= pClassInfo->isImmuneToFirstStrikes();
 	if (isDurationDecreaseSpellpower() == false)				m_bDurationDecreaseSpellpower = pClassInfo->isDurationDecreaseSpellpower();
 	if (isTradeDefender() 						== false)				m_bTradeDefender 					= pClassInfo->isTradeDefender();
+	if (isNeverResurrect() == false)				m_bNeverResurrect = pClassInfo->isNeverResurrect();
+	if (isMayResurrect() == false)				m_bMayResurrect = pClassInfo->isMayResurrect();
+	if (getDeathListTarget() == -1)					m_iDeathListTarget = pClassInfo->getDeathListTarget();
+	if (getDeathListCombat() == -1)					m_iDeathListCombat = pClassInfo->getDeathListCombat();
 	if (isEnraged()							== false)				m_bEnraged						= pClassInfo->isEnraged();
 	if (isBoarding()							== false)				m_bBoarding							= pClassInfo->isBoarding();
 	if (isOnlyDefensive()						== false)				m_bOnlyDefensive					= pClassInfo->isOnlyDefensive();
@@ -8665,6 +8819,8 @@ void CvPromotionInfo::copyNonDefaults(CvPromotionInfo* pClassInfo, CvXMLLoadUtil
 	if (isPrereqRevealed() 						== false)				m_bPrereqRevealed 					= pClassInfo->isPrereqRevealed();
 	if (isPrereqHidden() 						== false)				m_bPrereqHidden 					= pClassInfo->isPrereqHidden();
 	if (isRace()								== false)				m_bRace								= pClassInfo->isRace();
+	if (isMentalEffect() == false)				m_bMentalEffect = pClassInfo->isMentalEffect();
+	if (isCompanion() == false)				m_bCompanion = pClassInfo->isCompanion();
 	if (isGraphicalAddOnPromotion() 			== false)				m_bGraphicalAddOnPromotion 			= pClassInfo->isGraphicalAddOnPromotion();
 	if (isRemovedByCasting()					== false)				m_bRemovedByCasting					= pClassInfo->isRemovedByCasting();
 	if (isRemovedByCombat()						== false)				m_bRemovedByCombat					= pClassInfo->isRemovedByCombat();
@@ -10433,6 +10589,14 @@ void CvPromotionInfo::copyNonDefaults(CvPromotionInfo* pClassInfo, CvXMLLoadUtil
 	if (getPromotionClassOverwrite() == NO_PROMOTIONCLASS) m_iPromotionClassOverwrite = pClassInfo->getPromotionClassOverwrite();
 	if (getSpecialCargo() == NO_SPECIALUNIT) m_iSpecialCargo = pClassInfo->getSpecialCargo();
 	if (getDomainCargo() == NO_DOMAIN) m_iDomainCargo = pClassInfo->getDomainCargo();
+	//Passive Terraforming
+	if (getTerraformingRange() == -1)					m_iTerraformingRange = pClassInfo->getTerraformingRange();
+	if (getHumidityChange() == 0.0f)					m_fHumidityChange = pClassInfo->getHumidityChange();
+	if (getTemperatureChange() == 0.0f)					m_fTemperatureChange = pClassInfo->getTemperatureChange();
+	if (getHumidityMin() == -1)					m_iHumidityMin = pClassInfo->getHumidityMin();
+	if (getHumidityMax() == -1)					m_iHumidityMax = pClassInfo->getHumidityMax();
+	if (getTemperatureMin() == -1)					m_iTemperatureMin = pClassInfo->getTemperatureMin();
+	if (getTemperatureMax() == -1)					m_iTemperatureMax = pClassInfo->getTemperatureMax();
 
 }
 
@@ -11124,6 +11288,7 @@ CvSpellInfo::CvSpellInfo() :
 	m_iReligionPrereq(NO_RELIGION),
 	m_iStateReligionPrereq(NO_RELIGION),
 	m_iTechPrereq(NO_TECH),
+	m_iPrereqCivic(NO_CIVIC),
 	m_iNumPrereqTraits(0),
 	m_piPrereqTraits(NULL),
 	m_iNumPromotionsPrereq(0),
@@ -11136,6 +11301,15 @@ CvSpellInfo::CvSpellInfo() :
 	m_piRemovePromotions(NULL),
 	m_iNumSpellBonuses(0),
 m_cbSpellBonuses(NULL),
+/**Passive Terraforming**/
+m_iTerraformingRange(-1),
+m_fHumidityChange(0.0f),
+m_fTemperatureChange(0.0f),
+m_iHumidityMin(-1),
+m_iHumidityMax(-1),
+m_iTemperatureMin(-1),
+m_iTemperatureMax(-1),
+
 /*************************************************************************************************/
 /**	New Tag Defs	(SpellInfos)			05/15/08								Xienwolf	**/
 /**																								**/
@@ -11160,6 +11334,7 @@ m_iEthicalAlignmentModifier(0),
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 m_bSummonMaster(false),
+m_bBypassFeaturePrereq(false),
 m_iPromotionDuration(-1),
 m_szQuote(NULL),
 /*************************************************************************************************/
@@ -11205,9 +11380,15 @@ m_iCreateImprovementType(NO_IMPROVEMENT),
 m_iSpreadReligion(NO_RELIGION),
 m_iCreateUnitType(NO_UNIT),
 m_iCreateUnitNum(0),
+m_iCreateUnitDuration(-1),
 m_bCopyCastersPromotions(false),
 m_bPermanentUnitCreate(false),
 m_iCreateUnitPromotion(NO_PROMOTION),
+m_iAdditionalCostFlag(NO_FLAG),
+m_iAdditionalCostFlagChange(0),
+m_iFlag(NO_FLAG),
+m_iFlagChange(0),
+m_bGlobalFlagChange(false),
 m_bImmuneTeam(false),
 m_bImmuneNeutral(false),
 m_bImmuneEnemy(false),
@@ -11219,6 +11400,7 @@ m_bDispel(false),
 m_bPush(false),
 m_bRemoveHasCasted(false),
 m_bSacrificeCaster(false),
+m_bResurrect(false),
 m_iChangePopulation(0),
 m_iCost(0),
 m_iNumTargets(-1),
@@ -11244,7 +11426,8 @@ m_szSound(NULL),
 m_iCommandType(NO_COMMAND),
 //Magic Rework
 m_iMagicalPowerPrereq(0),
-m_pbSpellClass(NULL)
+m_pbSpellClass(NULL),
+m_piPrereqSpellClassMagicalPower(NULL)
 {
 }
 
@@ -11414,6 +11597,10 @@ int CvSpellInfo::getTechPrereq() const
 {
 	return m_iTechPrereq;
 }
+int CvSpellInfo::getPrereqCivic() const
+{
+	return m_iPrereqCivic;
+}
 int CvSpellInfo::getPrereqTrait(int iI) const { return (getNumPrereqTraits() > iI) ? m_piPrereqTraits[iI] : -1; }
 int CvSpellInfo::getNumPrereqTraits() const { return m_iNumPrereqTraits; }
 CvString CvSpellInfo::getPrereqTraitsVectorElement(int i) { return m_aszPrereqTraitsforPass3[i]; }
@@ -11473,6 +11660,7 @@ int CvSpellInfo::getEthicalAlignmentModifier() const	{return m_iEthicalAlignment
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 bool CvSpellInfo::isSummonMaster() const				{return m_bSummonMaster;}
+bool CvSpellInfo::isBypassFeaturePrereq() const { return m_bBypassFeaturePrereq; }
 int CvSpellInfo::getPromotionDuration() const			{return m_iPromotionDuration;}
 const TCHAR *CvSpellInfo::getQuote() const				{return m_szQuote;}
 /*************************************************************************************************/
@@ -11644,6 +11832,10 @@ bool CvSpellInfo::isSacrificeCaster() const
 {
 	return m_bSacrificeCaster;
 }
+bool CvSpellInfo::isResurrect() const
+{
+	return m_bResurrect;
+}
 /*************************************************************************************************/
 /**	AutoCast								24/05/10									Snarko	**/
 /**																								**/
@@ -11711,6 +11903,11 @@ int CvSpellInfo::getCreateUnitNum() const
 {
 	return m_iCreateUnitNum;
 }
+int CvSpellInfo::getCreateUnitDuration() const
+{
+	return m_iCreateUnitDuration;
+}
+
 
 int CvSpellInfo::getAddPromotionType1() const
 {
@@ -11811,6 +12008,29 @@ int CvSpellInfo::getCreateUnitPromotion() const
 	return m_iCreateUnitPromotion;
 }
 
+int CvSpellInfo::getAdditionalCostFlag() const
+{
+	return m_iAdditionalCostFlag;
+}
+
+int CvSpellInfo::getAdditionalCostFlagChange() const
+{
+	return m_iAdditionalCostFlagChange;
+}
+int CvSpellInfo::getFlag() const
+{
+	return m_iFlag;
+}
+
+int CvSpellInfo::getFlagChange() const
+{
+	return m_iFlagChange;
+}
+bool CvSpellInfo::isGlobalFlagChange() const
+{
+	return m_bGlobalFlagChange;
+}
+
 const TCHAR *CvSpellInfo::getPyMiscast() const
 {
 	return m_szPyMiscast;
@@ -11846,7 +12066,42 @@ bool CvSpellInfo::isSpellClass(int i) const
 	FAssertMsg(i > -1, "Index out of bounds");
 	return m_pbSpellClass ? m_pbSpellClass[i] : false;
 }
+int CvSpellInfo::getPrereqSpellClassMagicalPower(int i) const
+{
+	FAssertMsg(i < GC.getNumSpellClassInfos(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_piPrereqSpellClassMagicalPower ? m_piPrereqSpellClassMagicalPower[i] : 0;
+}
 
+/** Passive Terraforming **/
+int CvSpellInfo::getTerraformingRange() const
+{
+	return m_iTerraformingRange;
+}
+float CvSpellInfo::getHumidityChange() const
+{
+	return m_fHumidityChange;
+}
+float CvSpellInfo::getTemperatureChange() const
+{
+	return m_fTemperatureChange;
+}
+int CvSpellInfo::getHumidityMin() const
+{
+	return m_iHumidityMin;
+}
+int CvSpellInfo::getTemperatureMin() const
+{
+	return m_iTemperatureMin;
+}
+int CvSpellInfo::getHumidityMax() const
+{
+	return m_iHumidityMax;
+}
+int CvSpellInfo::getTemperatureMax() const
+{
+	return m_iTemperatureMax;
+}
 void CvSpellInfo::read(FDataStreamBase* stream)
 {
 	CvHotkeyInfo::read(stream);
@@ -11889,6 +12144,7 @@ void CvSpellInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iReligionPrereq);
 	stream->Read(&m_iStateReligionPrereq);
 	stream->Read(&m_iTechPrereq);
+	stream->Read(&m_iPrereqCivic);
 	stream->Read(&m_iNumPrereqTraits);
 	if (m_iNumPrereqTraits > 0)
 	{
@@ -11937,6 +12193,14 @@ void CvSpellInfo::read(FDataStreamBase* stream)
 		}
 	}
 
+	// Passive Terraforming
+	stream->Read(&m_iTerraformingRange);
+	stream->Read(&m_fHumidityChange);
+	stream->Read(&m_fTemperatureChange);
+	stream->Read(&m_iHumidityMin);
+	stream->Read(&m_iHumidityMax);
+	stream->Read(&m_iTemperatureMin);
+	stream->Read(&m_iTemperatureMax);
 /*************************************************************************************************/
 /**	New Tag Defs	(SpellInfos)			05/15/08								Xienwolf	**/
 /**																								**/
@@ -11961,6 +12225,7 @@ void CvSpellInfo::read(FDataStreamBase* stream)
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 	stream->Read(&m_bSummonMaster);
+	stream->Read(&m_bBypassFeaturePrereq);
 	stream->Read(&m_iPromotionDuration);
 	stream->ReadString(m_szQuote);
 	stream->ReadString(m_szPyHelp);
@@ -12007,9 +12272,15 @@ void CvSpellInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iSpreadReligion);
 	stream->Read(&m_iCreateUnitType);
 	stream->Read(&m_iCreateUnitNum);
+	stream->Read(&m_iCreateUnitDuration);
 	stream->Read(&m_bCopyCastersPromotions);
 	stream->Read(&m_bPermanentUnitCreate);
 	stream->Read(&m_iCreateUnitPromotion);
+	stream->Read(&m_iAdditionalCostFlag);
+	stream->Read(&m_iAdditionalCostFlagChange);
+	stream->Read(&m_iFlag);
+	stream->Read(&m_iFlagChange);
+	stream->Read(&m_bGlobalFlagChange);
 	stream->Read(&m_bImmuneTeam);
 	stream->Read(&m_bImmuneNeutral);
 	stream->Read(&m_bImmuneEnemy);
@@ -12021,6 +12292,7 @@ void CvSpellInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_bPush);
 	stream->Read(&m_bRemoveHasCasted);
 	stream->Read(&m_bSacrificeCaster);
+	stream->Read(&m_bResurrect);
 	stream->Read(&m_iChangePopulation);
 	stream->Read(&m_iCost);
 	stream->Read(&m_iNumTargets);
@@ -12049,6 +12321,10 @@ void CvSpellInfo::read(FDataStreamBase* stream)
 	SAFE_DELETE_ARRAY(m_pbSpellClass);
 	m_pbSpellClass = new bool[GC.getNumSpellClassInfos()];
 	stream->Read(GC.getNumSpellClassInfos(), m_pbSpellClass);
+
+	SAFE_DELETE_ARRAY(m_piPrereqSpellClassMagicalPower);
+	m_piPrereqSpellClassMagicalPower = new int[GC.getNumSpellClassInfos()];
+	stream->Read(GC.getNumSpellClassInfos(), m_piPrereqSpellClassMagicalPower);
 
 
 }
@@ -12095,6 +12371,7 @@ void CvSpellInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iReligionPrereq);
 	stream->Write(m_iStateReligionPrereq);
 	stream->Write(m_iTechPrereq);
+	stream->Write(m_iPrereqCivic);
 
 	stream->Write(m_iNumPrereqTraits);
 	if (m_iNumPrereqTraits > 0)
@@ -12128,6 +12405,14 @@ void CvSpellInfo::write(FDataStreamBase* stream)
 		}
 	}
 
+	//Passive Terraforming
+	stream->Write(m_iTerraformingRange);
+	stream->Write(m_fHumidityChange);
+	stream->Write(m_fTemperatureChange);
+	stream->Write(m_iHumidityMin);
+	stream->Write(m_iHumidityMax);
+	stream->Write(m_iTemperatureMin);
+	stream->Write(m_iTemperatureMax);
 /*************************************************************************************************/
 /**	New Tag Defs	(SpellInfos)			05/15/08								Xienwolf	**/
 /**																								**/
@@ -12152,6 +12437,7 @@ void CvSpellInfo::write(FDataStreamBase* stream)
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 	stream->Write(m_bSummonMaster);
+	stream->Write(m_bBypassFeaturePrereq);
 	stream->Write(m_iPromotionDuration);
 	stream->WriteString(m_szQuote);
 	stream->WriteString(m_szPyHelp);
@@ -12198,9 +12484,15 @@ void CvSpellInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iSpreadReligion);
 	stream->Write(m_iCreateUnitType);
 	stream->Write(m_iCreateUnitNum);
+	stream->Write(m_iCreateUnitDuration);
 	stream->Write(m_bCopyCastersPromotions);
 	stream->Write(m_bPermanentUnitCreate);
 	stream->Write(m_iCreateUnitPromotion);
+	stream->Write(m_iAdditionalCostFlag);
+	stream->Write(m_iAdditionalCostFlagChange);
+	stream->Write(m_iFlag);
+	stream->Write(m_iFlagChange);
+	stream->Write(m_bGlobalFlagChange);
 	stream->Write(m_bImmuneTeam);
 	stream->Write(m_bImmuneNeutral);
 	stream->Write(m_bImmuneEnemy);
@@ -12212,6 +12504,7 @@ void CvSpellInfo::write(FDataStreamBase* stream)
 	stream->Write(m_bPush);
 	stream->Write(m_bRemoveHasCasted);
 	stream->Write(m_bSacrificeCaster);
+	stream->Write(m_bResurrect);
 	stream->Write(m_iChangePopulation);
 	stream->Write(m_iCost);
 	stream->Write(m_iNumTargets);
@@ -12237,7 +12530,8 @@ void CvSpellInfo::write(FDataStreamBase* stream)
 /*************************************************************************************************/
 	//Magic Rework
 	stream->Write(m_iMagicalPowerPrereq);
-	stream->Write(GC.getNumTraitInfos(), m_pbSpellClass);
+	stream->Write(GC.getNumSpellClassInfos(), m_pbSpellClass);
+	stream->Write(GC.getNumSpellClassInfos(), m_piPrereqSpellClassMagicalPower);
 }
 
 bool CvSpellInfo::read(CvXMLLoadUtility* pXML)
@@ -12312,6 +12606,8 @@ bool CvSpellInfo::read(CvXMLLoadUtility* pXML)
 	if (szTextVal != "") m_iStateReligionPrereq = pXML->FindInInfoClass(szTextVal);
 	pXML->GetChildXmlValByName(szTextVal, "TechPrereq");
 	if (szTextVal != "") m_iTechPrereq = pXML->FindInInfoClass(szTextVal);
+	pXML->GetChildXmlValByName(szTextVal, "PrereqCivic");
+	if (szTextVal != "") m_iPrereqCivic = pXML->FindInInfoClass(szTextVal);
 
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "PrereqTraits"))		pXML->SetStringWithChildList(&m_iNumPrereqTraits, &m_aszPrereqTraitsforPass3);
 
@@ -12344,10 +12640,16 @@ bool CvSpellInfo::read(CvXMLLoadUtility* pXML)
 					pXML->GetChildXmlValByName(&(cbTemp.iExtraImmobileTurns), "iExtraImmobileTurns", 0);
 					pXML->GetChildXmlValByName(&(cbTemp.iExtraFortifyTurns), "iExtraFortifyTurns", 0);
 					pXML->GetChildXmlValByName(&(cbTemp.iExtraPromotionApply), "iExtraPromotionApply", 0);
+					pXML->GetChildXmlValByName(&(cbTemp.iExtraSummonDuration), "iExtraSummonDuration", 0);
+					pXML->GetChildXmlValByName(&(cbTemp.iExtraSummonNumber), "iExtraSummonNumber", 0);
+					pXML->GetChildXmlValByName(szTextVal, "ExtraSummonPromotion");
+					if (szTextVal != "") cbTemp.iExtraSummonPromotion = pXML->FindInInfoClass(szTextVal);
+					pXML->GetChildXmlValByName(&(cbTemp.iExtraSummonPromotionApply), "iExtraSummonPromotionApply", 0);
 					pXML->GetChildXmlValByName(&(cbTemp.bExtraImmuneTeam), "bExtraImmuneTeam");
 					pXML->GetChildXmlValByName(&(cbTemp.bExtraImmuneNeutral), "bExtraImmuneNeutral");
 					pXML->GetChildXmlValByName(&(cbTemp.bExtraImmuneEnemy), "bExtraImmuneEnemy");
 					pXML->GetChildXmlValByName(&(cbTemp.bExtraPermanent), "bExtraPermanent");
+					pXML->GetChildXmlValByName(&(cbTemp.bExtraSummonPermanent), "bExtraSummonPermanent");
 					m_cbSpellBonuses.push_back(cbTemp);
 					if (!gDLL->getXMLIFace()->NextSibling(pXML->GetXML()))						break;
 				}
@@ -12381,6 +12683,7 @@ bool CvSpellInfo::read(CvXMLLoadUtility* pXML)
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 	pXML->GetChildXmlValByName(&m_bSummonMaster, "bSummonMaster");
+	pXML->GetChildXmlValByName(&m_bBypassFeaturePrereq, "bBypassFeaturePrereq");
 	pXML->GetChildXmlValByName(&m_iPromotionDuration, "iPromotionDuration", -1);
 	pXML->GetChildXmlValByName(m_szQuote, "Quote");
 	pXML->GetChildXmlValByName(m_szPyHelp, "PyHelp");
@@ -12446,10 +12749,18 @@ bool CvSpellInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(szTextVal, "CreateUnitType");
 	if (szTextVal != "") m_iCreateUnitType = pXML->FindInInfoClass(szTextVal);
 	pXML->GetChildXmlValByName(&m_iCreateUnitNum, "iCreateUnitNum");
+	pXML->GetChildXmlValByName(&m_iCreateUnitDuration, "iCreateUnitDuration");
 	pXML->GetChildXmlValByName(&m_bCopyCastersPromotions, "bCopyCastersPromotions");
 	pXML->GetChildXmlValByName(&m_bPermanentUnitCreate, "bPermanentUnitCreate");
 	pXML->GetChildXmlValByName(szTextVal, "CreateUnitPromotion");
 	if (szTextVal != "") m_iCreateUnitPromotion = pXML->FindInInfoClass(szTextVal);
+	pXML->GetChildXmlValByName(szTextVal, "AdditionalCostFlag");
+	if (szTextVal != "") m_iAdditionalCostFlag = pXML->FindInInfoClass(szTextVal);
+	pXML->GetChildXmlValByName(&m_iAdditionalCostFlagChange, "iAdditionalCostFlagChange");
+	pXML->GetChildXmlValByName(szTextVal, "Flag");
+	if (szTextVal != "") m_iFlag = pXML->FindInInfoClass(szTextVal);
+	pXML->GetChildXmlValByName(&m_iFlagChange, "iFlagChange");
+	pXML->GetChildXmlValByName(&m_bGlobalFlagChange, "bGlobalFlagChange");
 	pXML->GetChildXmlValByName(&m_bImmuneTeam, "bImmuneTeam");
 	pXML->GetChildXmlValByName(&m_bImmuneNeutral, "bImmuneNeutral");
 	pXML->GetChildXmlValByName(&m_bImmuneEnemy, "bImmuneEnemy");
@@ -12461,6 +12772,7 @@ bool CvSpellInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bPush, "bPush");
 	pXML->GetChildXmlValByName(&m_bRemoveHasCasted, "bRemoveHasCasted");
 	pXML->GetChildXmlValByName(&m_bSacrificeCaster, "bSacrificeCaster");
+	pXML->GetChildXmlValByName(&m_bResurrect, "bResurrect");
 /*************************************************************************************************/
 /**	AutoCast								24/05/10									Snarko	**/
 /**																								**/
@@ -12491,7 +12803,16 @@ bool CvSpellInfo::read(CvXMLLoadUtility* pXML)
 	//Magic Rework
 	pXML->GetChildXmlValByName(&m_iMagicalPowerPrereq, "iMagicalPowerPrereq");
 	pXML->SetVariableListTagPair(&m_pbSpellClass, "SpellClasses", sizeof(GC.getSpellClassInfo((SpellClassTypes)0)), GC.getNumSpellClassInfos());
+	pXML->SetVariableListTagPair(&m_piPrereqSpellClassMagicalPower, "PrereqSpellClassMagicalPowers", sizeof(GC.getSpellClassInfo((SpellClassTypes)0)), GC.getNumSpellClassInfos());
 
+	//Passive Terraforming
+	pXML->GetChildXmlValByName(&m_iTerraformingRange, "iTerraformingRange");
+	pXML->GetChildXmlValByName(&m_fHumidityChange, "fHumidityChange");
+	pXML->GetChildXmlValByName(&m_fTemperatureChange, "fTemperatureChange");
+	pXML->GetChildXmlValByName(&m_iHumidityMin, "iHumidityMin");
+	pXML->GetChildXmlValByName(&m_iHumidityMax, "iHumidityMax");
+	pXML->GetChildXmlValByName(&m_iTemperatureMin, "iTemperatureMin");
+	pXML->GetChildXmlValByName(&m_iTemperatureMax, "iTemperatureMax");
 	return true;
 }
 //FfH: End Add
@@ -12568,7 +12889,9 @@ void CvSpellInfo::copyNonDefaults(CvSpellInfo* pClassInfo, CvXMLLoadUtility* pXM
 	if (isPush()						== false)				m_bPush							= pClassInfo->isPush();
 	if (isRemoveHasCasted()				== false)				m_bRemoveHasCasted				= pClassInfo->isRemoveHasCasted();
 	if (isSacrificeCaster()				== false)				m_bSacrificeCaster				= pClassInfo->isSacrificeCaster();
-	if (isSummonMaster()				== false)				m_bSummonMaster					= pClassInfo->isSummonMaster();
+	if (isResurrect() == false)				m_bResurrect = pClassInfo->isResurrect();
+	if (isBypassFeaturePrereq()				== false)				m_bBypassFeaturePrereq					= pClassInfo->isBypassFeaturePrereq();
+	if (isSummonMaster() == false)				m_bSummonMaster = pClassInfo->isSummonMaster();
 	if (isAllowAI()						== false)				m_bAllowAI						= pClassInfo->isAllowAI();
 	if (isAdjacentToWaterOnly()			== false)				m_bAdjacentToWaterOnly			= pClassInfo->isAdjacentToWaterOnly();
 	if (isTargetAdjacentToWaterOnly() == false)				m_bTargetAdjacentToWaterOnly = pClassInfo->isTargetAdjacentToWaterOnly();
@@ -12621,6 +12944,7 @@ void CvSpellInfo::copyNonDefaults(CvSpellInfo* pClassInfo, CvXMLLoadUtility* pXM
 	if (getDamage()						== 0)					m_iDamage						= pClassInfo->getDamage();
 	if (getDamageLimit()				== 0)					m_iDamageLimit					= pClassInfo->getDamageLimit();
 	if (getCreateUnitNum()				== 0)					m_iCreateUnitNum				= pClassInfo->getCreateUnitNum();
+	if (getCreateUnitDuration() == 0)					m_iCreateUnitDuration = pClassInfo->getCreateUnitDuration();
 	if (getChangePopulation()			== 0)					m_iChangePopulation				= pClassInfo->getChangePopulation();
 	if (getCost()						== 0)					m_iCost							= pClassInfo->getCost();
 	if (getNumTargets() == -1)					m_iNumTargets = pClassInfo->getNumTargets();
@@ -12642,6 +12966,7 @@ void CvSpellInfo::copyNonDefaults(CvSpellInfo* pClassInfo, CvXMLLoadUtility* pXM
 	if (getUnitInStackPrereq()			== NO_UNIT)				m_iUnitInStackPrereq			= pClassInfo->getUnitInStackPrereq();
 	if (getConvertUnitType()			== NO_UNIT)				m_iConvertUnitType				= pClassInfo->getConvertUnitType();
 	if (getTechPrereq()					== NO_TECH)				m_iTechPrereq					= pClassInfo->getTechPrereq();
+	if (getPrereqCivic() == NO_CIVIC)				m_iPrereqCivic = pClassInfo->getPrereqCivic();
 	if (getEffect()						== NO_EFFECT)			m_iEffect						= pClassInfo->getEffect();
 	if (getDamageType()					== NO_DAMAGE)			m_iDamageType					= pClassInfo->getDamageType();
 	if (getCreateFeatureType()			== NO_FEATURE)			m_iCreateFeatureType			= pClassInfo->getCreateFeatureType();
@@ -12664,6 +12989,11 @@ void CvSpellInfo::copyNonDefaults(CvSpellInfo* pClassInfo, CvXMLLoadUtility* pXM
 	if (getPromotionInStackPrereq()		== NO_PROMOTION)		m_iPromotionInStackPrereq		= pClassInfo->getPromotionInStackPrereq();
 	if (getPromotionInStackTargetPrereq() == NO_PROMOTION)		m_iPromotionInStackTargetPrereq = pClassInfo->getPromotionInStackTargetPrereq();
 	if (getCreateUnitPromotion()		== NO_PROMOTION)		m_iCreateUnitPromotion			= pClassInfo->getCreateUnitPromotion();
+	if (getAdditionalCostFlag() == NO_FLAG)		m_iAdditionalCostFlag = pClassInfo->getAdditionalCostFlag();
+	if (getAdditionalCostFlagChange() == 0)		m_iAdditionalCostFlagChange = pClassInfo->getAdditionalCostFlagChange();
+	if (getFlag() == NO_FLAG)		m_iFlag = pClassInfo->getFlag();
+	if (getFlagChange() == 0)		m_iFlagChange = pClassInfo->getFlagChange();
+	if (isGlobalFlagChange() == false) m_bGlobalFlagChange = pClassInfo->isGlobalFlagChange();
 	if (getAddPromotionType1()			== NO_PROMOTION)		m_iAddPromotionType1			= pClassInfo->getAddPromotionType1();
 	if (getAddPromotionType2()			== NO_PROMOTION)		m_iAddPromotionType2			= pClassInfo->getAddPromotionType2();
 	if (getAddPromotionType3()			== NO_PROMOTION)		m_iAddPromotionType3			= pClassInfo->getAddPromotionType3();
@@ -12685,6 +13015,7 @@ void CvSpellInfo::copyNonDefaults(CvSpellInfo* pClassInfo, CvXMLLoadUtility* pXM
 	for (int i = 0; i < GC.getNumSpellClassInfos(); ++i)
 	{
 		if (isSpellClass(i) == false)				m_pbSpellClass[i] = pClassInfo->isSpellClass(i);
+		if (getPrereqSpellClassMagicalPower(i) == 0)				m_piPrereqSpellClassMagicalPower[i] = pClassInfo->getPrereqSpellClassMagicalPower(i);
 	}
 	
 	if (getBuildingClassOwnedPrereq()	== NO_BUILDINGCLASS)	m_iBuildingClassOwnedPrereq		= pClassInfo->getBuildingClassOwnedPrereq();
@@ -12747,6 +13078,14 @@ void CvSpellInfo::copyNonDefaults(CvSpellInfo* pClassInfo, CvXMLLoadUtility* pXM
 		m_cbSpellBonuses.push_back(cbTemp);
 		m_iNumSpellBonuses++;
 	}
+	//Passive Terraforming
+	if (getTerraformingRange() == -1)					m_iTerraformingRange = pClassInfo->getTerraformingRange();
+	if (getHumidityChange() == 0.0f)					m_fHumidityChange = pClassInfo->getHumidityChange();
+	if (getTemperatureChange() == 0.0f)					m_fTemperatureChange = pClassInfo->getTemperatureChange();
+	if (getHumidityMin() == -1)					m_iHumidityMin = pClassInfo->getHumidityMin();
+	if (getHumidityMax() == -1)					m_iHumidityMax = pClassInfo->getHumidityMax();
+	if (getTemperatureMin() == -1)					m_iTemperatureMin = pClassInfo->getTemperatureMin();
+	if (getTemperatureMax() == -1)					m_iTemperatureMax = pClassInfo->getTemperatureMax();
 
 }
 /*************************************************************************************************/
@@ -13968,6 +14307,7 @@ m_paszImages(NULL),
 /*************************************************************************************************/
 m_iAppearanceProb(0),
 m_piAppearanceTechs(NULL),
+m_piStrBoostTechs(NULL),
 /*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
@@ -14003,6 +14343,7 @@ m_iMiscastChance(0),
 m_iModifyGlobalCounter(0),
 m_iDiploVoteType(NO_VOTESOURCE),
 m_iEquipmentPromotion(NO_PROMOTION),
+m_iPrereqPopulation(0),
 m_iPrereqAlignment(NO_ALIGNMENT),
 /*************************************************************************************************/
 /**	Lawful-Chaotic Alignments 				11/06/09								Valkrionn	**/
@@ -14162,7 +14503,8 @@ CvUnitInfo::~CvUnitInfo()
 /**																								**/
 /*************************************************************************************************/
 	SAFE_DELETE_ARRAY(m_piAppearanceTechs);
-/*************************************************************************************************/
+	SAFE_DELETE_ARRAY(m_piStrBoostTechs);
+	/*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
 	SAFE_DELETE_ARRAY(m_pbTerrainNative);
@@ -15113,6 +15455,8 @@ int CvUnitInfo::getEquipmentPromotion() const
 	return m_iEquipmentPromotion;
 }
 
+int CvUnitInfo::getPrereqPopulation() const { return m_iPrereqPopulation; }
+
 int CvUnitInfo::getPrereqAlignment() const
 {
 	return m_iPrereqAlignment;
@@ -15304,6 +15648,12 @@ int CvUnitInfo::getAppearanceTechs(int i) const
 	FAssertMsg(i < GC.getNumTechInfos(), "Index out of bounds");
 	FAssertMsg(i > -1, "Index out of bounds");
 	return m_piAppearanceTechs ? m_piAppearanceTechs[i] : -1;
+}
+int CvUnitInfo::getStrBoostTechs(int i) const
+{
+	FAssertMsg(i < GC.getNumTechInfos(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_piStrBoostTechs ? m_piStrBoostTechs[i] : -1;
 }
 /*************************************************************************************************/
 /**	New Tag Defs							END													**/
@@ -16163,6 +16513,7 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iMiscastChance);
 	stream->Read(&m_iModifyGlobalCounter);
 	stream->Read(&m_iEquipmentPromotion);
+	stream->Read(&m_iPrereqPopulation);
 	stream->Read(&m_iPrereqAlignment);
 /*************************************************************************************************/
 /**	Lawful-Chaotic Alignments 				11/06/09								Valkrionn	**/
@@ -16242,7 +16593,10 @@ void CvUnitInfo::read(FDataStreamBase* stream)
 	SAFE_DELETE_ARRAY(m_piAppearanceTechs);
 	m_piAppearanceTechs = new int[GC.getNumTechInfos()];
 	stream->Read(GC.getNumTechInfos(), m_piAppearanceTechs);
-/*************************************************************************************************/
+	SAFE_DELETE_ARRAY(m_piStrBoostTechs);
+	m_piStrBoostTechs = new int[GC.getNumTechInfos()];
+	stream->Read(GC.getNumTechInfos(), m_piStrBoostTechs);
+	/*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
 
@@ -16791,6 +17145,7 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iMiscastChance);
 	stream->Write(m_iModifyGlobalCounter);
 	stream->Write(m_iEquipmentPromotion);
+	stream->Write(m_iPrereqPopulation);
 	stream->Write(m_iPrereqAlignment);
 /*************************************************************************************************/
 /**	Lawful-Chaotic Alignments 				11/06/09								Valkrionn	**/
@@ -16849,7 +17204,8 @@ void CvUnitInfo::write(FDataStreamBase* stream)
 /**																								**/
 /*************************************************************************************************/
 	stream->Write(GC.getNumTechInfos(), m_piAppearanceTechs);
-/*************************************************************************************************/
+	stream->Write(GC.getNumTechInfos(), m_piStrBoostTechs);
+	/*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
 	stream->Write(GC.getNumFlavorTypes(), m_piFlavorValue);
@@ -17264,7 +17620,8 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 /**																								**/
 /*************************************************************************************************/
 	pXML->SetVariableListTagPair(&m_piAppearanceTechs, "AppearanceTechs", sizeof(GC.getTechInfo((TechTypes)0)), GC.getNumTechInfos());
-/*************************************************************************************************/
+	pXML->SetVariableListTagPair(&m_piStrBoostTechs, "StrBoostTechs", sizeof(GC.getTechInfo((TechTypes)0)), GC.getNumTechInfos());
+	/*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
 
@@ -17529,7 +17886,7 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 /*************************************************************************************************/
 	pXML->GetChildXmlValByName(&m_iAlignmentShift, "iAlignmentShift");
 	pXML->GetChildXmlValByName(&m_iAlignmentShiftModifier, "iAlignmentShiftModifier");
-	pXML->GetChildXmlValByName(&m_iAlignmentShiftTowardsNeutral, "iAlignmentShiftTowardsNeutral");
+	pXML->GetChildXmlValByName(&m_iAlignmentShiftTowardsNeutral, "iAlignmentShiftTowardsNeutral",-1);
 /*************************************************************************************************/
 /**	Broader Alignments Expansion				END												**/
 /*************************************************************************************************/
@@ -17622,6 +17979,7 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	m_iDiploVoteType = pXML->FindInInfoClass(szTextVal);
 	pXML->GetChildXmlValByName(szTextVal, "EquipmentPromotion");
 	m_iEquipmentPromotion = pXML->FindInInfoClass(szTextVal);
+	pXML->GetChildXmlValByName(&m_iPrereqPopulation, "iPrereqPopulation");
 	pXML->GetChildXmlValByName(szTextVal, "PrereqAlignment");
 	m_iPrereqAlignment = pXML->FindInInfoClass(szTextVal);
 /*************************************************************************************************/
@@ -17635,7 +17993,7 @@ bool CvUnitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iEthicalAlignmentModifier,"iEthicalAlignmentModifier");
 	pXML->GetChildXmlValByName(&m_iEthicalAlignmentShift, "iEthicalAlignmentShift");
 	pXML->GetChildXmlValByName(&m_iEthicalAlignmentShiftModifier, "iEthicalAlignmentShiftModifier");
-	pXML->GetChildXmlValByName(&m_iEthicalAlignmentShiftTowardsNeutral, "iEthicalAlignmentShiftTowardsNeutral");
+	pXML->GetChildXmlValByName(&m_iEthicalAlignmentShiftTowardsNeutral, "iEthicalAlignmentShiftTowardsNeutral",-1);
 /*************************************************************************************************/
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
@@ -17998,6 +18356,7 @@ void CvUnitInfo::copyNonDefaults(CvUnitInfo* pClassInfo, CvXMLLoadUtility* pXML)
 	if(getUnitClassType()					== NO_UNITCLASS)	m_iUnitClassType					= pClassInfo->getUnitClassType();
 	if (getSecondaryUnitClassType() == NO_UNITCLASS)	m_iSecondaryUnitClassType = pClassInfo->getSecondaryUnitClassType();
 	if(getUnitCaptureClassType()			== NO_UNITCLASS)	m_iUnitCaptureClassType				= pClassInfo->getUnitCaptureClassType();
+	if (getPrereqPopulation() == 0)			m_iPrereqPopulation = pClassInfo->getPrereqPopulation();
 	if(getPrereqAlignment()					== NO_ALIGNMENT)	m_iPrereqAlignment					= pClassInfo->getPrereqAlignment();
 /*************************************************************************************************/
 /**	Lawful-Chaotic Alignments 				11/06/09								Valkrionn	**/
@@ -18182,6 +18541,7 @@ void CvUnitInfo::copyNonDefaults(CvUnitInfo* pClassInfo, CvXMLLoadUtility* pXML)
 	for ( int i = 0; i < GC.getNumTechInfos(); i++)
 	{
 		if(getAppearanceTechs(i)			== false)			m_piAppearanceTechs[i]				= pClassInfo->getAppearanceTechs(i);
+		if (getStrBoostTechs(i) == false)			m_piStrBoostTechs[i] = pClassInfo->getStrBoostTechs(i);
 	}
 /*************************************************************************************************/
 /**	New Tag Defs							END													**/
@@ -19087,6 +19447,8 @@ m_iPrereqEthicalAlignment(NO_ETHICAL_ALIGNMENT),
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 m_iPrereqCivilization(NO_CIVILIZATION),
+m_iNumPrereqCivilizations(0),
+m_piPrereqCivilizations(NULL),
 m_iPrereqReligion(NO_RELIGION)
 //FfH: End Add
 
@@ -19127,6 +19489,7 @@ CvCivicInfo::~CvCivicInfo()
 	SAFE_DELETE_ARRAY(m_piCapitalYieldModifier);
 	SAFE_DELETE_ARRAY(m_piTradeYieldModifier);
 	SAFE_DELETE_ARRAY(m_piForeignTradeYieldModifier);
+	SAFE_DELETE_ARRAY(m_piPrereqCivilizations);
 /*************************************************************************************************/
 /**	TradeCommerceModifiers	 				09/05/10								Valkrionn	**/
 /**																								**/
@@ -19575,6 +19938,8 @@ int CvCivicInfo::getPrereqCivilization() const
 {
 	return m_iPrereqCivilization;
 }
+int CvCivicInfo::getPrereqCivilizations(int iI) const { return (getNumPrereqCivilizations() > iI) ? m_piPrereqCivilizations[iI] : -1; }
+int CvCivicInfo::getNumPrereqCivilizations() const { return m_iNumPrereqCivilizations; }
 
 int CvCivicInfo::getPrereqReligion() const
 {
@@ -19989,6 +20354,14 @@ void CvCivicInfo::read(FDataStreamBase* stream)
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 	stream->Read(&m_iPrereqCivilization);
+	stream->Read(&m_iNumPrereqCivilizations);
+	if (m_iNumPrereqCivilizations > 0)
+	{
+		SAFE_DELETE_ARRAY(m_piPrereqCivilizations);
+		m_piPrereqCivilizations = new int[m_iNumPrereqCivilizations];
+		stream->Read(m_iNumPrereqCivilizations, m_piPrereqCivilizations);
+	}
+
 	stream->Read(&m_iPrereqReligion);
 //FfH: End Add
 
@@ -20273,6 +20646,10 @@ void CvCivicInfo::write(FDataStreamBase* stream)
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 	stream->Write(m_iPrereqCivilization);
+	stream->Write(m_iNumPrereqCivilizations);
+	if (m_iNumPrereqCivilizations > 0)
+		stream->Write(m_iNumPrereqCivilizations, m_piPrereqCivilizations);
+
 	stream->Write(m_iPrereqReligion);
 //FfH: End Add
 
@@ -20658,7 +21035,7 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 				{
 					for (int j = 0; j < iNumSibs; j++)
 					{
-						pXML->GetChildXmlValByName(szTextVal, "SpecialistClassType");
+						pXML->GetChildXmlValByName(szTextVal, "SpecialistClass");
 						iIndex = pXML->FindInInfoClass(szTextVal);
 
 						if (iIndex > -1)
@@ -20745,6 +21122,8 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 /*************************************************************************************************/
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "PrereqCivilizations"))	pXML->SetStringWithChildList(&m_iNumPrereqCivilizations, &m_aszExtraXMLforPass3);
+
 	pXML->GetChildXmlValByName(szTextVal, "PrereqCivilization");
 	m_aszExtraXMLforPass3.push_back(szTextVal);
 	pXML->GetChildXmlValByName(szTextVal, "PrereqReligion");
@@ -20793,12 +21172,31 @@ bool CvCivicInfo::readPass3()
 	m_iPrereqCivilization = GC.getInfoTypeForString(m_aszExtraXMLforPass3[0]);
 /**								----  End Original Code  ----									**/
 	int iSize = m_aszExtraXMLforPass3.size();
+	// The vector holds the PrereqCivilizations list, the single PrereqCivilization tag and any entries
+	// inherited from the base civic, so it can be longer than the count read from the list alone.
+	SAFE_DELETE_ARRAY(m_piPrereqCivilizations);
+	m_piPrereqCivilizations = new int[iSize];
+	m_iNumPrereqCivilizations = 0;
 	for ( int i = 0; i < iSize; i++ )
 	{
-		if ( GC.getInfoTypeForString(m_aszExtraXMLforPass3[i], true) != -1)
+		if (m_aszExtraXMLforPass3[i].empty() || m_aszExtraXMLforPass3[i] == "NONE")
 		{
-			m_iPrereqCivilization = GC.getInfoTypeForString(m_aszExtraXMLforPass3[i]);
-			break;
+			continue;
+		}
+		// A civilization that isn't loaded is kept as NO_CIVILIZATION, so the civic stays restricted
+		int iCivilization = GC.getInfoTypeForString(m_aszExtraXMLforPass3[i], true);
+		bool bDuplicate = false;
+		for ( int j = 0; j < m_iNumPrereqCivilizations; j++ )
+		{
+			if (m_piPrereqCivilizations[j] == iCivilization)
+			{
+				bDuplicate = true;
+				break;
+			}
+		}
+		if (!bDuplicate)
+		{
+			m_piPrereqCivilizations[m_iNumPrereqCivilizations++] = iCivilization;
 		}
 	}
 /*************************************************************************************************/
@@ -21905,6 +22303,9 @@ m_piDomainProductionModifier(NULL),
 m_piBuildingHappinessChanges(NULL),
 m_piPrereqNumOfBuildingClass(NULL),
 m_piPrereqBuildingClassAtRange(NULL),
+m_piPrereqImprovementAtRange(NULL),
+m_piPrereqFeatureAtRange(NULL),
+m_piPrereqBonusAtRange(NULL),
 m_piBuildingExclude(NULL),
 m_piFlavorValue(NULL),
 m_piImprovementFreeSpecialistClass(NULL),
@@ -21914,6 +22315,7 @@ m_pbBuildingClassNeededInCity(NULL),
 m_ppaiSpecialistClassYieldChange(NULL),
 m_ppaiBonusYieldModifier(NULL),
 m_ppaiBonusCommerceModifier(NULL),
+m_paiUnitClassPlayerInstancesChange(NULL),
 /*************************************************************************************************/
 /**	Building prereq Alignments				07/04/10								Snarko		**/
 /**																								**/
@@ -21969,6 +22371,7 @@ m_iEthicalAlignmentShiftTowardsNeutral(-1),
 //Crime
 m_iPrereqPopulation(0),
 m_iPrereqCrime(0),
+m_iPrereqMaxCrime(0),
 m_iMinCrime(0),
 m_bAutoBuild(false),
 m_bMustMaintain(false),
@@ -22056,6 +22459,7 @@ m_ppaiSpecialistClassCommerceChange(NULL)
 ,m_paiLocalSpecialistClassHealthChange(NULL)
 , m_paiLocalSpecialistClassCrimeChange(NULL)
 ,m_paiLocalSpecialistClassGPPChange(NULL)
+, m_paaiLocalImprovementClassYieldChange(NULL)
 /*************************************************************************************************/
 /**	GWSLocalSpecialist																		END	**/
 /*************************************************************************************************/
@@ -22156,6 +22560,9 @@ CvBuildingInfo::~CvBuildingInfo()
 	SAFE_DELETE_ARRAY(m_piBuildingHappinessChanges);
 	SAFE_DELETE_ARRAY(m_piPrereqNumOfBuildingClass);
 	SAFE_DELETE_ARRAY(m_piPrereqBuildingClassAtRange);
+	SAFE_DELETE_ARRAY(m_piPrereqImprovementAtRange);
+	SAFE_DELETE_ARRAY(m_piPrereqFeatureAtRange);
+	SAFE_DELETE_ARRAY(m_piPrereqBonusAtRange);
 	SAFE_DELETE_ARRAY(m_piBuildingExclude);
 	SAFE_DELETE_ARRAY(m_piFlavorValue);
 	SAFE_DELETE_ARRAY(m_piImprovementFreeSpecialistClass);
@@ -22253,7 +22660,15 @@ CvBuildingInfo::~CvBuildingInfo()
 	SAFE_DELETE_ARRAY(m_paiLocalSpecialistClassHealthChange);
 	SAFE_DELETE_ARRAY(m_paiLocalSpecialistClassCrimeChange);
 	SAFE_DELETE_ARRAY(m_paiLocalSpecialistClassGPPChange);
-/*************************************************************************************************/
+	if (m_paaiLocalImprovementClassYieldChange != NULL)
+	{
+		for (int i = 0; i < GC.getNumImprovementClassInfos(); i++)
+		{
+			SAFE_DELETE_ARRAY(m_paaiLocalImprovementClassYieldChange[i]);
+		}
+		SAFE_DELETE_ARRAY(m_paaiLocalImprovementClassYieldChange);
+	}
+	/*************************************************************************************************/
 /**	GWSLocalSpecialist																		END	**/
 /*************************************************************************************************/
 
@@ -22990,6 +23405,7 @@ int CvBuildingInfo::getPrereqBroadEthicalAlignment() const			{return m_iPrereqBr
 
 int CvBuildingInfo::getPrereqPopulation() const { return m_iPrereqPopulation; }
 int CvBuildingInfo::getPrereqCrime() const { return m_iPrereqCrime; }
+int CvBuildingInfo::getPrereqMaxCrime() const { return m_iPrereqMaxCrime; }
 int CvBuildingInfo::getMinCrime() const { return m_iMinCrime; }
 bool CvBuildingInfo::isAutoBuild() const { return m_bAutoBuild; }
 bool CvBuildingInfo::isMustMaintain() const { return m_bMustMaintain; }
@@ -23231,6 +23647,17 @@ int CvBuildingInfo::getLocalSpecialistClassGPPChange(int iSpecialist) const
 {
 	return m_paiLocalSpecialistClassGPPChange ? m_paiLocalSpecialistClassGPPChange[iSpecialist] : -1;
 }
+
+int CvBuildingInfo::getLocalImprovementClassYieldChange(int iImprovement, int iYield) const
+{
+	return m_paaiLocalImprovementClassYieldChange ? m_paaiLocalImprovementClassYieldChange[iImprovement][iYield] : -1;
+}
+
+int* CvBuildingInfo::getLocalImprovementClassYieldChangeArray(int iImprovement) const
+{
+	return m_paaiLocalImprovementClassYieldChange[iImprovement];
+}
+
 
 /*************************************************************************************************/
 /**	GWSLocalSpecialist																		END	**/
@@ -23643,6 +24070,27 @@ int CvBuildingInfo::getPrereqBuildingClassAtRange(int i) const
 	return m_piPrereqBuildingClassAtRange ? m_piPrereqBuildingClassAtRange[i] : 0;
 }
 
+int CvBuildingInfo::getPrereqImprovementAtRange(int i) const
+{
+	FAssertMsg(i < GC.getNumImprovementInfos(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_piPrereqImprovementAtRange ? m_piPrereqImprovementAtRange[i] : 0;
+}
+
+int CvBuildingInfo::getPrereqFeatureAtRange(int i) const
+{
+	FAssertMsg(i < GC.getNumFeatureInfos(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_piPrereqFeatureAtRange ? m_piPrereqFeatureAtRange[i] : 0;
+}
+
+int CvBuildingInfo::getPrereqBonusAtRange(int i) const
+{
+	FAssertMsg(i < GC.getNumBonusInfos(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_piPrereqBonusAtRange ? m_piPrereqBonusAtRange[i] : 0;
+}
+
 int CvBuildingInfo::getBuildingExclude(int i) const
 {
 	FAssertMsg(i < GC.getNumBuildingClassInfos(), "Index out of bounds");
@@ -23751,6 +24199,11 @@ CityBonuses CvBuildingInfo::getPerPopBonus(int iI) const
 }
 std::list<CityBonuses> CvBuildingInfo::listPerPopBonuses() { return m_cbPerPopBonuses; }
 
+
+int CvBuildingInfo::getUnitClassPlayerInstancesChange(int i) const
+{
+	return m_paiUnitClassPlayerInstancesChange ? m_paiUnitClassPlayerInstancesChange[i] : -1;
+}
 const TCHAR* CvBuildingInfo::getButton() const
 {
 /*************************************************************************************************/
@@ -24031,6 +24484,7 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	//Crime
 	stream->Read(&m_iPrereqPopulation);
 	stream->Read(&m_iPrereqCrime);
+	stream->Read(&m_iPrereqMaxCrime);
 	stream->Read(&m_iMinCrime);
 	stream->Read(&m_bAutoBuild);
 	stream->Read(&m_bMustMaintain);
@@ -24369,6 +24823,18 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	m_piPrereqBuildingClassAtRange = new int[GC.getNumBuildingClassInfos()];
 	stream->Read(GC.getNumBuildingClassInfos(), m_piPrereqBuildingClassAtRange);
 
+	SAFE_DELETE_ARRAY(m_piPrereqImprovementAtRange);
+	m_piPrereqImprovementAtRange = new int[GC.getNumImprovementInfos()];
+	stream->Read(GC.getNumImprovementInfos(), m_piPrereqImprovementAtRange);
+
+	SAFE_DELETE_ARRAY(m_piPrereqFeatureAtRange);
+	m_piPrereqFeatureAtRange = new int[GC.getNumFeatureInfos()];
+	stream->Read(GC.getNumFeatureInfos(), m_piPrereqFeatureAtRange);
+
+	SAFE_DELETE_ARRAY(m_piPrereqBonusAtRange);
+	m_piPrereqBonusAtRange = new int[GC.getNumBonusInfos()];
+	stream->Read(GC.getNumBonusInfos(), m_piPrereqBonusAtRange);
+
 	SAFE_DELETE_ARRAY(m_piBuildingExclude);
 	m_piBuildingExclude = new int[GC.getNumBuildingClassInfos()];
 	stream->Read(GC.getNumBuildingClassInfos(), m_piBuildingExclude);
@@ -24459,6 +24925,20 @@ void CvBuildingInfo::read(FDataStreamBase* stream)
 	{
 		m_paaiLocalSpecialistClassYieldChange[i]  = new int[NUM_YIELD_TYPES];
 		stream->Read(NUM_YIELD_TYPES, m_paaiLocalSpecialistClassYieldChange[i]);
+	}
+	if (m_paaiLocalImprovementClassYieldChange != NULL)
+	{
+		for (int i = 0; i < GC.getNumImprovementClassInfos(); i++)
+		{
+			SAFE_DELETE_ARRAY(m_paaiLocalImprovementClassYieldChange[i]);
+		}
+		SAFE_DELETE_ARRAY(m_paaiLocalImprovementClassYieldChange);
+	}
+	m_paaiLocalImprovementClassYieldChange = new int* [GC.getNumImprovementClassInfos()];
+	for (int i = 0; i < GC.getNumImprovementClassInfos(); i++)
+	{
+		m_paaiLocalImprovementClassYieldChange[i] = new int[NUM_YIELD_TYPES];
+		stream->Read(NUM_YIELD_TYPES, m_paaiLocalImprovementClassYieldChange[i]);
 	}
 
 	SAFE_DELETE_ARRAY(m_paiLocalSpecialistClassHappinessChange);
@@ -24735,6 +25215,7 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	//Crime
 	stream->Write(m_iPrereqPopulation);
 	stream->Write(m_iPrereqCrime);
+	stream->Write(m_iPrereqMaxCrime);
 	stream->Write(m_iMinCrime);
 	stream->Write(m_bAutoBuild);
 	stream->Write(m_bMustMaintain);
@@ -24881,6 +25362,9 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 	stream->Write(GC.getNumBuildingClassInfos(), m_piBuildingHappinessChanges);
 	stream->Write(GC.getNumBuildingClassInfos(), m_piPrereqNumOfBuildingClass);
 	stream->Write(GC.getNumBuildingClassInfos(), m_piPrereqBuildingClassAtRange);
+	stream->Write(GC.getNumImprovementInfos(), m_piPrereqImprovementAtRange);
+	stream->Write(GC.getNumFeatureInfos(), m_piPrereqFeatureAtRange);
+	stream->Write(GC.getNumBonusInfos(), m_piPrereqBonusAtRange);
 	stream->Write(GC.getNumBuildingClassInfos(), m_piBuildingExclude);
 	stream->Write(GC.getNumFlavorTypes(), m_piFlavorValue);
 	stream->Write(GC.getNumImprovementInfos(), m_piImprovementFreeSpecialistClass);
@@ -24905,14 +25389,18 @@ void CvBuildingInfo::write(FDataStreamBase* stream)
 /**	GWSLocalSpecialist																	Milaga	**/
 /** Buildings can change give bonuses to specialists in only one city							**/
 /*************************************************************************************************/
-	for (int i = 0;i<GC.getNumSpecialistClassInfos();i++)
-	{
-		stream->Write(NUM_YIELD_TYPES, m_paaiLocalSpecialistClassYieldChange[i]);
-	}
-
+	
 	for (int i = 0;i<GC.getNumSpecialistClassInfos();i++)
 	{
 		stream->Write(NUM_COMMERCE_TYPES, m_paaiLocalSpecialistClassCommerceChange[i]);
+	}
+	for (int i = 0; i < GC.getNumSpecialistClassInfos(); i++)
+	{
+		stream->Write(NUM_YIELD_TYPES, m_paaiLocalSpecialistClassYieldChange[i]);
+	}
+	for (int i = 0; i < GC.getNumImprovementClassInfos(); i++)
+	{
+		stream->Write(NUM_YIELD_TYPES, m_paaiLocalImprovementClassYieldChange[i]);
 	}
 
 	stream->Write(GC.getNumSpecialistClassInfos(), m_paiLocalSpecialistClassHappinessChange);
@@ -25327,6 +25815,7 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 //Crime
 	pXML->GetChildXmlValByName(&m_iPrereqPopulation, "iPrereqPopulation");
 	pXML->GetChildXmlValByName(&m_iPrereqCrime, "iPrereqCrime");
+	pXML->GetChildXmlValByName(&m_iPrereqMaxCrime, "iPrereqMaxCrime");
 	pXML->GetChildXmlValByName(&m_iMinCrime, "iMinCrime");
 	pXML->GetChildXmlValByName(&m_bAutoBuild, "bAutoBuild");
 	pXML->GetChildXmlValByName(&m_bMustMaintain, "bMustMaintain");
@@ -25361,6 +25850,7 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->SetVariableListTagPair(&m_piPrereqGlobalBuildingClassANDs, "PrereqGlobalBuildingClassANDs", sizeof(GC.getBuildingClassInfo((BuildingClassTypes)0)), GC.getNumBuildingClassInfos());
 	pXML->SetVariableListTagPair(&m_piPrereqGlobalBuildingClassNOTs, "PrereqGlobalBuildingClassNOTs", sizeof(GC.getBuildingClassInfo((BuildingClassTypes)0)), GC.getNumBuildingClassInfos());
 	pXML->SetVariableListTagPair(&m_piPrereqGlobalBuildingClassORs, "PrereqGlobalBuildingClassORs", sizeof(GC.getBuildingClassInfo((BuildingClassTypes)0)), GC.getNumBuildingClassInfos());
+	pXML->SetVariableListTagPair(&m_paiUnitClassPlayerInstancesChange, "UnitClassPlayerInstancesChanges", sizeof(GC.getUnitClassInfo((UnitClassTypes)0)), GC.getNumUnitClassInfos());
 
 	for (int j=0;j<GC.getNumBuildingClassInfos();j++)
 	{
@@ -25776,6 +26266,9 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 	pXML->SetVariableListTagPair(&m_piPrereqNumOfBuildingClass, "PrereqBuildingClasses", sizeof(GC.getBuildingClassInfo((BuildingClassTypes)0)), GC.getNumBuildingClassInfos());
 	pXML->SetVariableListTagPair(&m_pbBuildingClassNeededInCity, "BuildingClassNeededs", sizeof(GC.getBuildingClassInfo((BuildingClassTypes)0)), GC.getNumBuildingClassInfos());
 	pXML->SetVariableListTagPair(&m_piPrereqBuildingClassAtRange, "PrereqBuildingAtRanges", sizeof(GC.getBuildingClassInfo((BuildingClassTypes)0)), GC.getNumBuildingClassInfos());
+	pXML->SetVariableListTagPair(&m_piPrereqImprovementAtRange, "PrereqImprovementAtRanges", sizeof(GC.getImprovementInfo((ImprovementTypes)0)), GC.getNumImprovementInfos());
+	pXML->SetVariableListTagPair(&m_piPrereqFeatureAtRange, "PrereqFeatureAtRanges", sizeof(GC.getFeatureInfo((FeatureTypes)0)), GC.getNumFeatureInfos());
+	pXML->SetVariableListTagPair(&m_piPrereqBonusAtRange, "PrereqBonusAtRanges", sizeof(GC.getBonusInfo((BonusTypes)0)), GC.getNumBonusInfos());
 	pXML->SetVariableListTagPair(&m_piBuildingExclude, "BuildingExcludes", sizeof(GC.getBuildingClassInfo((BuildingClassTypes)0)), GC.getNumBuildingClassInfos());
 
 	pXML->Init2DIntList(&m_ppaiSpecialistClassYieldChange, GC.getNumSpecialistClassInfos(), NUM_YIELD_TYPES);
@@ -26012,6 +26505,43 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
+	pXML->Init2DIntList(&m_paaiLocalImprovementClassYieldChange, GC.getNumImprovementClassInfos(), NUM_YIELD_TYPES);
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "LocalImprovementClassYieldChanges"))
+	{
+		iNumChildren = gDLL->getXMLIFace()->GetNumChildren(pXML->GetXML());
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "LocalImprovementClassYieldChange"))
+		{
+			for (int j = 0; j < iNumChildren; j++)
+			{
+				pXML->GetChildXmlValByName(szTextVal, "ImprovementClass");
+				k = pXML->FindInInfoClass(szTextVal);
+				if (k > -1)
+				{
+					// delete the array since it will be reallocated
+					SAFE_DELETE_ARRAY(m_paaiLocalImprovementClassYieldChange[k]);
+					if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "YieldChanges"))
+					{
+						// call the function that sets the yield change variable
+						pXML->SetYields(&m_paaiLocalImprovementClassYieldChange[k]);
+						gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+					}
+					else
+					{
+						pXML->InitList(&m_paaiLocalImprovementClassYieldChange[k], NUM_YIELD_TYPES);
+					}
+				}
+				if (!gDLL->getXMLIFace()->NextSibling(pXML->GetXML()))
+				{
+					break;
+				}
+			}
+			// set the current xml node to it's parent node
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+		// set the current xml node to it's parent node
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
 	pXML->SetVariableListTagPair(&m_paiLocalSpecialistClassHappinessChange, "LocalSpecialistClassHappinessChanges", sizeof(GC.getSpecialistClassInfo((SpecialistClassTypes)0)), GC.getNumSpecialistClassInfos());
 	pXML->SetVariableListTagPair(&m_paiLocalSpecialistClassHealthChange, "LocalSpecialistClassHealthChanges", sizeof(GC.getSpecialistClassInfo((SpecialistClassTypes)0)), GC.getNumSpecialistClassInfos());
 	pXML->SetVariableListTagPair(&m_paiLocalSpecialistClassCrimeChange, "LocalSpecialistClassCrimeChanges", sizeof(GC.getSpecialistClassInfo((SpecialistClassTypes)0)), GC.getNumSpecialistClassInfos());
@@ -26037,6 +26567,7 @@ bool CvBuildingInfo::read(CvXMLLoadUtility* pXML)
 					//	pXML->GetChildXmlValByName(&(cbTemp.bApplySelf), "bApplySelf", false);
 					//	pXML->GetChildXmlValByName(&(cbTemp.bApplyTeam), "bApplyTeam", false);
 					pXML->GetChildXmlValByName(&(cbTemp.fCulture), "fCulture", 0.0f);
+					pXML->GetChildXmlValByName(&(cbTemp.fScience), "fScience", 0.0f);
 					pXML->GetChildXmlValByName(&(cbTemp.fCrime), "fCrime", 0.0f);
 					pXML->GetChildXmlValByName(&(cbTemp.fDefense), "fDefense", 0.0f);
 					pXML->GetChildXmlValByName(&(cbTemp.fDiplo), "fDiplo", 0.0f);
@@ -26257,6 +26788,7 @@ void CvBuildingInfo::copyNonDefaults(CvBuildingInfo* pClassInfo, CvXMLLoadUtilit
 	if (getPrereqPopulation() == 0)					m_iPrereqPopulation = pClassInfo->getPrereqPopulation();
 
 	if (getPrereqCrime() == 0)					m_iPrereqCrime = pClassInfo->getPrereqCrime();
+	if (getPrereqMaxCrime() == 0)					m_iPrereqMaxCrime = pClassInfo->getPrereqMaxCrime();
 	if (getMinCrime() == 0)					m_iMinCrime = pClassInfo->getMinCrime();
 	if (isAutoBuild() == false)					m_bAutoBuild = pClassInfo->isAutoBuild();
 	if (isMustMaintain() == false)					m_bMustMaintain = pClassInfo->isMustMaintain();
@@ -26441,12 +26973,30 @@ void CvBuildingInfo::copyNonDefaults(CvBuildingInfo* pClassInfo, CvXMLLoadUtilit
 			if (getTerrainYieldChange(j, i) == 0)					m_ppaiTerrainYieldChange[j][i] = pClassInfo->getTerrainYieldChange(j, i);
 		}
 	}
+	for (int j = 0; j < GC.getNumUnitClassInfos(); j++)
+	{
+		if (getUnitClassPlayerInstancesChange(j) == 0) m_paiUnitClassPlayerInstancesChange[j] = pClassInfo->getUnitClassPlayerInstancesChange(j);
+	}
+
 	for (int j = 0; j < GC.getNumFeatureInfos(); j++)
 	{
 		for (int i = 0; i < NUM_YIELD_TYPES; i++)
 		{
 			if (getFeatureYieldChange(j, i) == 0)					m_ppaiFeatureYieldChange[j][i] = pClassInfo->getFeatureYieldChange(j, i);
 		}
+		if (getPrereqFeatureAtRange(j) == 0)					m_piPrereqFeatureAtRange[j] = pClassInfo->getPrereqFeatureAtRange(j);
+	}
+	for (int j = 0; j < GC.getNumImprovementInfos(); j++)
+	{
+		if (getPrereqImprovementAtRange(j) == 0)					m_piPrereqImprovementAtRange[j] = pClassInfo->getPrereqImprovementAtRange(j);
+	}
+	for (int i = 0; i < GC.getNumImprovementClassInfos(); i++)
+	{
+		for (int j = 0; j < NUM_YIELD_TYPES; j++)
+		{
+			if (getLocalImprovementClassYieldChange(i, j) == 0)	m_paaiLocalImprovementClassYieldChange[i][j] = pClassInfo->getLocalImprovementClassYieldChange(i, j);
+		}
+
 	}
 	for ( int j = 0; j < GC.getNumSpecialistClassInfos(); j++)
 	{
@@ -26490,6 +27040,7 @@ void CvBuildingInfo::copyNonDefaults(CvBuildingInfo* pClassInfo, CvXMLLoadUtilit
 		if (getBonusHealthChanges(j)			== 0)					m_piBonusHealthChanges[j]			= pClassInfo->getBonusHealthChanges(j);
 		if (getBonusHappinessChanges(j)			== 0)					m_piBonusHappinessChanges[j]		= pClassInfo->getBonusHappinessChanges(j);
 		if (getBonusProductionModifier(j)		== 0)					m_piBonusProductionModifier[j]		= pClassInfo->getBonusProductionModifier(j);
+		if (getPrereqBonusAtRange(j) == 0)					m_piPrereqBonusAtRange[j] = pClassInfo->getPrereqBonusAtRange(j);
 		for ( int i = 0; i < NUM_YIELD_TYPES; i++)
 		{
 /*************************************************************************************************/
@@ -27201,6 +27752,7 @@ m_bNoCrimeCiv(false),
 m_piCivilizationBuildingArtDefines(NULL),
 m_piCivilizationBuildings(NULL),
 m_piCivilizationSpecialists(NULL),
+m_piSpecialistArtstyles(NULL),
 m_piCivilizationImprovements(NULL),
 m_piCivilizationUnits(NULL),
 m_piCivilizationFreeUnitsClass(NULL),
@@ -27521,7 +28073,12 @@ int CvCivilizationInfo::getCivilizationSpecialists(int i) const
 	FAssertMsg(i > -1, "Index out of bounds");
 	return m_piCivilizationSpecialists ? m_piCivilizationSpecialists[i] : -1;
 }
-
+int CvCivilizationInfo::getSpecialistArtstyle(int i) const
+{
+	FAssertMsg(i < GC.getNumSpecialistClassInfos(), "Index out of bounds");
+	FAssertMsg(i > -1, "Index out of bounds");
+	return m_piSpecialistArtstyles ? m_piSpecialistArtstyles[i] : NO_SPECIALISTARTSTYLE;
+}
 int CvCivilizationInfo::getCivilizationImprovements(int i) const
 {
 	FAssertMsg(i < GC.getNumImprovementClassInfos(), "Index out of bounds");
@@ -27788,6 +28345,10 @@ void CvCivilizationInfo::read(FDataStreamBase* stream)
 	SAFE_DELETE_ARRAY(m_piCivilizationSpecialists);
 	m_piCivilizationSpecialists = new int[GC.getNumSpecialistClassInfos()];
 	stream->Read(GC.getNumSpecialistClassInfos(), m_piCivilizationSpecialists);
+	
+//	SAFE_DELETE_ARRAY(m_piSpecialistArtstyles);
+//	m_piSpecialistArtstyles = new CvString[GC.getNumSpecialistClassInfos()];
+//	stream->Read(GC.getNumSpecialistClassInfos(), m_piSpecialistArtstyles);
 
 	SAFE_DELETE_ARRAY(m_piCivilizationImprovements);
 	m_piCivilizationImprovements = new int[GC.getNumImprovementClassInfos()];
@@ -27895,6 +28456,7 @@ void CvCivilizationInfo::write(FDataStreamBase* stream)
 	}
 	stream->Write(GC.getNumBuildingClassInfos(), m_piCivilizationBuildings);
 	stream->Write(GC.getNumSpecialistClassInfos(), m_piCivilizationSpecialists);
+//	stream->Write(GC.getNumSpecialistClassInfos(), m_piSpecialistArtstyles);
 	stream->Write(GC.getNumImprovementClassInfos(), m_piCivilizationImprovements);
 	stream->Write(GC.getNumUnitClassInfos(), m_piCivilizationUnits);
 	stream->Write(GC.getNumUnitClassInfos(), m_piCivilizationFreeUnitsClass);
@@ -28417,6 +28979,75 @@ bool CvCivilizationInfo::read(CvXMLLoadUtility* pXML)
 			}
 		}*/
 	}
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "SpecialistArtstyles"))
+	{
+		// pXML->Skip any comments and stop at the next value we might want
+		if (pXML->SkipToNextVal())
+		{
+			m_piSpecialistArtstyles = new int[GC.getNumSpecialistClassInfos()];
+			for (int i = 0; i < GC.getNumSpecialistClassInfos(); i++)
+			{
+				m_piSpecialistArtstyles[i] = NO_SPECIALISTARTSTYLE;
+			}
+			// get the total number of children the current xml node has
+			iNumSibs = gDLL->getXMLIFace()->GetNumChildren(pXML->GetXML());
+			// if the call to the function that sets the current xml node to it's first non-comment
+			// child and sets the parameter with the new node's value succeeds
+			if ((0 < iNumSibs) && (gDLL->getXMLIFace()->SetToChild(pXML->GetXML())))
+			{
+				int iSpecialistClassIndex;
+
+				FAssertMsg((iNumSibs <= GC.getNumSpecialistClassInfos()), "In SetGlobalCivilizationInfo iNumSibs is greater than GC.getNumSpecialistClassInfos()");
+
+				// loop through all the siblings
+				for (j = 0; j < iNumSibs; j++)
+				{
+					if (pXML->GetChildXmlVal(szClassVal))
+					{
+						// get the index into the array based on the Specialist class type
+						iSpecialistClassIndex = pXML->FindInInfoClass(szClassVal);
+						if (-1 < iSpecialistClassIndex)
+						{
+							// get the next value which should be the Specialist type to set this civilization's version of this Specialist class too
+							pXML->GetNextXmlVal(szTextVal);
+							// call the find in list function to return either -1 if no value is found
+							// or the index in the list the match is found at
+							m_piSpecialistArtstyles[iSpecialistClassIndex] = pXML->FindInInfoClass(szTextVal);
+						}
+						else
+						{
+							FAssertMsg(0, "SpecialistClass index is -1 in SetGlobalCivilizationInfo function");
+						}
+
+						// set the current xml node to it's parent node
+						gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+					}
+
+					// if the call to the function that sets the current xml node to it's first non-comment
+					// sibling and sets the parameter with the new node's value does not succeed
+					// we will break out of this for loop
+					if (!gDLL->getXMLIFace()->NextSibling(pXML->GetXML()))
+					{
+						break;
+					}
+				}
+
+				// set the current xml node to it's parent node
+				gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+			}
+		}
+
+		// set the current xml node to it's parent node
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+	else
+	{
+		m_piSpecialistArtstyles = new int[GC.getNumSpecialistClassInfos()];
+		for (j = 0; j < GC.getNumSpecialistClassInfos(); j++)
+		{
+			m_piSpecialistArtstyles[j] = NO_SPECIALISTARTSTYLE;
+		}
+	}
 
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Improvements"))
 	{
@@ -28746,6 +29377,7 @@ void CvCivilizationInfo::copyNonDefaults(CvCivilizationInfo* pClassInfo, CvXMLLo
 	{
 		int iDefaultSpecialist = (GC.getSpecialistClassInfo((SpecialistClassTypes)i).isUnique() || isLimitedSelection()) ? -1 : GC.getSpecialistClassInfo((SpecialistClassTypes)i).getDefaultSpecialistIndex();
 		if (getCivilizationSpecialists(i) == iDefaultSpecialist)	m_piCivilizationSpecialists[i] = pClassInfo->getCivilizationSpecialists(i);
+		if (getSpecialistArtstyle(i) == NO_SPECIALISTARTSTYLE)	m_piSpecialistArtstyles[i] = pClassInfo->getSpecialistArtstyle(i);
 	}
 	for (int i = 0; i < GC.getNumImprovementClassInfos(); i++)
 	{
@@ -31290,6 +31922,11 @@ CvString CvGoodyInfo::getBarbarianCivilizationVectorElement(int i)		{return m_as
 /*************************************************************************************************/
 bool CvGoodyInfo::isBad() const
 {
+	if (GC.getGame().isOption(GAMEOPTION_UNIQUE_IS_GOOD) && isUnique())
+	{
+		return true;
+	}
+
 	return m_bBad;
 }
 
@@ -34118,7 +34755,8 @@ m_iHealChange(0),
 m_iHealChangeEnemy(0),
 m_iMaintenanceModifier(0),
 m_iMutateChance(0),
-m_iResearchModifier(0)
+m_iResearchModifier(0),
+m_iCrimeChange(0)
 //FfH: End Add
 
 {
@@ -34383,6 +35021,10 @@ int CvBonusInfo::getResearchModifier() const
 {
 	return m_iResearchModifier;
 }
+int CvBonusInfo::getCrimeChange() const
+{
+	return m_iCrimeChange;
+}
 //FfH: End Add
 /*************************************************************************************************/
 /**	New Tag Defs	(BonusInfos)			05/31/09								Xienwolf	**/
@@ -34546,6 +35188,7 @@ void CvBonusInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_iMaintenanceModifier);
 	stream->Read(&m_iMutateChance);
 	stream->Read(&m_iResearchModifier);
+	stream->Read(&m_iCrimeChange);
 //FfH: End Add
 
 	// Arrays
@@ -34639,6 +35282,7 @@ void CvBonusInfo::write(FDataStreamBase* stream)
 	stream->Write(m_iMaintenanceModifier);
 	stream->Write(m_iMutateChance);
 	stream->Write(m_iResearchModifier);
+	stream->Write(m_iCrimeChange);
 //FfH: End Add
 
 	// Arrays
@@ -34763,6 +35407,7 @@ bool CvBonusInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iMaintenanceModifier, "iMaintenanceModifier");
 	pXML->GetChildXmlValByName(&m_iMutateChance, "iMutateChance");
 	pXML->GetChildXmlValByName(&m_iResearchModifier, "iResearchModifier");
+	pXML->GetChildXmlValByName(&m_iCrimeChange, "iCrimeChange");
 	pXML->GetChildXmlValByName( szTextVal, "DamageType");
 	m_iDamageType = pXML->FindInInfoClass(szTextVal);
 //FfH: End Add
@@ -34832,6 +35477,7 @@ void CvBonusInfo::copyNonDefaults(CvBonusInfo* pClassInfo, CvXMLLoadUtility* pXM
 	if (getMaintenanceModifier()	== 0)				m_iMaintenanceModifier		= pClassInfo->getMaintenanceModifier();
 	if (getMutateChance()			== 0)				m_iMutateChance				= pClassInfo->getMutateChance();
 	if (getResearchModifier()		== 0)				m_iResearchModifier			= pClassInfo->getResearchModifier();
+	if (getCrimeChange() == 0)				m_iCrimeChange = pClassInfo->getCrimeChange();
 	if (getAITradeModifier()		== 0)				m_iAITradeModifier			= pClassInfo->getAITradeModifier();
 	if (getAIObjective()			== 0)				m_iAIObjective				= pClassInfo->getAIObjective();
 	if (getHealth()					== 0)				m_iHealth					= pClassInfo->getHealth();
@@ -36766,6 +37412,7 @@ m_iProximityMemoryLimit(0),
 m_fProximityMemoryDecaySpeed(0.0f),
 m_szDefeatQuote(NULL),
 m_szImage(NULL),
+m_szFlag(NULL),
 /*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
@@ -37344,6 +37991,7 @@ int CvLeaderHeadInfo::getProximityMemoryLimit() const           {return m_iProxi
 float CvLeaderHeadInfo::getProximityMemoryDecaySpeed() const    {return m_fProximityMemoryDecaySpeed;}
 const TCHAR *CvLeaderHeadInfo::getDefeatQuote() const           {return m_szDefeatQuote;}
 const TCHAR* CvLeaderHeadInfo::getImage() const                 {return m_szImage;}
+const TCHAR* CvLeaderHeadInfo::getFlag() const { return m_szFlag; }
 
 /*************************************************************************************************/
 /** Alignment (good/bad) Kael 08/07/2007                                                        **/
@@ -37811,6 +38459,7 @@ void CvLeaderHeadInfo::read(FDataStreamBase* stream)
 	stream->Read(&m_fProximityMemoryDecaySpeed);
 	stream->ReadString(m_szDefeatQuote);
 	stream->ReadString(m_szImage);
+	stream->ReadString(m_szFlag);
 /*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
@@ -38094,6 +38743,7 @@ void CvLeaderHeadInfo::write(FDataStreamBase* stream)
 	stream->Write(&m_fProximityMemoryDecaySpeed);
 	stream->WriteString(m_szDefeatQuote);
 	stream->WriteString(m_szImage);
+	stream->WriteString(m_szFlag);
 /*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
@@ -38364,10 +39014,10 @@ bool CvLeaderHeadInfo::read(CvXMLLoadUtility* pXML)
 	pXML->SetVariableListTagPair(&m_piNoWarAttitudeProb, "NoWarAttitudeProbs", sizeof(GC.getAttitudeInfo((AttitudeTypes)0)), NUM_ATTITUDE_TYPES);
 	pXML->SetVariableListTagPair(&m_piUnitAIWeightModifier, "UnitAIWeightModifiers", sizeof(GC.getUnitAIInfo((UnitAITypes)0)), NUM_UNITAI_TYPES);
 	pXML->SetVariableListTagPair(&m_piImprovementWeightModifier, "ImprovementWeightModifiers", sizeof(GC.getImprovementInfo((ImprovementTypes)0)), GC.getNumImprovementInfos());
-	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploPeaceIntroMusicScriptIds, "DiplomacyIntroMusicPeace", sizeof(GC.getEraInfo((EraTypes)0)), GC.getNumEraInfos());
-	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploPeaceMusicScriptIds, "DiplomacyMusicPeace", sizeof(GC.getEraInfo((EraTypes)0)), GC.getNumEraInfos());
-	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploWarIntroMusicScriptIds, "DiplomacyIntroMusicWar", sizeof(GC.getEraInfo((EraTypes)0)), GC.getNumEraInfos());
-	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploWarMusicScriptIds, "DiplomacyMusicWar", sizeof(GC.getEraInfo((EraTypes)0)), GC.getNumEraInfos());
+	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploPeaceIntroMusicScriptIds, "DiplomacyIntroMusicPeace", sizeof(GC.getEraInfo((EraTypes)0)));
+	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploPeaceMusicScriptIds, "DiplomacyMusicPeace", sizeof(GC.getEraInfo((EraTypes)0)));
+	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploWarIntroMusicScriptIds, "DiplomacyIntroMusicWar", sizeof(GC.getEraInfo((EraTypes)0)));
+	pXML->SetVariableListTagPairForAudioScripts(&m_piDiploWarMusicScriptIds, "DiplomacyMusicWar", sizeof(GC.getEraInfo((EraTypes)0)));
 
 /*************************************************************************************************/
 /**	New Tag Defs	(LeaderInfos)			05/15/08								Xienwolf	**/
@@ -38390,6 +39040,7 @@ bool CvLeaderHeadInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_fProximityMemoryDecaySpeed, "fProximityMemoryDecaySpeed");
 	pXML->GetChildXmlValByName(m_szDefeatQuote, "DefeatQuote");
 	pXML->GetChildXmlValByName(m_szImage, "Image");
+	pXML->GetChildXmlValByName(m_szFlag, "Flag");
 /*************************************************************************************************/
 /**	New Tag Defs							END													**/
 /*************************************************************************************************/
@@ -38619,6 +39270,7 @@ void CvLeaderHeadInfo::copyNonDefaults(CvLeaderHeadInfo* pClassInfo, CvXMLLoadUt
 	if (getProximityMemoryDecaySpeed()					== 0.0f)			m_fProximityMemoryDecaySpeed					= pClassInfo->getProximityMemoryDecaySpeed();
 	if (getDefeatQuote()								== cDefault)		m_szDefeatQuote									= pClassInfo->getDefeatQuote();
 	if (getImage()										== cDefault)		m_szImage										= pClassInfo->getImage();
+	if (getFlag() == cDefault)		m_szFlag = pClassInfo->getFlag();
 	if (getPermanentTrait()								== NO_TRAIT)		m_iPermanentTrait								= pClassInfo->getPermanentTrait();
 	if (getLeaderClass() == NO_LEADERCLASS) m_iLeaderClass = pClassInfo->getLeaderClass();
 /*************************************************************************************************/
@@ -40300,6 +40952,7 @@ m_iEthicalAlignmentShiftTowardsNeutral(-1),
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 //FfH Religion: Added by Kael 08/09/2007
+m_iDeathList(NO_DEATHLIST),
 m_bHidden(false),
 m_bNoCrimeUnhappy(false),
 m_bSneakAttack(false),
@@ -40658,6 +41311,7 @@ int CvReligionInfo::getEthicalAlignmentShiftTowardsNeutral() const      {return 
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
 //FfH Religion: Added by Kael 08/09/2007
+int CvReligionInfo::getDeathList() const { return m_iDeathList; }
 bool CvReligionInfo::isHidden() const
 {
 	return m_bHidden;
@@ -40878,7 +41532,7 @@ bool CvReligionInfo::read(CvXMLLoadUtility* pXML)
 /*************************************************************************************************/
 	pXML->GetChildXmlValByName(&m_iAlignmentShift, "iAlignmentShift");
 	pXML->GetChildXmlValByName(&m_iAlignmentShiftModifier, "iAlignmentShiftModifier");
-	pXML->GetChildXmlValByName(&m_iAlignmentShiftTowardsNeutral, "iAlignmentShiftTowardsNeutral");
+	pXML->GetChildXmlValByName(&m_iAlignmentShiftTowardsNeutral, "iAlignmentShiftTowardsNeutral",-1);
 /*************************************************************************************************/
 /**	Broader Alignments Expansion				END												**/
 /*************************************************************************************************/
@@ -40890,7 +41544,7 @@ bool CvReligionInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iEthicalAlignmentModifier, "iEthicalAlignmentModifier");
 	pXML->GetChildXmlValByName(&m_iEthicalAlignmentShift, "iEthicalAlignmentShift");
 	pXML->GetChildXmlValByName(&m_iEthicalAlignmentShiftModifier, "iEthicalAlignmentShiftModifier");
-	pXML->GetChildXmlValByName(&m_iEthicalAlignmentShiftTowardsNeutral, "iEthicalAlignmentShiftTowardsNeutral");
+	pXML->GetChildXmlValByName(&m_iEthicalAlignmentShiftTowardsNeutral, "iEthicalAlignmentShiftTowardsNeutral",-1);
 /*************************************************************************************************/
 /**	Lawful-Chaotic Alignments					END												**/
 /*************************************************************************************************/
@@ -40955,8 +41609,36 @@ bool CvReligionInfo::read(CvXMLLoadUtility* pXML)
 /*************************************************************************************************/
 //FfH: End Add
 
+	pXML->GetChildXmlValByName(m_szDeathListforPass3, "DeathList");
 	return true;
 }
+
+bool CvReligionInfo::readPass3()
+{
+	/*************************************************************************************************/
+	/**	New Tag Defs	(PromotionInfos)		08/09/08								Xienwolf	**/
+	/**																								**/
+	/**					Third Pass to reference information which didn't exist before				**/
+	/*************************************************************************************************/
+	/**								---- Start Original Code ----									**
+		if (m_aszExtraXMLforPass3.size() < 1)
+		{
+			FAssert(false);
+			return false;
+		}
+	/**								----  End Original Code  ----									**/
+	if (GC.getInfoTypeForString(m_szDeathListforPass3, true) != -1)
+	{
+		m_iDeathList = GC.getInfoTypeForString(m_szDeathListforPass3);
+	}
+	/*************************************************************************************************/
+/**	TrueModular								END													**/
+/*************************************************************************************************/
+
+
+	return true;
+}
+
 /*************************************************************************************************/
 /**	TrueModular								05/26/09	Written: Mr. Genie	Imported: Xienwolf	**/
 /**	New Tag Defs	(ReligionInfos)																**/
@@ -41519,6 +42201,7 @@ m_iParentTrait(NO_TRAIT),
 
 m_iHealth(0),
 m_iHappiness(0),
+m_iHappyPerMilitaryUnit(0),
 m_iMaxAnarchy(0),
 m_iFreeBuildingClass(NO_BUILDINGCLASS),
 m_iUpkeepModifier(0),
@@ -41547,6 +42230,7 @@ m_bAmphibian(false),
 m_bAssimilation(false),
 m_bBarbarianAlly(false),
 m_bIgnoreFood(false),
+m_bIgnoreGold(false),
 m_bIgnoreProduction(false),
 m_bIgnoreHealth(false),
 m_bIgnoreHappy(false),
@@ -41574,6 +42258,7 @@ m_iPillageInfluenceModifier(100),
 m_bOverflowProduction(false),
 m_bFoodUnitProduction(false),
 m_bFoodBuildingProduction(false),
+m_bFoodProjectProduction(false),
 /*************************************************************************************************/
 /**	Multiple Production							END												**/
 /*************************************************************************************************/
@@ -41664,7 +42349,7 @@ m_iHurryPopulationModifier(0),
 /*************************************************************************************************/
 /** bUniqueCult         Opera for LE/Orbis  06/07/09         imported by Valkrionn	09.26.09    **/
 /*************************************************************************************************/
-m_bUniqueCult(false),
+m_iUniqueCult(NO_CULT),
 m_bIntolerant(false),
 /*************************************************************************************************/
 /** End                                                                                         **/
@@ -41807,6 +42492,10 @@ int CvTraitInfo::getHappiness() const
 {
 	return m_iHappiness;
 }
+int CvTraitInfo::getHappyPerMilitaryUnit() const
+{
+	return m_iHappyPerMilitaryUnit;
+}
 
 int CvTraitInfo::getMaxAnarchy() const
 {
@@ -41943,6 +42632,11 @@ bool CvTraitInfo::isIgnoreFood() const
 	return m_bIgnoreFood;
 }
 
+bool CvTraitInfo::isIgnoreGold() const
+{
+	return m_bIgnoreGold;
+}
+
 bool CvTraitInfo::isIgnoreProduction() const
 {
 	return m_bIgnoreProduction;
@@ -42018,6 +42712,10 @@ bool CvTraitInfo::isFoodUnitProduction() const
 bool CvTraitInfo::isFoodBuildingProduction() const
 {
 	return m_bFoodBuildingProduction;
+}
+bool CvTraitInfo::isFoodProjectProduction() const
+{
+	return m_bFoodProjectProduction;
 }
 /*************************************************************************************************/
 /**	Multiple Production							END												**/
@@ -42345,9 +43043,9 @@ int CvTraitInfo::getHurryPopulationModifier() const
 /*************************************************************************************************/
 /** bUniqueCult             Opera for LE/Orbis  06/07/09        imported by Valkrionn	09.26.09**/
 /*************************************************************************************************/
-bool CvTraitInfo::isUniqueCult() const
+int CvTraitInfo::getUniqueCult() const
 {
-	return m_bUniqueCult;
+	return m_iUniqueCult;
 }
 
 bool CvTraitInfo::isIntolerant() const
@@ -42378,6 +43076,7 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	
 	pXML->GetChildXmlValByName(&m_iHealth, "iHealth");
 	pXML->GetChildXmlValByName(&m_iHappiness, "iHappiness");
+	pXML->GetChildXmlValByName(&m_iHappyPerMilitaryUnit, "iHappyPerMilitaryUnit");
 	pXML->GetChildXmlValByName(&m_iMaxAnarchy, "iMaxAnarchy", -1);
 	pXML->GetChildXmlValByName(szTextVal, "FreeBuilding");
 	m_iFreeBuildingClassforPass3 = szTextVal;
@@ -42404,6 +43103,7 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bAssimilation, "bAssimilation");
 	pXML->GetChildXmlValByName(&m_bBarbarianAlly, "bBarbarianAlly");
 	pXML->GetChildXmlValByName(&m_bIgnoreFood, "bIgnoreFood");
+	pXML->GetChildXmlValByName(&m_bIgnoreGold, "bIgnoreGold");
 	pXML->GetChildXmlValByName(&m_bIgnoreProduction, "bIgnoreProduction");
 	pXML->GetChildXmlValByName(&m_bIgnoreHealth, "bIgnoreHealth");
 	pXML->GetChildXmlValByName(&m_bIgnoreHappy, "bIgnoreHappy");
@@ -42431,6 +43131,7 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bOverflowProduction, "bOverflowProduction");
 	pXML->GetChildXmlValByName(&m_bFoodUnitProduction, "bFoodUnitProduction");
 	pXML->GetChildXmlValByName(&m_bFoodBuildingProduction, "bFoodBuildingProduction");
+	pXML->GetChildXmlValByName(&m_bFoodProjectProduction, "bFoodProjectProduction");
 /*************************************************************************************************/
 /**	Multiple Production							END												**/
 /*************************************************************************************************/
@@ -42561,8 +43262,8 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	pXML->SetVariableListTagPair(&m_paiSpecialistClassHappinessChange, "SpecialistClassHappinessChanges", sizeof(GC.getSpecialistClassInfo((SpecialistClassTypes)0)), GC.getNumSpecialistClassInfos());
 	pXML->SetVariableListTagPair(&m_paiSpecialistClassHealthChange, "SpecialistClassHealthChanges", sizeof(GC.getSpecialistClassInfo((SpecialistClassTypes)0)), GC.getNumSpecialistClassInfos());
 	pXML->SetVariableListTagPair(&m_paiSpecialistClassCrimeChange, "SpecialistClassCrimeChanges", sizeof(GC.getSpecialistClassInfo((SpecialistClassTypes)0)), GC.getNumSpecialistClassInfos());
-	pXML->SetVariableListTagPair(&m_paiReligiousWeightModifier, "ReligionWeightModifiers", sizeof(GC.getSpecialistClassInfo((SpecialistClassTypes)0)), GC.getNumReligionInfos());
-	pXML->SetVariableListTagPair(&m_paiUnitClassPlayerInstancesChange, "UnitClassPlayerInstancesChanges", sizeof(GC.getSpecialistClassInfo((SpecialistClassTypes)0)), GC.getNumUnitClassInfos());
+	pXML->SetVariableListTagPair(&m_paiReligiousWeightModifier, "ReligionWeightModifiers", sizeof(GC.getReligionInfo((ReligionTypes)0)), GC.getNumReligionInfos());
+	pXML->SetVariableListTagPair(&m_paiUnitClassPlayerInstancesChange, "UnitClassPlayerInstancesChanges", sizeof(GC.getUnitClassInfo((UnitClassTypes)0)), GC.getNumUnitClassInfos());
 
 	pXML->SetVariableListTagPair(&m_pabFreePromotion, "FreePromotions", sizeof(GC.getPromotionInfo((PromotionTypes)0)), GC.getNumPromotionInfos());
 
@@ -42903,7 +43604,9 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 /*************************************************************************************************/
 /** bUniqueCult             Opera for LE/Orbis  06/07/09        imported by Valkrionn	09.26.09**/
 /*************************************************************************************************/
-	pXML->GetChildXmlValByName(&m_bUniqueCult, "bUniqueCult");
+	pXML->GetChildXmlValByName(szTextVal, "UniqueCult");
+	m_iUniqueCult = pXML->FindInInfoClass(szTextVal);
+
 	pXML->GetChildXmlValByName(&m_bIntolerant, "bIntolerant");
 /*************************************************************************************************/
 /** End                                                                                         **/
@@ -42946,6 +43649,7 @@ void CvTraitInfo::copyNonDefaults(CvTraitInfo* pClassInfo, CvXMLLoadUtility* pXM
 	if (isAssimilation() == false)		m_bAssimilation = pClassInfo->isAssimilation();
 	if (isBarbarianAlly() == false)		m_bBarbarianAlly = pClassInfo->isBarbarianAlly();
 	if (isIgnoreFood() == false)		m_bIgnoreFood = pClassInfo->isIgnoreFood();
+	if (isIgnoreGold() == false)		m_bIgnoreGold = pClassInfo->isIgnoreGold();
 	if (isIgnoreProduction() == false)		m_bIgnoreProduction = pClassInfo->isIgnoreProduction();
 	if (isIgnoreHealth() == false)		m_bIgnoreHealth = pClassInfo->isIgnoreHealth();
 	if (isIgnoreHappy() == false)		m_bIgnoreHappy = pClassInfo->isIgnoreHappy();
@@ -42972,6 +43676,7 @@ void CvTraitInfo::copyNonDefaults(CvTraitInfo* pClassInfo, CvXMLLoadUtility* pXM
 	/*************************************************************************************************/
 	if (isOverflowProduction() == false)		m_bOverflowProduction = pClassInfo->isOverflowProduction();
 	if (isFoodBuildingProduction() == false)		m_bFoodBuildingProduction = pClassInfo->isFoodBuildingProduction();
+	if (isFoodProjectProduction() == false)		m_bFoodProjectProduction = pClassInfo->isFoodProjectProduction();
 	if (isFoodUnitProduction() == false)		m_bFoodUnitProduction = pClassInfo->isFoodUnitProduction();
 	/*************************************************************************************************/
 	/**	Multiple Production							END												**/
@@ -42988,7 +43693,7 @@ void CvTraitInfo::copyNonDefaults(CvTraitInfo* pClassInfo, CvXMLLoadUtility* pXM
 	/*************************************************************************************************/
 	/** bUniqueCult             Opera for LE/Orbis  06/07/09        imported by Valkrionn	09.26.09**/
 	/*************************************************************************************************/
-	if (isUniqueCult() == false)		m_bUniqueCult = pClassInfo->isUniqueCult();
+	if (getUniqueCult() == NO_CULT)		m_iUniqueCult = pClassInfo->getUniqueCult();
 	if (isIntolerant() == false)		m_bIntolerant = pClassInfo->isIntolerant();
 	/*************************************************************************************************/
 	/** End                                                                                         **/
@@ -43010,6 +43715,7 @@ void CvTraitInfo::copyNonDefaults(CvTraitInfo* pClassInfo, CvXMLLoadUtility* pXM
 	if (getModReligionSpreadChance() == 0)			m_iModReligionSpreadChance = pClassInfo->getModReligionSpreadChance();
 	if (getHealth() == 0)			m_iHealth = pClassInfo->getHealth();
 	if (getHappiness() == 0)			m_iHappiness = pClassInfo->getHappiness();
+	if (getHappyPerMilitaryUnit() == 0)			m_iHappyPerMilitaryUnit = pClassInfo->getHappyPerMilitaryUnit();
 	if (getUpkeepModifier() == 0)			m_iUpkeepModifier = pClassInfo->getUpkeepModifier();
 	if (getDistanceMaintenanceModifier() == 0)			m_iDistanceMaintenanceModifier = pClassInfo->getDistanceMaintenanceModifier();
 	if (getRitualProductionModifier() == 0)			m_iRitualProductionModifier = pClassInfo->getRitualProductionModifier();
@@ -52306,6 +53012,22 @@ int CvLeaderRelationInfo::getLeaderAttitudeChange(int i) const
 	FAssertMsg(i > -1, "Index out of bounds");
 	return m_paiLeaderAttitudeChange ? m_paiLeaderAttitudeChange[i] : -1;
 }
+const TCHAR* CvLeaderRelationInfo::getDiploDescription() const
+{
+	if (m_szDiploDescription == NULL)
+	{
+		return NULL;
+	}
+	/*************************************************************************************************/
+	/**	TrueModular								END													**/
+	/*************************************************************************************************/
+	if (m_szDiploDescription.empty())
+	{
+		return NULL;
+	}
+
+	return m_szDiploDescription;
+}
 
 // Arrays
 
@@ -52322,6 +53044,7 @@ bool CvLeaderRelationInfo::read(CvXMLLoadUtility* pXML)
 
 	pXML->SetVariableListTagPair(&m_paiLeaderAttitudeChange, "LeaderAttitudeChanges", sizeof(GC.getLeaderHeadInfo((LeaderHeadTypes)0)), GC.getNumLeaderHeadInfos());
 
+	pXML->GetChildXmlValByName(m_szDiploDescription, "DiploLine");
 	return true;
 }
 /*************************************************************************************************/
@@ -55773,3 +56496,185 @@ void CvImprovementClassInfo::copyNonDefaults(CvImprovementClassInfo* pClassInfo,
 /*************************************************************************************************/
 /**	TrueModular								END													**/
 /*************************************************************************************************/
+//======================================================================================================
+//					CvDeathListInfo
+//======================================================================================================
+
+//------------------------------------------------------------------------------------------------------
+//
+//  FUNCTION:   CvDeathListInfo()
+//
+//  PURPOSE :   Default constructor
+//
+//------------------------------------------------------------------------------------------------------
+CvDeathListInfo::CvDeathListInfo() :
+	m_bBypassImmortal(false),
+	m_bRequiresLivingCiv(false),
+	m_bKeepExp(false),
+	m_bKeepPromo(false),
+	m_iDefaultUnitType(NO_UNIT),
+	m_iPriority(0),
+	m_iReturnDelay(0),
+	m_iMaxUnitsReleased(0),
+	m_iCivReceiver(NO_CIVILIZATION)
+{
+}
+
+//------------------------------------------------------------------------------------------------------
+//
+//  FUNCTION:   ~CvDeathListInfo()
+//
+//  PURPOSE :   Default destructor
+//
+//------------------------------------------------------------------------------------------------------
+CvDeathListInfo::~CvDeathListInfo()
+{
+}
+bool CvDeathListInfo::isBypassImmortal() const
+{
+	return m_bBypassImmortal;
+}
+bool CvDeathListInfo::isRequiresLivingCiv() const
+{
+	return m_bRequiresLivingCiv;
+}
+bool CvDeathListInfo::isKeepExp() const
+{
+	return m_bKeepExp;
+
+}
+bool CvDeathListInfo::isKeepPromo() const
+{
+	return m_bKeepPromo;
+
+}
+int CvDeathListInfo::getDefaultUnitType() const
+{
+	return m_iDefaultUnitType;
+
+}
+int CvDeathListInfo::getReturnDelay() const
+{
+	return m_iReturnDelay;
+}
+int CvDeathListInfo::getPriority() const
+{
+	return m_iPriority;
+}
+int CvDeathListInfo::getMaxUnitsReleased() const
+{
+	return m_iMaxUnitsReleased;
+}
+int CvDeathListInfo::getCivReceiver() const
+{
+	return m_iCivReceiver;
+
+}
+
+
+const char* CvDeathListInfo::getPythonPrereq() const
+{
+	return m_szPythonPrereq;
+}
+
+bool CvDeathListInfo::read(CvXMLLoadUtility* pXML)
+{
+	CvString szTextVal;
+	if (!CvInfoBase::read(pXML))
+	{
+		return false;
+	}
+
+	pXML->GetChildXmlValByName(&m_bBypassImmortal, "bBypassImmortal");
+	pXML->GetChildXmlValByName(&m_bKeepExp, "bKeepExp");
+	pXML->GetChildXmlValByName(&m_bKeepPromo, "bKeepPromo");
+
+	pXML->GetChildXmlValByName(szTextVal, "DefaultUnitType");
+	m_iDefaultUnitType = pXML->FindInInfoClass(szTextVal);
+	pXML->GetChildXmlValByName(&m_iPriority, "iPriority");
+
+	pXML->GetChildXmlValByName(&m_iReturnDelay, "iReturnDelay");
+	pXML->GetChildXmlValByName(&m_iMaxUnitsReleased, "iMaxUnitsReleased");
+	
+	pXML->GetChildXmlValByName(szTextVal, "CivReceiver");
+	m_iCivReceiver = pXML->FindInInfoClass(szTextVal);
+	pXML->GetChildXmlValByName(&m_bRequiresLivingCiv, "bRequiresLivingCiv");
+
+	pXML->GetChildXmlValByName(m_szPythonPrereq, "PythonPrereq");
+
+	return true;
+}
+
+void CvDeathListInfo::copyNonDefaults(CvDeathListInfo* pClassInfo, CvXMLLoadUtility* pXML)
+{
+	CvString cDefault = CvString::format("").GetCString();
+	CvWString wDefault = CvWString::format(L"").GetCString();
+
+	CvInfoBase::copyNonDefaults(pClassInfo, pXML);
+
+	if (isBypassImmortal() == false)			m_bBypassImmortal = pClassInfo->isBypassImmortal();
+	if (isRequiresLivingCiv() == false)			m_bRequiresLivingCiv = pClassInfo->isRequiresLivingCiv();
+	if (isKeepExp() == false)			m_bKeepExp = pClassInfo->isKeepExp();
+	if (isKeepPromo() == false)			m_bKeepPromo = pClassInfo->isKeepPromo();
+	if (getDefaultUnitType() == NO_UNIT)	m_iDefaultUnitType = pClassInfo->getDefaultUnitType();
+	if (getPriority() == 0)	m_iPriority = pClassInfo->getPriority();
+	if (getReturnDelay() == 0)	m_iReturnDelay = pClassInfo->getReturnDelay();
+	if (getMaxUnitsReleased() == 0)	m_iMaxUnitsReleased = pClassInfo->getMaxUnitsReleased();
+	if (getCivReceiver() == NO_CIVILIZATION)	m_iCivReceiver = pClassInfo->getCivReceiver();
+	if (getPythonPrereq() == cDefault)		m_szPythonPrereq = pClassInfo->getPythonPrereq();
+}
+
+
+//======================================================================================================
+//					CvCultInfo
+//======================================================================================================
+
+//------------------------------------------------------------------------------------------------------
+//
+//  FUNCTION:   CvCultInfo()
+//
+//  PURPOSE :   Default constructor
+//
+//------------------------------------------------------------------------------------------------------
+CvCultInfo::CvCultInfo() :
+	m_bNationalCult(false)
+{
+}
+
+//------------------------------------------------------------------------------------------------------
+//
+//  FUNCTION:   ~CvCultInfo()
+//
+//  PURPOSE :   Default destructor
+//
+//------------------------------------------------------------------------------------------------------
+CvCultInfo::~CvCultInfo()
+{
+}
+bool CvCultInfo::isNationalCult() const
+{
+	return m_bNationalCult;
+}
+
+bool CvCultInfo::read(CvXMLLoadUtility* pXML)
+{
+	CvString szTextVal;
+	if (!CvInfoBase::read(pXML))
+	{
+		return false;
+	}
+
+	pXML->GetChildXmlValByName(&m_bNationalCult, "bNationalCult");
+
+	return true;
+}
+
+void CvCultInfo::copyNonDefaults(CvCultInfo* pClassInfo, CvXMLLoadUtility* pXML)
+{
+	CvString cDefault = CvString::format("").GetCString();
+	CvWString wDefault = CvWString::format(L"").GetCString();
+
+	CvInfoBase::copyNonDefaults(pClassInfo, pXML);
+
+	if (isNationalCult() == false)			m_bNationalCult = pClassInfo->isNationalCult();
+}
