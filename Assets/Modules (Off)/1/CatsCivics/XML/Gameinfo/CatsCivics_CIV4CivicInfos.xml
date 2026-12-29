@@ -1407,7 +1407,7 @@
 					</SpecialistClassCommerces>
 				</SpecialistClassCommerceChange>
 				<SpecialistClassCommerceChange>
-					<SpecialistClass>SPECIALIST_GREAT_ENGINEER</SpecialistClass>
+					<SpecialistClass>SPECIALISTCLASS_GREAT_ENGINEER</SpecialistClass>
 					<SpecialistClassCommerces>
 						<iCommerce>1</iCommerce>
 						<iCommerce>1</iCommerce>
@@ -1441,7 +1441,7 @@
 					</SpecialistClassYields>
 				</SpecialistClassYieldChange>
 				<SpecialistClassYieldChange>
-					<SpecialistClass>SPECIALIST_GREAT_ENGINEER</SpecialistClass>
+					<SpecialistClass>SPECIALISTCLASS_GREAT_ENGINEER</SpecialistClass>
 					<SpecialistClassYields>
 						<iYield>0</iYield>
 						<iYield>-3</iYield>
