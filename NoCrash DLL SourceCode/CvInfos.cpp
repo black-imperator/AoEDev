@@ -20944,7 +20944,10 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 						pXML->GetChildXmlValByName(szTextVal, "ImprovementType");
 						iIndex = pXML->FindInInfoClass(szTextVal);
 
-						if (iIndex > -1)
+						// FindInInfoClass returns the index of whatever info type the string names, so a
+						// wrong-kind type in the XML can yield an index past the end of this array
+						FAssertMsg(iIndex < GC.getNumImprovementInfos(), "ImprovementYieldChanges: ImprovementType is not an improvement");
+						if (iIndex > -1 && iIndex < GC.getNumImprovementInfos())
 						{
 							// delete the array since it will be reallocated
 							SAFE_DELETE_ARRAY(m_ppiImprovementYieldChanges[iIndex]);
@@ -20991,7 +20994,8 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 						pXML->GetChildXmlValByName(szTextVal, "SpecialistClass");
 						iIndex = pXML->FindInInfoClass(szTextVal);
 
-						if (iIndex > -1)
+						FAssertMsg(iIndex < GC.getNumSpecialistClassInfos(), "SpecialistClassYieldChanges: SpecialistClass is not a specialist class");
+						if (iIndex > -1 && iIndex < GC.getNumSpecialistClassInfos())
 						{
 							// delete the array since it will be reallocated
 							SAFE_DELETE_ARRAY(m_ppiSpecialistClassYieldChanges[iIndex]);
@@ -21038,7 +21042,8 @@ bool CvCivicInfo::read(CvXMLLoadUtility* pXML)
 						pXML->GetChildXmlValByName(szTextVal, "SpecialistClass");
 						iIndex = pXML->FindInInfoClass(szTextVal);
 
-						if (iIndex > -1)
+						FAssertMsg(iIndex < GC.getNumSpecialistClassInfos(), "SpecialistClassCommerceChanges: SpecialistClass is not a specialist class");
+						if (iIndex > -1 && iIndex < GC.getNumSpecialistClassInfos())
 						{
 							// delete the array since it will be reallocated
 							SAFE_DELETE_ARRAY(m_ppiSpecialistClassCommerceChanges[iIndex]);
