@@ -24302,10 +24302,12 @@ void CvPlayer::applyEvent(EventTypes eEvent, int iEventTriggeredId, bool bUpdate
 		if (kEvent.getHappyTurns() > 0)
 		{
 			int iLoop;
+			// Scale with game speed, as flatHurryAngerLength does for event anger
+			int iHappyTurns = kEvent.getHappyTurns() * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getHurryConscriptAngerPercent() / 100;
 
 			for (CvCity* pLoopCity = firstCity(&iLoop); NULL != pLoopCity; pLoopCity = nextCity(&iLoop))
 			{
-				pLoopCity->changeHappinessTimer(kEvent.getHappyTurns());
+				pLoopCity->changeHappinessTimer(iHappyTurns);
 			}
 		}
 
