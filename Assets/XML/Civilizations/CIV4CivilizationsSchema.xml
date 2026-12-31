@@ -772,6 +772,7 @@
 <!-- CityPop Cap END -->
 		<element type="bBarbarianAlly"/>
 		<element type="bIgnoreFood"/>
+		<element type="bIgnoreGold"/>
 		<element type="bIgnoreProduction"/>
 		<element type="bIgnoreHealth"/>
 		<element type="bIgnoreHappy"/>

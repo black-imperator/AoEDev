@@ -46323,6 +46323,264 @@ int CvArtInfoFeature::getRotatedConnectionMask(int connectionMask, RotationTypes
 	return connectionMask;
 }
 
+
+
+//////////////////////////////////////////////////////////////////////////
+// CvArtInfoPlotEffect
+//////////////////////////////////////////////////////////////////////////
+
+CvArtInfoPlotEffect::CvArtInfoPlotEffect() :
+	m_bAnimated(false),
+	m_bRiverArt(false),
+	m_eTileArtType(TILE_ART_TYPE_NONE),
+	m_eLightType(LIGHT_TYPE_NONE)
+{
+}
+
+CvArtInfoPlotEffect::~CvArtInfoPlotEffect()
+{
+}
+
+bool CvArtInfoPlotEffect::isAnimated() const
+{
+	return m_bAnimated;
+}
+
+bool CvArtInfoPlotEffect::isRiverArt() const
+{
+	return m_bRiverArt;
+}
+
+TileArtTypes CvArtInfoPlotEffect::getTileArtType() const
+{
+	return m_eTileArtType;
+}
+
+LightTypes CvArtInfoPlotEffect::getLightType() const
+{
+	return m_eLightType;
+}
+
+bool CvArtInfoPlotEffect::read(CvXMLLoadUtility* pXML)
+{
+	if (!CvArtInfoScalableAsset::read(pXML))
+	{
+		return false;
+	}
+
+	pXML->GetChildXmlValByName(&m_bAnimated, "bAnimated");
+	pXML->GetChildXmlValByName(&m_bRiverArt, "bRiverArt");
+
+	CvString szTemp;
+	pXML->GetChildXmlValByName(szTemp, "TileArtType");
+	if (szTemp.CompareNoCase("TILE_ART_TYPE_NONE") == 0)
+		m_eTileArtType = TILE_ART_TYPE_NONE;
+	else if (szTemp.CompareNoCase("TILE_ART_TYPE_TREES") == 0)
+		m_eTileArtType = TILE_ART_TYPE_TREES;
+	else if (szTemp.CompareNoCase("TILE_ART_TYPE_HALF_TILING") == 0)
+		m_eTileArtType = TILE_ART_TYPE_HALF_TILING;
+	else if (szTemp.CompareNoCase("TILE_ART_TYPE_PLOT_TILING") == 0)
+		m_eTileArtType = TILE_ART_TYPE_PLOT_TILING;
+	else
+	{
+		FAssertMsg(false, "[Jason] Unknown TileArtType.");
+	}
+
+	pXML->GetChildXmlValByName(szTemp, "LightType");
+	if (szTemp.CompareNoCase("LIGHT_TYPE_NONE") == 0)
+		m_eLightType = LIGHT_TYPE_NONE;
+	else if (szTemp.CompareNoCase("LIGHT_TYPE_SUN") == 0)
+		m_eLightType = LIGHT_TYPE_SUN;
+	else if (szTemp.CompareNoCase("LIGHT_TYPE_TERRAIN") == 0)
+		m_eLightType = LIGHT_TYPE_TERRAIN;
+	else if (szTemp.CompareNoCase("LIGHT_TYPE_UNIT") == 0)
+		m_eLightType = LIGHT_TYPE_UNIT;
+	else
+	{
+		FAssertMsg(false, "[Jason] Unknown LightType.");
+	}
+
+	//PlotEffect varieties
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "PlotEffectVariety"))
+	{
+		do
+		{
+			m_aPlotEffectVarieties.push_back(PlotEffectVariety());
+			PlotEffectVariety& PlotEffectVariety = m_aPlotEffectVarieties.back();
+
+			//generate rotations
+			bool generateRotations = false;
+			pXML->GetChildXmlValByName(&generateRotations, "bGenerateRotations");
+
+			//PlotEffect art pieces
+			if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "PlotEffectArtPieces"))
+			{
+				if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "PlotEffectArtPiece"))
+				{
+					do
+					{
+						//connection mask
+						pXML->GetChildXmlValByName(szTemp, "Connections");
+						int connectionMask = getConnectionMaskFromString(szTemp);
+
+						//model files
+						if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "ModelFile"))
+						{
+							do
+							{
+								pXML->GetXmlVal(szTemp);
+								if (!generateRotations)
+								{
+									PlotEffectArtPiece& PlotEffectArtPiece = PlotEffectVariety.createPlotEffectArtPieceFromConnectionMask(connectionMask);
+									PlotEffectArtPiece.m_aArtModels.push_back(PlotEffectArtModel(szTemp, ROTATE_NONE));
+								}
+								else
+								{
+									for (int i = 0; i < NUM_ROTATION_TYPES; i++)
+									{
+										int newConnectionMask = getRotatedConnectionMask(connectionMask, (RotationTypes)i);
+										PlotEffectArtPiece& PlotEffectArtPiece = PlotEffectVariety.createPlotEffectArtPieceFromConnectionMask(newConnectionMask);
+										PlotEffectArtPiece.m_aArtModels.push_back(PlotEffectArtModel(szTemp, (RotationTypes)i));
+									}
+								}
+							} while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "ModelFile"));
+
+							gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+						}
+					} while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "PlotEffectArtPiece"));
+
+					gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+				}
+
+				gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+			}
+
+			//PlotEffect art pieces
+			if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "PlotEffectDummyNodes"))
+			{
+				if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "PlotEffectDummyNode"))
+				{
+					do
+					{
+						CvString tagName;
+						CvString nodeName;
+
+						//tag name
+						pXML->GetChildXmlValByName(tagName, "Tag");
+
+						//node name
+						pXML->GetChildXmlValByName(nodeName, "Name");
+
+						PlotEffectVariety.createPlotEffectDummyNode(tagName, nodeName);
+					} while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "PlotEffectDummyNode"));
+
+					gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+				}
+
+				gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+			}
+
+			//variety button
+			pXML->GetChildXmlValByName(PlotEffectVariety.m_szVarietyButton, "VarietyButton");
+
+		} while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "PlotEffectVariety"));
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	return true;
+}
+/*************************************************************************************************/
+/**	TrueModular								05/26/09	Written: Mr. Genie	Imported: Xienwolf	**/
+/**																								**/
+/**	Properly links Modular modifications to previous elements, and allows partial overwriting	**/
+/*************************************************************************************************/
+void CvArtInfoPlotEffect::copyNonDefaults(CvArtInfoPlotEffect* pClassInfo, CvXMLLoadUtility* pXML)
+{
+	// Empty, for Art files we stick to FULL XML defintions
+}
+/*************************************************************************************************/
+/**	TrueModular								END													**/
+/*************************************************************************************************/
+
+const CvArtInfoPlotEffect::PlotEffectVariety& CvArtInfoPlotEffect::getVariety(int index) const
+{
+	//	FAssertMsg((index >= 0) && (index < (int) m_aPlotEffectVarieties.size()), "[Jason] PlotEffect Variety index out of range.");
+	if (!((index >= 0) && (index < (int)m_aPlotEffectVarieties.size())))
+	{
+		index = 0;
+	}
+	return m_aPlotEffectVarieties[index];
+}
+
+int CvArtInfoPlotEffect::getNumVarieties() const
+{
+	return m_aPlotEffectVarieties.size();
+}
+
+std::string CvArtInfoPlotEffect::getPlotEffectDummyNodeName(int variety, std::string tagName)
+{
+	return getVariety(variety).getPlotEffectDummyNodeName(tagName);
+}
+
+int CvArtInfoPlotEffect::getConnectionMaskFromString(const CvString& connectionString)
+{
+	if (connectionString.IsEmpty())
+		return 0;
+	else
+	{
+		std::vector<CvString> tokens;
+		connectionString.getTokens(" \t\n", tokens);
+
+		int connectionMask = 0;
+		for (int i = 0; i < (int)tokens.size(); i++)
+		{
+			// found a token, parse it.
+			CvString& token = tokens[i];
+			if (token.CompareNoCase("NW") == 0)
+				connectionMask |= DIRECTION_NORTHWEST_MASK;
+			else if (token.CompareNoCase("N") == 0)
+				connectionMask |= DIRECTION_NORTH_MASK;
+			else if (token.CompareNoCase("NE") == 0)
+				connectionMask |= DIRECTION_NORTHEAST_MASK;
+			else if (token.CompareNoCase("E") == 0)
+				connectionMask |= DIRECTION_EAST_MASK;
+			else if (token.CompareNoCase("SE") == 0)
+				connectionMask |= DIRECTION_SOUTHEAST_MASK;
+			else if (token.CompareNoCase("S") == 0)
+				connectionMask |= DIRECTION_SOUTH_MASK;
+			else if (token.CompareNoCase("SW") == 0)
+				connectionMask |= DIRECTION_SOUTHWEST_MASK;
+			else if (token.CompareNoCase("W") == 0)
+				connectionMask |= DIRECTION_WEST_MASK;
+			else
+			{
+				FAssertMsg(false, "[Jason] Invalid connection direction.");
+			}
+		}
+
+		FAssertMsg(connectionMask > 0, "[Jason] Did not find PlotEffect connection mask.");
+		return connectionMask;
+	}
+}
+
+int CvArtInfoPlotEffect::getRotatedConnectionMask(int connectionMask, RotationTypes rotation)
+{
+	if (rotation == ROTATE_NONE)
+		connectionMask = connectionMask;
+	else if (rotation == ROTATE_90CW)
+		connectionMask = connectionMask << 2; //rotate two directions CW
+	else if (rotation == ROTATE_180CW)
+		connectionMask = connectionMask << 4; //rotate four directions CW
+	else if (rotation == ROTATE_270CW)
+		connectionMask = connectionMask << 6; //rotate six directions CW
+
+	//renormalize directions that wrapped around
+	connectionMask = connectionMask | (connectionMask >> 8);
+	connectionMask = connectionMask & 255;
+	return connectionMask;
+}
+
 //------------------------------------------------------------------------------------------------------
 //
 //  FUNCTION:   CvEmphasizeInfo()
@@ -55101,6 +55359,8 @@ bool CvPlotEffectInfo::read(CvXMLLoadUtility* pXML)
 		pXML->InitList(&m_piYieldChange, NUM_YIELD_TYPES);
 	}
 	pXML->SetVariableListTagPair(&m_pbTerrain, "TerrainBooleans", sizeof(GC.getTerrainInfo((TerrainTypes)0)), GC.getNumTerrainInfos());
+	pXML->GetChildXmlValByName(szTextVal, "ArtDefineTag");
+	setArtDefineTag(szTextVal);
 
 	return true;
 }
@@ -55108,6 +55368,8 @@ void CvPlotEffectInfo::copyNonDefaults(CvPlotEffectInfo* pClassInfo, CvXMLLoadUt
 {
 	CvString cDefault = CvString::format("").GetCString();
 	CvWString wDefault = CvWString::format(L"").GetCString();
+	
+	if (getArtDefineTag() == cDefault)		setArtDefineTag(pClassInfo->getArtDefineTag());
 
 	CvInfoBase::copyNonDefaults(pClassInfo, pXML);
 
@@ -55136,6 +55398,19 @@ void CvPlotEffectInfo::copyNonDefaults(CvPlotEffectInfo* pClassInfo, CvXMLLoadUt
 		if (m_pbTerrain[i] == false)			m_pbTerrain[i] = pClassInfo->isTerrain(i);
 	}
 
+}
+const TCHAR* CvPlotEffectInfo::getArtDefineTag() const
+{
+	return m_szArtDefineTag;
+}
+
+void CvPlotEffectInfo::setArtDefineTag(const TCHAR* szTag)
+{
+	m_szArtDefineTag = szTag;
+}
+const CvArtInfoPlotEffect* CvPlotEffectInfo::getArtInfo() const
+{
+	return ARTFILEMGR.getPlotEffectArtInfo(getArtDefineTag());
 }
 
 

@@ -749,6 +749,7 @@ bool CvXMLLoadUtility::SetGlobalArtDefines()
 	LoadGlobalClassInfo(ARTFILEMGR.getImprovementArtInfo(), "CIV4ArtDefines_Improvement", "Art", "Civ4ArtDefines/ImprovementArtInfos/ImprovementArtInfo", false);
 	LoadGlobalClassInfo(ARTFILEMGR.getTerrainArtInfo(), "CIV4ArtDefines_Terrain", "Art", "Civ4ArtDefines/TerrainArtInfos/TerrainArtInfo", false);
 	LoadGlobalClassInfo(ARTFILEMGR.getFeatureArtInfo(), "CIV4ArtDefines_Feature", "Art", "Civ4ArtDefines/FeatureArtInfos/FeatureArtInfo", false);
+	LoadGlobalClassInfo(ARTFILEMGR.getPlotEffectArtInfo(), "CIV4ArtDefines_PlotEffect", "Art", "Civ4ArtDefines/PlotEffectArtInfos/PlotEffectArtInfo", false);
 
 	DestroyFXml();
 

@@ -726,6 +726,11 @@ CvArtInfoFeature* CyGlobalContext::getFeatureArtInfo(int i) const
 	return (i>=0 && i<ARTFILEMGR.getNumFeatureArtInfos()) ? &ARTFILEMGR.getFeatureArtInfo(i) : NULL;
 }
 
+CvArtInfoPlotEffect* CyGlobalContext::getPlotEffectArtInfo(int i) const
+{
+	return (i >= 0 && i < ARTFILEMGR.getNumPlotEffectArtInfos()) ? &ARTFILEMGR.getPlotEffectArtInfo(i) : NULL;
+}
+
 
 CvGameSpeedInfo* CyGlobalContext::getGameSpeedInfo(int i) const
 {

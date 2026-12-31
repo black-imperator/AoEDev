@@ -39,6 +39,7 @@ Civ(N)
 ;List any modules you require as a HARD dependency here.
 ;Refer to the exact folder name of that module, NOT the [name] field!
 [dependency-hard]
+NewTraits
 
 ;If this module should NOT be run alongside another (e.g. you both overhaul the same leader)
 ;As dependency, use the exact folder name of that module, NOT the [name] field!

@@ -20,6 +20,7 @@ class CvArtInfoBonus;
 class CvArtInfoImprovement;
 class CvArtInfoTerrain;
 class CvArtInfoFeature;
+class CvArtInfoPlotEffect;
 class CvArtInfoCivilization;
 class CyArtFileMgr
 {
@@ -44,6 +45,7 @@ public:
 	CvArtInfoImprovement* getImprovementArtInfo( const char * szArtDefineTag ) const;
 	CvArtInfoTerrain* getTerrainArtInfo( const char * szArtDefineTag ) const;
 	CvArtInfoFeature* getFeatureArtInfo( const char * szArtDefineTag ) const;
+	CvArtInfoPlotEffect* getPlotEffectArtInfo(const char* szArtDefineTag) const;
 
 protected:
 	CvArtFileMgr* m_pArtFileMgr;

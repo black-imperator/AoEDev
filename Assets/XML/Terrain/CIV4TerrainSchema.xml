@@ -764,6 +764,7 @@
 		<element type="Type"/>
 		<element type="Description"/>
 		<element type="DefaultFeatureGraphics"/>
+		<element type="ArtDefineTag"/>
 		<element type="PythonOnMove"/>
 		<element type="PyPerTurn"/>
 		<element type="iTurnDamage"/>

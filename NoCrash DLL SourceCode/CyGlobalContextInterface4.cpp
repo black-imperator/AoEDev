@@ -185,6 +185,7 @@ void CyGlobalContextPythonInterface4(python::class_<CyGlobalContext>& x)
 
 		.def("getNumFeatureArtInfos", &CyGlobalContext::getNumFeatureArtInfos, "int () - Returns number of FeatureArtInfos")
 		.def("getFeatureArtInfo", &CyGlobalContext::getFeatureArtInfo, python::return_value_policy<python::reference_existing_object>(), "FeatureArtInfo () - Returns info object")
+		.def("getPlotEffectArtInfo", &CyGlobalContext::getPlotEffectArtInfo, python::return_value_policy<python::reference_existing_object>(), "PlotEffectArtInfo () - Returns info object")
 
 		// Types
 		.def("getNumEntityEventTypes", &CyGlobalContext::getNumEntityEventTypes, "int () - Returns number of EntityEventTypes")

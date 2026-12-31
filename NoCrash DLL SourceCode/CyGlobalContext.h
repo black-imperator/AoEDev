@@ -197,7 +197,8 @@ public:
 	CvArtInfoImprovement* getImprovementArtInfo(int i) const;
 	CvArtInfoTerrain* getTerrainArtInfo(int i) const;
 	CvArtInfoFeature* getFeatureArtInfo(int i) const;
-/*************************************************************************************************/
+	CvArtInfoPlotEffect* getPlotEffectArtInfo(int i) const;
+	/*************************************************************************************************/
 /**	New Tag Defs	(BasicInfos)			12/22/08								Xienwolf	**/
 /**																								**/
 /**								Defines Function for Use in .cpp								**/

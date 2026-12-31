@@ -11,6 +11,7 @@
 			<bGraphicalOnly>1</bGraphicalOnly>
 			<Description>TXT_KEY_FEATURE_BLIZZARD</Description>
 			<DefaultFeatureGraphics>FEATURE_BLIZZARD</DefaultFeatureGraphics>
+			<ArtDefineTag>ART_DEF_PLOTEFFECT_BLIZZARD</ArtDefineTag>
 			<iSeeThrough>1</iSeeThrough>
 			<iTurnDamage>10</iTurnDamage>
 			<iDamageLimit>50</iDamageLimit>
@@ -22,6 +23,7 @@
 			<bGraphicalOnly>1</bGraphicalOnly>
 			<Description>TXT_KEY_FEATURE_FLAMES</Description>
 			<DefaultFeatureGraphics>FEATURE_FLAMES</DefaultFeatureGraphics>
+			<ArtDefineTag>ART_DEF_PLOTEFFECT_FLAMES</ArtDefineTag>
 			<iSeeThrough>2</iSeeThrough>
 			<iTurnDamage>25</iTurnDamage>
 			<iDamageLimit>75</iDamageLimit>
@@ -34,6 +36,7 @@
 			<Help>TXT_KEY_FEATURE_HAUNTED_LANDS_HELP</Help>
 			<Civilopedia>TXT_KEY_FEATURE_HAUNTED_LANDS_PEDIA</Civilopedia>
 			<DefaultFeatureGraphics>FEATURE_HAUNTED_LANDS</DefaultFeatureGraphics>
+			<ArtDefineTag>ART_DEF_PLOTEFFECT_HAUNTED_LANDS</ArtDefineTag>
 			<iTurnDamage>5</iTurnDamage>
 			<iDamageLimit>25</iDamageLimit>
 			<DamageType>DAMAGE_POISON</DamageType>
@@ -93,6 +96,7 @@
 			<Description>TXT_KEY_FEATURE_MIST</Description>
 			<Button>Art/Civs/Sidar/mist.dds</Button>
 			<DefaultFeatureGraphics>FEATURE_MIST</DefaultFeatureGraphics>
+			<ArtDefineTag>ART_DEF_PLOTEFFECT_MIST</ArtDefineTag>
 			<iPerceptionCost>2</iPerceptionCost>
 			<iSeeThrough>4</iSeeThrough>
 			<bDispellable>1</bDispellable>
@@ -144,6 +148,7 @@
 			<bGraphicalOnly>1</bGraphicalOnly>
 			<Description>TXT_KEY_FEATURE_SMOKE</Description>
 			<DefaultFeatureGraphics>FEATURE_MIST</DefaultFeatureGraphics>
+			<ArtDefineTag>ART_DEF_PLOTEFFECT_SMOKE</ArtDefineTag>
 			<iSeeThrough>1</iSeeThrough>
 			<iTurnDamage>5</iTurnDamage>
 			<iDamageLimit>10</iDamageLimit>
@@ -154,6 +159,7 @@
 			<Type>PLOT_EFFECT_BLESSED_LANDS</Type>
 			<Description>TXT_KEY_FEATURE_BLESSED_LANDS</Description>
 			<DefaultFeatureGraphics>FEATURE_BLESSED_LANDS</DefaultFeatureGraphics>
+			<ArtDefineTag>ART_DEF_PLOTEFFECT_HALLOWED_GROUND</ArtDefineTag>
 			<Button>Art/Interface/Buttons/Spells/sanctify.dds</Button>
 			<iMaxPlotCounter>0</iMaxPlotCounter>
 			<bDispellable>1</bDispellable>
@@ -162,6 +168,7 @@
 			<Type>PLOT_EFFECT_THUNDERSTORM</Type>
 			<Description>TXT_KEY_PLOT_EFFECT_THUNDERSTORM</Description>
 			<DefaultFeatureGraphics>FEATURE_STORM</DefaultFeatureGraphics>
+			<ArtDefineTag>ART_DEF_PLOTEFFECT_STORM</ArtDefineTag>
 			<Button>Art/Interface/Buttons/Worldbuilder/storm.dds</Button>
 			<iSeeThrough>1</iSeeThrough>
 			<iTurnDamage>15</iTurnDamage>
@@ -186,6 +193,7 @@
 			<Type>PLOT_EFFECT_SANDSTORM</Type>
 			<Description>TXT_KEY_PLOT_EFFECT_SANDSTORM</Description>
 			<DefaultFeatureGraphics>FEATURE_SANDSTORM</DefaultFeatureGraphics>
+			<ArtDefineTag>ART_DEF_PLOTEFFECT_SANDSTORM</ArtDefineTag>
 			<Button>, ,Art/Interface/Buttons/Misc_Atlas3.dds,5,11</Button>
 			<iSeeThrough>2</iSeeThrough>
 			<iTurnDamage>10</iTurnDamage>

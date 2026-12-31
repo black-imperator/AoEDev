@@ -29891,7 +29891,7 @@ void CvGameTextMgr::buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvC
 	// government center icon
 	if (pCity->isGovernmentCenter() && !(pCity->isCapital()))
 	{
-		szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(SILVER_STAR_CHAR)-ioffset));
+		szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(SILVER_STAR_CHAR_2)-ioffset));
 	}
 
 	// happiness, healthiness, superlative icons
@@ -29941,7 +29941,7 @@ void CvGameTextMgr::buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvC
 		{
 			if (GET_PLAYER(pCity->getOwnerINLINE()).countNumCitiesConnectedToCapital() > 1)
 			{
-				szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(TRADE_CHAR) - ioffset));
+				szBuffer.append(CvWString::format(L"%c", gDLL->getSymbolID(TRADE_CHAR_2) - ioffset));
 			}
 		}
 	}

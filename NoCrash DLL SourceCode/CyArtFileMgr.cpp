@@ -84,3 +84,7 @@ CvArtInfoFeature* CyArtFileMgr::getFeatureArtInfo( const char * szArtDefineTag )
 {
 	return m_pArtFileMgr ? m_pArtFileMgr->getFeatureArtInfo( szArtDefineTag ) : NULL;
 }
+CvArtInfoPlotEffect* CyArtFileMgr::getPlotEffectArtInfo(const char* szArtDefineTag) const
+{
+	return m_pArtFileMgr ? m_pArtFileMgr->getPlotEffectArtInfo(szArtDefineTag) : NULL;
+}

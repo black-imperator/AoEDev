@@ -85,7 +85,7 @@
 			<PyRequirement>reqFertility(pCaster)</PyRequirement>
 			<Effect>EFFECT_SPELL1</Effect>
 			<Sound>AS2D_POSITIVE_DINK</Sound>
-			<Button>Modules/4/CatsCivics/Art/Interface/Buttons/Spells/Food.dds</Button>
+			<Button>Modules/1/CatsCivics/Art/Interface/Buttons/Spells/Food.dds</Button>
 		</SpellInfo>
 		<SpellInfo>			Supply of Valuables 
 			<Type>SPELL_SUPPLY_VALUABLES</Type>
@@ -106,7 +106,7 @@
 			<PyRequirement>reqValuable(pCaster)</PyRequirement>
 			<Effect>EFFECT_SPELL1</Effect>
 			<Sound>AS2D_POSITIVE_DINK</Sound>
-			<Button>Modules/4/CatsCivics/Art/Interface/Buttons/Spells/Valuable.dds</Button>
+			<Button>Modules/1/CatsCivics/Art/Interface/Buttons/Spells/Valuable.dds</Button>
 		</SpellInfo>
 		<SpellInfo>			Supply of Work Material
 			<Type>SPELL_SUPPLY_WORKABLES</Type>
@@ -127,7 +127,7 @@
 			<PyRequirement>reqWorkable(pCaster)</PyRequirement>
 			<Effect>EFFECT_SPELL1</Effect>
 			<Sound>AS2D_POSITIVE_DINK</Sound>
-			<Button>Modules/4/CatsCivics/Art/Interface/Buttons/Spells/Material.dds</Button>
+			<Button>Modules/1/CatsCivics/Art/Interface/Buttons/Spells/Material.dds</Button>
 		</SpellInfo>
 		-->
 	</SpellInfos>

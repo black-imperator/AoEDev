@@ -347,6 +347,40 @@
 	<ElementType name="MainMenus" content="eltOnly">
 		<element type="MainMenu" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="PlotEffectArtPiece" content="eltOnly">
+		<element type="ModelFile" minOccurs="0" maxOccurs="*"/>
+		<element type="Connections"/>
+	</ElementType>
+	<ElementType name="PlotEffectDummyNode" content="eltOnly">
+		<element type="Tag"/>
+		<element type="Name"/>
+	</ElementType>
+	<ElementType name="PlotEffectArtPieces" content="eltOnly">
+		<element type="PlotEffectArtPiece" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="PlotEffectDummyNodes" content="eltOnly">
+		<element type="PlotEffectDummyNode" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="PlotEffectVariety" content="eltOnly">
+		<element type="PlotEffectArtPieces"/>
+		<element type="PlotEffectDummyNodes"/>
+		<element type="bGenerateRotations"/>
+		<element type="VarietyButton"/>
+	</ElementType>
+	<ElementType name="PlotEffectArtInfo" content="eltOnly">
+		<element type="Type"/>
+		<element type="bAnimated"/>
+		<element type="bRiverArt"/>
+		<element type="TileArtType"/>
+		<element type="LightType"/>
+		<element type="fScale"/>
+		<element type="fInterfaceScale"/>
+		<element type="Button"/>
+		<element type="PlotEffectVariety" minOccurs="1" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="PlotEffectArtInfos" content="eltOnly">
+		<element type="PlotEffectArtInfo" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="Civ4ArtDefines" content="eltOnly">
 		<element type="InterfaceArtInfos" minOccurs="0" maxOccurs="*"/>
 		<element type="MovieArtInfos" minOccurs="0" maxOccurs="*"/>
@@ -359,6 +393,7 @@
 		<element type="ImprovementArtInfos" minOccurs="0" maxOccurs="*"/>
 		<element type="TerrainArtInfos" minOccurs="0" maxOccurs="*"/>
 		<element type="FeatureArtInfos" minOccurs="0" maxOccurs="*"/>
+		<element type="PlotEffectArtInfos" minOccurs="0" maxOccurs="*"/>
 		<element type="MainMenus" minOccurs="0" maxOccurs="1"/>
 	</ElementType>
 </Schema>

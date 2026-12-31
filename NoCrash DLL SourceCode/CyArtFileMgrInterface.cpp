@@ -27,6 +27,7 @@ void CyArtFileMgrPythonInterface()
 		.def("getImprovementArtInfo", &CyArtFileMgr::getImprovementArtInfo, python::return_value_policy<python::reference_existing_object>(), "CvArtInfoImprovement ()")
 		.def("getTerrainArtInfo", &CyArtFileMgr::getTerrainArtInfo, python::return_value_policy<python::reference_existing_object>(), "CvArtInfoTerrain ()")
 		.def("getFeatureArtInfo", &CyArtFileMgr::getFeatureArtInfo, python::return_value_policy<python::reference_existing_object>(), "CvArtInfoFeature ()")
-	;
+		.def("getPlotEffectArtInfo", &CyArtFileMgr::getPlotEffectArtInfo, python::return_value_policy<python::reference_existing_object>(), "CvArtInfoPlotEffect ()")
+		;
 }
 

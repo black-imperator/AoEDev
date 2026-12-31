@@ -584,6 +584,11 @@ void CyInfoPythonInterface3()
 		.def("isRiverArt", &CvArtInfoFeature::isRiverArt, "bool ()")
 		.def("getFeatureDummyNodeName", &CvArtInfoFeature::getFeatureDummyNodeName, "string (int variety, string tagName)")
 		;
+	python::class_<CvArtInfoPlotEffect, python::bases<CvArtInfoScalableAsset> >("CvArtInfoPlotEffect")
+		.def("isAnimated", &CvArtInfoPlotEffect::isAnimated, "bool ()")
+		.def("isRiverArt", &CvArtInfoPlotEffect::isRiverArt, "bool ()")
+		.def("getPlotEffectDummyNodeName", &CvArtInfoPlotEffect::getPlotEffectDummyNodeName, "string (int variety, string tagName)")
+		;
 
 	python::class_<CvEmphasizeInfo, python::bases<CvInfoBase> >("CvEmphasizeInfo")
 		.def("isAvoidGrowth", &CvEmphasizeInfo::isAvoidGrowth, "bool ()")

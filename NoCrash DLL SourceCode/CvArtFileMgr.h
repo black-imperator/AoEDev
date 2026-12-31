@@ -37,6 +37,7 @@ class CvArtInfoBonus;
 class CvArtInfoImprovement;
 class CvArtInfoTerrain;
 class CvArtInfoFeature;
+class CvArtInfoPlotEffect;
 class CvArtInfoMovie;
 class CvArtInfoInterface;
 
@@ -101,6 +102,7 @@ private:
 	ART_INFO_DECL(Improvement);
 	ART_INFO_DECL(Terrain);
 	ART_INFO_DECL(Feature);
+	ART_INFO_DECL(PlotEffect);
 	ART_INFO_DECL(Movie);
 	ART_INFO_DECL(Interface);
 

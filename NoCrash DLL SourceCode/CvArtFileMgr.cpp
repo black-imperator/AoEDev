@@ -186,5 +186,6 @@ ART_INFO_DEFN(Bonus);
 ART_INFO_DEFN(Improvement);
 ART_INFO_DEFN(Terrain);
 ART_INFO_DEFN(Feature);
+ART_INFO_DEFN(PlotEffect);
 ART_INFO_DEFN(Movie);
 ART_INFO_DEFN(Interface);

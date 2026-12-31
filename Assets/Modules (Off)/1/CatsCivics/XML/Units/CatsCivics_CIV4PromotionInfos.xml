@@ -2357,7 +2357,7 @@
 		<PromotionInfo>		<!-- Improvement Settle -->
 			<Type>PROMOTION_SETTLE_IMPROVEMENT</Type>
 			<Description>TXT_KEY_PROMOTION_SETTLE_IMPROVEMENT</Description>
-			<Button>Modules/4/CatsCivics/Art/Interface/Buttons/Promotions/Tribal.dds</Button>
+			<Button>Modules/1/CatsCivics/Art/Interface/Buttons/Promotions/Tribal.dds</Button>
 			<bAutoAcquire>1</bAutoAcquire>
 			<bNoXP>1</bNoXP>
 			<UnitClassPrereqs>
@@ -2833,7 +2833,7 @@
 		<PromotionInfo>		<!-- Nomad Wagon -->
 			<Type>PROMOTION_NOMAD_WAGON</Type>
 			<Description>TXT_KEY_PROMOTION_NOMAD_WAGON</Description>
-			<Button>Modules/4/CatsCivics/Art/Interface/Buttons/Promotions/Nomadic.dds</Button>
+			<Button>Modules/1/CatsCivics/Art/Interface/Buttons/Promotions/Nomadic.dds</Button>
 			<iFoodSacrifice>30</iFoodSacrifice>
 			<bNoXP>1</bNoXP>
 		</PromotionInfo>

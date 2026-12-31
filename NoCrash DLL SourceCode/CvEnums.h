@@ -1245,6 +1245,8 @@ enum FontSymbols					// Exposed to Python
 /*************************************************************************************************/
 	CRIME_CHAR,
 	UNHEALTHY_CHAR_2,
+	TRADE_CHAR_2,
+	SILVER_STAR_CHAR_2,
 
 	MAX_NUM_SYMBOLS
 

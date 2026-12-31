@@ -7639,6 +7639,73 @@ private:
 
 };
 
+// PlotEffectSystem Start
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+//
+//  class : CvPlotEffectInfo
+//
+//  DESC:   
+//
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+class CvArtInfoPlotEffect;
+class CvPlotEffectInfo : public CvInfoBase
+{
+	//---------------------------------------PUBLIC INTERFACE---------------------------------
+public:
+
+	DllExport CvPlotEffectInfo();
+	DllExport virtual ~CvPlotEffectInfo();
+
+	const TCHAR* getPythonOnMove() const;
+	const TCHAR* getPyPerTurn() const;
+	const int getDefaultFeatureGraphics() const;
+	const int getTurnDamage()const;
+	const int getDamageLimit()const;
+	const int getDamageType()const;
+	const bool isDispellable()const;
+	const int getPrereqDispelPower()const;
+	const int getHealthPercent()const;
+	const int getMaxPlotCounter()const;
+	const int getSpawnChance()const;
+	const int getSpreadChance()const;
+	const int getDisappearChance()const;
+	const int getMoveChance()const;
+	const int getPerceptionCost()const;
+	const int getSeeThroughChange()const;
+	const int* getYieldChangeArray()const;
+	int getYieldChange(int i)const;
+	bool isTerrain(int i) const;				// Exposed to Python
+	const TCHAR* getArtDefineTag() const;
+	void setArtDefineTag(const TCHAR* szTag);
+	DllExport const CvArtInfoPlotEffect* getArtInfo() const;
+
+	bool read(CvXMLLoadUtility* pXML);
+	void copyNonDefaults(CvPlotEffectInfo* pClassInfo, CvXMLLoadUtility* pXML);
+	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
+
+protected:
+	CvString m_szPythonOnMove;
+	CvString m_szPyPerTurn;
+	int m_iDefaultFeatureGraphics;
+	int m_iTurnDamage;
+	int m_iDamageLimit;
+	int m_iDamageType;
+	int m_iHealthPercent;
+	bool m_bDispellable;
+	bool m_iPrereqDispelPower;
+	int m_iMaxPlotCounter;
+	int m_iSpawnChance;
+	int m_iSpreadChance;
+	int m_iDisappearChance;
+	int m_iMoveChance;
+	int m_iPerceptionCost;
+	int m_iSeeThroughChange;
+	int* m_piYieldChange;
+	bool* m_pbTerrain;
+	CvString m_szArtDefineTag;
+
+};
+
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //
 //  class : CvCommerceInfo
@@ -10893,6 +10960,197 @@ protected:
 	LightTypes m_eLightType;
 	std::vector<FeatureVariety> m_aFeatureVarieties;
 };
+class CvArtInfoPlotEffect : public CvArtInfoScalableAsset
+{
+public:
+
+	DllExport CvArtInfoPlotEffect();
+	DllExport virtual ~CvArtInfoPlotEffect();
+
+	DllExport bool isAnimated() const;				// Exposed to Python
+	DllExport bool isRiverArt() const;				// Exposed to Python
+	DllExport TileArtTypes getTileArtType() const;
+	DllExport LightTypes getLightType() const;
+
+	bool read(CvXMLLoadUtility* pXML);
+	/*************************************************************************************************/
+	/**	TrueModular								05/26/09	Written: Mr. Genie	Imported: Xienwolf	**/
+	/**																								**/
+	/**	Properly links Modular modifications to previous elements, and allows partial overwriting	**/
+	/*************************************************************************************************/
+	void copyNonDefaults(CvArtInfoPlotEffect* pClassInfo, CvXMLLoadUtility* pXML);
+	/*************************************************************************************************/
+	/**	TrueModular								END													**/
+	/*************************************************************************************************/
+
+	class PlotEffectArtModel
+	{
+	public:
+		PlotEffectArtModel(const CvString& modelFile, RotationTypes rotation)
+		{
+			m_szModelFile = modelFile;
+			m_eRotation = rotation;
+		}
+
+		const CvString& getModelFile() const
+		{
+			return m_szModelFile;
+		}
+
+		RotationTypes getRotation() const
+		{
+			return m_eRotation;
+		}
+
+	private:
+		CvString m_szModelFile;
+		RotationTypes m_eRotation;
+	};
+
+	class PlotEffectArtPiece
+	{
+	public:
+		PlotEffectArtPiece(int connectionMask)
+		{
+			m_iConnectionMask = connectionMask;
+		}
+
+		int getConnectionMask() const
+		{
+			return m_iConnectionMask;
+		}
+
+		int getNumArtModels() const
+		{
+			return m_aArtModels.size();
+		}
+
+		const PlotEffectArtModel& getArtModel(int index) const
+		{
+			FAssertMsg((index >= 0) && (index < (int)m_aArtModels.size()), "[Jason] Invalid PlotEffect model file index.");
+			return m_aArtModels[index];
+		}
+
+	private:
+		std::vector<PlotEffectArtModel> m_aArtModels;
+		int m_iConnectionMask;
+
+		friend CvArtInfoPlotEffect;
+	};
+
+	class PlotEffectDummyNode
+	{
+	public:
+		PlotEffectDummyNode(const CvString& tagName, const CvString& nodeName)
+		{
+			m_szTag = tagName;
+			m_szName = nodeName;
+		}
+
+		const CvString getTagName() const
+		{
+			return m_szTag;
+		}
+
+		const CvString getNodeName() const
+		{
+			return m_szName;
+		}
+
+	private:
+		CvString m_szTag;
+		CvString m_szName;
+	};
+
+	class PlotEffectVariety
+	{
+	public:
+		PlotEffectVariety()
+		{
+		}
+
+		const CvString& getVarietyButton() const
+		{
+			return m_szVarietyButton;
+		}
+
+		const PlotEffectArtPiece& getPlotEffectArtPiece(int index) const
+		{
+			FAssertMsg((index >= 0) && (index < (int)m_aPlotEffectArtPieces.size()), "[Jason] Invalid PlotEffect art index.");
+			return m_aPlotEffectArtPieces[index];
+		}
+
+		const PlotEffectArtPiece& getPlotEffectArtPieceFromConnectionMask(int connectionMask) const
+		{
+			for (int i = 0; i < (int)m_aPlotEffectArtPieces.size(); i++)
+				if (m_aPlotEffectArtPieces[i].getConnectionMask() == connectionMask)
+					return m_aPlotEffectArtPieces[i];
+
+			FAssertMsg(false, "[Jason] Failed to find PlotEffect art piece with valid connection mask.");
+			return m_aPlotEffectArtPieces[0];
+		}
+
+		const CvString getPlotEffectDummyNodeName(const CvString& tagName) const
+		{
+			for (int i = 0; i < (int)m_aPlotEffectDummyNodes.size(); i++)
+			{
+				if (m_aPlotEffectDummyNodes[i].getTagName().CompareNoCase(tagName) == 0)
+					return m_aPlotEffectDummyNodes[i].getNodeName();
+			}
+
+			FAssertMsg(false, "[Jason] Failed to find dummy tag name.");
+			return "";
+		}
+
+		const CvString getPlotEffectDummyTag(const CvString& nodeName) const
+		{
+			for (int i = 0; i < (int)m_aPlotEffectDummyNodes.size(); i++)
+			{
+				if (m_aPlotEffectDummyNodes[i].getNodeName().CompareNoCase(nodeName) == 0)
+					return m_aPlotEffectDummyNodes[i].getTagName();
+			}
+
+			return "";
+		}
+
+		PlotEffectArtPiece& createPlotEffectArtPieceFromConnectionMask(int connectionMask)
+		{
+			for (int i = 0; i < (int)m_aPlotEffectArtPieces.size(); i++)
+				if (m_aPlotEffectArtPieces[i].getConnectionMask() == connectionMask)
+					return m_aPlotEffectArtPieces[i];
+
+			m_aPlotEffectArtPieces.push_back(PlotEffectArtPiece(connectionMask));
+			return m_aPlotEffectArtPieces.back();
+		}
+
+		void createPlotEffectDummyNode(const CvString& tagName, const CvString& nodeName)
+		{
+			m_aPlotEffectDummyNodes.push_back(PlotEffectDummyNode(tagName, nodeName));
+		}
+
+	private:
+		std::vector<PlotEffectArtPiece> m_aPlotEffectArtPieces;
+		std::vector<PlotEffectDummyNode> m_aPlotEffectDummyNodes;
+		CvString m_szVarietyButton;
+
+		friend CvArtInfoPlotEffect;
+	};
+
+	DllExport const PlotEffectVariety& getVariety(int index) const;
+	DllExport int getNumVarieties() const;
+	DllExport std::string getPlotEffectDummyNodeName(int variety, std::string tagName);
+
+protected:
+
+	int getConnectionMaskFromString(const CvString& connectionString);
+	int getRotatedConnectionMask(int connectionMask, RotationTypes rotation);
+
+	bool m_bAnimated;
+	bool m_bRiverArt;
+	TileArtTypes m_eTileArtType;
+	LightTypes m_eLightType;
+	std::vector<PlotEffectVariety> m_aPlotEffectVarieties;
+};
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //
@@ -13109,68 +13367,6 @@ protected:
 };
 
 
-// PlotEffectSystem Start
-//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-//
-//  class : CvPlotEffectInfo
-//
-//  DESC:   
-//
-//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-class CvPlotEffectInfo : public CvInfoBase
-{
-	//---------------------------------------PUBLIC INTERFACE---------------------------------
-public:
-
-	DllExport CvPlotEffectInfo();
-	DllExport virtual ~CvPlotEffectInfo();
-
-	const TCHAR* getPythonOnMove() const;
-	const TCHAR* getPyPerTurn() const;
-	const int getDefaultFeatureGraphics() const;
-	const int getTurnDamage()const;
-	const int getDamageLimit()const;
-	const int getDamageType()const;
-	const bool isDispellable()const;
-	const int getPrereqDispelPower()const;
-	const int getHealthPercent()const;
-	const int getMaxPlotCounter()const;
-	const int getSpawnChance()const;
-	const int getSpreadChance()const;
-	const int getDisappearChance()const;
-	const int getMoveChance()const;
-	const int getPerceptionCost()const;
-	const int getSeeThroughChange()const;
-	const int* getYieldChangeArray()const;
-	int getYieldChange(int i)const;
-	bool isTerrain(int i) const;				// Exposed to Python
-
-	bool read(CvXMLLoadUtility* pXML);
-	void copyNonDefaults(CvPlotEffectInfo* pClassInfo, CvXMLLoadUtility* pXML);
-	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
-
-protected:
-	CvString m_szPythonOnMove;
-	CvString m_szPyPerTurn;
-	int m_iDefaultFeatureGraphics;
-	int m_iTurnDamage;
-	int m_iDamageLimit;
-	int m_iDamageType;
-	int m_iHealthPercent;
-	bool m_bDispellable;
-	bool m_iPrereqDispelPower;
-	int m_iMaxPlotCounter;
-	int m_iSpawnChance;
-	int m_iSpreadChance;
-	int m_iDisappearChance;
-	int m_iMoveChance;
-	int m_iPerceptionCost;
-	int m_iSeeThroughChange;
-	int* m_piYieldChange;
-	bool* m_pbTerrain;
-
-
-};
 
 //PromotionClass
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
