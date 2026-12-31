@@ -1208,7 +1208,7 @@
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<bPillage>1</bPillage>
 			<UnitClassUpgrades>
-				<UnitClassUpgradeType>UNITCLASS_AXEMAN</UnitClassUpgradeType>
+				<UnitClassUpgradeType>UNITCLASS_SPEARMAN</UnitClassUpgradeType>
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>
@@ -1244,11 +1244,17 @@
 					<EarlyArtDefineTag>ART_DEF_UNIT_BLUEBLIN_WARRIOR</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
+			<FreePromotions>
+				<FreePromotion>
+					<PromotionType>PROMOTION_ICE_BLOOD</PromotionType>
+					<iNumApplied>1</iNumApplied>
+				</FreePromotion>
+			</FreePromotions>
 			<iTier>1</iTier>
 			<iWeaponTierMax>1</iWeaponTierMax>
 		</UnitInfo>
 		<UnitInfo>        <!-- Axeman -->
-			<Class>UNITCLASS_AXEMAN</Class>
+			<Class>UNITCLASS_SPEARMAN</Class>
 			<Type>UNIT_AXEMAN_BJORN_CLAN</Type>
 			<Combat>UNITCOMBAT_MELEE</Combat>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
@@ -1261,7 +1267,7 @@
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<bPillage>1</bPillage>
 			<UnitClassUpgrades>
-				<UnitClassUpgradeType>UNITCLASS_CHAMPION</UnitClassUpgradeType>
+				<UnitClassUpgradeType>UNITCLASS_PIKEMAN</UnitClassUpgradeType>
 			</UnitClassUpgrades>
 			<UnitAIs>
 				<UnitAI>
@@ -1305,12 +1311,18 @@
 					<EarlyArtDefineTag>ART_DEF_UNIT_BLUEBLIN_AXEMAN</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
+			<FreePromotions>
+				<FreePromotion>
+					<PromotionType>PROMOTION_ICE_BLOOD</PromotionType>
+					<iNumApplied>1</iNumApplied>
+				</FreePromotion>
+			</FreePromotions>
 			<iTier>2</iTier>
 			<iWeaponTierMax>3</iWeaponTierMax>
 			<PrereqBuildingClass>BUILDINGCLASS_BARRACKS</PrereqBuildingClass>
 		</UnitInfo>
 		<UnitInfo>        <!-- Champion -->
-			<Class>UNITCLASS_CHAMPION</Class>
+			<Class>UNITCLASS_PIKEMAN</Class>
 			<Type>UNIT_CHAMPION_BJORN_CLAN</Type>
 			<Combat>UNITCOMBAT_MELEE</Combat>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
@@ -1322,7 +1334,7 @@
 			<bMilitaryProduction>1</bMilitaryProduction>
 			<bPillage>1</bPillage>
 			<UnitClassUpgrades>
-				<UnitClassUpgradeType>UNITCLASS_IMMORTAL</UnitClassUpgradeType>
+				<UnitClassUpgradeType>UNITCLASS_PHALANX</UnitClassUpgradeType>
 				<UnitClassUpgradeType>UNITCLASS_BERSERKER</UnitClassUpgradeType>
 				<UnitClassUpgradeType>UNITCLASS_PALADIN</UnitClassUpgradeType>
 				<UnitClassUpgradeType>UNITCLASS_EIDOLON</UnitClassUpgradeType>
@@ -1360,6 +1372,12 @@
 					<EarlyArtDefineTag>ART_DEF_UNIT_BLUEBLIN_MACEMAN</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
+			<FreePromotions>
+				<FreePromotion>
+					<PromotionType>PROMOTION_ICE_BLOOD</PromotionType>
+					<iNumApplied>1</iNumApplied>
+				</FreePromotion>
+			</FreePromotions>
 			<bNeverObsolete>1</bNeverObsolete>
 			<iTier>3</iTier>
 			<iWeaponTierMax>3</iWeaponTierMax>
@@ -1415,13 +1433,19 @@
 					<EarlyArtDefineTag>ART_DEF_UNIT_BLUEBLIN_MACEMAN</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
+			<FreePromotions>
+				<FreePromotion>
+					<PromotionType>PROMOTION_ICE_BLOOD</PromotionType>
+					<iNumApplied>1</iNumApplied>
+				</FreePromotion>
+			</FreePromotions>
 			<iCombatDefense>5</iCombatDefense>
 			<iTier>4</iTier>
 			<iWeaponTierMax>3</iWeaponTierMax>
 			<iPowerMult>3</iPowerMult>
 		</UnitInfo>
 		<UnitInfo>        <!-- Immortal -->
-			<Class>UNITCLASS_IMMORTAL</Class>
+			<Class>UNITCLASS_PHALANX</Class>
 			<Type>UNIT_IMMORTAL_BJORN_CLAN</Type>
 			<Combat>UNITCOMBAT_MELEE</Combat>
 			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
@@ -1459,6 +1483,12 @@
 					<EarlyArtDefineTag>ART_DEF_UNIT_BLUEBLIN_IMMORTAL</EarlyArtDefineTag>
 				</UnitMeshGroup>
 			</UnitMeshGroups>
+			<FreePromotions>
+				<FreePromotion>
+					<PromotionType>PROMOTION_ICE_BLOOD</PromotionType>
+					<iNumApplied>1</iNumApplied>
+				</FreePromotion>
+			</FreePromotions>
 			<bImmortal>1</bImmortal>
 			<iMinLevel>6</iMinLevel>
 			<iTier>4</iTier>
@@ -1553,7 +1583,7 @@
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 				<FreePromotion>
-					<PromotionType>PROMOTION_WINTERBORN</PromotionType>
+					<PromotionType>PROMOTION_ICE_BLOOD</PromotionType>
 					<iNumApplied>1</iNumApplied>
 				</FreePromotion>
 				<FreePromotion>
