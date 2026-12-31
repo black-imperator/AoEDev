@@ -1094,6 +1094,38 @@
 			</UnitAIs>
 			<Buildings>
 				<Building>
+					<BuildingType>BUILDING_CODE_OF_JUNIL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_TABLETS_OF_BAMBUR</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_THE_NECRONOMICON</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_NOX_NOCTIS</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_SONG_OF_AUTUMN</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_STIGMATA_ON_THE_UNBORN</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_DIES_DIEI</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
+					<BuildingType>BUILDING_CITADEL_OF_THE_HAND</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
+				<Building>
 					<BuildingType>BUILDING_ALTAR_OF_THE_LUONNOTAR</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
@@ -1302,6 +1334,10 @@
 					<BuildingType>BUILDING_MASTER_SIEGE</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
+				<Building>
+					<BuildingType>BUILDING_MASTERS_HALL</BuildingType>
+					<bBuilding>1</bBuilding>
+				</Building>
 			</Buildings>
 			<Flavors>
 				<Flavor>
@@ -1476,15 +1512,7 @@
 			</UnitAIs>
 			<Buildings>
 				<Building>
-					<BuildingType>BUILDING_MONUMENT</BuildingType>
-					<bBuilding>1</bBuilding>
-				</Building>
-				<Building>
-					<BuildingType>BUILDING_CARNIVAL</BuildingType>
-					<bBuilding>1</bBuilding>
-				</Building>
-				<Building>
-					<BuildingType>BUILDING_THEATRE</BuildingType>
+					<BuildingType>BUILDING_SONG_OF_AUTUMN</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 			</Buildings>
@@ -1819,7 +1847,7 @@
 			</Builds>
 			<Buildings>
 				<Building>
-					<BuildingType>BUILDING_LIBRARY</BuildingType>
+					<BuildingType>BUILDING_STIGMATA_ON_THE_UNBORN</BuildingType>
 					<bBuilding>1</bBuilding>
 				</Building>
 				<Building>

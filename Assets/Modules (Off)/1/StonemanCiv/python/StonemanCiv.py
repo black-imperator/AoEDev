@@ -81,26 +81,29 @@ def onUnitCreated(self, argsList):
 	if(iCiv != Civ):
 		return
 
-	if CyGame().getGameTurn() <= 1:
-		iPromotionType = getInfoType("PROMOTION_STARTING_SETTLER")
-		if pUnit.getUnitType() == gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN") and pUnit.countHasPromotion(iPromotionType) <= 0:
-			pUnit.setHasPromotion(iPromotionType, True)
-			convertStarterStoneMaiden(iPlayer, pUnit, gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN"), gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN_SETTLER"))
-			#if pPlayer.isHuman() == False:
-				#newUnit = pPlayer.initUnit(getInfoType('UNIT_WORKER'), pUnit.getX(), pUnit.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
-
-	if pUnit.getUnitType() == gc.getInfoTypeForString("UNIT_WORKER"):
-		pUnit.setUnitAIType(UnitAITypes.UNITAI_WORKER)
-
 	if pPlayer.isHasTech(gc.getInfoTypeForString('TECH_KNOWLEDGE_OF_THE_ETHER')) and pUnit.getUnitType() == getInfoType("UNIT_STONEMAN_MAIDEN"):
 		iPromotionType = gc.getInfoTypeForString("PROMOTION_CHANNELING1")
 		if not pUnit.isHasPromotion(iPromotionType):
 			pUnit.setHasPromotion(iPromotionType, True)
 
-	#if pPlayer.hasTrait(getInfoType("TRAIT_STONEMEN_AC")) and CyGame().getGlobalCounter() > 50:
-		#iPristine = getInfoType("PROMOTION_STONEMAN_PRISTINE")
-		#if pUnit.isPromotionValid(iPristine):
-			#pUnit.setHasPromotion(iPristine, True)
+	##Have the starting Stone Maiden always start with the starter settler promo
+	if pPlayer.getFlagValue(gc.getInfoTypeForString("FLAG_STONEMAN_STARTING_SETTLER")) == 0:
+		iPromotionType = getInfoType("PROMOTION_STARTING_SETTLER")
+		if pUnit.getUnitType() == gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN") and pUnit.countHasPromotion(iPromotionType) <= 0:
+			pUnit.setHasPromotion(iPromotionType, True)
+			convertSingleStoneMaiden(iPlayer, pUnit, gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN"), gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN_SETTLER"))
+			pPlayer.setFlagValue(gc.getInfoTypeForString("FLAG_STONEMAN_STARTING_SETTLER"), 1)
+			return
+
+	##If the Stoneman player has the ritual active, then auto-convert the new guys into settlers too
+	if pPlayer.getFlagValue(gc.getInfoTypeForString("TXT_KEY_FLAG_STONEMAN_SETTLEACTIVE")) == 1:
+		if pUnit.getUnitType() == gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN"):
+			convertSingleStoneMaiden(iPlayer, pUnit, gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN"), gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN_SETTLER"))
+		if pUnit.getUnitType() == gc.getInfoTypeForString("UNIT_STONEMAN_SAINT"):
+			convertSingleStoneMaiden(iPlayer, pUnit, gc.getInfoTypeForString("UNIT_STONEMAN_SAINT"), gc.getInfoTypeForString("UNIT_STONEMAN_SAINT_SETTLER"))
+
+	if pUnit.getUnitType() == gc.getInfoTypeForString("UNIT_WORKER"):
+		pUnit.setUnitAIType(UnitAITypes.UNITAI_WORKER)
 
 	return
 
@@ -153,7 +156,7 @@ def onBuildingBuilt(self, argsList):
 				(pLoopCity, iterOut) = pPlayer.firstCity(False)
 				while pLoopCity:
 					if pLoopCity.getNumBuilding(iGrantedBuilding) > 0 and pLoopCity.getNumRealBuilding(iGrantedBuilding) == 0:
-						pCity.changePopulation(1)
+						pLoopCity.changePopulation(1)
 						pass
 					(pLoopCity, iterOut) = pPlayer.nextCity(iterOut, False)
     
@@ -269,13 +272,14 @@ def onBeginGameTurn(self, argsList):
 
 				#if iAge >= iLimit or pPlayer.getCivilizationType() != getInfoType("CIVILIZATION_STONEMEN"):
 				if pPlayer is None or pPlayer.getCivilizationType() != getInfoType("CIVILIZATION_STONEMEN"):
-					iOwner		= pPlot.getOwner() 
-					szText		= CyTranslator().getText("TXT_KEY_MESSAGE_STONEMAN_MONUMENT_DECAY",())
-					szSound		= ''
-					iMessage	= InterfaceMessageTypes.MESSAGE_TYPE_MINOR_EVENT
-					szArt		= gc.getImprovementInfo(pPlot.getImprovementType()).getButton()
-					iGreen		= gc.getInfoTypeForString("COLOR_RED")
-					CyInterface().addMessage(iOwner, True, 25, szText, szSound, iMessage, szArt, iGreen, pPlot.getX(), pPlot.getY(), True, True)
+					iOwner		= pPlot.getOwner()
+					if iOwner != -1:
+						szText		= CyTranslator().getText("TXT_KEY_MESSAGE_STONEMAN_MONUMENT_DECAY",())
+						szSound		= ''
+						iMessage	= InterfaceMessageTypes.MESSAGE_TYPE_MINOR_EVENT
+						szArt		= gc.getImprovementInfo(pPlot.getImprovementType()).getButton()
+						iGreen		= gc.getInfoTypeForString("COLOR_RED")
+						CyInterface().addMessage(iOwner, True, 25, szText, szSound, iMessage, szArt, iGreen, pPlot.getX(), pPlot.getY(), True, True)
 					CyEngine().triggerEffect(iEffect, pPlot.getPoint())
 					pPlot.setImprovementType(-1)
 					pPlot.setFlagDirty(True) ##refreshes the tile's graphic so resources won't turn invisible'
@@ -298,12 +302,13 @@ def onBeginGameTurn(self, argsList):
 
 			if iAge >= iLimit:
 				iOwner		= pPlot.getOwner() 
-				szText		= CyTranslator().getText("TXT_KEY_MESSAGE_STONEMAN_MONUMENT_DECAY",())
-				szSound		= ''
-				iMessage	= InterfaceMessageTypes.MESSAGE_TYPE_MINOR_EVENT
-				szArt		= gc.getImprovementInfo(pPlot.getImprovementType()).getButton()
-				iGreen		= gc.getInfoTypeForString("COLOR_RED")
-				CyInterface().addMessage(iOwner, True, 25, szText, szSound, iMessage, szArt, iGreen, pPlot.getX(), pPlot.getY(), True, True)
+				if iOwner != -1:
+					szText		= CyTranslator().getText("TXT_KEY_MESSAGE_STONEMAN_MONUMENT_DECAY",())
+					szSound		= ''
+					iMessage	= InterfaceMessageTypes.MESSAGE_TYPE_MINOR_EVENT
+					szArt		= gc.getImprovementInfo(pPlot.getImprovementType()).getButton()
+					iGreen		= gc.getInfoTypeForString("COLOR_RED")
+					CyInterface().addMessage(iOwner, True, 25, szText, szSound, iMessage, szArt, iGreen, pPlot.getX(), pPlot.getY(), True, True)
 				CyEngine().triggerEffect(iEffect, pPlot.getPoint())
 				pPlot.setImprovementType(-1)
 				pPlot.setFlagDirty(True) ##refreshes the tile's graphic so resources won't turn invisible'
@@ -333,12 +338,13 @@ def onBeginGameTurn(self, argsList):
 				pPlayer	= gc.getPlayer(pPlot.getOwner())
 				if pPlayer is None or pPlayer.getCivilizationType() != getInfoType("CIVILIZATION_STONEMEN"):
 					iOwner		= pPlot.getOwner() 
-					szText		= CyTranslator().getText("TXT_KEY_MESSAGE_STONEMAN_MONUMENT_DECAY",())
-					szSound		= ''
-					iMessage	= InterfaceMessageTypes.MESSAGE_TYPE_MINOR_EVENT
-					szArt		= gc.getImprovementInfo(pPlot.getImprovementType()).getButton()
-					iGreen		= gc.getInfoTypeForString("COLOR_RED")
-					CyInterface().addMessage(iOwner, True, 25, szText, szSound, iMessage, szArt, iGreen, pPlot.getX(), pPlot.getY(), True, True)
+					if iOwner != -1:
+						szText		= CyTranslator().getText("TXT_KEY_MESSAGE_STONEMAN_MONUMENT_DECAY",())
+						szSound		= ''
+						iMessage	= InterfaceMessageTypes.MESSAGE_TYPE_MINOR_EVENT
+						szArt		= gc.getImprovementInfo(pPlot.getImprovementType()).getButton()
+						iGreen		= gc.getInfoTypeForString("COLOR_RED")
+						CyInterface().addMessage(iOwner, True, 25, szText, szSound, iMessage, szArt, iGreen, pPlot.getX(), pPlot.getY(), True, True)
 					CyEngine().triggerEffect(iEffect, pPlot.getPoint())
 					pPlot.setImprovementType(iRuinType)
 					pPlot.setFlagDirty(True) ##refreshes the tile's graphic so resources won't turn invisible'
@@ -353,6 +359,23 @@ def onBeginPlayerTurn(self, argsList):
  
 	if(iCiv != Civ):
 		return
+
+	if pPlayer.getFlagValue(gc.getInfoTypeForString("TXT_KEY_FLAG_STONEMAN_SETTLEACTIVE")) == 1:
+		iType1 = gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN_SETTLER")
+		iType2 = gc.getInfoTypeForString("UNIT_STONEMAN_SAINT_SETTLER")
+
+		bHasValidUnits = False
+
+		(loopUnit, iterVal) = pPlayer.firstUnit(False)
+		while loopUnit:
+			if not loopUnit.isNone() and not loopUnit.isDead():
+				if loopUnit.getUnitType() == iType1 or loopUnit.getUnitType() == iType2:
+					bHasValidUnits = True
+					break
+			(loopUnit, iterVal) = pPlayer.nextUnit(iterVal, False)
+
+		if not bHasValidUnits:
+			pPlayer.setFlagValue(gc.getInfoTypeForString("TXT_KEY_FLAG_STONEMAN_SETTLEACTIVE"), 0)
 
 	##Adds Channeling promo to Itinnu and Stonemen prohpets
 	if pPlayer.isAlive():
@@ -387,7 +410,7 @@ def onBeginPlayerTurn(self, argsList):
 
 			(pLoopUnit, iter) = pPlayer.firstUnit(False)
 			while(pLoopUnit):
-				if pLoopUnit.getUnitType() == iItinnu or pLoopUnit.getUnitType() == iProphet:
+				if pLoopUnit.getUnitType() == iItinnu:
 					if not pLoopUnit.isHasPromotion(iPromotionType):
 						pLoopUnit.setHasPromotion(iPromotionType, True)
 				(pLoopUnit, iter) = pPlayer.nextUnit(iter, False)
@@ -405,7 +428,7 @@ def onBeginPlayerTurn(self, argsList):
 						return
 
 					if not isCityAtGrowthCap(pLoopCity):
-						return
+						break
 
                 # Track the highest-production eligible city
 					if pLoopCity.canCreate(iProject, False, False):
@@ -466,7 +489,6 @@ def onImprovementBuilt(self, argsList):
 					pLoopUnit.setHasPromotion(iPromotionType, True)
 				(pLoopUnit, iter) = pPlayer.nextUnit(iter, False)
 
-
 def onImprovementDestroyed(self, argsList):
 	## Platy Builder ##
 	if CyGame().GetWorldBuilderMode() and not CvPlatyBuilderScreen.bPython: return
@@ -490,7 +512,6 @@ def onImprovementDestroyed(self, argsList):
 					iPromotionType = getInfoType("PROMOTION_STONEMAN_ITINNU_STRENGTH")
 					pLoopUnit.setHasPromotion(iPromotionType, False)
 				(pLoopUnit, iter) = pPlayer.nextUnit(iter, False)
-
 
 def canBuild(self, argsList):
 	iX, iY, iBuild, iPlayer = argsList
@@ -626,13 +647,17 @@ def canBuild(self, argsList):
 		bNearDistrict = False
 		for iiX, iiY in plotsInRange(pPlot.getX(), pPlot.getY(), 1):
 			pLoopPlot = CyMap().plot(iiX, iiY)
+			if not pLoopPlot or pLoopPlot.isNone(): 
+				continue
 			if pLoopPlot == pPlot:
+				continue
+			if pLoopPlot.getOwner() != iPlayer:
 				continue
 			if pLoopPlot.isCity():
 				bNearCity = True
 				break
 			if pPlayer.isHasTech(gc.getInfoTypeForString('TECH_ENGINEERING')):
-				if pLoopPlot.getImprovementType() in lDistrictImprovements:
+				if pLoopPlot.getImprovementType() in lDistrictImprovements or pLoopPlot.getImprovementType() in lSpecialImprovements:
 					bNearDistrict = True
 
 		if not bNearCity and not bNearDistrict:
@@ -695,7 +720,7 @@ def onCityAcquired(self, argsList): # triggered whenever a city is captured (bef
 						pLoopOwner = getPlayer(iLoopOwner)
 						iLoopCiv = pLoopOwner.getCivilizationType()
 						if iLoopCiv == iPrevCiv:
-							pass
+							continue
 
 					iMonumentType = getInfoType("IMPROVEMENT_STONEMAN_MONUMENTS")
 					iPyramidType = getInfoType("IMPROVEMENT_STONEMAN_PYRAMIDS")
@@ -739,10 +764,6 @@ def onCityAcquired(self, argsList): # triggered whenever a city is captured (bef
 	if iPrevCiv != gc.getInfoTypeForString("CIVILIZATION_STONEMEN") and iCiv == gc.getInfoTypeForString("CIVILIZATION_STONEMEN"):	
 		pCity.setPopulation(1)
 
-	for iBuilding in getPopGrowthBuildings():
-		if pCity.getNumBuilding(iBuilding) > 0:
-			pCity.changePopulation(1)
-
 	#Itinnu trait gives Pristine to stonemen units in a captured city
 	if iCiv == gc.getInfoTypeForString("CIVILIZATION_STONEMEN") and pPlayer.hasTrait(getInfoType("TRAIT_STONEMEN_COMBAT")):
 		CvUtil.pyPrint("DEBUG STONEMEN: giving pristine to Stonemen for capturing a city")
@@ -761,6 +782,12 @@ def onCityAcquired(self, argsList): # triggered whenever a city is captured (bef
 									break # Stop looping early if they run out of stacks
 
 	return
+
+def onCityAcquiredAndKept(self, argsList):
+	iPlayer, pCity = argsList
+	for iBuilding in getPopGrowthBuildings():
+		if pCity.getNumBuilding(iBuilding) > 0:
+			pCity.changePopulation(1)
 
 def cannotCreate(self,argsList):
 		pCity			= argsList[0]
@@ -802,24 +829,24 @@ def cannotCreate(self,argsList):
 			#iType5 = gc.getInfoTypeForString("UNIT_STONEMAN_HEALER")
 
 			iCount = -1 
+			iTrueCount = 0
 
 			(loopUnit, iterVal) = pPlayer.firstUnit(False)
 			while loopUnit:
 				if not loopUnit.isNone() and not loopUnit.isDead():
 					if loopUnit.getUnitType() == iType1 or loopUnit.getUnitType() == iType2:
 						return True
-					if loopUnit.getUnitType() == iType3 or loopUnit.getUnitType() == iType4: #or loopUnit.getUnitType() == iType5:
+					if loopUnit.getUnitType() == iType3 or loopUnit.getUnitType() == iType4:
 						bHasValidUnits = True
 						if loopUnit.getLevel() < 5:
 							iCount += 1 #AI won't sacrifice maiden that is level 5 or have been around for a while
 				(loopUnit, iterVal) = pPlayer.nextUnit(iterVal, False)
-
+				
 			if not bHasValidUnits:
 				return True
 
 			if not pPlayer.isHuman() and iCount < 1 and iNumCities > 1:
 				return True
-
 
 def onCityBuilt(self, argsList):
 	'City Built'
@@ -837,10 +864,10 @@ def onCityBuilt(self, argsList):
 	##Converts all maidens back into their non-settler forms
 	if eCiv == gc.getInfoTypeForString('CIVILIZATION_STONEMEN'):
 		CvUtil.pyPrint("DEBUG STONEMEN: converting settlers back, should ignore plot at (" + str(pPlot.getX()) + "," + str(pPlot.getY()) + ")")
-		convertStoneMaidens(iOwner, gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN_SETTLER"), gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN"), pPlot)
-		convertStoneMaidens(iOwner, gc.getInfoTypeForString("UNIT_STONEMAN_SAINT_SETTLER"), gc.getInfoTypeForString("UNIT_STONEMAN_SAINT"), pPlot)
-		#convertStoneMaidens(iOwner, gc.getInfoTypeForString("UNIT_STONEMAN_HEALER_SETTLER"), gc.getInfoTypeForString("UNIT_STONEMAN_HEALER"))
-
+		pPlayer.setFlagValue(gc.getInfoTypeForString("TXT_KEY_FLAG_STONEMAN_SETTLEACTIVE"), 0)
+		convertManyStoneMaidens(iOwner, gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN_SETTLER"), gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN"), pPlot)
+		convertManyStoneMaidens(iOwner, gc.getInfoTypeForString("UNIT_STONEMAN_SAINT_SETTLER"), gc.getInfoTypeForString("UNIT_STONEMAN_SAINT"), pPlot)
+		#convertManyStoneMaidens(iOwner, gc.getInfoTypeForString("UNIT_STONEMAN_HEALER_SETTLER"), gc.getInfoTypeForString("UNIT_STONEMAN_HEALER"))
 
 def onProjectBuilt(self, argsList):
 	'Project Completed'
@@ -849,14 +876,16 @@ def onProjectBuilt(self, argsList):
 	gc				= CyGlobalContext()
 	cf				= self.cf
 	iPlayer 		= pCity.getOwner()
+	pPlayer			= gc.getPlayer(iPlayer)
 
 	##Converts all maidens into their settler forms
 	if iProjectType == gc.getInfoTypeForString("PROJECT_STONEMAN_SETTLER"):
-		convertStoneMaidens(iPlayer, gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN"), gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN_SETTLER"))
-		convertStoneMaidens(iPlayer, gc.getInfoTypeForString("UNIT_STONEMAN_SAINT"), gc.getInfoTypeForString("UNIT_STONEMAN_SAINT_SETTLER"))
-		#convertStoneMaidens(iPlayer, gc.getInfoTypeForString("UNIT_STONEMAN_HEALER"), gc.getInfoTypeForString("UNIT_STONEMAN_HEALER_SETTLER"))
+		pPlayer.setFlagValue(gc.getInfoTypeForString("TXT_KEY_FLAG_STONEMAN_SETTLEACTIVE"), 1)
+		convertManyStoneMaidens(iPlayer, gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN"), gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN_SETTLER"))
+		convertManyStoneMaidens(iPlayer, gc.getInfoTypeForString("UNIT_STONEMAN_SAINT"), gc.getInfoTypeForString("UNIT_STONEMAN_SAINT_SETTLER"))
+		#convertManyStoneMaidens(iPlayer, gc.getInfoTypeForString("UNIT_STONEMAN_HEALER"), gc.getInfoTypeForString("UNIT_STONEMAN_HEALER_SETTLER"))
 
-def convertStarterStoneMaiden(iPlayer, pUnit, iUnitTypeOld, iUnitTypeNew):
+def convertSingleStoneMaiden(iPlayer, pUnit, iUnitTypeOld, iUnitTypeNew):
 	iEffect = gc.getInfoTypeForString("EFFECT_SPELL1")
 	pPlayer = gc.getPlayer(iPlayer)
 	if pPlayer.isNone() or not pPlayer.isAlive():
@@ -868,20 +897,20 @@ def convertStarterStoneMaiden(iPlayer, pUnit, iUnitTypeOld, iUnitTypeNew):
 	if iUnitTypeOld == -1 or iUnitTypeNew == -1:
 		return
 
-	if pUnit.plot().isCity():
-		return
-
 	iX = pUnit.getX()
 	iY = pUnit.getY()
 
     # Spawn the new unit on the exact same tile
-	pNewUnit = pPlayer.initUnit(iUnitTypeNew, iX, iY, UnitAITypes.UNITAI_SETTLE, DirectionTypes.DIRECTION_SOUTH)
+	iUnitAi = UnitAITypes.NO_UNITAI
+	if iUnitTypeNew == gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN_SETTLER") or iUnitTypeNew == gc.getInfoTypeForString("UNIT_STONEMAN_SAINT_SETTLER"):
+		iUnitAi = UnitAITypes.UNITAI_SETTLE
+
+	pNewUnit = pPlayer.initUnit(iUnitTypeNew, iX, iY, iUnitAi, DirectionTypes.DIRECTION_SOUTH)
         
     # Automatically copies XP, Level, Promotions, Damage, Name, and kills pOldUnit
 	pNewUnit.convert(pUnit)
 						
-
-def convertStoneMaidens(iPlayer, iUnitTypeOld, iUnitTypeNew, pPlot = None):
+def convertManyStoneMaidens(iPlayer, iUnitTypeOld, iUnitTypeNew, pPlot = None):
 	iEffect = gc.getInfoTypeForString("EFFECT_SPELL1")
 	pPlayer = gc.getPlayer(iPlayer)
 	if pPlayer.isNone() or not pPlayer.isAlive():
@@ -896,13 +925,13 @@ def convertStoneMaidens(iPlayer, iUnitTypeOld, iUnitTypeNew, pPlot = None):
 		if not loopUnit.isNone() and not loopUnit.isDead():
 			if loopUnit.getUnitType() == iUnitTypeOld:
 				if pPlot is None:
-					if loopUnit.getLevel() >= 5:
+					if loopUnit.getLevel() >= 5 and (iUnitTypeNew == gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN_SETTLER") or iUnitTypeNew == gc.getInfoTypeForString("UNIT_STONEMAN_SAINT_SETTLER")):
 						continue #AI won't sacrifice maiden that is level 5 or have been around for a while
 				lUnitsToConvert.append(loopUnit)
 		(loopUnit, iterVal) = pPlayer.nextUnit(iterVal, False)
 
+	bSkippedUnit = False
 	for pOldUnit in lUnitsToConvert:
-		bSkippedUnit = False
 		iX = pOldUnit.getX()
 		iY = pOldUnit.getY()
 		CvUtil.pyPrint("DEBUG STONEMEN: found candidate at (" + str(iX) + "," + str(iY) + ")")
@@ -969,6 +998,7 @@ def onSelectionGroupPushMission(self, argsList):
 					if not pLoopUnit.isNone():
 						if pLoopUnit.getOwner() == eOwner:
 							pLoopUnit.changeExperience(3, -1, False, False, False)
+				
 	return
 
 def getPopGrowthBuildings():
@@ -1012,3 +1042,29 @@ def isCityAtGrowthCap(pCity):
 	iNetHappy = pCity.happyLevel() - pCity.unhappyLevel(0)
 	iNetHealth = pCity.goodHealth() - pCity.badHealth(False)
 	return (iNetHappy <= 1) or (iNetHealth <= 1)
+
+#If a Settler unit is destroyed, deactivate ritual
+def onUnitKilled(self, argsList):
+	'Unit Killed'
+	pUnit, iKillerPlayer = argsList
+
+	iPlayer = pUnit.getOwner()
+	pPlayer = gc.getPlayer(iPlayer)
+
+	iType1 = gc.getInfoTypeForString("UNIT_STONEMAN_MAIDEN_SETTLER")
+	iType2 = gc.getInfoTypeForString("UNIT_STONEMAN_SAINT_SETTLER")
+
+	if pUnit.getUnitType() == iType1 or pUnit.getUnitType() == iType2:
+
+		bHasValidUnits = False
+
+		(loopUnit, iterVal) = pPlayer.firstUnit(False)
+		while loopUnit:
+			if loopUnit != pUnit and not loopUnit.isNone() and not loopUnit.isDead():
+				if loopUnit.getUnitType() == iType1 or loopUnit.getUnitType() == iType2:
+					bHasValidUnits = True
+					break
+			(loopUnit, iterVal) = pPlayer.nextUnit(iterVal, False)
+
+		if not bHasValidUnits:
+			pPlayer.setFlagValue(gc.getInfoTypeForString("TXT_KEY_FLAG_STONEMAN_SETTLEACTIVE"), 0)

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- edited with XMLSPY v2004 rel. 2 U (http://www.xmlspy.com) by Alex Mantzaris (Firaxis Games) -->
+<!-- Sid Meier's Civilization 4 -->
+<!-- Copyright Firaxis Games 2005 -->
+<!-- -->
+<!-- Game Text - New -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+
+<TEXT>
+	<Tag>TXT_KEY_HANDICAP_ASCENDED</Tag>
+		<English>Ascended</English>
+		<French>Ascended</French>
+		<German>Ascended</German>
+		<Italian>Ascended</Italian>
+		<Spanish>Ascended</Spanish>	
+</TEXT>	
+<TEXT>
+	<Tag>TXT_KEY_HANDICAP_ASCENDED_HELP</Tag>
+		<English>Ascended</English>
+		<French>Ascended</French>
+		<German>Ascended</German>
+		<Italian>Ascended</Italian>
+		<Spanish>Ascended</Spanish>	
+</TEXT>
+<TEXT>
+	<Tag>TXT_KEY_HANDICAP_DIVINE</Tag>
+		<English>Divine</English>
+		<French>Divine</French>
+		<German>Divine</German>
+		<Italian>Divine</Italian>
+		<Spanish>Divine</Spanish>	
+</TEXT>	
+<TEXT>
+	<Tag>TXT_KEY_HANDICAP_DIVINE_HELP</Tag>
+		<English>Divine</English>
+		<French>Divine</French>
+		<German>Divine</German>
+		<Italian>Divine</Italian>
+		<Spanish>Divine</Spanish>	
+</TEXT>
+<TEXT>
+	<Tag>TXT_KEY_HANDICAP_GODLIKE</Tag>
+		<English>Godlike</English>
+		<French>Godlike</French>
+		<German>Godlike</German>
+		<Italian>Godlike</Italian>
+		<Spanish>Godlike</Spanish>	
+</TEXT>	
+<TEXT>
+	<Tag>TXT_KEY_HANDICAP_GODLIKE_HELP</Tag>
+		<English>Godlike</English>
+		<French>Godlike</French>
+		<German>Godlike</German>
+		<Italian>Godlike</Italian>
+		<Spanish>Godlike</Spanish>	
+</TEXT>
+<TEXT>
+	<Tag>TXT_KEY_HANDICAP_CATACLYSM</Tag>
+		<English>Cataclysm</English>
+		<French>Cataclysm</French>
+		<German>Cataclysm</German>
+		<Italian>Cataclysm</Italian>
+		<Spanish>Cataclysm</Spanish>	
+</TEXT>	
+<TEXT>
+	<Tag>TXT_KEY_HANDICAP_CATACLYSM_HELP</Tag>
+		<English>Cataclysm</English>
+		<French>Cataclysm</French>
+		<German>Cataclysm</German>
+		<Italian>Cataclysm</Italian>
+		<Spanish>Cataclysm</Spanish>	
+</TEXT>
+<TEXT>
+	<Tag>TXT_KEY_HANDICAP_AGARES</Tag>
+		<English>Agares</English>
+		<French>Agares</French>
+		<German>Agares</German>
+		<Italian>Agares</Italian>
+		<Spanish>Agares</Spanish>	
+</TEXT>	
+<TEXT>
+	<Tag>TXT_KEY_HANDICAP_AGARES_HELP</Tag>
+		<English>Agares</English>
+		<French>Agares</French>
+		<German>Agares</German>
+		<Italian>Agares</Italian>
+		<Spanish>Agares</Spanish>	
+</TEXT>
+<TEXT>
+	<Tag>TXT_KEY_HANDICAP_AGARES_PLUS</Tag>
+		<English>Agares+</English>
+		<French>Agares+</French>
+		<German>Agares+</German>
+		<Italian>Agares+</Italian>
+		<Spanish>Agares+</Spanish>	
+</TEXT>	
+<TEXT>
+	<Tag>TXT_KEY_HANDICAP_AGARES_PLUS_HELP</Tag>
+		<English>Agares+</English>
+		<French>Agares+</French>
+		<German>Agares+</German>
+		<Italian>Agares+</Italian>
+		<Spanish>Agares+</Spanish>	
+</TEXT>
+<TEXT>
+	<Tag>TXT_KEY_HANDICAP_THE_ONE</Tag>
+		<English>The One</English>
+		<French>The One</French>
+		<German>The One</German>
+		<Italian>The One</Italian>
+		<Spanish>The One</Spanish>	
+</TEXT>	
+<TEXT>
+	<Tag>TXT_KEY_HANDICAP_THE_ONE_HELP</Tag>
+		<English>The One</English>
+		<French>The One</French>
+		<German>The One</German>
+		<Italian>The One</Italian>
+		<Spanish>The One</Spanish>	
+</TEXT>
+<TEXT>
+	<Tag>TXT_KEY_HANDICAP_IDOL</Tag>
+		<English>Archangel</English>
+		<French>Archangel</French>
+		<German>Archangel</German>
+		<Italian>Archangel</Italian>
+		<Spanish>Archangel</Spanish>	
+</TEXT>	
+<TEXT>
+	<Tag>TXT_KEY_HANDICAP_Idol_HELP</Tag>
+		<English>Archangel</English>
+		<French>Archangel</French>
+		<German>Archangel</German>
+		<Italian>Archangel</Italian>
+		<Spanish>Archangel</Spanish>	
+</TEXT>
+</Civ4GameText>

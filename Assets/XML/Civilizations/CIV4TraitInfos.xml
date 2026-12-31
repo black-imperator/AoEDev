@@ -1612,7 +1612,7 @@
 		<TraitInfo>		<!-- _SHINING 2 -->
 			<Type>TRAIT_SHINING2</Type>
 			<ParentTrait>TRAIT_SHINING</ParentTrait>
-			<NextTrait>TRAIT_SHINING</NextTrait>
+			<NextTrait>TRAIT_SHINING3</NextTrait>
 			<iLevel>2</iLevel>
 			<iMinRequiredPoints>300</iMinRequiredPoints>
 			<TraitClass>TRAITCLASS_EMERGENT</TraitClass>

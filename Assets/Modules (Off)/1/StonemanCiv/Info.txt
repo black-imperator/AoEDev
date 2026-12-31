@@ -12,7 +12,7 @@ Wonderblundr
 
 ;Use this for versions of your own module. 1.0, 1.1, A, etc.
 [version]
-0.11
+0.21
 
 ;What version of AoE this module was last updated for. This template was introduced v387.
 ;Refer to the SVN ver, or version.txt in the mod folder (assuming Black Imperator updated it...)
@@ -56,6 +56,21 @@ Adds the Tzimachu, a fallow civilization of living statues that grow through pro
 Theme music is The Sorceress Queen III by Skeleton Mage (used with their permission)
 
 See ArtCredits.txt for art sources/credits.
+
+V 0.2
+- Stonemen improvements can now be built on desert and marsh tiles (as well as their hell-terrain variants)
+- Entropic Shrines no longer have a chance to discover Mana
+- A couple of typo and python fixes
+- Great People replacements should be able build their respective wonders again
+- Garden Districts should now properly give Stonemen specialists to the nearest cities
+- Buffed the base Ziggurat, Stone Forest, and Great Spire yields a little
+- Buffed the base Spire and Spire district yields a little
+- Buffed Palace District yield and resource discovery chance a little
+- Changed Itinnu's Strength promo to give +1 Attack and Defense strength instead of +100% Strength, which may have been a little busted
+- Adjusted their civilization strategy guide slightly, and fixed a bug where the strategy text wouldn't appear in the game start popup
+- Gilded Builders can now build Masters Halls, to make them inline with the Great Engineer Rework module
+- Stone Maidens and Stone Dancers built while the Stone Dance ritual is active should now properly be able to settle new cities.
+
 
 V 0.11
 - Added the Coastal Monument UB, which replaces the Lighthouse and gives commerce on water tiles instead of food

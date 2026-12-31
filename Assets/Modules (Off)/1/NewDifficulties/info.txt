@@ -1,0 +1,92 @@
+;THIS IS A TEMPLATE, PLEASE USE IT
+;comments start with a semicolon and are ignored, and here for your convenience
+
+;User-readable name of the module, please keep the folder name and module name
+;starting with the same letter(s) to help avoid load sequencing issues.
+[name]
+New Difficulties
+
+;This is you!
+[author]
+Atmqsphere
+
+;Use this for versions of your own module. 1.0, 1.1, A, etc.
+[version]
+1.0
+
+;What version of AoE this module was last updated for. This template was introduced v387.
+;Refer to the SVN ver, or version.txt in the mod folder (assuming Black Imperator updated it...)
+[aoeversion]
+388
+
+;Use this to allow the user to sort by tags. Comma separated. Valid tags are:
+;Civ(N)      | Entirely new civs
+;Civ(E)      | When your module heavily edits a civ
+;Art         | Graphical packs and the like
+;Joke        | Meme and joke packs
+;Mech        | Mechanical system introduced or overhaul to one
+;Lead        | New leaders or content specifically tied to leaders
+;Bal         | Balance adjustments
+;Event       | Adds new or adjusts events
+[tags]
+Bal
+
+;List any modules you support as a soft optional dependency that you want to be loaded after.
+;This isn't needed if you're ADDING something based on the other mod, but only if you want to overwrite with higher priority than the other mod.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-soft]
+
+;List any modules you require as a HARD dependency here.
+;Refer to the exact folder name of that module, NOT the [name] field!
+[dependency-hard]
+
+;If this module should NOT be run alongside another (e.g. you both overhaul the same leader)
+;As dependency, use the exact folder name of that module, NOT the [name] field!
+[incompatible]
+NoDebuffDifficulty
+;This shows up as a tooltip when the user mouses over it in the launcher.
+;Please keep it as short as possible, ideally even shorter than this line here.
+[shortdesc]
+Adds new difficulties!
+
+;Longer description to tell how awesome your stuff is.
+[desc]
+Archangel: A bridge between Immortal and Deity, only change from Immortal is now the AI gets its second settler. All values are compared against Deity.
+
+*Each difficulty jump will slightly increase barbarians from now on.
+
+Ascended:
+Player changes: Technologies cost 4% more
+AI Changes: Cities grow 6% faster, training speed is 8% faster.
+First player to beat:
+
+
+Divine: 
+Player changes: Units cost 10% more to produce, technologies cost 8% more, 1 less free health in all cities. 
+AI changes: Starts with an extra scout and worker unit, AI's wonders and rituals/projects are 10% cheaper, unit upkeep is 7% less, unit supply cost is 17% less, unit upgrade cost is 20% less, cities grow 6% faster, training speed is 8% faster, AI starts with Mysticism.
+*Barbarian Changes: Cities spawn with a second defender from now on.
+First player to beat:
+
+
+Cataclysm:
+Player changes: Units cost 10% more to produce, technologies cost 8% more, 1 less free health and happiness in all cities. 
+AI Changes: Starts with an extra scout and worker unit, AI's wonders and rituals/projects are 15% cheaper, not-wonder buildings and units are 8% cheaper, civic upkeep reduced by 8%, unit upkeep costs are 7% less, unit supply cost is 17% less, unit upgrade cost is 20% less, cities grow 6% faster, training speed is 8% faster, AI starts with Mysticism. Also the start unit multiplier is one more than deity, so they should spawn with THREE settlers!
+First player to beat:
+
+
+
+Agares: Venturing further into Agares' hell is not advised, as none have ever returned - hence the missing documentation.
+Player changes:
+AI Changes:
+First player to beat:
+
+Agares+:
+Player changes:
+AI Changes:
+First player to beat:
+
+The One:
+Player changes:
+AI Changes:
+First player to beat:
+

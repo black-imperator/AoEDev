@@ -12,7 +12,7 @@
 			<ShortDescription>TXT_KEY_CIV_STONEMAN_SHORT_DESC</ShortDescription>
 			<Adjective>TXT_KEY_CIVILIZATION_STONEMAN_ADJ</Adjective>
 			<Civilopedia>TXT_KEY_CIVILIZATION_STONEMAN_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_CIV_STONEMAN_STRATEGY</Strategy>
+			<Strategy>TXT_KEY_CIV_STONEMEN_STRATEGY</Strategy>
 			<DefaultPlayerColor>PLAYERCOLOR_STONEMAN</DefaultPlayerColor>
 			<ArtDefineTag>ART_DEF_CIVILIZATION_STONEMAN</ArtDefineTag>
 			<ArtStyleType>ARTSTYLE_ARCANE</ArtStyleType>

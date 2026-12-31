@@ -1294,8 +1294,8 @@
 		<CivicInfo>		<!-- Caste System -->
 			<CivicOptionType>CIVICOPTION_LABOR</CivicOptionType>
 			<Type>CIVIC_CASTE_SYSTEM</Type>
-			<Description>TXT_KEY_CIVIC_CASTE_SYSTEM_OVR</Description>
-			<Civilopedia>TXT_KEY_CIVIC_CASTE_SYSTEM_OVR</Civilopedia>
+			<Description>TXT_KEY_CIVIC_CASTE_SYSTEM_C_OVR</Description>
+			<Civilopedia>TXT_KEY_CIVIC_CASTE_SYSTEM_C_OVR</Civilopedia>
 			<Strategy>TXT_KEY_CIVIC_CASTE_SYSTEM_STRATEGY</Strategy>
 			<Help>TXT_KEY_CIVIC_CASTE_SYSTEM_HELP</Help>
 			<Button>Modules/1/CatsCivics/Art/Interface/Buttons/Civics/CatsCivics_caste_system.dds</Button>

@@ -11,5 +11,13 @@
 			<Type>FLAG_STONEMAN_WORLDSPELL</Type>
 			<Description>TXT_KEY_FLAG_STONEMAN_WORLDSPELL</Description>
 		</FlagInfo>
+		<FlagInfo>
+			<Type>FLAG_STONEMAN_SETTLEACTIVE</Type>
+			<Description>TXT_KEY_FLAG_STONEMAN_SETTLEACTIVE</Description>
+		</FlagInfo>
+		<FlagInfo>
+			<Type>FLAG_STONEMAN_STARTING_SETTLER</Type>
+			<Description>TXT_KEY_FLAG_STONEMAN_STARTING_SETTLER</Description>
+		</FlagInfo>
 	</FlagInfos>
 </Civ4FlagInfos>
