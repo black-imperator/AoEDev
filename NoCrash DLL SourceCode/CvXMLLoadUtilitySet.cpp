@@ -3436,7 +3436,7 @@ void CvXMLLoadUtility::SetVariableListTagPair(int **ppiList, const TCHAR* szRoot
 						{
 							iIndexVal = FindInInfoClass(szTextVal);
 
-							if (iIndexVal != -1)
+							if (iIndexVal >= 0 && iIndexVal < iInfoBaseLength)
 							{
 								GetNextXmlVal(&piList[iIndexVal]);
 							}
@@ -3504,7 +3504,7 @@ void CvXMLLoadUtility::SetVariableListTagPair(bool **ppbList, const TCHAR* szRoo
 						if (GetChildXmlVal(szTextVal))
 						{
 							iIndexVal = FindInInfoClass(szTextVal);
-							if (iIndexVal != -1)
+							if (iIndexVal >= 0 && iIndexVal < iInfoBaseLength)
 							{
 								GetNextXmlVal(&pbList[iIndexVal]);
 							}
@@ -3572,7 +3572,7 @@ void CvXMLLoadUtility::SetVariableListTagPair(float **ppfList, const TCHAR* szRo
 						if (GetChildXmlVal(szTextVal))
 						{
 							iIndexVal = FindInInfoClass(szTextVal);
-							if (iIndexVal != -1)
+							if (iIndexVal >= 0 && iIndexVal < iInfoBaseLength)
 							{
 								GetNextXmlVal(&pfList[iIndexVal]);
 							}
@@ -3640,7 +3640,7 @@ void CvXMLLoadUtility::SetVariableListTagPair(CvString **ppszList, const TCHAR* 
 						if (GetChildXmlVal(szTextVal))
 						{
 							iIndexVal = FindInInfoClass(szTextVal);
-							if (iIndexVal != -1)
+							if (iIndexVal >= 0 && iIndexVal < iInfoBaseLength)
 							{
 								GetNextXmlVal(pszList[iIndexVal]);
 							}
@@ -3708,7 +3708,7 @@ void CvXMLLoadUtility::SetVariableListTagPair(int **ppiList, const TCHAR* szRoot
 						if (GetChildXmlVal(szTextVal))
 						{
 							iIndexVal = GC.getTypesEnum(szTextVal);
-							if (iIndexVal != -1)
+							if (iIndexVal >= 0 && iIndexVal < iTagListLength)
 							{
 								GetNextXmlVal(&piList[iIndexVal]);
 							}
@@ -3777,7 +3777,7 @@ void CvXMLLoadUtility::SetVariableListTagPairForAudioScripts(int **ppiList, cons
 						if (GetChildXmlVal(szTextVal))
 						{
 							iIndexVal =	GC.getTypesEnum(szTextVal);
-							if (iIndexVal != -1)
+							if (iIndexVal >= 0 && iIndexVal < iTagListLength)
 							{
 								GetNextXmlVal(szTemp);
 								if ( szTemp.GetLength() > 0 )
@@ -3861,7 +3861,7 @@ void CvXMLLoadUtility::SetVariableListTagPairForAudioScripts(int **ppiList, cons
 						if (GetChildXmlVal(szTextVal))
 						{
 							iIndexVal = FindInInfoClass(szTextVal);
-							if (iIndexVal != -1)
+							if (iIndexVal >= 0 && iIndexVal < iInfoBaseLength)
 							{
 								GetNextXmlVal(szTemp);
 								if ( szTemp.GetLength() > 0 )
@@ -3945,7 +3945,7 @@ void CvXMLLoadUtility::SetVariableListTagPair(bool **ppbList, const TCHAR* szRoo
 						if (GetChildXmlVal(szTextVal))
 						{
 							iIndexVal =	GC.getTypesEnum(szTextVal);
-							if (iIndexVal != -1)
+							if (iIndexVal >= 0 && iIndexVal < iTagListLength)
 							{
 								GetNextXmlVal(&pbList[iIndexVal]);
 							}
@@ -4013,7 +4013,7 @@ void CvXMLLoadUtility::SetVariableListTagPair(CvString **ppszList, const TCHAR* 
 						if (GetChildXmlVal(szTextVal))
 						{
 							iIndexVal =	GC.getTypesEnum(szTextVal);
-							if (iIndexVal != -1)
+							if (iIndexVal >= 0 && iIndexVal < iTagListLength)
 							{
 								GetNextXmlVal(pszList[iIndexVal]);
 							}
