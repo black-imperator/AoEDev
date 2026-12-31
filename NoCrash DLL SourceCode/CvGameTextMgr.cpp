@@ -29276,7 +29276,7 @@ void CvGameTextMgr::setCommerceHelp(CvWStringBuffer &szBuffer, CvCity& city, Com
 			iModifier += iBonusResearchMod;
 		}
 	}
-	int iBonusCommerceMod = 0;
+	int iBonusCommerceMod = city.getBonusCommerceRateModifier(eCommerceType);	// from buildings' BonusCommerceModifiers
 	int iNumBonus = 0;
 	for (int eBonus = 0; eBonus < GC.getNumBonusInfos(); eBonus++)
 	{
