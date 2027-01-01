@@ -5,7 +5,7 @@ gc = CyGlobalContext()
 def reqGreatWorks(caster):
 	iPlayer = caster.getOwner()
 	pPlayer = gc.getPlayer(iPlayer)
-	if pPlayer.isFoundedFirstCity == False :
+	if pPlayer.isFoundedFirstCity() == False :
 		return False
 	if pPlayer.isHuman() == False:
 		prodNeededTotal = 0
