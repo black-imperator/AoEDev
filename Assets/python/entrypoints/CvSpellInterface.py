@@ -10410,6 +10410,7 @@ def perTurnApophis(pCaster):
 				pCaster.changeImmortal(-100)
 				pCaster.kill(False,-1)
 				newUnit = pPlayer.initUnit(iUnit, pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+				return
 				
 def spellHauntedBreath(pCaster):
 	getPlot		= CyMap().plot
