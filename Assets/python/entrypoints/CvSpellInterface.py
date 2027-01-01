@@ -14602,9 +14602,9 @@ def helpMasterBuildings (argsList):
 					elif pCity.canConstruct(gc.getPromotionInfo(iPromoBonus).getPrereqBuildingAND(iBuildingAND), False, False, False):
 						if not gc.getPromotionInfo(iPromoBonus).getPrereqBuildingAND(iBuildingAND) in lNoBuilding:
 							lNoBuilding.append(gc.getPromotionInfo(iPromoBonus).getPrereqBuildingAND(iBuildingAND))
-				if iNumBuildCount == 0 and gc.getPromotionInfo(iPromoBonus).getNumPrereqBuildingORs == 0:
+				if iNumBuildCount == 0 and gc.getPromotionInfo(iPromoBonus).getNumPrereqBuildingORs() == 0:
 					lPromoBuilding.append(iPromoBonus)
-				elif iNumBuildCount == 0 and gc.getPromotionInfo(iPromoBonus).getNumPrereqBuildingORs > 0:
+				elif iNumBuildCount == 0 and gc.getPromotionInfo(iPromoBonus).getNumPrereqBuildingORs() > 0:
 					for iBuildingOR in range(gc.getPromotionInfo(iPromoBonus).getNumPrereqBuildingORs()):
 						if pCity.getNumBuilding(gc.getPromotionInfo(iPromoBonus).getPrereqBuildingOR(iBuildingOR)) > 0:
 							if not iPromoBonus in lPromoBuilding:
