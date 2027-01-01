@@ -1,3 +1,4 @@
+#include	"CvFragHeap.h"
 #pragma once
 
 //	$Revision: #2 $		$Author: mbreitkreutz $ 	$DateTime: 2005/06/13 13:35:55 $
@@ -235,7 +236,7 @@ T* FFreeListTrashArray<T>::add()
 		iIndex = m_iLastIndex;
 	}
 
-	m_pArray[iIndex].pData = new T;
+	m_pArray[iIndex].pData = CvFragHeap::create<T>();
 	m_pArray[iIndex].iNextFreeIndex = FFreeList::INVALID_INDEX;
 
 	m_pArray[iIndex].pData->setID(m_iCurrentID + iIndex);
@@ -313,7 +314,7 @@ bool FFreeListTrashArray<T>::removeAt(int iID)
 	{
 		if (((iID & FLTA_ID_MASK) == 0) || (m_pArray[iIndex].pData->getID() == iID))
 		{
-			delete m_pArray[iIndex].pData;
+			CvFragHeap::destroy(m_pArray[iIndex].pData);
 			m_pArray[iIndex].pData = NULL;
 
 			m_pArray[iIndex].iNextFreeIndex = m_iFreeListHead;
@@ -351,7 +352,7 @@ void FFreeListTrashArray<T>::removeAll()
 		m_pArray[iI].iNextFreeIndex = FFreeList::INVALID_INDEX;
 		if (m_pArray[iI].pData != NULL)
 		{
-			delete m_pArray[iI].pData;
+			CvFragHeap::destroy(m_pArray[iI].pData);
 		}
 		m_pArray[iI].pData = NULL;
 	}
@@ -442,7 +443,7 @@ inline void FFreeListTrashArray< T >::Read( FDataStreamBase* pStream )
 
 	for ( i = 0; i < iCount; i++ )
 	{
-		T* pData = new T;
+		T* pData = CvFragHeap::create<T>();
 		pStream->Read( sizeof ( T ), ( byte* )pData );
 		load( pData );
 	}
@@ -510,7 +511,7 @@ inline void ReadStreamableFFreeListTrashArray( FFreeListTrashArray< T >& flist, 
 
 	for ( i = 0; i < iCount; i++ )
 	{
-		T* pData = new T;
+		T* pData = CvFragHeap::create<T>();
 		pData->read( pStream );
 		flist.load( pData );
 	}
