@@ -10496,9 +10496,6 @@ def reqDefensiveWave(pCity):
 					if pTeam.isAtWar(iLoopTeam): # The water hurts only enemy units
 						return True
 	return False
-
-
-	return True
 # Hydromancer leader - City spell - Defensive wave END
 # Scorched Earth leader - City spell - Circle of Flames
 def spellCircleOfFlames(pCity):
