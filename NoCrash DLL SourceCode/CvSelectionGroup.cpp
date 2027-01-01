@@ -1046,6 +1046,11 @@ bool CvSelectionGroup::canStartMission(int iMission, int iData1, int iData2, CvP
 		case MISSION_BUILD:
 
 			FAssertMsg(((BuildTypes)iData1) < GC.getNumBuildInfos(), "Invalid Build");
+			// An out-of-range build indexes past the build info array in canBuild
+			if (iData1 < 0 || iData1 >= GC.getNumBuildInfos())
+			{
+				return false;
+			}
 			if (pLoopUnit->canBuild(pPlot, ((BuildTypes)iData1), bTestVisible))
 			{
 				return true;

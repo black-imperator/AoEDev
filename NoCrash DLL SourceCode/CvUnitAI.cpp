@@ -28774,6 +28774,8 @@ bool CvUnitAI::AI_fort()
 	CvPlot* pBestFortPlot = NULL;
 	int iBestBuildValue=-1;
 	BuildTypes eBestBuild=NO_BUILD;
+	// eBestBuild is reset for every city site; remember the one that belongs to pBestFortPlot
+	BuildTypes eBestFortBuild=NO_BUILD;
 	BuildTypes eBuild=NO_BUILD;
 
 	for (int iI = 0; iI < GET_PLAYER(getOwnerINLINE()).AI_getNumCitySites(); iI++)
@@ -28828,6 +28830,7 @@ bool CvUnitAI::AI_fort()
 										iBestFortValue = iValue;
 										pBestPlot = getPathEndTurnPlot();
 										pBestFortPlot = pCitySitePlot;
+										eBestFortBuild = eBestBuild;
 									}
 								}
 							}
@@ -28838,10 +28841,9 @@ bool CvUnitAI::AI_fort()
 		}
 	}
 
-	if ((pBestPlot != NULL) && (pBestFortPlot != NULL))
+	if ((pBestPlot != NULL) && (pBestFortPlot != NULL) && (eBestFortBuild != NO_BUILD))
 	{
-		FAssertMsg(eBestBuild != NO_BUILD, "BestBuild is not assigned a valid value");
-		FAssertMsg(eBestBuild < GC.getNumBuildInfos(), "BestBuild is assigned a corrupt value");
+		FAssertMsg(eBestFortBuild < GC.getNumBuildInfos(), "BestBuild is assigned a corrupt value");
 		if (!atPlot(pBestFortPlot))
 		{
 			getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), MOVE_SAFE_TERRITORY, false, false, MISSIONAI_BUILD, pBestFortPlot);
@@ -28849,7 +28851,7 @@ bool CvUnitAI::AI_fort()
 		else
 		{
 			FAssert(!atPlot(pBestPlot));
-			getGroup()->pushMission(MISSION_BUILD, eBestBuild, -1, 0, false, false, MISSIONAI_BUILD, pBestFortPlot);
+			getGroup()->pushMission(MISSION_BUILD, eBestFortBuild, -1, 0, false, false, MISSIONAI_BUILD, pBestFortPlot);
 		}
 		return true;
 	}
