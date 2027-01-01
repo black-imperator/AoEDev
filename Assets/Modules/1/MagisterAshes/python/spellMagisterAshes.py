@@ -164,7 +164,7 @@ def exploreLairBreakWiddershinsCurse(pUnit, pPlot):
 			getPlot = map.plot
 			pPlot2 = getPlot(iX+iiX,iY+iiY)
 			for i in xrange(pPlot2.getNumUnits()):
-				pLoopUnit = pPlot.getUnit(i)
+				pLoopUnit = pPlot2.getUnit(i)
 				if pLoopUnit.getOwner()==gc.getORC_PLAYER() or pLoopUnit.getOwner()==gc.getDEMON_PLAYER() or pLoopUnit.getOwner()==gc.getANIMAL_PLAYER():
 					pLoopUnit.kill(False,-1)
 		game.addPlayerAdvanced(iInfernalPlayer, -1, getInfoType("LEADER_HAERLOND"), getInfoType("CIVILIZATION_ONCE_ELVES"),iPlayer)
