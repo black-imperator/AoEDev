@@ -694,7 +694,7 @@ def effectGelaImprovement(argsList):
 		pUnit.setHasPromotion(git('PROMOTION_GELA'), False)
 		pUnit.setHasPromotion(git('PROMOTION_PIKE_OF_TEARS'), True)
 		CyInterface().addMessage(iPlayer,True,25,CyTranslator().getText("TXT_KEY_MESSAGE_TEARS_GELA",()),'AS2D_FEATUREGROWTH',3,'Art/Interface/Buttons/Improvements/pooloftears.dds',ColorTypes(8),pUnit.getX(),pUnit.getY(),True,True)
-		iRnd = CyGame().getSorenRandNum(100, "effect Gela, Pool of Tears, Plague") <= 20
+		iRnd = CyGame().getSorenRandNum(100, "effect Gela, Pool of Tears, Plague")
 		if iRnd <= 20 or (pPlayer.getStateReligion() != git('RELIGION_FELLOWSHIP_OF_LEAVES') and iRnd <= 50):
 			CyInterface().addMessage(iPlayer,True,25,CyTranslator().getText("TXT_KEY_MESSAGE_TEARS_GELA_PLAGUE",()),'AS2D_FEATUREGROWTH',3,'Art/Interface/Buttons/Improvements/pooloftears.dds',ColorTypes(8),pUnit.getX(),pUnit.getY(),True,True)
 			for iPlayer2 in range(gc.getMAX_PLAYERS()):
