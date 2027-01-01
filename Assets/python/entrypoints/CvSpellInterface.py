@@ -13779,7 +13779,7 @@ def  exploreLairFreeCiv(pUnit, pPlot, sCiv, sLeader):
 		iUCMelee		= gc.getInfoTypeForString("UNITCLASS_SPEARMAN")
 		if iCiv == gc.getInfoTypeForString("CIVILIZATION_HIPPUS"):
 			iUCMelee	= gc.getInfoTypeForString("UNITCLASS_HORSEMAN")
-		if iCiv == gc.getInfoTypeForString("CIVILIZATION_MEKARA"):
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_MEKARA_V2"):
 			iUCMelee	= gc.getInfoTypeForString("UNITCLASS_HUNTER")
 		if iCiv == gc.getInfoTypeForString("CIVILIZATION_SHEAIM"):
 			iUCMelee	= gc.getInfoTypeForString("UNITCLASS_PYRE_ZOMBIE")
@@ -13793,7 +13793,7 @@ def  exploreLairFreeCiv(pUnit, pPlot, sCiv, sLeader):
 	if pNewPlayer.isHasTech(gc.getInfoTypeForString('TECH_IRON_WORKING')):
 		# let's change our melee unit for a beter one
 		iUCMelee		= gc.getInfoTypeForString("UNITCLASS_PIKEMAN")
-		if iCiv == gc.getInfoTypeForString("CIVILIZATION_MEKARA"):
+		if iCiv == gc.getInfoTypeForString("CIVILIZATION_MEKARA_V2"):
 			iUCMelee	= gc.getInfoTypeForString("UNITCLASS_RANGER")
 		if iCiv == gc.getInfoTypeForString("CIVILIZATION_SHEAIM"):
 			iUCMelee	= gc.getInfoTypeForString("UNITCLASS_SUCCUBUS")
