@@ -13076,7 +13076,7 @@ def exploreUniqueMap(pUnit, pPlot):
 	pTeam				= pUnit.getTeam()
 	iNumPlots = CyMap().numPlots()
 	iOffset = CyGame().getSorenRandNum(iNumPlots, "Starting plot for random UF search")
-	for i in range (iOffset, iNumPlots):
+	for i in range (iOffset, iOffset + iNumPlots):
 		iPlot = CyMap().plotByIndex(i % iNumPlots)
 		if iPlot == -1 or iPlot.getImprovementType() == -1:
 			continue
