@@ -21718,7 +21718,7 @@ bool CvCity::canCreatePlotEffect(int spell) const
 	{
 		return false;
 	}
-	if (plot()->getPlotEffectType() != NO_FEATURE)
+	if (plot()->getPlotEffectType() != NO_PLOT_EFFECT)
 	{
 		return false;
 	}
@@ -21840,7 +21840,7 @@ void CvCity::cast(int spell)
 			plot()->setFeatureType((FeatureTypes)kSpell.getCreateFeatureType(), -1);
 		}
 	}
-	if (kSpell.getCreatePlotEffectType() != NO_FEATURE)
+	if (kSpell.getCreatePlotEffectType() != NO_PLOT_EFFECT)
 	{
 		if (canCreatePlotEffect(spell))
 		{
