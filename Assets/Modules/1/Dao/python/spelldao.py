@@ -58,7 +58,7 @@ def spellElementalSwarm(caster):
 				iCount = (iCount + 1)
 	for pUnit in py.getUnitList():
 		if (pUnit.isHasPromotion(iWaterAncestry) or pUnit.isHasPromotion(iFireAncestry) or pUnit.isHasPromotion(iEarthAncestry) or pUnit.isHasPromotion(iAirAncestry)):
-			pUnit.changeExperience(iCount, -1, False, False, False, False)
+			pUnit.changeExperienceComm(iCount, -1, False, False, False, False)
 
 def reqElementalUnity(caster):
 	pPlayer = gc.getPlayer(caster.getOwner())
