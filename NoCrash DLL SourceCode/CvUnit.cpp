@@ -23522,6 +23522,84 @@ bool CvUnit::canCast(int spell, bool bTestVisible, CvPlot* pTargetPlot)
 	{
 		return false;
 	}
+
+	// Speedup: cheap caster-only rejections first. The AI asks canCast() for every spell
+	// for every unit, and nearly all of those fail on one of the tests below (missing
+	// promotion, wrong unit or civilization, already cast this turn). They used to be
+	// reached only after the target scan further down, which checks range, visibility and
+	// line of sight for every plot in range. Each test here is a plain "return false" that
+	// also stands in its original place below, ahead of anything that can return true, so
+	// failing early gives the same answer.
+	{
+		CvSpellInfo& kSpell = GC.getSpellInfo(eSpell);
+		if (!isHuman() && !kSpell.isAllowAI())
+		{
+			return false;
+		}
+		if (kSpell.getPromotionPrereq1() != NO_PROMOTION && !isHasPromotion((PromotionTypes)kSpell.getPromotionPrereq1()))
+		{
+			return false;
+		}
+		if (kSpell.getPromotionPrereq2() != NO_PROMOTION && !isHasPromotion((PromotionTypes)kSpell.getPromotionPrereq2()))
+		{
+			return false;
+		}
+		const int iNumPromotionPrereqs = kSpell.getNumPromotionsPrereq();
+		if (iNumPromotionPrereqs > 0)
+		{
+			bool bHasAny = false;
+			for (int iI = 0; iI < iNumPromotionPrereqs; iI++)
+			{
+				if (isHasPromotion((PromotionTypes)kSpell.getPromotionPrereq(iI)))
+				{
+					bHasAny = true;
+					break;
+				}
+			}
+			if (!bHasAny)
+			{
+				return false;
+			}
+		}
+		if (kSpell.getUnitClassPrereq() != NO_UNITCLASS && getUnitClassType() != (UnitClassTypes)kSpell.getUnitClassPrereq())
+		{
+			return false;
+		}
+		if (kSpell.getUnitPrereq() != NO_UNIT && getUnitType() != (UnitTypes)kSpell.getUnitPrereq())
+		{
+			return false;
+		}
+		if (kSpell.getUnitCombatPrereq() != NO_UNITCOMBAT && getUnitCombatType() != (UnitCombatTypes)kSpell.getUnitCombatPrereq())
+		{
+			return false;
+		}
+		if (kSpell.getCivilizationPrereq() != NO_CIVILIZATION && getCivilizationType() != (CivilizationTypes)kSpell.getCivilizationPrereq())
+		{
+			return false;
+		}
+		if (kSpell.getReligionPrereq() != NO_RELIGION && getReligion() != (ReligionTypes)kSpell.getReligionPrereq())
+		{
+			return false;
+		}
+		if (kSpell.getStateReligionPrereq() != NO_RELIGION && GET_PLAYER(getOwnerINLINE()).getStateReligion() != (ReligionTypes)kSpell.getStateReligionPrereq())
+		{
+			return false;
+		}
+		if (kSpell.getTechPrereq() != NO_TECH && !GET_TEAM(getTeam()).isHasTech((TechTypes)kSpell.getTechPrereq()))
+		{
+			return false;
+		}
+		if (kSpell.getCasterMinLevel() != 0 && getLevel() < kSpell.getCasterMinLevel())
+		{
+			return false;
+		}
+		// With bTestVisible a spell flagged DisplayWhenDisabled returns true before the
+		// has-casted test is reached, so only take this shortcut for real cast checks.
+		if (!bTestVisible && !kSpell.isIgnoreHasCasted() && isHasCasted())
+		{
+			return false;
+		}
+	}
 	/*************************************************************************************************/
 	/**	END																							**/
 	/*************************************************************************************************/
@@ -23533,7 +23611,8 @@ bool CvUnit::canCast(int spell, bool bTestVisible, CvPlot* pTargetPlot)
 		bValid = false;
 		int iRange = getSpellTargetRange(eSpell);//GC.getSpellInfo(eSpell).getTargetRange();// + getSpellExtraRange();
 		int iDX, iDY;
-		for (iDX = -(iRange); iDX <= iRange; iDX++)
+		// the inner break only left the inner loop; stop scanning once a target is found
+		for (iDX = -(iRange); iDX <= iRange && !bValid; iDX++)
 		{
 			for (iDY = -(iRange); iDY <= iRange; iDY++)
 			{
