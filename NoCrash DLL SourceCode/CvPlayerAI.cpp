@@ -2511,12 +2511,8 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 		}
 	}
 
-	std::vector<int> paiBonusCount;
-
-	for (int iI = 0; iI < GC.getNumBonusInfos(); iI++)
-	{
-		paiBonusCount.push_back(0);
-	}
+	// one allocation instead of growing by push_back; this runs for every candidate plot
+	std::vector<int> paiBonusCount(GC.getNumBonusInfos(), 0);
 
 	if (iMinRivalRange != -1)
 	{
@@ -10905,7 +10901,10 @@ int CvPlayerAI::AI_bonusVal(BonusTypes eBonus, int iChange) const
 /**								---- Start Original Code ----									**
 	if ((iChange == 0) || ((iChange == 1) && (iBonusCount == 0)) || ((iChange == -1) && (iBonusCount == 1)))
 /**								----  End Original Code  ----									**/
-	if (GC.getBonusInfo(eBonus).getBonusClassType() == GC.getDefineINT("BONUSCLASS_MANA"))
+	// getDefineINT is a string-keyed lookup and this runs for every bonus plot in city-site
+	// evaluation, so look the mana class up once per call instead of twice.
+	const bool bMana = (GC.getBonusInfo(eBonus).getBonusClassType() == GC.getDefineINT("BONUSCLASS_MANA"));
+	if (bMana)
 	{
 		if (iChange + iBonusCount < 4)
 		{
@@ -10931,7 +10930,7 @@ int CvPlayerAI::AI_bonusVal(BonusTypes eBonus, int iChange) const
 
 //FfH: Added by Kael 12/08/2007
 	iValue += GC.getBonusInfo(eBonus).getBadAttitude() * GC.getLeaderHeadInfo(getPersonalityType()).getAttitudeBadBonus() * 100;
-	if (GC.getBonusInfo(eBonus).getBonusClassType() == GC.getDefineINT("BONUSCLASS_MANA"))
+	if (bMana)
 	{
 		iValue += 100;
 	}
