@@ -799,7 +799,7 @@ def postCombatStephanos(pCaster, pOpponent):
 		if not CyGame().isHasTrophy(t):
 			CyGame().changeTrophyValue(t, 1)
 
-def postCombatTreant(pCaster):
+def postCombatTreant(pCaster, pOpponent=None):
 	pPlot = pCaster.plot()
 	if pPlot.getFeatureType() == -1:
 		if pPlot.canHaveFeature(getInfoType('FEATURE_FOREST_NEW')):
