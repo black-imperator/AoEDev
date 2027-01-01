@@ -2492,7 +2492,7 @@ def spellKidnap(caster):
 		iSpec = getInfoType('SPECIALISTCLASS_GREAT_HEALER')
 	if pCity.getFreeSpecialistClassCount(getInfoType('SPECIALISTCLASS_GREAT_MERCHANT')) > 0:
 		iUnit = getInfoType('UNIT_MERCHANT')
-		iSpec = getInfoType('SPECIALIST_GREAT_MERCHANT')
+		iSpec = getInfoType('SPECIALISTCLASS_GREAT_MERCHANT')
 	if pCity.getFreeSpecialistClassCount(getInfoType('SPECIALISTCLASS_GREAT_ENGINEER')) > 0:
 		iUnit = getInfoType('UNIT_ENGINEER')
 		iSpec = getInfoType('SPECIALISTCLASS_GREAT_ENGINEER')
