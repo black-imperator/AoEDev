@@ -26550,8 +26550,8 @@ void CvUnit::castAddPromotion(int spell, CvPlot* pTargetPlot)
 													}
 													if (GC.getPromotionInfo(ePromotion1).getDuration() > 0 && spellData->bPermanent)
 													{
-														pLoopUnit->setPromotionDuration(ePromotion1, -1);
-														pLoopUnit->setPermanentSpellPromotion(ePromotion1, true);
+														pBestUnit->setPromotionDuration(ePromotion1, -1);
+														pBestUnit->setPermanentSpellPromotion(ePromotion1, true);
 													}
 												}
 											}
