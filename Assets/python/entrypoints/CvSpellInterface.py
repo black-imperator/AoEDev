@@ -15110,6 +15110,7 @@ def spellTakeEquipment(pCaster):
 					if pUnit.isCommunalProperty() and pUnit.isHasPromotion(iBestEquipment):
 						pUnit.setHasPromotion(iBestEquipment, False)
 						pCaster.setHasPromotion(iBestEquipment, True)
+						break
 			else:
 				iEquipment = lEquipmentList[0]
 				for iUnit in xrange(pPlot.getNumUnits()):
@@ -15117,6 +15118,7 @@ def spellTakeEquipment(pCaster):
 					if pUnit.isCommunalProperty() and pUnit.isHasPromotion(iEquipment):
 						pUnit.setHasPromotion(iEquipment, False)
 						pCaster.setHasPromotion(iEquipment, True)
+						break
 # SPELL_DROP_EQUIPMENT
 def helpDropEquipment(argsList):
 	eSpell, pCaster = argsList
