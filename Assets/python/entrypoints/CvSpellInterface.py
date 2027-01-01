@@ -4013,10 +4013,10 @@ def spellSanctify(caster):
 			pPlot.setBonusType(-1)
 		pPlayer.changeGlobalCounterContrib(-1)
                 for x,y in plotsInRange( caster.getX(), caster.getY(), iRange ):
-                        pPlot = getPlot(x,y)
-                        if not pPlot.isNone():
-                                for i in xrange(pPlot.getNumUnits()):
-                                        pUnit = pPlot.getUnit(i)
+                        pLoopPlot = getPlot(x,y)
+                        if not pLoopPlot.isNone():
+                                for i in xrange(pLoopPlot.getNumUnits()):
+                                        pUnit = pLoopPlot.getUnit(i)
                                         if pUnit.getUnitType() == iCrossroad:
                                                 pUnit.kill(True,0)
 
