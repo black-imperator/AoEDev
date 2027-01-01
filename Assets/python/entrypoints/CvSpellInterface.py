@@ -2782,15 +2782,15 @@ def spellPillarofFire(caster):
 		for i in xrange(pBestPlot.getNumUnits()):
 			pUnit = pBestPlot.getUnit(i)
 			pUnit.doDamage(50, 75, caster, getInfoType('DAMAGE_FIRE'), True)
-		if (pPlot.getFeatureType() == getInfoType('FEATURE_FOREST') or pPlot.getFeatureType() == getInfoType('FEATURE_JUNGLE')):
+		if (pBestPlot.getFeatureType() == getInfoType('FEATURE_FOREST') or pBestPlot.getFeatureType() == getInfoType('FEATURE_JUNGLE')):
 			bValid = True
-			iImprovement = pPlot.getImprovementType()
+			iImprovement = pBestPlot.getImprovementType()
 			if iImprovement != -1 :
 				if gc.getImprovementInfo(iImprovement).isPermanent():
 					bValid = False
 			if bValid:
 				if CyGame().getSorenRandNum(100, "Flames Spread") <= gc.getDefineINT('FLAMES_SPREAD_CHANCE'):
-					pPlot.setImprovementType(getInfoType('IMPROVEMENT_SMOKE'))
+					pBestPlot.setImprovementType(getInfoType('IMPROVEMENT_SMOKE'))
 		CyEngine().triggerEffect(getInfoType('EFFECT_PILLAR_OF_FIRE'),pBestPlot.getPoint())
 
 
