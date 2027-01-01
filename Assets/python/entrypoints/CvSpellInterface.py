@@ -5218,7 +5218,7 @@ def spellWonder(caster):
 		elif iRnd == 58:
 			if not bFavored or bCity == False:
 				iImprovement = pPlot.getImprovementType()
-				iBonusPenguin = pPlot.getBonusType
+				iBonusPenguin = pPlot.getBonusType(-1)
 				bValid = True
 				if iBonusPenguin != -1 :
 					bValid = False
