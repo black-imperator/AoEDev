@@ -112,6 +112,86 @@ void CvPlotGroup::removePlot(CvPlot* pPlot)
 }
 
 
+// Is the group still in one piece once the airlift link is counted?
+// CvPlot::mergeCityPlotGroup joins the networks of a team's airlift cities into the group
+// that holds one of the owner's, although they do not touch. The walk over neighbouring
+// plots in recalculatePlots cannot see that link, so for such a group it never reached
+// every plot, and each call tore the group down and built it again plot by plot.
+// Here the same walk starts from every airlift city of the team in the group; the step
+// between two plots is the one of plotGroupValid.
+static bool isWholeThroughAirlift(CvPlotGroup* pPlotGroup)
+{
+	const PlayerTypes eOwner = pPlotGroup->getOwnerINLINE();
+	const TeamTypes eTeam = GET_PLAYER(eOwner).getTeam();
+	CvMap& kMap = GC.getMapINLINE();
+	std::vector<CvPlot*> apOpen;
+	std::vector<char> abSeen(kMap.numPlotsINLINE(), 0);
+	bool bOwnersCity = false;	// mergeCityPlotGroup only links through a group with one of the owner's
+	int iCount = 0;
+	int iLoop;
+	int iPlayer;
+	int iDirection;
+	CvCity* pLoopCity;
+	CvPlot* pPlot;
+	CvPlot* pAdjacentPlot;
+
+	for (iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+		if (kPlayer.isAlive() && kPlayer.getTeam() == eTeam)
+		{
+			for (pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+			{
+				pPlot = pLoopCity->plot();
+				if (pLoopCity->getMaxAirlift() > 0 && pPlot->getPlotGroup(eOwner) == pPlotGroup)
+				{
+					if (iPlayer == eOwner)
+					{
+						bOwnersCity = true;
+					}
+					if (!abSeen[kMap.plotNumINLINE(pPlot->getX_INLINE(), pPlot->getY_INLINE())])
+					{
+						abSeen[kMap.plotNumINLINE(pPlot->getX_INLINE(), pPlot->getY_INLINE())] = 1;
+						apOpen.push_back(pPlot);
+						++iCount;
+					}
+				}
+			}
+		}
+	}
+
+	if (!bOwnersCity)
+	{
+		return false;
+	}
+
+	while (!apOpen.empty())
+	{
+		pPlot = apOpen.back();
+		apOpen.pop_back();
+
+		for (iDirection = 0; iDirection < NUM_DIRECTION_TYPES; ++iDirection)
+		{
+			pAdjacentPlot = plotDirection(pPlot->getX_INLINE(), pPlot->getY_INLINE(), ((DirectionTypes)iDirection));
+
+			if (pAdjacentPlot != NULL && !abSeen[kMap.plotNumINLINE(pAdjacentPlot->getX_INLINE(), pAdjacentPlot->getY_INLINE())])
+			{
+				if (pAdjacentPlot->getPlotGroup(eOwner) == pPlotGroup
+				 && pAdjacentPlot->isTradeNetwork(eTeam)
+				 && pAdjacentPlot->isTradeNetworkConnected(pPlot, eTeam))
+				{
+					abSeen[kMap.plotNumINLINE(pAdjacentPlot->getX_INLINE(), pAdjacentPlot->getY_INLINE())] = 1;
+					apOpen.push_back(pAdjacentPlot);
+					++iCount;
+				}
+			}
+		}
+	}
+
+	return (iCount == pPlotGroup->getLengthPlots());
+}
+
+
 void CvPlotGroup::recalculatePlots()
 {
 	PROFILE_FUNC();
@@ -137,6 +217,11 @@ void CvPlotGroup::recalculatePlots()
 		gDLL->getFAStarIFace()->GeneratePath(&GC.getPlotGroupFinder(), pPlot->getX_INLINE(), pPlot->getY_INLINE(), -1, -1, false, eOwner);
 
 		if (iCount == getLengthPlots())
+		{
+			return;
+		}
+
+		if (isWholeThroughAirlift(this))
 		{
 			return;
 		}
