@@ -323,7 +323,7 @@ def findClearPlot(pUnit, plot,iPlayer=-1):
 				pPlot = getPlot(x, y)
 				iCurrentPlot = 0
 				if not pPlot.isNone():
-					if pPlot.getNumUnits() == 0 or pPlot.getUnit(0).getOwner==iPlayer:
+					if pPlot.getNumUnits() == 0 or pPlot.getUnit(0).getOwner()==iPlayer:
 						if pPlot.isWater() == plot.isWater():
 							if not pPlot.isPeak():
 								if not pPlot.isCity():
