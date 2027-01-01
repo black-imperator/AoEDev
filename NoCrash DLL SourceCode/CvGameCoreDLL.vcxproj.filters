@@ -54,6 +54,9 @@
     <ClCompile Include="CvDLLWidgetData.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="CvEngineMemoryPatch.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="CvEventReporter.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -417,6 +420,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="CvEnums.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CvEngineMemoryPatch.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="CvEventReporter.h">
