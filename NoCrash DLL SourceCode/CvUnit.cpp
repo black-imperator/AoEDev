@@ -23809,7 +23809,7 @@ bool CvUnit::canCast(int spell, bool bTestVisible, CvPlot* pTargetPlot)
 		{
 			return false;
 		}
-		if (pPlot->getPlotCity()->getNumBuilding((BuildingTypes)pPlot->getPlotCity()->getCityBuildings(GC.getSpellInfo(eSpell).getBuildingPrereq())) == 0)
+		if (pPlot->getPlotCity()->getNumBuilding((BuildingTypes)pPlot->getPlotCity()->getCityBuildings(GC.getSpellInfo(eSpell).getBuildingClassPrereq())) == 0)
 		{
 			return false;
 		}
@@ -23820,7 +23820,7 @@ bool CvUnit::canCast(int spell, bool bTestVisible, CvPlot* pTargetPlot)
 		{
 			return false;
 		}
-		if (pTargetPlot->getPlotCity()->getNumBuilding((BuildingTypes)pTargetPlot->getPlotCity()->getCityBuildings(GC.getSpellInfo(eSpell).getBuildingPrereq())) == 0)
+		if (pTargetPlot->getPlotCity()->getNumBuilding((BuildingTypes)pTargetPlot->getPlotCity()->getCityBuildings(GC.getSpellInfo(eSpell).getBuildingClassTargetPrereq())) == 0)
 		{
 			return false;
 		}
