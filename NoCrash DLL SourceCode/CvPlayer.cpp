@@ -8290,7 +8290,10 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 		}
 	}
 
-	if (GC.getGameINLINE().countCivTeamsEverAlive() < GC.getBuildingInfo(eBuilding).getNumTeamsPrereq())
+	// countCivTeamsEverAlive() walks every player and builds a std::set; it can never be
+	// negative, so only pay for it when the building actually has a team-count prereq.
+	int iNumTeamsPrereq = GC.getBuildingInfo(eBuilding).getNumTeamsPrereq();
+	if (iNumTeamsPrereq > 0 && GC.getGameINLINE().countCivTeamsEverAlive() < iNumTeamsPrereq)
 	{
 		return false;
 	}
