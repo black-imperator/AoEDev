@@ -26314,6 +26314,7 @@ void CvUnit::cast(int spell,CvPlot* pTargetPlot)
 		argsList.add(gDLL->getPythonIFace()->makePythonObject(pyTargetPlot));	// pass in target plot
 		gDLL->getPythonIFace()->callFunction(PYSpellModule, "cast", argsList.makeFunctionArgs()); //, &lResult
 		delete pyUnit; // python fxn must not hold on to this pointer
+		delete pyTargetPlot;
 	}
 	if (pTargetPlot->isVisibleToWatchingHuman())
 	{
