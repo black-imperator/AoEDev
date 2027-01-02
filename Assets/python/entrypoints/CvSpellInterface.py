@@ -7666,7 +7666,7 @@ def WorstUnit(player, location, combat):
 			if pUnit.getOwner() == player:
 				iLevel = pUnit.getLevel()
 				iStrength = pUnit.baseCombatStr()
-				fStrength = iStrength * (1.0 - (pUnit.getDamage() / 100))#Find the unit's actual strength by factoring in its damage
+				fStrength = iStrength * (1.0 - (pUnit.getDamage() / 100.0))#Find the unit's actual strength by factoring in its damage
 				fModifier = iLevel / 2.0+1.0
 				if pUnit.isHasPromotion(getInfoType('PROMOTION_HERO')) or pUnit.isHasPromotion(getInfoType('PROMOTION_ADVENTURER')):
 					fModifier += 999999999999 #Heroes should never be chosen
