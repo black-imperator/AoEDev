@@ -3277,7 +3277,6 @@ def spellWarpath(caster):
 	(pLoopCity, iter) = pPlayer.firstCity(False)
 	while(pLoopCity):
 		if pLoopCity.getNumBuilding(getInfoType('BUILDING_COUNCIL_OF_THE_WARCHIEF')) == 1:
-			(pLoopCity, iter) = pPlayer.nextCity(iter, False)
 			iLoop = (pLoopCity.getPopulation() / 3) + 3
 			for i in xrange(iLoop):
 				iRnd = CyGame().getSorenRandNum(60, "Warpath")
@@ -3323,6 +3322,7 @@ def spellWarpath(caster):
 					iUnit = infoCiv.getCivilizationUnits(iUnit)
 					if iUnit != -1:
 						newUnit = pPlayer.initUnit(iUnit, pLoopCity.getX(), pLoopCity.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_NORTH)
+		(pLoopCity, iter) = pPlayer.nextCity(iter, False)
 
 def reqRecruitMercenary(caster):
 	pPlayer = gc.getPlayer(caster.getOwner())
