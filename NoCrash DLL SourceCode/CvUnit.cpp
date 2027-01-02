@@ -21022,6 +21022,17 @@ bool CvUnit::canAcquirePromotion(PromotionTypes ePromotion,bool bMustMaintainChe
 	   return false;
 	}
 
+	// isPromotionValid() used to be the very last test, but it is the one that rejects most
+	// promotions (wrong unit combat), so every auto-acquire promotion ran the whole function
+	// on each unit move only to fail at the end. Evaluate it once here instead.
+	// NULL_PROMOTION never reaches that test (it returns just below), and its answer is
+	// false anyway while m_bNullPromotionAvailable is unset, so rejecting here is equivalent.
+	const bool bPromotionValid = (bMustMaintainCheck && GC.getPromotionInfo(ePromotion).isMustMaintain() && isHasPromotion(ePromotion)) || isPromotionValid(ePromotion);
+	if (!bPromotionValid && !m_bNullPromotionAvailable)
+	{
+		return false;
+	}
+
 	if (ePromotion == GC.getDefineINT("NULL_PROMOTION"))
 	{
 		return isNullPromoteAvailable();
@@ -21972,7 +21983,7 @@ bool CvUnit::canAcquirePromotion(PromotionTypes ePromotion,bool bMustMaintainChe
 /**												END												**/
 /*************************************************************************************************/
 
-	if (!(isPromotionValid(ePromotion)||(bMustMaintainCheck && GC.getPromotionInfo(ePromotion).isMustMaintain() && isHasPromotion(ePromotion)) ))
+	if (!bPromotionValid) // evaluated above, before the NULL_PROMOTION test
 	{
 		return false;
 	}
