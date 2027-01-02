@@ -6933,6 +6933,12 @@ void CvPlot::setTerrainType(TerrainTypes eNewValue, bool bRecalculate, bool bReb
 		return;
 	}
 
+	// What the trade network can see of a terrain: whether the plot is impassable, and
+	// whether a team trades over that terrain (CvPlot::isTradeNetwork and
+	// isTradeNetworkConnected). Remembered here to tell below if the change matters to it.
+	const TerrainTypes eOldTerrain = getTerrainType();
+	const bool bOldImpassable = isImpassable();
+
 	bool bUpdateSight = false;
 
 	// updateSeeFromSight must always wrap only the direct tile update itself, lest it chain removal
@@ -6982,7 +6988,24 @@ void CvPlot::setTerrainType(TerrainTypes eNewValue, bool bRecalculate, bool bReb
 	}
 
 	updateYield();
-	updatePlotGroup();
+
+	// Plot groups only need another look when the change can alter the trade network.
+	// Hell terrain, climate and temporary terrain change thousands of plots in a late game,
+	// nearly all between terrains that are the same to trade, and each update asks every
+	// living player.
+	bool bTradeChanged = (eOldTerrain == NO_TERRAIN || getTerrainType() == NO_TERRAIN || bOldImpassable != isImpassable());
+	for (int iTeam = 0; !bTradeChanged && iTeam < MAX_TEAMS; ++iTeam)
+	{
+		if (GET_TEAM((TeamTypes)iTeam).isAlive()
+		 && GET_TEAM((TeamTypes)iTeam).isTerrainTrade(eOldTerrain) != GET_TEAM((TeamTypes)iTeam).isTerrainTrade(getTerrainType()))
+		{
+			bTradeChanged = true;
+		}
+	}
+	if (bTradeChanged)
+	{
+		updatePlotGroup();
+	}
 
 	if (bRebuildGraphics && GC.IsGraphicsInitialized())
 	{
