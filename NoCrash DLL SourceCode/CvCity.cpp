@@ -22370,7 +22370,7 @@ void CvCity::castPush(int spell)
 			int iPushY = plot()->getY_INLINE() + (i*2);
 			pLoopPlot = ::plotXY(plot()->getX_INLINE(), plot()->getY_INLINE(), i, j);
 			pPushPlot = ::plotXY(plot()->getX_INLINE(), plot()->getY_INLINE(), i*2, j*2);
-			if (!pLoopPlot->isCity())
+			if (NULL != pLoopPlot && !pLoopPlot->isCity())
 			{
 				if (NULL != pLoopPlot)
 				{
