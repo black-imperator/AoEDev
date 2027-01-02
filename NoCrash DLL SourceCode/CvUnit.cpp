@@ -23708,7 +23708,7 @@ bool CvUnit::canCast(int spell, bool bTestVisible, CvPlot* pTargetPlot)
 	{
 		if (GC.getSpellInfo(eSpell).getPrereqSpellClassMagicalPower(i) > 0 && GC.getSpellInfo(eSpell).getPrereqSpellClassMagicalPower(i) > getSpellClassMagicalPower(i))
 		{
-			false;
+			return false;
 		}
 	}
 	if (GC.getSpellInfo(eSpell).getCrimePrereq() != 0)
