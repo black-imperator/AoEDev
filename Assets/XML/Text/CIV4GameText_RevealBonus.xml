@@ -12853,11 +12853,11 @@ Their lives flashing before their eyes, the scouts are shocked and relieved when
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_FOOD_PRODUCTION</Tag>
-		<English>{ICON_BULLET]Uses food to be built.</English>
-		<French>{ICON_BULLET]Uses food to be built.</French>
-		<German>{ICON_BULLET]Uses food to be built.</German>
-		<Italian>{ICON_BULLET]Uses food to be built.</Italian>
-		<Spanish>{ICON_BULLET]Uses food to be built.</Spanish>
+		<English>[ICON_BULLET]Uses food to be built.</English>
+		<French>[ICON_BULLET]Uses food to be built.</French>
+		<German>[ICON_BULLET]Uses food to be built.</German>
+		<Italian>[ICON_BULLET]Uses food to be built.</Italian>
+		<Spanish>[ICON_BULLET]Uses food to be built.</Spanish>
 	</TEXT>
 		<TEXT>
 		<Tag>TXT_KEY_BUILDING_DIES_DIEI_PEDIA</Tag>
@@ -14737,12 +14737,12 @@ Your unit is even more surprised to realise there are two figures standing besid
 		<Spanish>BlkBnr</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY</Tag>
-		<English></English>
-		<French></French>
-		<German></German>
-		<Italian></Italian>
-		<Spanish></Spanish>
+		<Tag>TXT_KEY_ACTION_CHANCE_SPREAD</Tag>
+		<English>[ICON_BULLET]Small chance of spreading </English>
+		<French>[ICON_BULLET]Small chance of spreading </French>
+		<German>[ICON_BULLET]Small chance of spreading </German>
+		<Italian>[ICON_BULLET]Small chance of spreading </Italian>
+		<Spanish>[ICON_BULLET]Small chance of spreading </Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY</Tag>

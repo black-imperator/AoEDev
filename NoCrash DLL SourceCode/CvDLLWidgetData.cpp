@@ -3596,6 +3596,19 @@ void CvDLLWidgetData::parseActionHelp(CvWidgetDataStruct &widgetDataStruct, CvWS
 								}
 							}
 						}
+						for (int iI = 0; iI < GC.getNumBonusInfos(); iI++)
+						{
+							if (GET_TEAM(pHeadSelectedUnit->getTeam()).isHasTech((TechTypes)(GC.getBonusInfo((BonusTypes)iI).getTechReveal())))
+							{
+								if (GC.getImprovementInfo(eImprovement).getImprovementBonusSpreadRand(iI) > 0)
+								{
+									szFirstBuffer.Format(L"%s%s", NEWLINE, gDLL->getText("TXT_KEY_ACTION_CHANCE_SPREAD").c_str());
+									szTempBuffer.Format(L"%c", GC.getBonusInfo((BonusTypes)iI).getChar());
+									setListHelp(szBuffer, szFirstBuffer, szTempBuffer, L", ", (GC.getImprovementInfo(eImprovement).getImprovementBonusSpreadRand(iI) != iLast));
+									iLast = GC.getImprovementInfo(eImprovement).getImprovementBonusSpreadRand(iI);
+								}
+							}
+						}
 					}
 
 					if (!(pMissionPlot->isIrrigationAvailable()))
