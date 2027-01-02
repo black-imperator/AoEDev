@@ -1717,6 +1717,7 @@ def reqDousingTorrent(caster, spell):
 		if not pPlot.isNone():
 			if pPlot.getFeatureType() == getInfoType('FEATURE_FLAMES') or pPlot.getImprovementType() == getInfoType('IMPROVEMENT_SMOKE'):
 				return True
+	return False
 
 def spellDousingTorrent(caster, spell):
 	iRange = 1 + caster.getSpellExtraRange()
@@ -2211,14 +2212,17 @@ def reqBasiumDeathList(caster):
 	if caster.isHasPromotion(gc.getInfoTypeForString("PROMOTION_DEMON")):
 		caster.setDeathListTarget(gc.getInfoTypeForString("DEATHLIST_BASIUM_DEMON"))
 		return False
+	return False
 
 def reqBasiumDemonDeathList(caster):
 	if caster.isHasPromotion(gc.getInfoTypeForString("PROMOTION_DEMON")):
 		return True
+	return False
 		
 def reqNetherBladeDeathList(caster):
 	if caster.isAlive():
 		return True
+	return False
 
 
 def spellHeraldsCall(caster):
@@ -5751,6 +5755,7 @@ def reqSummonPegasus(caster):
 
 	if iCount < iMax:
 		return True
+	return False
 
 def reqMountPegasus(caster):
 	iPegasusRiderPromotion = getInfoType('PROMOTION_PEGASUS')
@@ -7117,6 +7122,7 @@ def reqDesertStealth(caster):
 		if caster.isHasPromotion(getInfoType('PROMOTION_DESERT_STEALTH')):
 			return False
 		return True
+	return False
 
 def effectAutoSanctify(caster):
 	if caster.isHasCasted():
@@ -8177,6 +8183,7 @@ def reqVitalizeCompanion(caster):
 			terrain = pPlot.getTerrainType()
 			if terrain == grass:
 				return True
+	return False
 
 def spellVitalizeCompanion(caster):
 	'''
@@ -8406,6 +8413,7 @@ def reqMasterOfForce(caster):
 			if pTeam.isAtWar(pUnit.getTeam()):
 				if not pUnit.getMasterUnit().isNone() or pUnit.getDuration() > 0:
 					return True
+	return False
 
 def spellMasterOfForce(caster):
 	iPlayer = caster.getOwner()
@@ -10606,6 +10614,7 @@ def reqRemoveMist(pCity):
 
 	if pCity.getNumRealBuilding(getInfoType('BUILDING_HIDDEN_CITY')) > 0:
 		return True
+	return False
 
 def reqSteamworks(caster):
 	pPlayer = gc.getPlayer(caster.getOwner())
@@ -10849,6 +10858,7 @@ def reqStealCattle(pCaster):
 	pPlot = pCaster.plot()
 	if pPlot.getBonusType(-1) == Bonus["Cow"]:
 		return True
+	return False
 
 def spellStealCattle(pCaster):
 	pPlot = pCaster.plot()
@@ -10872,6 +10882,7 @@ def reqDriveCattle(pCaster):
 		return False
 	if pPlot.getBonusType(pOwner.getTeam()) == Bonus["Cow"] or pPlot.getBonusType(pOwner.getTeam())==getInfoType("BONUS_SHEEP")or pPlot.getBonusType(pOwner.getTeam())==getInfoType("BONUS_PIG")or pPlot.getBonusType(pOwner.getTeam())==getInfoType("BONUS_HORSE")or pPlot.getBonusType(pOwner.getTeam())==getInfoType("BONUS_HYAPON")or pPlot.getBonusType(pOwner.getTeam())==getInfoType("BONUS_NIGHTMARE")or pPlot.getBonusType(pOwner.getTeam())==getInfoType("BONUS_CAMEL"):
 		return True
+	return False
 
 def spellDriveCattle(pCaster):
 	pPlot = pCaster.plot()
@@ -12167,6 +12178,7 @@ def reqRemoveUtopia(pCity):
 
 	if pCity.getNumRealBuilding(getInfoType('BUILDING_UTOPIA')) > 0:
 		return True
+	return False
 
 def spellOpenWellSouls(pCaster):
 	pPlot=pCaster.plot()
@@ -12729,6 +12741,7 @@ def reqRestoreFP(caster):
 	pPlot = caster.plot()
 	if pPlot.getTerrainType() == getInfoType('TERRAIN_DESERT') and pPlot.isRiver() and pPlot.isFlatlands() and not pPlot.isCity() and pPlot.getFeatureType()==-1:
 		return true
+	return False
 
 # Combining similar goodies r363
 # GOODY_MARNOK_GEAR_STASH
