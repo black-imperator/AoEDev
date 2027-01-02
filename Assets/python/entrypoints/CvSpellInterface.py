@@ -5038,6 +5038,8 @@ def spellWildHunt(caster):
 	iPlayer 	= caster.getOwner()
 	pPlayer 	= gc.getPlayer(iPlayer)
 	pDen 		= pPlayer.getCapitalCity()
+	if pDen.isNone():
+		return
 	pPlot 		= pDen.plot()
 	iNumAnimals = pPlayer.getNumUnits()
 	Manager		= CvEventInterface.getEventManager()
