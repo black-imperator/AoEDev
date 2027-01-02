@@ -7283,9 +7283,9 @@ def onDeathToad(pCaster):
 		return False
         if pPlot.getRealBonusType() != -1:                                      # can't cast if hidden bonus
 		return False
-        if pPlot.isWater() != -1:                                               # can't cast if on water
+        if pPlot.isWater():                                                     # can't cast if on water
 		return False
-        if pPlot.pPlot.isPeak() != -1:                                          # can't cast if on peaks
+        if pPlot.isPeak():                                                      # can't cast if on peaks
 		return False
         if pPlot.getTerrainType() == getInfoType('TERRAIN_DESERT'):             # can't cast if on desert
                 return False
