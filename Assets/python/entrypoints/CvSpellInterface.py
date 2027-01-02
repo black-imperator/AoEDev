@@ -8371,7 +8371,6 @@ def spellMobileFortSettleCastle(pCaster):
 	pPlot.clearCultureControl(iPlayer2, iImprovement, 1)
 	pPlot.setImprovementOwner(iPlayer)
 	pPlot.addCultureControl(iPlayer, iImprovement, 1)
-	newUnit.convert(pCaster)
 
 def spellMobileFortSettleCitadel(pCaster):
 	pPlot = pCaster.plot()
@@ -8388,7 +8387,6 @@ def spellMobileFortSettleCitadel(pCaster):
 	pPlot.clearCultureControl(iPlayer2, iImprovement, 1)
 	pPlot.setImprovementOwner(iPlayer)
 	pPlot.addCultureControl(iPlayer, iImprovement, 1)
-	newUnit.convert(pCaster)
 
 def reqMobileFortSettle(pCaster):
 	pPlot = pCaster.plot()
