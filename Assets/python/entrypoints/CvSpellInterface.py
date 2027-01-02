@@ -4509,7 +4509,7 @@ def spellSteal(caster):
 				if pCity.getNumRealBuilding(iBuild) > 0:
 					if gc.getBuildingInfo(iBuild).getEquipmentPromotion() != -1:
 						if CyGame().getSorenRandNum(100, "Steal") <= 20:
-							startWar(caster.getOwner(), pUnit.getOwner(), WarPlanTypes.WARPLAN_TOTAL)
+							startWar(caster.getOwner(), pCity.getOwner(), WarPlanTypes.WARPLAN_TOTAL)
 						else:
 							pCity.setNumRealBuilding(iBuild, 0)
 							caster.setHasPromotion(gc.getBuildingInfo(iBuild).getEquipmentPromotion(), True)
