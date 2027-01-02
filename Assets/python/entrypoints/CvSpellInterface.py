@@ -1822,6 +1822,8 @@ def reqEscape(caster):
 
 def getHelpEscape(argsList):
 	ePromotion, pCaster = argsList
+	if pCaster == -1 or pCaster.isNone():
+		return ""
 	iPlayer		= pCaster.getOwner()
 	pPlayer		= gc.getPlayer(iPlayer)
 	iCiv		= pPlayer.getCivilizationType()
@@ -7599,6 +7601,7 @@ def removeMinion(caster):
 
 def getHelpAttachMinion(argsList):
 	eSpell, pCaster = argsList
+	szHelp = ""
 	if pCaster == -1 or pCaster.isNone():
 		szHelp = ""
 	else:
@@ -11326,6 +11329,8 @@ def reqAugmentation(caster, augmentationType):
 #Seems fine(If ugly...)
 def getHelpAugmentation(argsList):
 	ePromotion, pCaster = argsList
+	if pCaster == -1 or pCaster.isNone():
+		return ""
 	bFirst = True
 	chp = pCaster.countHasPromotion
 
@@ -14900,6 +14905,8 @@ def findCommanderHuman(pCaster):
 # PyHelp similar to findCommanderHuman, instead of starting a popup returns szHelp
 def helpCommanderPicker(argsList):
 	eSpell, pCaster = argsList
+	if pCaster == -1 or pCaster.isNone():
+		return ""
 	pPlot			= pCaster.plot()
 	iPlayer			= gc.getGame().getActivePlayer()
 	listCommander	= []
