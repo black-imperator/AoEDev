@@ -72,6 +72,12 @@ def spellUnleashArs(caster):
 	pPlayer = gc.getPlayer(caster.getOwner())
 	newUnit = pPlayer.initUnit(iUnit, pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
 
+def spellUnleashBuboes(caster):
+	pPlot = caster.plot()
+	iUnit = getInfoType('UNIT_BUBOES')
+	pPlayer = gc.getPlayer(caster.getOwner())
+	newUnit = pPlayer.initUnit(iUnit, pPlot.getX(), pPlot.getY(), UnitAITypes.NO_UNITAI, DirectionTypes.DIRECTION_SOUTH)
+
 def spellUnleashStephanos(caster):
 	pPlot = caster.plot()
 	iUnit = getInfoType('UNIT_STEPHANOS')
