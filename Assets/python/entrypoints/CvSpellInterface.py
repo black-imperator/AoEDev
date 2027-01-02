@@ -6780,7 +6780,7 @@ def spellSpiralGate(argslist):
 		capitalX = pCapital.getX()
 		capitalY = pCapital.getY()
 		bestPlotGoodness = -1
-		iBestPlot = None
+		pBestPlot = None
 		for i in xrange (CyMap().numPlots()):
 			pPlot = CyMap().plotByIndex(i)
 			plotGoodness = -1
@@ -6830,11 +6830,11 @@ def spellSpiralGate(argslist):
 				newUnit.setName(name)
 
 	else:
-		counts = dict( (key,0) for key in [ 'False laroth', 'archer', 'adept', 'melee', 'recon', 'mounted', 'supplies', 'creeper', 'population' ])
+		counts = dict( (key,0) for key in [ 'false laroth', 'archer', 'adept', 'melee', 'recon', 'mounted', 'supplies', 'creeper', 'population' ])
 		for unitString, bonusCategoryName, promotionList, name in giveUnits:
 			counts[unitString] = counts.get( unitString, 0) +1
 			counts[bonusCategoryName] += 1
-		counts['military'] = sum( c for key, c in counts.iteritems() if key in set( [ 'False laroth', 'archer', 'adept', 'melee', 'recon', 'mounted', ] ) )
+		counts['military'] = sum( c for key, c in counts.iteritems() if key in set( [ 'false laroth', 'archer', 'adept', 'melee', 'recon', 'mounted', ] ) )
 		templateHelpString = 'Treachery in the Land of the Dead.  A False Laroth steals away additional subjects for the Scions.  Currently casting this spell will give %(military)i military units, %(supplies)i supplies, %(population)i Awakened, and %(creeper)i Creepers.  The units will appear in a random, probably distant, location.'
 		return templateHelpString % counts
 
