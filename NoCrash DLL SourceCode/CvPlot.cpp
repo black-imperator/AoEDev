@@ -9363,27 +9363,26 @@ void CvPlot::mergeCityPlotGroup(PlayerTypes ePlayer)
 	{
 		return;
 	}
+	// Does this group hold one of ePlayer's airlift cities? Ask the player's cities, not the
+	// group's plots: a late-game group is thousands of plots and this runs for every plot
+	// update of every player, which made rebuilding a group quadratic in its size.
+	// A plot is in the group's list exactly when its plot group for ePlayer is that group
+	// (CvPlotGroup::addPlot and removePlot keep the two in step), so the answer is the same.
 	CvCity* pCity = NULL;
-	CLLNode<XYCoords>* pPlotNode;
-	CvPlot* pLoopPlot;
-	pPlotNode = pPlotGroup->headPlotsNode();
-
-	while (pPlotNode != NULL)
+	int iLoop;
+	CvCity* pLoopCity;
+	for (pLoopCity = GET_PLAYER(ePlayer).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(ePlayer).nextCity(&iLoop))
 	{
-		pLoopPlot = GC.getMapINLINE().plotSorenINLINE(pPlotNode->m_data.iX, pPlotNode->m_data.iY);
-		if (pLoopPlot->isCity() && pLoopPlot->getPlotCity()->getOwner() == ePlayer && pLoopPlot->getPlotCity()->getMaxAirlift() > 0)
+		if (pLoopCity->getMaxAirlift() > 0 && pLoopCity->plot()->getPlotGroup(ePlayer) == pPlotGroup)
 		{
-			pCity = pLoopPlot->getPlotCity();
+			pCity = pLoopCity;
 			break;
 		}
-		pPlotNode = pPlotGroup->nextPlotsNode(pPlotNode);
 	}
 	if (pCity == NULL)
 	{
 		return;
 	}
-	int iLoop;
-	CvCity* pLoopCity;
 	for (int iI = 0; iI < MAX_PLAYERS; iI++)
 	{
 		if (GET_PLAYER((PlayerTypes)iI).isAlive() && (iI == ePlayer || GET_PLAYER((PlayerTypes)iI).getTeam() == GET_PLAYER((PlayerTypes)ePlayer).getTeam()))
